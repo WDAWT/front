@@ -17,8 +17,8 @@ x-api: &api
   read_only: true
   environment:
     APP_ENV: dev
-    # The site in Docker, and `npm run dev`.
-    CORS_ORIGINS: http://localhost:3000,http://localhost:5173
+    # The site in Docker, at both of its local addresses, and `npm run dev`.
+    CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173
     JWT_SECRET: local-only-secret-do-not-use-on-a-server
     DATABASE_URL: postgresql+asyncpg://wdawt:wdawt-local@postgres:5432/wdawt
     S3_ENDPOINT_URL: http://storage:9000

@@ -1,19 +1,21 @@
 import { expect, test } from "@playwright/test"
 
-test("the site reaches the API, and its security policy blocks nothing", async ({
-  page,
-}) => {
-  const problems: string[] = []
-  page.on("console", (message) => {
-    if (message.type() === "error") problems.push(message.text())
+for (const address of ["http://localhost:3000", "http://127.0.0.1:3000"]) {
+  test(`the site reaches the API from ${address}, and its security policy blocks nothing`, async ({
+    page,
+  }) => {
+    const problems: string[] = []
+    page.on("console", (message) => {
+      if (message.type() === "error") problems.push(message.text())
+    })
+    page.on("pageerror", (error) => problems.push(error.message))
+
+    await page.goto(address)
+
+    await expect(page.getByRole("status")).toHaveText("0.1.0")
+    expect(problems).toEqual([])
   })
-  page.on("pageerror", (error) => problems.push(error.message))
-
-  await page.goto("/")
-
-  await expect(page.getByRole("status")).toHaveText("0.1.0")
-  expect(problems).toEqual([])
-})
+}
 
 test("the page of any address is served, but not a missing file", async ({
   request,
