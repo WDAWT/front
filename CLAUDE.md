@@ -8,6 +8,7 @@ The API lives in [WDAWT/back](https://github.com/WDAWT/back). Its `CLAUDE.md` sa
 
 The maintainer made these choices after the specification was written. They replace what `design/SPEC.md` says:
 
+- **Look.** The compact layout of direction B with the emerald colours of direction C, chosen among the first mockups on December 24, 2026. Everything in `design/` already follows it.
 - **Address of the API.** Browsers call it directly, at its own address. The container receives it in `API_URL` and gives it to the site in `/config.js`: the same image serves `dev` and `prod`.
 - **No demo mode.** `design/demo.json` only answers in the tests that compare the screens with their pictures.
 - **Photos** are shrunk in the browser before they are sent.
@@ -39,13 +40,13 @@ Do not change the repository of the API from here: tell the maintainer what is m
 
 ## Checking a screen
 
-A screen is finished only after this comparison, for each of its pictures: light and dark, computer and phone.
+A screen is finished only when `npm run screens` finds the same pixels on the site and on each of its pictures: light and dark, computer and phone. CI runs it too.
 
-1. With Playwright, answer the requests to the API with `design/demo.json` and `design/images`, on December 24, 2026.
-2. Open the address given in the specification, in the same state, theme and language, at the size of the picture and with a device scale factor of 1. Save the screenshot in `.screens/`, which Git ignores.
-3. Open both images and write down every difference: position, size, spacing, colour, weight, icon, text.
-4. Fix them and compare again, until nothing is left on the list.
-5. Put the screenshots in the pull request, and say what still differs and why.
+1. Add the picture to `screens/screens.spec.ts`, with the address given in the specification and the way to the same state. Answer there every call and image that the page needs, from `design/demo.json` and `design/images`: only the list of members is answered for now. The date is December 24, 2026.
+2. Run the command. It saves the site in `.screens/`, which Git ignores, with every pixel that differs in red or orange.
+3. Open the images and write down every difference: position, size, spacing, colour, weight, icon, text.
+4. Fix them and compare again, until nothing is left on the list. Never make the comparison more tolerant to get there: only `faint` may accept a few pixels, with the reason beside it.
+5. In the pull request, say what still differs and why.
 
 ## Stack
 
@@ -54,14 +55,14 @@ Vite, React, TypeScript in strict mode, Tailwind CSS 4 and shadcn/ui are the mai
 ## Code
 
 - **Components.** Always start from a shadcn/ui component. Give it the sizes, radii and variants of the mockups once, in `src/components/ui`. Pages only arrange components.
-- **Colours.** Only the tokens of `theme.css`, such as `bg-card` or `text-muted-foreground`. No hexadecimal value, no Tailwind palette such as `bg-indigo-600`, and no `dark:` colour: the tokens already change with the theme.
+- **Colours.** Only the tokens of `theme.css`, such as `bg-card` or `text-muted-foreground`. No hexadecimal value, no Tailwind palette such as `bg-emerald-600`, and no `dark:` colour: the tokens already change with the theme.
 - **Texts.** None in the components: they all come from `src/locales`, where both files always have the same keys.
 - **API.** Its types are generated, never written by hand. Data from the server only lives in TanStack Query.
 - **Rules.** Doses in words, stock levels, dates and numbers are pure functions in `src/lib`, with unit tests that cover the tables of the specification.
 - **Accessibility.** Everything works with the keyboard, the focus stays visible, every field has a label and every icon button a name.
 
-`npm run format:check`, `lint`, `typecheck`, `test`, `build` and `test:e2e` stay green.
+`npm run format:check`, `lint`, `typecheck`, `test`, `build`, `test:e2e` and `screens` stay green.
 
 ## Delivery
 
-`docker compose up` is always enough to test the current branch, with a pinned version of the API. When a lot needs a newer one, change its tag in `docker-compose.yml`. `docs/deployment.md` and `docs/github-settings.md` hold the rest.
+`docker compose up` is always enough to test the current branch, with a pinned version of the API. When a lot needs a newer one, change its tag in `docker-compose.yml`, start it and run `npm run api:types`. `docs/deployment.md` and `docs/github-settings.md` hold the rest.

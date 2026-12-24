@@ -1,0 +1,39 @@
+import { LanguagesIcon, MoonIcon, SunIcon } from "lucide-react"
+import { useTranslation } from "react-i18next"
+
+import { Button } from "@/components/ui/button"
+import { setLanguage } from "@/lib/i18n"
+import { setTheme, useIsDark } from "@/lib/theme"
+
+/** Shows the current language, and changes to the other one. */
+export function LanguageButton() {
+  const { t, i18n } = useTranslation()
+
+  return (
+    <Button
+      variant="ghost"
+      className="max-md:px-3"
+      aria-label={t("nav.changeLanguage")}
+      onClick={() => setLanguage(i18n.language === "fr" ? "en" : "fr")}
+    >
+      <LanguagesIcon />
+      {i18n.language.toUpperCase()}
+    </Button>
+  )
+}
+
+export function ThemeButton() {
+  const { t } = useTranslation()
+  const isDark = useIsDark()
+
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      aria-label={t(isDark ? "nav.toLight" : "nav.toDark")}
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+    >
+      {isDark ? <SunIcon /> : <MoonIcon />}
+    </Button>
+  )
+}

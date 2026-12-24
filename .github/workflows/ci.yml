@@ -70,7 +70,21 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Build the site and start it with the API
         run: docker compose up --detach --wait
+      - name: Check that the types are still those of the API
+        run: |
+          npm run api:types
+          git diff --exit-code src/api/schema.d.ts
       - run: npm run test:e2e
+      - run: npm run screens
+      - name: Keep the pictures that differ from the mockups
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screens
+          path: .screens
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Show the logs of the containers
         if: failure()
         run: docker compose logs

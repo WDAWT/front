@@ -28,6 +28,10 @@ updates:
       # The major version of Node changes by hand, together with .nvmrc.
       - dependency-name: node
         update-types: ["version-update:semver-major"]
+      # Only its even minor versions are stable: go to the next one by hand.
+      - dependency-name: nginx
+        update-types:
+          ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: docker-compose
     directories: [/, /.github/tools]
