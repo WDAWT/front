@@ -20,6 +20,13 @@ export default defineConfig([
     },
     rules: {
       "react-refresh/only-export-components": "off",
+      "no-restricted-imports": [
+        "error",
+        {
+          name: "cn",
+          message: "Import it from @/lib/utils, which knows our theme.",
+        },
+      ],
     },
   },
 ])

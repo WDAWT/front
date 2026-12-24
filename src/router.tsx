@@ -1,0 +1,31 @@
+import { createBrowserRouter, useRouteError } from "react-router"
+
+import { Layout } from "@/components/layout"
+import { LoadError } from "@/components/load-error"
+import { LogInPage, SignUpPage } from "@/pages/accounts"
+import { MembersPage } from "@/pages/members"
+import { NotFoundPage } from "@/pages/not-found"
+
+/** The addresses of the site. Those of the specification arrive with their pages. */
+export const router = createBrowserRouter([
+  {
+    Component: Layout,
+    children: [
+      {
+        ErrorBoundary: BrokenPage,
+        children: [
+          { path: "/", Component: MembersPage },
+          { path: "/login", Component: LogInPage },
+          { path: "/register", Component: SignUpPage },
+          { path: "*", Component: NotFoundPage },
+        ],
+      },
+    ],
+  },
+])
+
+/** When a page has a bug: the bar stays, and the visitor can try again. */
+function BrokenPage() {
+  const error = useRouteError()
+  return <LoadError error={error} onRetry={() => window.location.reload()} />
+}

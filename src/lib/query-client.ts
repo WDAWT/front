@@ -1,0 +1,17 @@
+import { QueryClient } from "@tanstack/react-query"
+
+import { ApiError } from "@/api/client"
+
+/** Everything that comes from the API lives here, and nowhere else. */
+export const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      // Without this, a phone without network would wait forever instead of saying so.
+      networkMode: "always",
+      // Asking again only helps when nothing answered.
+      retry: (failures, error) =>
+        failures < 1 && error instanceof ApiError && error.code === "network",
+    },
+    mutations: { networkMode: "always" },
+  },
+})

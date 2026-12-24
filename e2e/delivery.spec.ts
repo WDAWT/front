@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test"
 for (const address of ["http://localhost:3000", "http://127.0.0.1:3000"]) {
   test(`the site reaches the API from ${address}, and its security policy blocks nothing`, async ({
     page,
+    request,
   }) => {
     const problems: string[] = []
     page.on("console", (message) => {
@@ -12,7 +13,9 @@ for (const address of ["http://localhost:3000", "http://127.0.0.1:3000"]) {
 
     await page.goto(address)
 
-    await expect(page.getByRole("status")).toHaveText("0.1.0")
+    const members = await request.get("http://localhost:8100/api/v1/users")
+    const { total } = await members.json()
+    await expect(page.getByRole("heading")).toHaveText(`Members${total}`)
     expect(problems).toEqual([])
   })
 }

@@ -1,13 +1,11 @@
-@import "tailwindcss";
+/* Only the code of the site gives class names: not the mockups, the documentation or the skills. */
+@import "tailwindcss" source("./");
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
 
 /* From design/theme.css. */
-
-/* Without this, Tailwind would also look for classes in the mockups. */
-@source not "../design";
 
 @theme inline {
   --font-sans: "Figtree Variable", "Segoe UI", system-ui, sans-serif;
@@ -189,5 +187,31 @@
 
   body {
     @apply bg-background font-sans text-base text-foreground antialiased;
+  }
+}
+
+/* What the mockups do everywhere. */
+@layer base {
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  .lucide {
+    @apply size-4.5;
+    stroke-width: 1.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

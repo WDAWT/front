@@ -26,7 +26,7 @@ After switching to another branch, stop with Ctrl+C and run the same command aga
 
 ## Work on the code
 
-You also need [Node.js](https://nodejs.org), in the version of `.nvmrc` or at least 22.12. Leave the API running in Docker, and run the site on your machine, so that it reloads on every change:
+You also need [Node.js](https://nodejs.org), in the version of `.nvmrc` or at least 24.15. Leave the API running in Docker, and run the site on your machine, so that it reloads on every change:
 
 ```bash
 docker compose up -d --wait api
@@ -35,6 +35,12 @@ npm run dev
 ```
 
 The site is then at <http://localhost:5173>.
+
+The types of the API are generated from the one that runs in Docker. After changing its version in `docker-compose.yml`, generate them again:
+
+```bash
+npm run api:types
+```
 
 ## Check your changes
 
@@ -45,13 +51,14 @@ npm run typecheck
 npm test
 ```
 
-The end-to-end tests open the site of `docker compose up` in a real browser:
+Two other commands need a real browser, which asks once for the administrator password:
 
 ```bash
-npx playwright install --with-deps chromium # once, asks for the administrator password
-docker compose up -d --wait
-npm run test:e2e
+npx playwright install --with-deps chromium
 ```
+
+- `npm run test:e2e` uses the site and the API of `docker compose up`.
+- `npm run screens` compares the site with the pictures of `design/screens`, pixel by pixel. It needs nothing else. `.screens` then holds the pages of the site, with what differs in red.
 
 Every pull request goes through the same checks, then builds, starts and scans the image on both architectures.
 
