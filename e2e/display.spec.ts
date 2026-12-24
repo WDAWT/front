@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test"
 
 test.use({ locale: "fr-FR" })
 
-const LIGHT = "rgb(244, 246, 251)"
-const DARK = "rgb(9, 9, 11)"
+const LIGHT = "rgb(243, 246, 245)"
+const DARK = "rgb(10, 11, 11)"
 
 test("changing the language changes everything at once, and is remembered", async ({
   page,

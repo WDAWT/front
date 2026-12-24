@@ -8,6 +8,7 @@ The API lives in [WDAWT/back](https://github.com/WDAWT/back). Its `CLAUDE.md` sa
 
 The maintainer made these choices after the specification was written. They replace what `design/SPEC.md` says:
 
+- **Look.** Direction C, the emerald one, chosen among three on December 24, 2026. Everything in `design/` already follows it.
 - **Address of the API.** Browsers call it directly, at its own address. The container receives it in `API_URL` and gives it to the site in `/config.js`: the same image serves `dev` and `prod`.
 - **No demo mode.** `design/demo.json` only answers in the tests that compare the screens with their pictures.
 - **Photos** are shrunk in the browser before they are sent.
@@ -54,7 +55,7 @@ Vite, React, TypeScript in strict mode, Tailwind CSS 4 and shadcn/ui are the mai
 ## Code
 
 - **Components.** Always start from a shadcn/ui component. Give it the sizes, radii and variants of the mockups once, in `src/components/ui`. Pages only arrange components.
-- **Colours.** Only the tokens of `theme.css`, such as `bg-card` or `text-muted-foreground`. No hexadecimal value, no Tailwind palette such as `bg-indigo-600`, and no `dark:` colour: the tokens already change with the theme.
+- **Colours.** Only the tokens of `theme.css`, such as `bg-card` or `text-muted-foreground`. No hexadecimal value, no Tailwind palette such as `bg-emerald-600`, and no `dark:` colour: the tokens already change with the theme.
 - **Texts.** None in the components: they all come from `src/locales`, where both files always have the same keys.
 - **API.** Its types are generated, never written by hand. Data from the server only lives in TanStack Query.
 - **Rules.** Doses in words, stock levels, dates and numbers are pure functions in `src/lib`, with unit tests that cover the tables of the specification.

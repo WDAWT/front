@@ -15,7 +15,7 @@ export const buttonVariants = cva(
       },
       size: {
         default: "min-h-11 px-4.5",
-        icon: "size-11 rounded-[12px] text-foreground [&_svg]:size-5",
+        icon: "size-11 text-foreground [&_svg]:size-5",
       },
     },
     defaultVariants: { variant: "default", size: "default" },
