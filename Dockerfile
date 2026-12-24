@@ -5,7 +5,7 @@ RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build
 
-FROM nginx:1.30.9-alpine-slim
+FROM nginx:1.31.0-alpine-slim
 # The fixes that Alpine published since this version of the image.
 RUN apk upgrade --no-cache
 COPY nginx.conf /etc/nginx/nginx.conf.template
