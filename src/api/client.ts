@@ -3,12 +3,12 @@ import createClient from "openapi-fetch"
 import { readConfig } from "@/lib/config"
 
 import type { paths } from "./schema"
+import { fetchAsMember } from "./session"
 
 /** Calls the API with its own types: `dataOf(api.GET("/api/v1/users"))`. */
 export const api = createClient<paths>({
   baseUrl: readConfig().apiUrl,
-  // Looked up at each call, so that tests can replace it.
-  fetch: (request) => fetch(request),
+  fetch: fetchAsMember,
 })
 
 /**

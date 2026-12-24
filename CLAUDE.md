@@ -42,10 +42,10 @@ Do not change the repository of the API from here: tell the maintainer what is m
 
 A screen is finished only when `npm run screens` finds the same pixels on the site and on each of its pictures: light and dark, computer and phone. CI runs it too.
 
-1. Add the picture to `screens/screens.spec.ts`, with the address given in the specification and the way to the same state. Answer there every call and image that the page needs, from `design/demo.json` and `design/images`: only the list of members is answered for now. The date is December 24, 2026.
+1. Add the picture to `screens/screens.spec.ts`, with the address given in the specification and the way to the same state. Add to `ANSWERS` every call that the page needs, from `design/demo.json`. When a part of the page belongs to a later lot, `areas` leaves its place out. The date is December 24, 2026.
 2. Run the command. It saves the site in `.screens/`, which Git ignores, with every pixel that differs in red or orange.
 3. Open the images and write down every difference: position, size, spacing, colour, weight, icon, text.
-4. Fix them and compare again, until nothing is left on the list. Never make the comparison more tolerant to get there: only `faint` may accept a few pixels, with the reason beside it.
+4. Fix them and compare again, until nothing is left on the list. Never make the comparison more tolerant to get there: only `faint` may accept a few pixels, with the reason beside it. The edges of photos are the only exception, because Chromium draws them in two ways.
 5. In the pull request, say what still differs and why.
 
 ## Stack
@@ -58,6 +58,7 @@ Vite, React, TypeScript in strict mode, Tailwind CSS 4 and shadcn/ui are the mai
 - **Colours.** Only the tokens of `theme.css`, such as `bg-card` or `text-muted-foreground`. No hexadecimal value, no Tailwind palette such as `bg-emerald-600`, and no `dark:` colour: the tokens already change with the theme.
 - **Texts.** None in the components: they all come from `src/locales`, where both files always have the same keys.
 - **API.** Its types are generated, never written by hand. Data from the server only lives in TanStack Query.
+- **Session.** `src/api/session.ts` is the only file that knows the tokens. A page that needs an account gets the handle `MEMBERS_ONLY` in `src/router.tsx`, and nothing else.
 - **Rules.** Doses in words, stock levels, dates and numbers are pure functions in `src/lib`, with unit tests that cover the tables of the specification.
 - **Accessibility.** Everything works with the keyboard, the focus stays visible, every field has a label and every icon button a name.
 
