@@ -8,7 +8,7 @@ The API lives in [WDAWT/back](https://github.com/WDAWT/back). Its `CLAUDE.md` sa
 
 The maintainer made these choices after the specification was written. They replace what `design/SPEC.md` says:
 
-- **Look.** Direction C, the emerald one, chosen among three on December 24, 2026. Everything in `design/` already follows it.
+- **Look.** The compact layout of direction B with the emerald colours of direction C, chosen among the first mockups on December 24, 2026. Everything in `design/` already follows it.
 - **Address of the API.** Browsers call it directly, at its own address. The container receives it in `API_URL` and gives it to the site in `/config.js`: the same image serves `dev` and `prod`.
 - **No demo mode.** `design/demo.json` only answers in the tests that compare the screens with their pictures.
 - **Photos** are shrunk in the browser before they are sent.

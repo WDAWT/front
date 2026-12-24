@@ -108,7 +108,6 @@
     "sachet": "sachets"
   },
   "stock": {
-    "days": "{{days}} d",
     "left": "{{amount}} left",
     "ends": "Ends {{date}}",
     "endsIn_one": "Ends in {{count}} day",

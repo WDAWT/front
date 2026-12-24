@@ -1,6 +1,6 @@
 # Specification
 
-What each screen does, what it asks the API and how it behaves. The sizes that are not here are in `html/mockup.css`. The look is the emerald one, direction C of the maintainer's mockups.
+What each screen does, what it asks the API and how it behaves. The sizes that are not here are in `html/mockup.css`. The look mixes two directions of the first mockups: the compact layout of B and the emerald colours of C.
 
 It was written for the API at commit [`411617a`](https://github.com/WDAWT/back/commit/411617a) of `develop`. When the API has changed since, the API is right: say so to the maintainer before building the screen.
 
@@ -30,13 +30,13 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `home-visitor-light` | `/` | Visitor: no profile menu, no bell | light | 1440 × 900 |
 | `profile-menu-light` | `/` | Click the avatar | light | 1440 × 900 |
 | `notifications-dark` | `/` | Click the bell | dark | 1440 × 900 |
-| `public-profile-light` | `/users/:userId` | Théo's page, as Camille | light | 1440 × 960 |
-| `public-profile-dark` | `/users/:userId` | Théo's page, as Camille | dark | 1440 × 960 |
+| `public-profile-light` | `/users/:userId` | Théo's page, as Camille | light | 1440 × 940 |
+| `public-profile-dark` | `/users/:userId` | Théo's page, as Camille | dark | 1440 × 940 |
 | `public-profile-admin-light` | `/users/:userId` | Théo's page, as an admin: adds the button that deletes the account | light | 1440 × 900 |
 | `supplement-public-light` | `/users/:userId?supplement=:id` | Click a card of Théo's page | light | 1440 × 900 |
 | `supplement-public-dark` | `/users/:userId?supplement=:id` | Click a card of Théo's page | dark | 1440 × 900 |
-| `my-profile-light` | `/me` | Camille's own page | light | 1440 × 1030 |
-| `my-profile-dark` | `/me` | Camille's own page | dark | 1440 × 1030 |
+| `my-profile-light` | `/me` | Camille's own page | light | 1440 × 960 |
+| `my-profile-dark` | `/me` | Camille's own page | dark | 1440 × 960 |
 | `my-profile-english-light` | `/me` | In English, with the profile menu open | light | 1440 × 900 |
 | `my-profile-empty-light` | `/me` | New account: no picture, no cover, no supplement, reminders off, bell open | light | 1440 × 900 |
 | `supplement-mine-light` | `/me?supplement=:id` | Click one of your cards | light | 1440 × 900 |
@@ -56,8 +56,8 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `mobile-notifications-light` | `/` | Tap the bell | light | 390 × 844 |
 | `mobile-public-profile-light` | `/users/:userId` | Théo's page | light | 390 × 844 |
 | `mobile-supplement-public-dark` | `/users/:userId?supplement=:id` | Tap a card: the sheet comes from the bottom | dark | 390 × 844 |
-| `mobile-my-profile-light` | `/me` | Whole page | light | 390 × 2400 |
-| `mobile-my-profile-dark` | `/me` | Whole page | dark | 390 × 2400 |
+| `mobile-my-profile-light` | `/me` | Whole page | light | 390 × 1800 |
+| `mobile-my-profile-dark` | `/me` | Whole page | dark | 390 × 1800 |
 | `mobile-supplement-stock-low-light` | `/me?supplement=:id&tab=stock` | A supplement that runs out within 7 days | light | 390 × 844 |
 | `mobile-supplement-add-dark` | `/me?add` | The form takes the whole screen | dark | 390 × 844 |
 | `mobile-settings-light` | `/settings` | Whole page | light | 390 × 2240 |
@@ -91,7 +91,6 @@ Figtree everywhere. `text-base` is 15px here. `font-strong` (650) and the other 
 | Role | Classes | On a phone |
 |---|---|---|
 | Site name on the login page | `text-5xl font-bold` | hidden |
-| Days left on a card | `text-days font-bold` | |
 | Title of a page, title of the login forms | `text-3xl font-bold` | 26px, 30px in the forms |
 | Name on a profile | `text-2xl leading-[1.2] font-bold tracking-[-0.02em]` | |
 | Name in the sheet | `text-2xl font-bold` | 22px |
@@ -99,18 +98,19 @@ Figtree everywhere. `text-base` is 15px here. `font-strong` (650) and the other 
 | Title of a dialog | `text-xl font-strong` | |
 | Name of a member, of the site in the bar, dose in the sheet | `text-lg`, `font-strong` or `font-bold` for the site | 16px for a member |
 | Section title in the settings, title of the notifications | `text-heading font-strong` | |
-| Name on a supplement card | `text-name font-strong` | 16px |
+| Name on a supplement card | `text-name font-strong` | |
+| Strength on a card | `text-sm leading-[1.45]` | 13.5px |
 | Buttons, fields, menus, descriptions | `text-base`, `font-semibold` in buttons, `font-medium` in the menu | |
-| Labels, second lines, stock on a card, table headers | `text-sm`, `font-semibold` for labels | |
-| Hints and errors under a field, strength on a card | `text-hint` | |
+| Labels, second lines, stock line, table headers | `text-sm`, `font-semibold` for labels | |
+| Hints and errors under a field | `text-hint` | |
 | Chips | `text-xs font-semibold` | |
 
 ### Sizes
 
 - Buttons, fields and icon buttons are 44px high, and 48px in the login forms.
-- `rounded-lg` for buttons and fields, `rounded-md` for the lines of a menu and the choices of a segmented control, `rounded-tile` for tiles, menus and popovers, `rounded-panel` for member cards and settings panels, `rounded-card` for supplement cards, `rounded-photo` for the photo and the tile they hold, `rounded-cover` for the card of a profile, `rounded-dialog` for dialogs.
+- `rounded-lg` for buttons and fields, `rounded-md` for the choices of a segmented control, `rounded-card` for the cards of members and supplements, `rounded-photo` for the photo inside, `rounded-cover` for the cover, `rounded-dialog` for dialogs, menus and popovers, `rounded-tile` for tiles, `rounded-panel` for settings panels.
 - A page is 1208px wide at most, with 24px on each side and 40px above. The settings stop at 980px. On a phone: 16px and 26px.
-- 20px between cards, 12px on a phone.
+- 14px between cards, 12px between members on a phone.
 - Cards and panels have a border and no shadow. `shadow-lift` is only for what floats: menus, popovers, dialogs and toasts.
 - Icons come from Lucide, 18px with a stroke of 1.8, and 20px in icon buttons. In the HTML, `data-lucide` gives their name.
 
@@ -119,8 +119,8 @@ Figtree everywhere. `text-base` is 15px here. `font-strong` (650) and the other 
 The phone layout applies below 768px (`md`). What changes, besides the sizes:
 
 - the bar shows « WDAWT » instead of the full name;
-- members are in two columns, supplements in one on most phones;
-- the card of a profile comes above the supplements instead of beside them;
+- members are in two columns, with the avatar above the name; supplements are in one;
+- the cover touches the edges of the screen;
 - the sheet of a supplement comes from the bottom, and its form takes the whole screen;
 - in the login pages, the strip of capsules replaces the left half.
 
@@ -158,11 +158,9 @@ Two-tone capsules, for the login pages and for profiles without a cover. Each pa
 | Login on a phone | 9 columns, 104px high, 8px apart | `12 45 15 51 24 21 42 14 25` |
 | Default cover | columns of 56px or more, 132px high, 12px and 16px apart, the first row cut | `42 34 24 43 34 42 23 34 42 43 24 43 32 24 42 34 24 43 24 42 34 42 43 24 32 42 34 24 43 42 34 24 23 43` |
 
-The only page with the default cover, `my-profile-empty-light`, hides it behind the notifications. To see it, open its HTML and remove the popover.
-
 ### Avatar
 
-The picture, or the first letter of the username on `bg-accent`. It measures 40px in the bar and the menu, 96px on a member card, 104px on a profile with a 6px border of the card colour (5px on a phone), and 76px in the settings.
+The picture, or the first letter of the username on `bg-accent`. It measures 40px in the bar and the menu, 52px on a member card (76px on a phone), 88px on a profile with a 4px border of the page colour, and 76px in the settings.
 
 ### Navigation bar
 
@@ -188,11 +186,12 @@ The profile menu holds the avatar, the username and the e-mail address, then: vi
 
 ### Supplement card
 
-The whole card is one link, whose border becomes `pill-soft` on hover. From top to bottom:
+The whole card is one link, whose border becomes `pill-soft` on hover.
 
-- The photo, 60px wide, or a `pill-bottle` icon on `bg-muted` without `image_url`. On its right, the name, then `strength` if there is one, on two lines at most.
-- A tile. On your own profile, the stock (section 6): the days left in large figures, then what is left and when it ends. On the others, `timing` on `bg-muted` if there is one.
-- The week rack, then the dose in words (section 6), at the bottom of the card.
+- On the left, the photo, or a `pill-bottle` icon on `bg-muted` without `image_url`. Everything else is on its right.
+- The name, then `strength` if there is one, on one line that ends with an ellipsis.
+- The week rack, then the dose in words (section 6).
+- On your own profile, the stock line (section 6). On the others, `timing` if there is one.
 
 ### Supplement sheet
 
@@ -250,16 +249,16 @@ Two halves on a computer. The language and the theme can be changed at the top r
 ### Members
 
 - All the users, sorted by the API, with their total number beside the title. Load 48, then « Voir plus » while there are more.
-- A card shows the avatar and the username, because the API gives nothing else. Yours has a chip, and leads to `/me`.
+- A card shows the avatar and, on its right, the username, because the API gives nothing else. Yours has a chip, and leads to `/me`.
 
 ### Public profile
 
-- On the left, the card of the profile, 296px wide: the cover or the capsule pattern, the avatar, the username and the number of supplements. On the right, the cards of the supplements.
-- At the bottom of the card of the profile, an admin can delete the account, and then goes back to `/` with the toast `profile.accountDeleted`.
+- The cover or the capsule pattern, the avatar, the username, the number of supplements, then their cards.
+- An admin can delete the account, and then goes back to `/` with the toast `profile.accountDeleted`.
 
 ### My profile
 
-- The same page with your stock. The card of the profile leads to its settings. The first card of the supplements, empty with a « + », opens the form.
+- The same page with your stock. The first card, empty with a « + », opens the form.
 - After adding a supplement, a toast offers to add a purchase: it opens the stock tab of the new supplement.
 
 ### Edit my profile
@@ -291,12 +290,10 @@ The API computes everything: never compute a stock in the browser. `days` is `ru
 
 | Level | When | On the card | In the sheet |
 |---|---|---|---|
-| none | `runs_out_on` is `null` | no figure: « Aucun achat noté » in `muted-foreground`, « Noter un achat » in `accent-foreground`, on `bg-muted` | the sentence `stock.first` instead of the tiles |
-| out | `days` ≤ 0 | « 0 j », « Reste 0 gélule », « Épuisé » on `bg-danger` | second tile on `bg-danger`: `stock.outFor`, or `stock.outToday` at 0 |
-| low | from 1 to 7 | « 5 j », « Reste 10 gouttes », « Fin dans 5 jours » on `bg-warning` | second tile on `bg-warning`: « dans 5 jours » |
-| ok | more than 7 | « 25 j », « Reste 50 gélules », « Fin le 18 janv. » on `bg-muted` | both tiles on `bg-muted`: « dans 25 jours » |
-
-On the card, the whole tile takes the colour of the level. The large figure is `stock.days`, which stays at 0 once the supplement is out.
+| none | `runs_out_on` is `null` | « Aucun achat noté », « Noter un achat » in `accent-foreground` | the sentence `stock.first` instead of the tiles |
+| out | `days` ≤ 0 | « Reste 0 gélule », « Épuisé » on `bg-danger` | second tile on `bg-danger`: `stock.outFor`, or `stock.outToday` at 0 |
+| low | from 1 to 7 | « Reste 10 gouttes », « Fin dans 5 jours » on `bg-warning` | second tile on `bg-warning`: « dans 5 jours » |
+| ok | more than 7 | « Reste 50 gélules », « Fin le 18 janv. » in `muted-foreground` | both tiles on `bg-muted`: « dans 25 jours » |
 
 ### Numbers and dates
 
