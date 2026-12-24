@@ -12,6 +12,7 @@ The maintainer made these choices after the specification was written. They repl
 - **Address of the API.** Browsers call it directly, at its own address. The container receives it in `API_URL` and gives it to the site in `/config.js`: the same image serves `dev` and `prod`.
 - **No demo mode.** `design/demo.json` only answers in the tests that compare the screens with their pictures.
 - **Photos** are shrunk in the browser before they are sent.
+- **Fields** have a text of 16px on touch screens, not 15px: Safari on iPhone zooms into smaller ones.
 - **Leaving a form** in which something was typed asks for a confirmation, with the Back button too.
 - **Search engines** must not index the site.
 - **Order of work.** The lots of the issues replace section 9: delivery comes first, and accounts before browsing.
@@ -42,10 +43,10 @@ Do not change the repository of the API from here: tell the maintainer what is m
 
 A screen is finished only when `npm run screens` finds the same pixels on the site and on each of its pictures: light and dark, computer and phone. CI runs it too.
 
-1. Add the picture to `screens/screens.spec.ts`, with the address given in the specification and the way to the same state. Add to `ANSWERS` every call that the page needs, from `design/demo.json`. When a part of the page belongs to a later lot, `areas` leaves its place out. The date is December 24, 2026.
+1. Add the picture to `screens/screens.spec.ts`, with the address given in the specification and the way to the same state. Add to `ANSWERS` every call that the page needs, from `design/demo.json`. Only the bell of the members is left out, until lot 7. The date is December 24, 2026.
 2. Run the command. It saves the site in `.screens/`, which Git ignores, with every pixel that differs in red or orange.
 3. Open the images and write down every difference: position, size, spacing, colour, weight, icon, text.
-4. Fix them and compare again, until nothing is left on the list. Never make the comparison more tolerant to get there: only `faint` may accept a few pixels, with the reason beside it. The edges of photos are the only exception, because Chromium draws them in two ways.
+4. Fix them and compare again, until nothing is left on the list. Never make the comparison more tolerant to get there: only `faint` may accept a few pixels, with the reason beside it. The edges of photos are the only exception, because Chromium draws them in two ways. When a mockup draws an icon in one stroke and Lucide in several, add the icon to `joinStrokes`.
 5. In the pull request, say what still differs and why.
 
 ## Stack

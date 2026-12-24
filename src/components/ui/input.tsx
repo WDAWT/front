@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 const inputVariants = cva(
-  "w-full min-w-0 rounded-lg border border-input bg-card px-3.25 text-foreground placeholder:text-muted-foreground aria-invalid:border-destructive",
+  // Safari on iPhone zooms into a field whose text is smaller than 16px.
+  "w-full min-w-0 rounded-lg border border-input bg-card px-3.25 text-foreground placeholder:text-muted-foreground aria-invalid:border-destructive pointer-coarse:text-[16px]",
   {
     variants: { size: { default: "h-11", lg: "h-12" } },
     defaultVariants: { size: "default" },
