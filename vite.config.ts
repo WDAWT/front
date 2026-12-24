@@ -9,7 +9,7 @@ export default defineConfig({
   resolve: { alias: { "@": resolve(import.meta.dirname, "./src") } },
   // The API only accepts this port: never move to the next one silently.
   server: { port: 5173, strictPort: true },
-  // One file, 160 kB once compressed, that browsers keep until the next version.
+  // One file, 230 kB once compressed, that browsers keep until the next version.
   build: { chunkSizeWarningLimit: 1000 },
   test: {
     environment: "jsdom",

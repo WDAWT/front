@@ -6,13 +6,13 @@ import { setLanguage } from "@/lib/i18n"
 import { setTheme, useIsDark } from "@/lib/theme"
 
 /** Shows the current language, and changes to the other one. */
-export function LanguageButton() {
+export function LanguageButton({ className }: { className?: string }) {
   const { t, i18n } = useTranslation()
 
   return (
     <Button
       variant="ghost"
-      className="max-md:px-3"
+      className={className}
       aria-label={t("nav.changeLanguage")}
       onClick={() => setLanguage(i18n.language === "fr" ? "en" : "fr")}
     >

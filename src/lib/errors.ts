@@ -1,7 +1,9 @@
+import type { TFunction } from "i18next"
+
 import { ApiError } from "@/api/client"
 import { errors } from "@/locales/fr.json"
 
-type ErrorKey = `errors.${keyof typeof errors}`
+export type ErrorKey = `errors.${keyof typeof errors}`
 
 /** The text to show for a failure: `t(errorKey(error))`. */
 export function errorKey(error: unknown): ErrorKey {
@@ -9,4 +11,12 @@ export function errorKey(error: unknown): ErrorKey {
     return `errors.${error.code}` as ErrorKey
   }
   return "errors.unknown"
+}
+
+/** The text of a field with an error. The form keeps its key, so that it follows the language. */
+export function textOf(
+  error: { message?: string } | undefined,
+  t: TFunction
+): string | undefined {
+  return error?.message && t(error.message as ErrorKey)
 }
