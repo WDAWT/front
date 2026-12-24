@@ -1,0 +1,189 @@
+/* Colours, type, radii and shadow of WDAWT, for Tailwind 4 and shadcn/ui.
+
+   In src/index.css, keep the @import and @custom-variant lines written by `shadcn init`, and replace
+   its `@theme inline`, `:root`, `.dark` and `@layer base` blocks with this file.
+   Needs `npm install @fontsource-variable/figtree`, imported once in src/main.tsx. */
+
+/* Without this, Tailwind would also look for classes in the mockups. */
+@source not "../design";
+
+@theme inline {
+  --font-sans: "Figtree Variable", "Segoe UI", system-ui, sans-serif;
+  --font-weight-strong: 650;
+
+  /* Text sizes: `text-base` is 15px here, not 16px. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.7;
+  --text-hint: 0.84375rem;
+  --text-hint--line-height: 1.45;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.5;
+  --text-name: 1.03125rem;
+  --text-name--line-height: 1.35;
+  --text-heading: 1rem;
+  --text-heading--line-height: 1.4;
+  --text-lg: 1.0625rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.3;
+  --text-xl--letter-spacing: -0.012em;
+  --text-figure: 1.375rem;
+  --text-figure--line-height: 1.3;
+  --text-figure--letter-spacing: -0.015em;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.25;
+  --text-2xl--letter-spacing: -0.018em;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 1.2;
+  --text-3xl--letter-spacing: -0.02em;
+  --text-5xl: 2.875rem;
+  --text-5xl--line-height: 1.06;
+  --text-5xl--letter-spacing: -0.035em;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Added for WDAWT */
+  --color-pill: var(--pill);
+  --color-pill-empty: var(--pill-empty);
+  --color-pill-empty-deep: var(--pill-empty-deep);
+  --color-pill-soft: var(--pill-soft);
+  --color-segment: var(--segment);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-overlay: var(--overlay);
+  --color-art-1: var(--art-1);
+  --color-art-2: var(--art-2);
+  --color-art-3: var(--art-3);
+  --color-art-4: var(--art-4);
+  --color-art-5: var(--art-5);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  /* `rounded-lg` is for buttons and fields. The surfaces have their own. */
+  --radius-photo: 13px;
+  --radius-tile: 16px;
+  --radius-panel: 18px;
+  --radius-card: 20px;
+  --radius-cover: 22px;
+  --radius-dialog: 24px;
+
+  --shadow-lift: var(--lift);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+  --background: #f4f6fb;
+  --foreground: #14161f;
+  --card: #ffffff;
+  --card-foreground: #14161f;
+  --popover: #ffffff;
+  --popover-foreground: #14161f;
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --secondary: #eceff8;
+  --secondary-foreground: #14161f;
+  --muted: #eceff8;
+  --muted-foreground: #596078;
+  --accent: #eeedfd;
+  --accent-foreground: #3f37c9;
+  --destructive: #c4282b;
+  --destructive-foreground: #ffffff;
+  --border: #e1e5f0;
+  --input: #ccd3e5;
+  --ring: #4f46e5;
+
+  --pill: #5b52ec;
+  --pill-empty: #dbdff0;
+  --pill-empty-deep: #c8cee6;
+  --pill-soft: #b9b8f7;
+  --segment: #ffffff;
+  --warning: #fff0d1;
+  --warning-foreground: #7a4300;
+  --danger: #fde6e5;
+  --danger-foreground: #a8211f;
+  --overlay: rgba(20, 22, 31, 0.46);
+  --lift: 0 24px 60px -18px rgba(20, 22, 60, 0.32), 0 2px 8px rgba(20, 22, 60, 0.06);
+  --art-1: #4f46e5;
+  --art-2: #a9a6f6;
+  --art-3: #ffffff;
+  --art-4: #d3d6f3;
+  --art-5: #1f1b5c;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #09090b;
+  --foreground: #f7f7f8;
+  --card: #17171a;
+  --card-foreground: #f7f7f8;
+  --popover: #1b1b1f;
+  --popover-foreground: #f7f7f8;
+  --primary: #6058ee;
+  --primary-foreground: #ffffff;
+  --secondary: #232328;
+  --secondary-foreground: #f7f7f8;
+  --muted: #202024;
+  --muted-foreground: #a3a3ad;
+  --accent: #25243f;
+  --accent-foreground: #b6b4fb;
+  --destructive: #ff8f8c;
+  --destructive-foreground: #2b0a0b;
+  --border: #2a2a30;
+  --input: #3d3d46;
+  --ring: #8f89f7;
+
+  --pill: #8a84f8;
+  --pill-empty: #303037;
+  --pill-empty-deep: #3c3c46;
+  --pill-soft: #4a4594;
+  --segment: #3a3a42;
+  --warning: #2f2512;
+  --warning-foreground: #f8c873;
+  --danger: #371b1d;
+  --danger-foreground: #ffa3a0;
+  --overlay: rgba(0, 0, 0, 0.66);
+  --lift: 0 28px 70px -18px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --art-1: #6058ee;
+  --art-2: #3a3670;
+  --art-3: #e9e8ff;
+  --art-4: #2e2e38;
+  --art-5: #a9a6f6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background font-sans text-base text-foreground antialiased;
+  }
+}

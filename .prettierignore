@@ -1,0 +1,7 @@
+design/
+dist/
+.claude/
+.github/rulesets/
+package-lock.json
+playwright-report/
+test-results/

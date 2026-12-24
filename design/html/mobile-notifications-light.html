@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mobile notifications light</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<div class="app shell">
+  <div class="scroll">
+    <header class="nav">
+      <button class="scrim" aria-label="Fermer"></button>
+      <div class="nav-side">
+        <div class="nav-pop">
+          <button class="nav-user" aria-haspopup="menu" aria-label="Ouvrir le menu du profil">
+            <img class="avatar" src="../images/avatar-camille.webp" alt="">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </div>
+        <div class="nav-pop">
+          <button class="icon-btn" aria-haspopup="dialog" aria-expanded="true" aria-label="Notifications, 2 non lues">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="bell"><path d="M10.27 21a2 2 0 0 0 3.46 0"></path><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"></path></svg>
+            <span class="badge-count">2</span>
+          </button>
+          <div class="pop notifs" role="dialog" aria-label="Notifications">
+            <div class="notifs-head">
+              <h3>Notifications</h3>
+              <button class="link-btn">Tout marquer comme lu</button>
+            </div>
+            <article class="notif new">
+              <button class="notif-open">
+                <b>Vitamine D3&nbsp;: pense à en racheter</b>
+                <span class="notif-text">D'après tes achats et ta dose, la rupture de stock est estimée au 29 décembre 2026.</span>
+              </button>
+              <div class="notif-side">
+                <time>il y a 2 j</time>
+                <div class="notif-tools">
+                  <button class="icon-btn" title="Marquer comme lue" aria-label="Marquer comme lue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                  <button class="icon-btn" title="Supprimer" aria-label="Supprimer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="trash-2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"></path></svg></button>
+                </div>
+              </div>
+              <div class="notif-actions">
+                <button class="link-btn">Racheter<svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="external-link"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></button>
+                <button class="code" aria-label="Copier le code">Code <b>CAMILLE10</b>
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="copy"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                </button>
+              </div>
+            </article>
+            <article class="notif new">
+              <button class="notif-open">
+                <b>Oméga-3&nbsp;: pense à en racheter</b>
+                <span class="notif-text">D'après tes achats et ta dose, la rupture de stock est estimée au 21 décembre 2026.</span>
+              </button>
+              <div class="notif-side">
+                <time>il y a 10 j</time>
+                <div class="notif-tools">
+                  <button class="icon-btn" title="Marquer comme lue" aria-label="Marquer comme lue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"></path></svg></button>
+                  <button class="icon-btn" title="Supprimer" aria-label="Supprimer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="trash-2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"></path></svg></button>
+                </div>
+              </div>
+              <div class="notif-actions">
+                <button class="link-btn">Racheter<svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="external-link"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></button>
+                <button class="code" aria-label="Copier le code">Code <b>CAMILLE10</b>
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="copy"><rect width="14" height="14" x="8" y="8" rx="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                </button>
+              </div>
+            </article>
+            <article class="notif">
+              <button class="notif-open">
+                <b>Créatine monohydrate&nbsp;: pense à en racheter</b>
+                <span class="notif-text">D'après tes achats et ta dose, la rupture de stock est estimée au 9 novembre 2026.</span>
+              </button>
+              <div class="notif-side">
+                <time>2 nov.</time>
+                <div class="notif-tools">
+                  <button class="icon-btn" title="Supprimer" aria-label="Supprimer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="trash-2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"></path></svg></button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+      <button class="wordmark" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M6.6 11.3V7a5.4 5.4 0 0 1 10.8 0v4.3z" style="fill: var(--primary)"></path><path d="M6.6 12.7V17a5.4 5.4 0 0 0 10.8 0v-4.3z" style="fill: var(--pill-soft)"></path></g></svg><span class="long">What Drugs Are We Taking</span><span class="short">WDAWT</span></button>
+      <div class="nav-side end">
+        <button class="icon-btn" aria-label="Passer en mode sombre">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="moon"><path d="M20.99 12.49a9 9 0 1 1-9.48-9.48c.41-.02.62.46.4.8a6 6 0 0 0 8.27 8.27c.35-.21.83 0 .81.41"></path></svg>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="page-head">
+        <div>
+          <h1>Membres<span class="count">12</span></h1>
+          <p class="muted">Clique sur un membre pour voir ses compléments.</p>
+        </div>
+      </div>
+      <div class="members">
+        <button class="member">
+          <img class="avatar" src="../images/avatar-alice.webp" alt="">
+          <span class="member-name"><span>Alice</span></span>
+        </button>
+        <button class="member">
+          <img class="avatar" src="../images/avatar-camille.webp" alt="">
+          <span class="member-name"><span>Camille</span><span class="chip">Toi</span></span>
+        </button>
+        <button class="member">
+          <span class="avatar" aria-hidden="true">E</span>
+          <span class="member-name"><span>Emma</span></span>
+        </button>
+        <button class="member">
+          <img class="avatar" src="../images/avatar-hugo.webp" alt="">
+          <span class="member-name"><span>Hugo</span></span>
+        </button>
+        <button class="member">
+          <img class="avatar" src="../images/avatar-ines.webp" alt="">
+          <span class="member-name"><span>Inès</span></span>
+        </button>
+        <button class="member">
+          <span class="avatar" aria-hidden="true">J</span>
+          <span class="member-name"><span>Jules</span></span>
+        </button>
+        <button class="member">
+          <img class="avatar" src="../images/avatar-maxime.webp" alt="">
+          <span class="member-name"><span>Maxime</span></span>
+        </button>
+        <button class="member">
+          <img class="avatar" src="../images/avatar-nadia.webp" alt="">
+          <span class="member-name"><span>Nadia</span></span>
+        </button>
+        <button class="member">
+          <span class="avatar" aria-hidden="true">P</span>
+          <span class="member-name"><span>Paul</span></span>
+        </button>
+        <button class="member">
+          <img class="avatar" src="../images/avatar-sarah.webp" alt="">
+          <span class="member-name"><span>Sarah</span></span>
+        </button>
+        <button class="member">
+          <img class="avatar" src="../images/avatar-theo.webp" alt="">
+          <span class="member-name"><span>Théo</span></span>
+        </button>
+        <button class="member">
+          <span class="avatar" aria-hidden="true">Y</span>
+          <span class="member-name"><span>Yanis</span></span>
+        </button>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>
