@@ -36,7 +36,8 @@ test("when the network comes back, the message goes away by itself", async ({
   await page.goto("/")
   await expect(page.getByRole("heading")).toHaveText(/^Membres\d+$/)
   await page.getByRole("link", { name: "Se connecter" }).click()
-  await expect(page).toHaveURL("/login")
+  // The address changes a little before the page.
+  await expect(page.getByRole("heading")).toHaveText("Connexion")
 
   await context.setOffline(true)
   await page.goBack()
