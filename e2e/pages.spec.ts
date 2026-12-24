@@ -29,6 +29,24 @@ test("when the API does not answer, the page says it and can try again", async (
   await expect(alert).toBeHidden()
 })
 
+test("when the network comes back, the message goes away by itself", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/")
+  await expect(page.getByRole("heading")).toHaveText(/^Membres\d+$/)
+  await page.getByRole("link", { name: "Se connecter" }).click()
+  await expect(page).toHaveURL("/login")
+
+  await context.setOffline(true)
+  await page.goBack()
+  const alert = page.getByRole("alert")
+  await expect(alert).toContainText("Impossible de joindre le serveur.")
+  await context.setOffline(false)
+
+  await expect(alert).toBeHidden()
+})
+
 test("a page with a bug keeps the bar, and can be loaded again", async ({
   page,
 }) => {

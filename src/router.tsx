@@ -10,6 +10,7 @@ import { NotFoundPage } from "@/pages/not-found"
 export const router = createBrowserRouter([
   {
     Component: Layout,
+    ErrorBoundary: BrokenPage,
     children: [
       {
         ErrorBoundary: BrokenPage,
@@ -24,7 +25,7 @@ export const router = createBrowserRouter([
   },
 ])
 
-/** When a page has a bug: the bar stays, and the visitor can try again. */
+/** When a page has a bug, the bar stays. When the bar has one, this takes the whole window. */
 function BrokenPage() {
   const error = useRouteError()
   return <LoadError error={error} onRetry={() => window.location.reload()} />

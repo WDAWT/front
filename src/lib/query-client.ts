@@ -8,6 +8,8 @@ export const queryClient = new QueryClient({
     queries: {
       // Without this, a phone without network would wait forever instead of saying so.
       networkMode: "always",
+      // The line above turns this off: the message would stay once the network is back.
+      refetchOnReconnect: true,
       // Asking again only helps when nothing answered.
       retry: (failures, error) =>
         failures < 1 && error instanceof ApiError && error.code === "network",
