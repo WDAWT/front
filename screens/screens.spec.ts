@@ -14,8 +14,6 @@ type Screen = {
   isMember?: boolean
   /** The way to the state of the picture. */
   prepare?: (page: Page) => Promise<void>
-  /** What to compare, as long as the rest of the page is not built. */
-  areas?: Area[]
   /** How many pixels still differ a little. The reason is written beside it. */
   faint?: number
 }
@@ -29,6 +27,14 @@ const ALERT = 5
 const MENU = 72
 // On a phone, the logo falls on half a pixel: Chromium draws it in two ways.
 const PHONE_LOGO = 7
+// Chromium smooths one or two pixels of a round corner in several ways.
+const CORNERS = 12
+
+const THEO = "/users/7fde8b5c-5cda-4901-b643-1a251a5c20b9"
+
+/** The bell of the members comes with lot 7: its place is left out. */
+const BELL: Area = [106, 12, 150, 56]
+const PHONE_BELL: Area = [82, 8, 126, 52]
 
 const SCREENS: Screen[] = [
   {
@@ -67,50 +73,67 @@ const SCREENS: Screen[] = [
     prepare: failToSignUp,
     faint: LANGUAGES + MOON + ALERT,
   },
-  // The cards of the home page come with lot 4, and the bell with lot 7: their place is left out.
-  {
-    name: "home-visitor-light",
-    path: "/",
-    areas: [[0, 0, 1440, 180]],
-    faint: LANGUAGES + MOON,
-  },
+  { name: "home-light", path: "/", isMember: true, faint: MOON },
+  { name: "home-dark", path: "/", isMember: true, faint: SUN },
+  { name: "home-visitor-light", path: "/", faint: LANGUAGES + MOON },
   {
     name: "mobile-home-dark",
     path: "/",
     isMember: true,
-    areas: [
-      [0, 0, 82, 62],
-      [126, 0, 390, 62],
-      [0, 62, 390, 160],
-    ],
     faint: SUN + PHONE_LOGO,
   },
-  // The cards also show through the round corners of the menu.
   {
     name: "profile-menu-light",
     path: "/",
     isMember: true,
     prepare: openMenu,
-    areas: [
-      [0, 0, 106, 66],
-      [150, 0, 1440, 66],
-      [28, 78, 316, 391],
-      [40, 66, 304, 403],
-    ],
-    faint: MENU + MOON,
+    faint: MENU + MOON + CORNERS,
   },
   {
     name: "mobile-profile-menu-light",
     path: "/",
     isMember: true,
     prepare: openMenu,
-    areas: [
-      [0, 0, 82, 58],
-      [126, 0, 390, 58],
-      [10, 70, 310, 383],
-      [22, 58, 298, 395],
-    ],
-    faint: MENU + MOON + PHONE_LOGO,
+    faint: MENU + MOON + CORNERS + PHONE_LOGO,
+  },
+  {
+    name: "public-profile-light",
+    path: THEO,
+    isMember: true,
+    faint: MOON + CORNERS,
+  },
+  {
+    name: "public-profile-dark",
+    path: THEO,
+    isMember: true,
+    faint: SUN + CORNERS,
+  },
+  {
+    name: "mobile-public-profile-light",
+    path: THEO,
+    isMember: true,
+    faint: MOON + CORNERS + PHONE_LOGO,
+  },
+  {
+    name: "supplement-public-light",
+    path: THEO,
+    isMember: true,
+    prepare: openWhey,
+    faint: CORNERS,
+  },
+  {
+    name: "supplement-public-dark",
+    path: THEO,
+    isMember: true,
+    prepare: openWhey,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-supplement-public-dark",
+    path: THEO,
+    isMember: true,
+    prepare: openWhey,
+    faint: CORNERS,
   },
 ]
 
@@ -118,6 +141,18 @@ const SCREENS: Screen[] = [
 const ANSWERS: Record<string, { status?: number; json: unknown }> = {
   "/users": { json: demo.users },
   "/users/me": { json: demo.me },
+  ...Object.fromEntries(
+    Object.entries(demo.profiles).map(([id, json]) => [
+      `/users/${id}`,
+      { json },
+    ])
+  ),
+  ...Object.fromEntries(
+    Object.entries(demo.supplements).map(([id, json]) => [
+      `/users/${id}/supplements`,
+      { json },
+    ])
+  ),
   "/auth/login": { status: 401, json: { code: "wrong_credentials" } },
   "/auth/register": { status: 409, json: { code: "username_taken" } },
 }
@@ -151,20 +186,40 @@ for (const screen of SCREENS) {
     await page.goto(screen.path)
     await screen.prepare?.(page)
 
+    const bell = screen.name.startsWith("mobile") ? PHONE_BELL : BELL
+    const leftOut = screen.isMember ? [bell] : []
+
     // Tries again while the page loads.
     await expect(async () => {
+      await joinStrokes(page)
       const site = await page.screenshot({
         path: `.screens/${screen.name}.png`,
         animations: "disabled",
       })
-      const areas = screen.areas ?? [[0, 0, width, height]]
-      const result = await compare(page, mockup, site, areas)
+      const result = await compare(page, mockup, site, leftOut)
       writeFileSync(`.screens/${screen.name}-differences.png`, result.picture)
       expect(result.visible, "pixels that differ").toBe(0)
       expect(result.faint, "pixels that differ a little").toBeLessThanOrEqual(
         screen.faint ?? 0
       )
     }).toPass({ timeout: 5_000 })
+  })
+}
+
+/**
+ * The mockups draw these icons in one stroke, and Lucide in several. Their crossings are lighter:
+ * this is not a difference of drawing.
+ */
+async function joinStrokes(page: Page) {
+  await page.evaluate(() => {
+    const icons = document.querySelectorAll(".lucide-x, .lucide-external-link")
+    for (const icon of icons) {
+      const strokes = [...icon.querySelectorAll("path")]
+      // Each one starts from the corner of the icon again.
+      const all = strokes.map((stroke) => `M0 0${stroke.getAttribute("d")}`)
+      strokes.forEach((stroke) => stroke.setAttribute("d", ""))
+      strokes[0].setAttribute("d", all.join(""))
+    }
   })
 }
 
@@ -197,6 +252,12 @@ async function openMenu(page: Page) {
   await page.getByRole("button", { name: "Ouvrir le menu du profil" }).click()
   await page.getByText("camille@example.com").waitFor()
   // The mockups never show what is under the mouse.
+  await page.mouse.move(0, 0)
+}
+
+async function openWhey(page: Page) {
+  await page.getByRole("link", { name: "Whey native chocolat" }).click()
+  await page.getByRole("dialog").waitFor()
   await page.mouse.move(0, 0)
 }
 

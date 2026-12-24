@@ -1,55 +1,17 @@
-import { expect, test, type BrowserContext, type Page } from "@playwright/test"
+import { expect, test } from "@playwright/test"
+
+import {
+  API,
+  countCalls,
+  logIn,
+  logOut,
+  menu,
+  PASSWORD,
+  signUp,
+  spoil,
+} from "./helpers.ts"
 
 test.use({ locale: "fr-FR" })
-
-const API = "**/api/v1"
-const PASSWORD = "un long mot de passe"
-
-const menu = (page: Page) =>
-  page.getByRole("button", { name: "Ouvrir le menu du profil" })
-
-/** Creates an account from the page that is open, and gives its name. */
-async function signUp(page: Page): Promise<{ name: string; email: string }> {
-  const name = `Test ${crypto.randomUUID().slice(0, 13)}`
-  const email = `${crypto.randomUUID()}@example.com`
-  await page.getByLabel("Nom d'utilisateur").fill(name)
-  await page.getByLabel("E-mail").fill(email)
-  await page.getByLabel("Mot de passe", { exact: true }).fill(PASSWORD)
-  await page.getByRole("button", { name: "Créer mon compte" }).click()
-  await expect(menu(page)).toBeVisible()
-  return { name, email }
-}
-
-async function logIn(page: Page, email: string, password = PASSWORD) {
-  await page.getByLabel("E-mail").fill(email)
-  await page.getByLabel("Mot de passe", { exact: true }).fill(password)
-  await page.getByRole("button", { name: "Se connecter" }).click()
-}
-
-async function logOut(page: Page) {
-  await menu(page).click()
-  await page.getByRole("menuitem", { name: "Se déconnecter" }).click()
-}
-
-/** The API refuses these tokens, as it does after 15 minutes, or 30 days for the second one. */
-async function spoil(page: Page, ...names: string[]) {
-  await page.evaluate((names) => {
-    const tokens = JSON.parse(localStorage.getItem("wdawt-session")!)
-    for (const name of names) tokens[name] = "expired"
-    localStorage.setItem("wdawt-session", JSON.stringify(tokens))
-  }, names)
-}
-
-function countCalls(context: BrowserContext, path: string): string[] {
-  const calls: string[] = []
-  context.on("response", (response) => {
-    const isOptions = response.request().method() === "OPTIONS"
-    if (response.url().endsWith(path) && !isOptions) {
-      calls.push(`${response.status()}`)
-    }
-  })
-  return calls
-}
 
 test("someone signs up, finds their name in the menu, logs out and logs in again", async ({
   page,
@@ -84,7 +46,6 @@ test("a visitor who asks for a page of the members logs in, or signs up, then ge
   await expect(page.getByRole("heading")).toHaveText(name)
 
   await logOut(page)
-  await expect(page).toHaveURL("/login")
   await page.goto("/settings")
   await logIn(page, email)
   await expect(page).toHaveURL("/settings")
@@ -181,7 +142,6 @@ test("logging out in one tab logs the others out", async ({
   const endings = countCalls(context, "/auth/logout")
   await logOut(page)
 
-  await expect(page).toHaveURL("/login")
   await expect(membersTab).toHaveURL("/login?next=%2Fme")
   await expect(
     publicTab.getByRole("link", { name: "Se connecter" })

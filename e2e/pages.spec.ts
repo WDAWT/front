@@ -17,12 +17,12 @@ test("an unknown address shows the page not found, which leads to the members", 
 test("when the API does not answer, the page says it and can try again", async ({
   page,
 }) => {
-  await page.route("**/api/v1/users", (route) => route.abort())
+  await page.route("**/api/v1/users?*", (route) => route.abort())
   await page.goto("/")
   const alert = page.getByRole("alert")
   await expect(alert).toContainText("Impossible de joindre le serveur.")
 
-  await page.unroute("**/api/v1/users")
+  await page.unroute("**/api/v1/users?*")
   await alert.getByRole("button", { name: "Réessayer" }).click()
 
   await expect(page.getByRole("heading")).toHaveText(/^Membres\d+$/)
@@ -52,7 +52,7 @@ test("a page with a bug keeps the bar, and can be loaded again", async ({
   page,
 }) => {
   // React cannot display an object.
-  await page.route("**/api/v1/users", (route) =>
+  await page.route("**/api/v1/users?*", (route) =>
     route.fulfill({ json: { items: [], total: {} } })
   )
   await page.goto("/")
@@ -60,7 +60,7 @@ test("a page with a bug keeps the bar, and can be loaded again", async ({
   await expect(alert).toContainText("Quelque chose n'a pas marché.")
   await expect(page.getByRole("banner")).toBeVisible()
 
-  await page.unroute("**/api/v1/users")
+  await page.unroute("**/api/v1/users?*")
   await alert.getByRole("button", { name: "Réessayer" }).click()
 
   await expect(page.getByRole("heading")).toHaveText(/^Membres\d+$/)

@@ -13,7 +13,7 @@ export type Comparison = {
 }
 
 /**
- * Compares two pictures pixel by pixel, in some areas.
+ * Compares two pictures pixel by pixel, except in some areas.
  *
  * `toHaveScreenshot` ignores the edges of letters and corners: it would accept a text that is too
  * bold, or a corner that is too round.
@@ -22,13 +22,13 @@ export async function compare(
   page: Page,
   mockup: Buffer,
   site: Buffer,
-  areas: Area[]
+  leftOut: Area[]
 ): Promise<Comparison> {
   const sources = [mockup, site].map(
     (png) => `data:image/png;base64,${png.toString("base64")}`
   )
   const { picture, ...counts } = await page.evaluate(
-    async ({ sources, areas }) => {
+    async ({ sources, leftOut }) => {
       const canvas = document.createElement("canvas")
       const context = canvas.getContext("2d", { willReadFrequently: true })!
       const [mockup, site] = await Promise.all(
@@ -64,7 +64,7 @@ export async function compare(
 
         const x = (red / 4) % site.width
         const y = Math.floor(red / 4 / site.width)
-        if (!isIn(areas, x, y)) continue
+        if (isIn(leftOut, x, y)) continue
         if (gap <= 96 && isIn(photos, x, y)) continue
         if (gap > 32) visible++
         else faint++
@@ -74,7 +74,7 @@ export async function compare(
       context.putImageData(site, 0, 0)
       return { visible, faint, picture: canvas.toDataURL() }
     },
-    { sources, areas }
+    { sources, leftOut }
   )
   return { ...counts, picture: Buffer.from(picture.split(",")[1], "base64") }
 }

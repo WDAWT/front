@@ -10,7 +10,7 @@ for (const address of ["http://localhost:3000", "http://127.0.0.1:3000"]) {
     })
     page.on("pageerror", (error) => problems.push(error.message))
 
-    const answer = page.waitForResponse("http://localhost:8100/api/v1/users")
+    const answer = page.waitForResponse("http://localhost:8100/api/v1/users?*")
     await page.goto(address)
 
     const { total } = await (await answer).json()
