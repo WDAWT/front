@@ -1,0 +1,1053 @@
+{
+ "about": "Real answers of the API, recorded on a fictional Christmas Eve. People, products and shops are invented. Serve ../images as /demo.",
+ "today": "2026-12-24",
+ "me": {
+  "id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+  "username": "Camille",
+  "avatar_url": "/demo/avatar-camille.webp",
+  "background_url": "/demo/couverture-collines.webp",
+  "email": "camille@example.com",
+  "roles": [
+   "user"
+  ],
+  "restock_reminders_enabled": true,
+  "created_at": "2026-06-01T07:00:00Z"
+ },
+ "users": {
+  "items": [
+   {
+    "id": "588686f7-5697-4b6b-99bc-c165c3ec1deb",
+    "username": "Alice",
+    "avatar_url": "/demo/avatar-alice.webp"
+   },
+   {
+    "id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "username": "Camille",
+    "avatar_url": "/demo/avatar-camille.webp"
+   },
+   {
+    "id": "a94b2ce1-5ce2-4401-947f-09f085495258",
+    "username": "Emma",
+    "avatar_url": null
+   },
+   {
+    "id": "e74ebb9a-abad-496b-bdc9-b82a4c7b883c",
+    "username": "Hugo",
+    "avatar_url": "/demo/avatar-hugo.webp"
+   },
+   {
+    "id": "913180bc-c108-4526-a2a8-b5541bb8053c",
+    "username": "Inès",
+    "avatar_url": "/demo/avatar-ines.webp"
+   },
+   {
+    "id": "fb7537e8-61d1-4889-bfad-831b398f3409",
+    "username": "Jules",
+    "avatar_url": null
+   },
+   {
+    "id": "f7488719-e428-4a9f-ad92-a27266d2bbd6",
+    "username": "Maxime",
+    "avatar_url": "/demo/avatar-maxime.webp"
+   },
+   {
+    "id": "434538ba-b8c2-45e3-8d96-beffb775069d",
+    "username": "Nadia",
+    "avatar_url": "/demo/avatar-nadia.webp"
+   },
+   {
+    "id": "df782d19-2c31-4e1b-af67-b36ff8ccc25c",
+    "username": "Paul",
+    "avatar_url": null
+   },
+   {
+    "id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+    "username": "Sarah",
+    "avatar_url": "/demo/avatar-sarah.webp"
+   },
+   {
+    "id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "username": "Théo",
+    "avatar_url": "/demo/avatar-theo.webp"
+   },
+   {
+    "id": "bfabcd4d-5d94-4bb3-968a-f706685d2d97",
+    "username": "Yanis",
+    "avatar_url": null
+   }
+  ],
+  "total": 12
+ },
+ "profiles": {
+  "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d": {
+   "id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+   "username": "Camille",
+   "avatar_url": "/demo/avatar-camille.webp",
+   "background_url": "/demo/couverture-collines.webp"
+  },
+  "7fde8b5c-5cda-4901-b643-1a251a5c20b9": {
+   "id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+   "username": "Théo",
+   "avatar_url": "/demo/avatar-theo.webp",
+   "background_url": "/demo/couverture-mer.webp"
+  },
+  "588686f7-5697-4b6b-99bc-c165c3ec1deb": {
+   "id": "588686f7-5697-4b6b-99bc-c165c3ec1deb",
+   "username": "Alice",
+   "avatar_url": "/demo/avatar-alice.webp",
+   "background_url": null
+  },
+  "e74ebb9a-abad-496b-bdc9-b82a4c7b883c": {
+   "id": "e74ebb9a-abad-496b-bdc9-b82a4c7b883c",
+   "username": "Hugo",
+   "avatar_url": "/demo/avatar-hugo.webp",
+   "background_url": "/demo/couverture-mer.webp"
+  },
+  "913180bc-c108-4526-a2a8-b5541bb8053c": {
+   "id": "913180bc-c108-4526-a2a8-b5541bb8053c",
+   "username": "Inès",
+   "avatar_url": "/demo/avatar-ines.webp",
+   "background_url": "/demo/couverture-collines.webp"
+  },
+  "f7488719-e428-4a9f-ad92-a27266d2bbd6": {
+   "id": "f7488719-e428-4a9f-ad92-a27266d2bbd6",
+   "username": "Maxime",
+   "avatar_url": "/demo/avatar-maxime.webp",
+   "background_url": null
+  },
+  "434538ba-b8c2-45e3-8d96-beffb775069d": {
+   "id": "434538ba-b8c2-45e3-8d96-beffb775069d",
+   "username": "Nadia",
+   "avatar_url": "/demo/avatar-nadia.webp",
+   "background_url": "/demo/couverture-collines.webp"
+  },
+  "1b7b4950-946c-4668-a815-bf5b39c912c2": {
+   "id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+   "username": "Sarah",
+   "avatar_url": "/demo/avatar-sarah.webp",
+   "background_url": "/demo/couverture-mer.webp"
+  },
+  "a94b2ce1-5ce2-4401-947f-09f085495258": {
+   "id": "a94b2ce1-5ce2-4401-947f-09f085495258",
+   "username": "Emma",
+   "avatar_url": null,
+   "background_url": null
+  },
+  "fb7537e8-61d1-4889-bfad-831b398f3409": {
+   "id": "fb7537e8-61d1-4889-bfad-831b398f3409",
+   "username": "Jules",
+   "avatar_url": null,
+   "background_url": null
+  },
+  "df782d19-2c31-4e1b-af67-b36ff8ccc25c": {
+   "id": "df782d19-2c31-4e1b-af67-b36ff8ccc25c",
+   "username": "Paul",
+   "avatar_url": null,
+   "background_url": null
+  },
+  "bfabcd4d-5d94-4bb3-968a-f706685d2d97": {
+   "id": "bfabcd4d-5d94-4bb3-968a-f706685d2d97",
+   "username": "Yanis",
+   "avatar_url": null,
+   "background_url": null
+  }
+ },
+ "supplements": {
+  "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d": [
+   {
+    "id": "eb2b7666-3618-4ef7-93d8-a442d47e1eb9",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Magnésium bisglycinate",
+    "description": "Bisglycinate, plus doux pour le ventre que l’oxyde. Je le prends depuis novembre.",
+    "image_url": "/demo/produit-magnesium.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "CAMILLE10",
+    "strength": "100 mg de magnésium par gélule",
+    "dose_amount": 2.0,
+    "dose_unit": "capsule",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Au coucher"
+   },
+   {
+    "id": "19a0b157-9ba4-40b3-b089-4863a2ec347d",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Vitamine D3",
+    "description": "Flacon compte-gouttes, dans de l’huile d’olive. Une goutte dans le café, ça ne se sent pas.",
+    "image_url": "/demo/produit-vitamine-d3.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "CAMILLE10",
+    "strength": "500 UI par goutte",
+    "dose_amount": 2.0,
+    "dose_unit": "drop",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Au petit-déjeuner"
+   },
+   {
+    "id": "c742c988-da52-4102-b6d8-46e483f96bbf",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Créatine monohydrate",
+    "description": "Se dissout bien dans un grand verre d’eau tiède. Une cuillère rase fait 5 g.",
+    "image_url": "/demo/produit-creatine.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "CAMILLE10",
+    "strength": "Poudre micronisée, sans arôme",
+    "dose_amount": 5.0,
+    "dose_unit": "gram",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Après l’entraînement"
+   },
+   {
+    "id": "3ca0407a-060f-4222-8771-a0bfa31d538c",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Oméga-3",
+    "description": "Gélules moyennes, sans goût de poisson. À garder au frais.",
+    "image_url": "/demo/produit-omega-3.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "CAMILLE10",
+    "strength": "500 mg d’EPA et DHA par gélule",
+    "dose_amount": 1.0,
+    "dose_unit": "capsule",
+    "intakes_per_day": 2,
+    "days_per_week": 7,
+    "timing": "Midi et soir, pendant le repas"
+   },
+   {
+    "id": "033dae40-648b-459b-8b9e-2d81be1cfef3",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Whey native vanille",
+    "description": "Peu sucrée. Mieux au shaker qu’à la cuillère.",
+    "image_url": "/demo/produit-whey.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "CAMILLE10",
+    "strength": "24 g de protéines par dose",
+    "dose_amount": 1.0,
+    "dose_unit": "scoop",
+    "intakes_per_day": 1,
+    "days_per_week": 4,
+    "timing": "Après l’entraînement"
+   },
+   {
+    "id": "3cef12ab-d539-4373-ac51-dd8340854a8b",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Électrolytes",
+    "description": "Seulement les jours de course longue.",
+    "image_url": null,
+    "purchase_url": null,
+    "affiliate_code": null,
+    "strength": null,
+    "dose_amount": 1.0,
+    "dose_unit": "sachet",
+    "intakes_per_day": 1,
+    "days_per_week": 3,
+    "timing": "Pendant le sport"
+   },
+   {
+    "id": "c30dc5b9-6868-4b5c-9964-fa15eeff6ae2",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Zinc",
+    "description": "Petit comprimé, facile à avaler.",
+    "image_url": "/demo/produit-zinc.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": null,
+    "strength": "10 mg par comprimé",
+    "dose_amount": 1.0,
+    "dose_unit": "tablet",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Le matin"
+   }
+  ],
+  "7fde8b5c-5cda-4901-b643-1a251a5c20b9": [
+   {
+    "id": "fdbf0110-61e7-4d2f-ab54-a27d2ae8926f",
+    "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "name": "Créatine monohydrate",
+    "description": "Se dissout bien dans un grand verre d’eau tiède. Une cuillère rase fait 5 g.",
+    "image_url": "/demo/produit-creatine.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "THEO10",
+    "strength": "Poudre micronisée, sans arôme",
+    "dose_amount": 5.0,
+    "dose_unit": "gram",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Après l’entraînement"
+   },
+   {
+    "id": "f7fdcbca-3632-4abc-b0e2-14723b05ac0a",
+    "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "name": "Whey native chocolat",
+    "description": "Le meilleur chocolat que j’ai goûté. Deux doses les jours d’entraînement, rien le week-end.",
+    "image_url": "/demo/produit-whey.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "THEO10",
+    "strength": "24 g de protéines par dose",
+    "dose_amount": 1.0,
+    "dose_unit": "scoop",
+    "intakes_per_day": 2,
+    "days_per_week": 5,
+    "timing": "Au réveil et après l’entraînement"
+   },
+   {
+    "id": "34dc4d3a-0404-448e-ac05-9bfac840dacb",
+    "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "name": "Spiruline",
+    "description": "Produite en Bretagne. Le goût est fort, d’où les comprimés.",
+    "image_url": "/demo/produit-spiruline.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "THEO10",
+    "strength": "500 mg par comprimé",
+    "dose_amount": 6.0,
+    "dose_unit": "tablet",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Au petit-déjeuner"
+   },
+   {
+    "id": "484ca090-a3ff-4cd1-ac27-136acf5124b9",
+    "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "name": "Vitamine C",
+    "description": "Effervescente, goût orange.",
+    "image_url": "/demo/produit-vitamine-c.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "THEO10",
+    "strength": "500 mg par comprimé",
+    "dose_amount": 1.0,
+    "dose_unit": "tablet",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Le matin"
+   },
+   {
+    "id": "d060321a-6ae3-47d6-91c6-ead18c93bfee",
+    "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "name": "Collagène marin",
+    "description": "Sans goût, se mélange à tout.",
+    "image_url": "/demo/produit-collagene.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "THEO10",
+    "strength": "10 g par sachet",
+    "dose_amount": 1.0,
+    "dose_unit": "sachet",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Dans le café"
+   },
+   {
+    "id": "c7249895-6894-4869-b217-7dcc79b56770",
+    "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "name": "Probiotiques",
+    "description": "Cure d’un mois, deux fois par an.",
+    "image_url": "/demo/produit-probiotiques.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": null,
+    "strength": "10 milliards d’UFC par gélule",
+    "dose_amount": 1.0,
+    "dose_unit": "capsule",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "À jeun"
+   },
+   {
+    "id": "db30f679-fecb-4140-8ed1-5a1afaccca6c",
+    "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "name": "Magnésium bisglycinate",
+    "description": "Bisglycinate, plus doux pour le ventre que l’oxyde. Je le prends depuis novembre.",
+    "image_url": "/demo/produit-magnesium.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "THEO10",
+    "strength": "100 mg de magnésium par gélule",
+    "dose_amount": 2.0,
+    "dose_unit": "capsule",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Au coucher"
+   }
+  ],
+  "588686f7-5697-4b6b-99bc-c165c3ec1deb": [
+   {
+    "id": "8a98d2f3-9fb2-43db-9c2f-a92d128fa54a",
+    "owner_id": "588686f7-5697-4b6b-99bc-c165c3ec1deb",
+    "name": "Vitamine D3",
+    "description": "Flacon compte-gouttes, dans de l’huile d’olive. Une goutte dans le café, ça ne se sent pas.",
+    "image_url": "/demo/produit-vitamine-d3.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "ALICE10",
+    "strength": "500 UI par goutte",
+    "dose_amount": 2.0,
+    "dose_unit": "drop",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Au petit-déjeuner"
+   },
+   {
+    "id": "b570dd0f-1749-48de-80f3-0c656100693d",
+    "owner_id": "588686f7-5697-4b6b-99bc-c165c3ec1deb",
+    "name": "Probiotiques",
+    "description": "Cure d’un mois, deux fois par an.",
+    "image_url": "/demo/produit-probiotiques.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": null,
+    "strength": "10 milliards d’UFC par gélule",
+    "dose_amount": 1.0,
+    "dose_unit": "capsule",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "À jeun"
+   },
+   {
+    "id": "4cd2934d-b238-429a-aeee-76ed2bfb3fd6",
+    "owner_id": "588686f7-5697-4b6b-99bc-c165c3ec1deb",
+    "name": "Collagène marin",
+    "description": "Sans goût, se mélange à tout.",
+    "image_url": "/demo/produit-collagene.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "ALICE10",
+    "strength": "10 g par sachet",
+    "dose_amount": 1.0,
+    "dose_unit": "sachet",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Dans le café"
+   }
+  ],
+  "e74ebb9a-abad-496b-bdc9-b82a4c7b883c": [
+   {
+    "id": "b96d8264-aa0a-42e2-ab0e-f48e1e59ea7a",
+    "owner_id": "e74ebb9a-abad-496b-bdc9-b82a4c7b883c",
+    "name": "Créatine monohydrate",
+    "description": "Se dissout bien dans un grand verre d’eau tiède. Une cuillère rase fait 5 g.",
+    "image_url": "/demo/produit-creatine.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "HUGO10",
+    "strength": "Poudre micronisée, sans arôme",
+    "dose_amount": 5.0,
+    "dose_unit": "gram",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Après l’entraînement"
+   },
+   {
+    "id": "19721945-9eb1-4162-958a-8af969d2cdc7",
+    "owner_id": "e74ebb9a-abad-496b-bdc9-b82a4c7b883c",
+    "name": "Whey native vanille",
+    "description": "Peu sucrée. Mieux au shaker qu’à la cuillère.",
+    "image_url": "/demo/produit-whey.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "HUGO10",
+    "strength": "24 g de protéines par dose",
+    "dose_amount": 1.0,
+    "dose_unit": "scoop",
+    "intakes_per_day": 1,
+    "days_per_week": 4,
+    "timing": "Après l’entraînement"
+   },
+   {
+    "id": "0d7bb451-b186-419e-8d11-2f7834cb168e",
+    "owner_id": "e74ebb9a-abad-496b-bdc9-b82a4c7b883c",
+    "name": "Électrolytes",
+    "description": "Seulement les jours de course longue.",
+    "image_url": null,
+    "purchase_url": null,
+    "affiliate_code": null,
+    "strength": null,
+    "dose_amount": 1.0,
+    "dose_unit": "sachet",
+    "intakes_per_day": 1,
+    "days_per_week": 3,
+    "timing": "Pendant le sport"
+   },
+   {
+    "id": "9f805319-28fc-4e09-8f82-a5d3d9e18ae1",
+    "owner_id": "e74ebb9a-abad-496b-bdc9-b82a4c7b883c",
+    "name": "Oméga-3",
+    "description": "Gélules moyennes, sans goût de poisson. À garder au frais.",
+    "image_url": "/demo/produit-omega-3.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "HUGO10",
+    "strength": "500 mg d’EPA et DHA par gélule",
+    "dose_amount": 1.0,
+    "dose_unit": "capsule",
+    "intakes_per_day": 2,
+    "days_per_week": 7,
+    "timing": "Midi et soir, pendant le repas"
+   }
+  ],
+  "913180bc-c108-4526-a2a8-b5541bb8053c": [
+   {
+    "id": "e5932649-d1eb-4bf2-bc58-83cb78b3b6dd",
+    "owner_id": "913180bc-c108-4526-a2a8-b5541bb8053c",
+    "name": "Magnésium bisglycinate",
+    "description": "Bisglycinate, plus doux pour le ventre que l’oxyde. Je le prends depuis novembre.",
+    "image_url": "/demo/produit-magnesium.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "INES10",
+    "strength": "100 mg de magnésium par gélule",
+    "dose_amount": 2.0,
+    "dose_unit": "capsule",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Au coucher"
+   },
+   {
+    "id": "fcb32fa5-94a1-4e70-8d1a-0bc94c06f7d3",
+    "owner_id": "913180bc-c108-4526-a2a8-b5541bb8053c",
+    "name": "Vitamine D3",
+    "description": "Flacon compte-gouttes, dans de l’huile d’olive. Une goutte dans le café, ça ne se sent pas.",
+    "image_url": "/demo/produit-vitamine-d3.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "INES10",
+    "strength": "500 UI par goutte",
+    "dose_amount": 2.0,
+    "dose_unit": "drop",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Au petit-déjeuner"
+   },
+   {
+    "id": "ad518507-4338-4713-95fb-e3dc6c270d9f",
+    "owner_id": "913180bc-c108-4526-a2a8-b5541bb8053c",
+    "name": "Zinc",
+    "description": "Petit comprimé, facile à avaler.",
+    "image_url": "/demo/produit-zinc.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": null,
+    "strength": "10 mg par comprimé",
+    "dose_amount": 1.0,
+    "dose_unit": "tablet",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Le matin"
+   },
+   {
+    "id": "4664a302-5c48-4966-a5d0-2258e36cb531",
+    "owner_id": "913180bc-c108-4526-a2a8-b5541bb8053c",
+    "name": "Spiruline",
+    "description": "Produite en Bretagne. Le goût est fort, d’où les comprimés.",
+    "image_url": "/demo/produit-spiruline.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "INES10",
+    "strength": "500 mg par comprimé",
+    "dose_amount": 6.0,
+    "dose_unit": "tablet",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Au petit-déjeuner"
+   }
+  ],
+  "f7488719-e428-4a9f-ad92-a27266d2bbd6": [
+   {
+    "id": "97d0fee0-dc75-4842-9e7e-011dbc506d60",
+    "owner_id": "f7488719-e428-4a9f-ad92-a27266d2bbd6",
+    "name": "Whey native chocolat",
+    "description": "Le meilleur chocolat que j’ai goûté. Deux doses les jours d’entraînement, rien le week-end.",
+    "image_url": "/demo/produit-whey.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "MAXIME10",
+    "strength": "24 g de protéines par dose",
+    "dose_amount": 1.0,
+    "dose_unit": "scoop",
+    "intakes_per_day": 2,
+    "days_per_week": 5,
+    "timing": "Au réveil et après l’entraînement"
+   },
+   {
+    "id": "75c16e84-4714-4971-aeff-02d406acaed1",
+    "owner_id": "f7488719-e428-4a9f-ad92-a27266d2bbd6",
+    "name": "Créatine monohydrate",
+    "description": "Se dissout bien dans un grand verre d’eau tiède. Une cuillère rase fait 5 g.",
+    "image_url": "/demo/produit-creatine.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "MAXIME10",
+    "strength": "Poudre micronisée, sans arôme",
+    "dose_amount": 5.0,
+    "dose_unit": "gram",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Après l’entraînement"
+   }
+  ],
+  "434538ba-b8c2-45e3-8d96-beffb775069d": [
+   {
+    "id": "a8af00bc-86ac-4890-8dfc-3eb3196a7631",
+    "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
+    "name": "Vitamine C",
+    "description": "Effervescente, goût orange.",
+    "image_url": "/demo/produit-vitamine-c.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "NADIA10",
+    "strength": "500 mg par comprimé",
+    "dose_amount": 1.0,
+    "dose_unit": "tablet",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Le matin"
+   },
+   {
+    "id": "c05c6b35-6a6b-4397-a853-9ab897176f8f",
+    "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
+    "name": "Zinc",
+    "description": "Petit comprimé, facile à avaler.",
+    "image_url": "/demo/produit-zinc.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": null,
+    "strength": "10 mg par comprimé",
+    "dose_amount": 1.0,
+    "dose_unit": "tablet",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Le matin"
+   },
+   {
+    "id": "e18a1a6d-7de6-4c29-89c3-373c23becd76",
+    "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
+    "name": "Oméga-3",
+    "description": "Gélules moyennes, sans goût de poisson. À garder au frais.",
+    "image_url": "/demo/produit-omega-3.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "NADIA10",
+    "strength": "500 mg d’EPA et DHA par gélule",
+    "dose_amount": 1.0,
+    "dose_unit": "capsule",
+    "intakes_per_day": 2,
+    "days_per_week": 7,
+    "timing": "Midi et soir, pendant le repas"
+   },
+   {
+    "id": "4b9d3786-61bc-493b-bc2e-f51cd18d104e",
+    "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
+    "name": "Collagène marin",
+    "description": "Sans goût, se mélange à tout.",
+    "image_url": "/demo/produit-collagene.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "NADIA10",
+    "strength": "10 g par sachet",
+    "dose_amount": 1.0,
+    "dose_unit": "sachet",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Dans le café"
+   },
+   {
+    "id": "76cf1cc2-32fc-457f-a428-46c63659f30b",
+    "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
+    "name": "Vitamine D3",
+    "description": "Flacon compte-gouttes, dans de l’huile d’olive. Une goutte dans le café, ça ne se sent pas.",
+    "image_url": "/demo/produit-vitamine-d3.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "NADIA10",
+    "strength": "500 UI par goutte",
+    "dose_amount": 2.0,
+    "dose_unit": "drop",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Au petit-déjeuner"
+   }
+  ],
+  "1b7b4950-946c-4668-a815-bf5b39c912c2": [
+   {
+    "id": "51aeb57c-3171-4584-a162-b1e81492333b",
+    "owner_id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+    "name": "Électrolytes",
+    "description": "Seulement les jours de course longue.",
+    "image_url": null,
+    "purchase_url": null,
+    "affiliate_code": null,
+    "strength": null,
+    "dose_amount": 1.0,
+    "dose_unit": "sachet",
+    "intakes_per_day": 1,
+    "days_per_week": 3,
+    "timing": "Pendant le sport"
+   },
+   {
+    "id": "990131dc-6e24-4817-b434-2e779d7d549e",
+    "owner_id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+    "name": "Magnésium bisglycinate",
+    "description": "Bisglycinate, plus doux pour le ventre que l’oxyde. Je le prends depuis novembre.",
+    "image_url": "/demo/produit-magnesium.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "SARAH10",
+    "strength": "100 mg de magnésium par gélule",
+    "dose_amount": 2.0,
+    "dose_unit": "capsule",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Au coucher"
+   },
+   {
+    "id": "1b98e524-f149-4fa6-9f4f-8e1d12df1d98",
+    "owner_id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+    "name": "Spiruline",
+    "description": "Produite en Bretagne. Le goût est fort, d’où les comprimés.",
+    "image_url": "/demo/produit-spiruline.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "SARAH10",
+    "strength": "500 mg par comprimé",
+    "dose_amount": 6.0,
+    "dose_unit": "tablet",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Au petit-déjeuner"
+   }
+  ],
+  "a94b2ce1-5ce2-4401-947f-09f085495258": [
+   {
+    "id": "79ea6ddb-e9cf-449e-8dd7-1149e936c2bf",
+    "owner_id": "a94b2ce1-5ce2-4401-947f-09f085495258",
+    "name": "Vitamine D3",
+    "description": "Flacon compte-gouttes, dans de l’huile d’olive. Une goutte dans le café, ça ne se sent pas.",
+    "image_url": "/demo/produit-vitamine-d3.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "EMMA10",
+    "strength": "500 UI par goutte",
+    "dose_amount": 2.0,
+    "dose_unit": "drop",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Au petit-déjeuner"
+   },
+   {
+    "id": "9b935b1b-81cd-4bb6-806c-a6f6ee8d03da",
+    "owner_id": "a94b2ce1-5ce2-4401-947f-09f085495258",
+    "name": "Magnésium bisglycinate",
+    "description": "Bisglycinate, plus doux pour le ventre que l’oxyde. Je le prends depuis novembre.",
+    "image_url": "/demo/produit-magnesium.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "EMMA10",
+    "strength": "100 mg de magnésium par gélule",
+    "dose_amount": 2.0,
+    "dose_unit": "capsule",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Au coucher"
+   }
+  ],
+  "fb7537e8-61d1-4889-bfad-831b398f3409": [
+   {
+    "id": "cfa77420-a705-4c8b-8327-ca0d5ccf38a9",
+    "owner_id": "fb7537e8-61d1-4889-bfad-831b398f3409",
+    "name": "Créatine monohydrate",
+    "description": "Se dissout bien dans un grand verre d’eau tiède. Une cuillère rase fait 5 g.",
+    "image_url": "/demo/produit-creatine.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "JULES10",
+    "strength": "Poudre micronisée, sans arôme",
+    "dose_amount": 5.0,
+    "dose_unit": "gram",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Après l’entraînement"
+   },
+   {
+    "id": "23f63d21-3c12-4b97-9d7e-931420700a63",
+    "owner_id": "fb7537e8-61d1-4889-bfad-831b398f3409",
+    "name": "Whey native vanille",
+    "description": "Peu sucrée. Mieux au shaker qu’à la cuillère.",
+    "image_url": "/demo/produit-whey.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "JULES10",
+    "strength": "24 g de protéines par dose",
+    "dose_amount": 1.0,
+    "dose_unit": "scoop",
+    "intakes_per_day": 1,
+    "days_per_week": 4,
+    "timing": "Après l’entraînement"
+   },
+   {
+    "id": "065877bc-0f64-4769-8d83-2950fea37d44",
+    "owner_id": "fb7537e8-61d1-4889-bfad-831b398f3409",
+    "name": "Zinc",
+    "description": "Petit comprimé, facile à avaler.",
+    "image_url": "/demo/produit-zinc.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": null,
+    "strength": "10 mg par comprimé",
+    "dose_amount": 1.0,
+    "dose_unit": "tablet",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Le matin"
+   }
+  ],
+  "df782d19-2c31-4e1b-af67-b36ff8ccc25c": [
+   {
+    "id": "1e6afc18-c7f9-4595-ad14-62d529f5253b",
+    "owner_id": "df782d19-2c31-4e1b-af67-b36ff8ccc25c",
+    "name": "Vitamine C",
+    "description": "Effervescente, goût orange.",
+    "image_url": "/demo/produit-vitamine-c.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "PAUL10",
+    "strength": "500 mg par comprimé",
+    "dose_amount": 1.0,
+    "dose_unit": "tablet",
+    "intakes_per_day": 1,
+    "days_per_week": 7,
+    "timing": "Le matin"
+   }
+  ],
+  "bfabcd4d-5d94-4bb3-968a-f706685d2d97": [
+   {
+    "id": "a8a023f2-19e8-48fb-a67e-cc1b04305e97",
+    "owner_id": "bfabcd4d-5d94-4bb3-968a-f706685d2d97",
+    "name": "Whey native vanille",
+    "description": "Peu sucrée. Mieux au shaker qu’à la cuillère.",
+    "image_url": "/demo/produit-whey.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "YANIS10",
+    "strength": "24 g de protéines par dose",
+    "dose_amount": 1.0,
+    "dose_unit": "scoop",
+    "intakes_per_day": 1,
+    "days_per_week": 4,
+    "timing": "Après l’entraînement"
+   },
+   {
+    "id": "05792c11-2d65-4f09-bacc-9f5acf3cadd9",
+    "owner_id": "bfabcd4d-5d94-4bb3-968a-f706685d2d97",
+    "name": "Oméga-3",
+    "description": "Gélules moyennes, sans goût de poisson. À garder au frais.",
+    "image_url": "/demo/produit-omega-3.webp",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "YANIS10",
+    "strength": "500 mg d’EPA et DHA par gélule",
+    "dose_amount": 1.0,
+    "dose_unit": "capsule",
+    "intakes_per_day": 2,
+    "days_per_week": 7,
+    "timing": "Midi et soir, pendant le repas"
+   },
+   {
+    "id": "277016dd-7876-438c-bc03-e2d88e231e22",
+    "owner_id": "bfabcd4d-5d94-4bb3-968a-f706685d2d97",
+    "name": "Électrolytes",
+    "description": "Seulement les jours de course longue.",
+    "image_url": null,
+    "purchase_url": null,
+    "affiliate_code": null,
+    "strength": null,
+    "dose_amount": 1.0,
+    "dose_unit": "sachet",
+    "intakes_per_day": 1,
+    "days_per_week": 3,
+    "timing": "Pendant le sport"
+   }
+  ]
+ },
+ "mySupplements": [
+  {
+   "id": "eb2b7666-3618-4ef7-93d8-a442d47e1eb9",
+   "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+   "name": "Magnésium bisglycinate",
+   "description": "Bisglycinate, plus doux pour le ventre que l’oxyde. Je le prends depuis novembre.",
+   "image_url": "/demo/produit-magnesium.webp",
+   "purchase_url": "https://boutique.example/",
+   "affiliate_code": "CAMILLE10",
+   "strength": "100 mg de magnésium par gélule",
+   "dose_amount": 2.0,
+   "dose_unit": "capsule",
+   "intakes_per_day": 1,
+   "days_per_week": 7,
+   "timing": "Au coucher",
+   "estimated_stock": 50.0,
+   "runs_out_on": "2027-01-18"
+  },
+  {
+   "id": "19a0b157-9ba4-40b3-b089-4863a2ec347d",
+   "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+   "name": "Vitamine D3",
+   "description": "Flacon compte-gouttes, dans de l’huile d’olive. Une goutte dans le café, ça ne se sent pas.",
+   "image_url": "/demo/produit-vitamine-d3.webp",
+   "purchase_url": "https://boutique.example/",
+   "affiliate_code": "CAMILLE10",
+   "strength": "500 UI par goutte",
+   "dose_amount": 2.0,
+   "dose_unit": "drop",
+   "intakes_per_day": 1,
+   "days_per_week": 7,
+   "timing": "Au petit-déjeuner",
+   "estimated_stock": 10.0,
+   "runs_out_on": "2026-12-29"
+  },
+  {
+   "id": "c742c988-da52-4102-b6d8-46e483f96bbf",
+   "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+   "name": "Créatine monohydrate",
+   "description": "Se dissout bien dans un grand verre d’eau tiède. Une cuillère rase fait 5 g.",
+   "image_url": "/demo/produit-creatine.webp",
+   "purchase_url": "https://boutique.example/",
+   "affiliate_code": "CAMILLE10",
+   "strength": "Poudre micronisée, sans arôme",
+   "dose_amount": 5.0,
+   "dose_unit": "gram",
+   "intakes_per_day": 1,
+   "days_per_week": 7,
+   "timing": "Après l’entraînement",
+   "estimated_stock": 305.0,
+   "runs_out_on": "2027-02-23"
+  },
+  {
+   "id": "3ca0407a-060f-4222-8771-a0bfa31d538c",
+   "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+   "name": "Oméga-3",
+   "description": "Gélules moyennes, sans goût de poisson. À garder au frais.",
+   "image_url": "/demo/produit-omega-3.webp",
+   "purchase_url": "https://boutique.example/",
+   "affiliate_code": "CAMILLE10",
+   "strength": "500 mg d’EPA et DHA par gélule",
+   "dose_amount": 1.0,
+   "dose_unit": "capsule",
+   "intakes_per_day": 2,
+   "days_per_week": 7,
+   "timing": "Midi et soir, pendant le repas",
+   "estimated_stock": 0.0,
+   "runs_out_on": "2026-12-21"
+  },
+  {
+   "id": "033dae40-648b-459b-8b9e-2d81be1cfef3",
+   "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+   "name": "Whey native vanille",
+   "description": "Peu sucrée. Mieux au shaker qu’à la cuillère.",
+   "image_url": "/demo/produit-whey.webp",
+   "purchase_url": "https://boutique.example/",
+   "affiliate_code": "CAMILLE10",
+   "strength": "24 g de protéines par dose",
+   "dose_amount": 1.0,
+   "dose_unit": "scoop",
+   "intakes_per_day": 1,
+   "days_per_week": 4,
+   "timing": "Après l’entraînement",
+   "estimated_stock": 20.0,
+   "runs_out_on": "2027-01-28"
+  },
+  {
+   "id": "3cef12ab-d539-4373-ac51-dd8340854a8b",
+   "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+   "name": "Électrolytes",
+   "description": "Seulement les jours de course longue.",
+   "image_url": null,
+   "purchase_url": null,
+   "affiliate_code": null,
+   "strength": null,
+   "dose_amount": 1.0,
+   "dose_unit": "sachet",
+   "intakes_per_day": 1,
+   "days_per_week": 3,
+   "timing": "Pendant le sport",
+   "estimated_stock": null,
+   "runs_out_on": null
+  },
+  {
+   "id": "c30dc5b9-6868-4b5c-9964-fa15eeff6ae2",
+   "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+   "name": "Zinc",
+   "description": "Petit comprimé, facile à avaler.",
+   "image_url": "/demo/produit-zinc.webp",
+   "purchase_url": "https://boutique.example/",
+   "affiliate_code": null,
+   "strength": "10 mg par comprimé",
+   "dose_amount": 1.0,
+   "dose_unit": "tablet",
+   "intakes_per_day": 1,
+   "days_per_week": 7,
+   "timing": "Le matin",
+   "estimated_stock": 66.0,
+   "runs_out_on": "2027-02-28"
+  }
+ ],
+ "restocks": {
+  "eb2b7666-3618-4ef7-93d8-a442d47e1eb9": [
+   {
+    "id": "811ae52c-053f-4ba6-a769-0f7b6ff9b2c6",
+    "purchased_on": "2026-12-03",
+    "quantity": 60.0
+   },
+   {
+    "id": "e56743a3-31a7-495a-ac2e-cd57c8071548",
+    "purchased_on": "2026-11-04",
+    "quantity": 90.0
+   }
+  ],
+  "19a0b157-9ba4-40b3-b089-4863a2ec347d": [
+   {
+    "id": "9515a8fd-74bf-48c7-84e2-f0a8795f9aa3",
+    "purchased_on": "2026-07-02",
+    "quantity": 360.0
+   }
+  ],
+  "c742c988-da52-4102-b6d8-46e483f96bbf": [
+   {
+    "id": "21d17c89-d493-4653-a461-8f5a32333581",
+    "purchased_on": "2026-11-15",
+    "quantity": 500.0
+   },
+   {
+    "id": "29dc30c8-3d40-4e7f-b4bb-b3cca04fea76",
+    "purchased_on": "2026-09-10",
+    "quantity": 300.0
+   }
+  ],
+  "3ca0407a-060f-4222-8771-a0bfa31d538c": [
+   {
+    "id": "0f675c6a-d9e1-460f-97d1-2d5932a6d226",
+    "purchased_on": "2026-11-21",
+    "quantity": 60.0
+   }
+  ],
+  "033dae40-648b-459b-8b9e-2d81be1cfef3": [
+   {
+    "id": "cbeaea3e-d334-4ef3-9a30-8d31ad5c8d22",
+    "purchased_on": "2026-12-10",
+    "quantity": 28.0
+   }
+  ],
+  "3cef12ab-d539-4373-ac51-dd8340854a8b": [],
+  "c30dc5b9-6868-4b5c-9964-fa15eeff6ae2": [
+   {
+    "id": "cd29255e-9575-457c-ab81-1b3973110eaf",
+    "purchased_on": "2026-11-30",
+    "quantity": 90.0
+   }
+  ]
+ },
+ "notifications": {
+  "items": [
+   {
+    "id": "2b5ce905-b15d-4c4d-b55a-e5d602e39f29",
+    "title": "Vitamine D3 : pense à en racheter",
+    "description": "D'après tes achats et ta dose, la rupture de stock est estimée au 29 décembre 2026.",
+    "created_at": "2026-12-22T07:00:00Z",
+    "read_at": null,
+    "supplement_id": "19a0b157-9ba4-40b3-b089-4863a2ec347d",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "CAMILLE10"
+   },
+   {
+    "id": "87d0a2a7-cf3c-43fc-b62d-e2252d86cd45",
+    "title": "Oméga-3 : pense à en racheter",
+    "description": "D'après tes achats et ta dose, la rupture de stock est estimée au 21 décembre 2026.",
+    "created_at": "2026-12-14T07:00:00Z",
+    "read_at": null,
+    "supplement_id": "3ca0407a-060f-4222-8771-a0bfa31d538c",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "CAMILLE10"
+   },
+   {
+    "id": "e776fdca-6462-43a4-a7cc-fe6c5891d0d9",
+    "title": "Créatine monohydrate : pense à en racheter",
+    "description": "D'après tes achats et ta dose, la rupture de stock est estimée au 9 novembre 2026.",
+    "created_at": "2026-11-02T07:00:00Z",
+    "read_at": "2026-11-03T10:00:00Z",
+    "supplement_id": "c742c988-da52-4102-b6d8-46e483f96bbf",
+    "purchase_url": "https://boutique.example/",
+    "affiliate_code": "CAMILLE10"
+   }
+  ],
+  "total": 3,
+  "unread": 2
+ }
+}

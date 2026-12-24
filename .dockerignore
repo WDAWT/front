@@ -1,0 +1,11 @@
+# Only what the image needs gets in.
+*
+!package.json
+!package-lock.json
+!index.html
+!vite.config.ts
+!tsconfig*.json
+!public
+!src
+!nginx.conf
+!start.sh
