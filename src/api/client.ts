@@ -30,7 +30,7 @@ export async function dataOf<Data>(
   call: Promise<{ data?: Data; error?: unknown; response: Response }>
 ): Promise<Exclude<Data, undefined>> {
   const { data, error, response } = await call.catch((cause: unknown) => {
-    // `fetch` only throws this one, and only when it got no answer.
+    // What `fetch` throws when it got no answer.
     throw new ApiError(
       cause instanceof TypeError ? "network" : "unknown",
       cause

@@ -42,10 +42,10 @@ Do not change the repository of the API from here: tell the maintainer what is m
 
 A screen is finished only when `npm run screens` finds the same pixels on the site and on each of its pictures: light and dark, computer and phone. CI runs it too.
 
-1. Add the picture to `screens/screens.spec.ts`, with the address given in the specification and the way to the same state. The API is replaced by `design/demo.json` and `design/images`, on December 24, 2026.
+1. Add the picture to `screens/screens.spec.ts`, with the address given in the specification and the way to the same state. Answer there every call and image that the page needs, from `design/demo.json` and `design/images`: only the list of members is answered for now. The date is December 24, 2026.
 2. Run the command. It saves the site in `.screens/`, which Git ignores, with every pixel that differs in red or orange.
 3. Open the images and write down every difference: position, size, spacing, colour, weight, icon, text.
-4. Fix them and compare again, until nothing is left on the list. Never make the comparison more tolerant to get there.
+4. Fix them and compare again, until nothing is left on the list. Never make the comparison more tolerant to get there: only `faint` may accept a few pixels, with the reason beside it.
 5. In the pull request, say what still differs and why.
 
 ## Stack
@@ -65,4 +65,4 @@ Vite, React, TypeScript in strict mode, Tailwind CSS 4 and shadcn/ui are the mai
 
 ## Delivery
 
-`docker compose up` is always enough to test the current branch, with a pinned version of the API. When a lot needs a newer one, change its tag in `docker-compose.yml`. `docs/deployment.md` and `docs/github-settings.md` hold the rest.
+`docker compose up` is always enough to test the current branch, with a pinned version of the API. When a lot needs a newer one, change its tag in `docker-compose.yml`, start it and run `npm run api:types`. `docs/deployment.md` and `docs/github-settings.md` hold the rest.

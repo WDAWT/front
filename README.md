@@ -51,7 +51,7 @@ npm run typecheck
 npm test
 ```
 
-Two other commands need a real browser, which asks once for the administrator password:
+Two other commands need a real browser. Install it once, which asks for the administrator password:
 
 ```bash
 npx playwright install --with-deps chromium

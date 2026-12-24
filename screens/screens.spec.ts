@@ -11,16 +11,19 @@ type Screen = {
   path: string
   /** What to compare from top to bottom, as long as the rest of the page is not built. */
   rows?: [top: number, bottom: number]
+  /** How many pixels still differ a little. The reason is written beside it. */
+  faint?: number
 }
 
 const SCREENS: Screen[] = [
   // The cards come with lot 4.
-  { name: "home-visitor-light", path: "/", rows: [0, 180] },
+  // The mockups draw the moon and the language icon a little differently.
+  { name: "home-visitor-light", path: "/", rows: [0, 180], faint: 25 },
   // The bar of a member comes with lot 3.
   { name: "mobile-home-dark", path: "/", rows: [62, 160] },
 ]
 
-for (const { name, path, rows } of SCREENS) {
+for (const { name, path, rows, faint = 0 } of SCREENS) {
   test(name, async ({ page }) => {
     const mockup = readFileSync(`design/screens/${name}.png`)
     // A PNG file starts with its size.
@@ -46,7 +49,9 @@ for (const { name, path, rows } of SCREENS) {
       const result = await compare(page, mockup, site, rows ?? [0, height])
       writeFileSync(`.screens/${name}-differences.png`, result.picture)
       expect(result.visible, "pixels that differ").toBe(0)
-      expect(result.faint, "pixels that differ a little").toBeLessThan(200)
+      expect(result.faint, "pixels that differ a little").toBeLessThanOrEqual(
+        faint
+      )
     }).toPass({ timeout: 5_000 })
   })
 }

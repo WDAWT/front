@@ -17,7 +17,7 @@
   --text-hint: 0.84375rem;
   --text-hint--line-height: 1.45;
   --text-sm: 0.875rem;
-  --text-sm--line-height: 1.45;
+  --text-sm--line-height: 1.5;
   --text-base: 0.9375rem;
   --text-base--line-height: 1.5;
   --text-name: 1.03125rem;
@@ -72,6 +72,7 @@
   --color-pill-soft: var(--pill-soft);
   --color-segment: var(--segment);
   --color-knob: var(--knob);
+  --color-knob-on: var(--knob-on);
   --color-warning: var(--warning);
   --color-warning-foreground: var(--warning-foreground);
   --color-danger: var(--danger);
@@ -130,6 +131,7 @@
   --pill-soft: #93dcc0;
   --segment: #ffffff;
   --knob: #ffffff;
+  --knob-on: #ffffff;
   --warning: #fff0d1;
   --warning-foreground: #7a4300;
   --danger: #fde6e5;
@@ -171,7 +173,7 @@
   --pill-empty-deep: #3a4542;
   --pill-soft: #1f6b51;
   --segment: #3a3a42;
-  --knob: #0c1210;
+  --knob-on: #0c1210;
   --warning: #2f2512;
   --warning-foreground: #f8c873;
   --danger: #371b1d;

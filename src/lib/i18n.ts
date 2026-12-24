@@ -28,8 +28,6 @@ i18next.on("languageChanged", (language) => {
 void i18next.use(initReactI18next).init({
   lng: firstLanguage(),
   resources: { fr: { translation: fr }, en: { translation: en } },
-  // Both languages are in the page: there is nothing to wait for.
-  initAsync: false,
   // React already escapes what it displays.
   interpolation: { escapeValue: false },
 })

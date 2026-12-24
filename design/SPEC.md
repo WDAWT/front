@@ -119,7 +119,7 @@ Figtree everywhere. `text-base` is 15px here. `font-strong` (650) and the other 
 The phone layout applies below 768px (`md`). What changes, besides the sizes:
 
 - the bar shows « WDAWT » instead of the full name;
-- members are in two columns, supplements in one;
+- members are in two columns, supplements in one on most phones;
 - the card of a profile comes above the supplements instead of beside them;
 - the sheet of a supplement comes from the bottom, and its form takes the whole screen;
 - in the login pages, the strip of capsules replaces the left half.
@@ -158,9 +158,11 @@ Two-tone capsules, for the login pages and for profiles without a cover. Each pa
 | Login on a phone | 9 columns, 104px high, 8px apart | `12 45 15 51 24 21 42 14 25` |
 | Default cover | columns of 56px or more, 132px high, 12px and 16px apart, the first row cut | `42 34 24 43 34 42 23 34 42 43 24 43 32 24 42 34 24 43 24 42 34 42 43 24 32 42 34 24 43 42 34 24 23 43` |
 
+The only page with the default cover, `my-profile-empty-light`, hides it behind the notifications. To see it, open its HTML and remove the popover.
+
 ### Avatar
 
-The picture, or the first letter of the username on `bg-accent`. It measures 40px in the bar and the menu, 96px on a member card, 104px on a profile with a 6px border of the card colour, and 76px in the settings.
+The picture, or the first letter of the username on `bg-accent`. It measures 40px in the bar and the menu, 96px on a member card, 104px on a profile with a 6px border of the card colour (5px on a phone), and 76px in the settings.
 
 ### Navigation bar
 

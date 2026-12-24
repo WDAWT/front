@@ -1,5 +1,4 @@
 import "@fontsource-variable/figtree"
-import "./index.css"
 import "@/lib/i18n"
 
 import { QueryClientProvider } from "@tanstack/react-query"

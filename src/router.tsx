@@ -6,7 +6,7 @@ import { LogInPage, SignUpPage } from "@/pages/accounts"
 import { MembersPage } from "@/pages/members"
 import { NotFoundPage } from "@/pages/not-found"
 
-/** The addresses of the site. Those of the specification arrive with their pages. */
+/** The addresses of the site. The missing ones, such as `/me`, arrive with their pages. */
 export const router = createBrowserRouter([
   {
     Component: Layout,

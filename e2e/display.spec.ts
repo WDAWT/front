@@ -52,20 +52,22 @@ test("the theme follows the system until someone chooses one, in every tab", asy
   context,
   page,
 }) => {
-  await page.emulateMedia({ colorScheme: "dark" })
   await page.goto("/")
-  await expect(page.locator("body")).toHaveCSS("background-color", DARK)
-  await page.emulateMedia({ colorScheme: "light" })
   await expect(page.locator("body")).toHaveCSS("background-color", LIGHT)
-
-  const otherTab = await context.newPage()
-  await otherTab.goto("/")
-  await otherTab.getByRole("button", { name: "Passer en mode sombre" }).click()
-
+  await page.emulateMedia({ colorScheme: "dark" })
   await expect(page.locator("body")).toHaveCSS("background-color", DARK)
   await expect(
     page.getByRole("button", { name: "Passer en mode clair" })
   ).toBeVisible()
+
+  const otherTab = await context.newPage()
+  await otherTab.emulateMedia({ colorScheme: "dark" })
+  await otherTab.goto("/")
+  await otherTab.getByRole("button", { name: "Passer en mode clair" }).click()
+
+  await expect(page.locator("body")).toHaveCSS("background-color", LIGHT)
+  await page.reload()
+  await expect(page.locator("body")).toHaveCSS("background-color", LIGHT)
 })
 
 test("the bar fits on the smallest phones, in both languages", async ({
