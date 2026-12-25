@@ -2,7 +2,7 @@
 
 What each screen does, what it asks the API and how it behaves. The sizes that are not here are in `html/mockup.css`. The look mixes two directions of the first mockups: the compact layout of B and the emerald colours of C.
 
-It was written for the API at commit [`411617a`](https://github.com/WDAWT/back/commit/411617a) of `develop`. When the API has changed since, the API is right: say so to the maintainer before building the screen.
+It describes v0.2.0, Full Diet: v0.1, then the meals, the diet days, the tabs of a profile and the home page, whose screens the maintainer approved on December 25, 2026. It was written for the API at commit [`5d49468`](https://github.com/WDAWT/back/commit/5d49468) of `develop`. When the API has changed since, the API is right: say so to the maintainer before building the screen.
 
 1. [Screens](#1-screens)
 2. [Addresses](#2-addresses)
@@ -16,7 +16,7 @@ It was written for the API at commit [`411617a`](https://github.com/WDAWT/back/c
 
 ## 1. Screens
 
-Each name is a picture in `screens/` and a page in `html/`. They all show the site for Camille on December 24, 2026, with the data of `demo.json`. The language is French unless stated otherwise.
+Each name is a picture in `screens/` and a page in `html/`. They all show the site for Camille on December 24, 2026 at 14:30, with the data of `demo.json`. The language is French unless stated otherwise.
 
 | Name | Address | State | Theme | Size |
 |---|---|---|---|---|
@@ -25,64 +25,122 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `login-dark` | `/login` | Visitor | dark | 1440 × 900 |
 | `register-errors-light` | `/register` | After a refused registration (`username_taken`) and a password that is too short | light | 1440 × 900 |
 | `register-dark` | `/register` | Visitor | dark | 1440 × 900 |
-| `home-light` | `/` | Logged in | light | 1440 × 900 |
-| `home-dark` | `/` | Logged in | dark | 1440 × 900 |
-| `home-visitor-light` | `/` | Visitor: no profile menu, no bell | light | 1440 × 900 |
+| `home-light` | `/` | Camille, who has three days. Whole page | light | 1440 × 1840 |
+| `home-dark` | `/` | Whole page | dark | 1440 × 1840 |
+| `home-first-light` | `/` | A member who has no day yet. Whole page | light | 1440 × 1450 |
+| `home-visitor-light` | `/` | Visitor: no day of their own, no profile menu, no bell. Whole page | light | 1440 × 1090 |
+| `home-create-light` | `/` | Click « Créer » | light | 1440 × 900 |
 | `profile-menu-light` | `/` | Click the avatar | light | 1440 × 900 |
 | `notifications-dark` | `/` | Click the bell | dark | 1440 × 900 |
-| `public-profile-light` | `/users/:userId` | Théo's page, as Camille | light | 1440 × 940 |
-| `public-profile-dark` | `/users/:userId` | Théo's page, as Camille | dark | 1440 × 940 |
+| `public-profile-light` | `/users/:userId` | Théo's page, as Camille. Whole page | light | 1440 × 1000 |
+| `public-profile-dark` | `/users/:userId` | Théo's page, as Camille. Whole page | dark | 1440 × 1000 |
 | `public-profile-admin-light` | `/users/:userId` | Théo's page, as an admin: adds the button that deletes the account | light | 1440 × 900 |
+| `public-meals-light` | `/users/:userId/meals` | Whole page | light | 1440 × 1090 |
+| `public-meals-dark` | `/users/:userId/meals` | Whole page | dark | 1440 × 1090 |
+| `public-days-light` | `/users/:userId/days` | Whole page | light | 1440 × 900 |
 | `supplement-public-light` | `/users/:userId?supplement=:id` | Click a card of Théo's page | light | 1440 × 900 |
 | `supplement-public-dark` | `/users/:userId?supplement=:id` | Click a card of Théo's page | dark | 1440 × 900 |
-| `my-profile-light` | `/me` | Camille's own page | light | 1440 × 960 |
-| `my-profile-dark` | `/me` | Camille's own page | dark | 1440 × 960 |
+| `meal-public-light` | `/users/:userId/meals?meal=:id` | Click a meal of Théo | light | 1440 × 900 |
+| `day-public-light` | `/users/:userId/days?day=:id` | Click a day of Théo | light | 1440 × 1180 |
+| `my-profile-light` | `/me` | Camille's own page. Whole page | light | 1440 × 1030 |
+| `my-profile-dark` | `/me` | Camille's own page. Whole page | dark | 1440 × 1030 |
 | `my-profile-english-light` | `/me` | In English, with the profile menu open | light | 1440 × 900 |
 | `my-profile-empty-light` | `/me` | New account: no picture, no cover, no supplement, reminders off, bell open | light | 1440 × 900 |
+| `my-meals-light` | `/me/meals` | Whole page | light | 1440 × 1120 |
+| `my-meals-empty-light` | `/me/meals` | New account, without a meal | light | 1440 × 700 |
+| `my-days-light` | `/me/days` | Whole page | light | 1440 × 1200 |
+| `my-days-dark` | `/me/days` | Whole page | dark | 1440 × 1200 |
+| `my-days-english-light` | `/me/days` | In English. Whole page | light | 1440 × 1200 |
+| `my-days-empty-light` | `/me/days` | New account, without a meal: a day needs one first | light | 1440 × 760 |
 | `supplement-mine-light` | `/me?supplement=:id` | Click one of your cards | light | 1440 × 900 |
+| `supplement-nutrition-light` | `/me?supplement=:id` | A supplement with a nutrition, used in a meal | light | 1440 × 900 |
 | `supplement-stock-light` | `/me?supplement=:id&tab=stock` | Second tab | light | 1440 × 900 |
 | `supplement-stock-low-dark` | `/me?supplement=:id&tab=stock` | A supplement that runs out within 7 days | dark | 1440 × 900 |
 | `supplement-stock-first-light` | `/me?supplement=:id&tab=stock` | No purchase yet, and a supplement without a picture | light | 1440 × 900 |
-| `supplement-add-light` | `/me?add` | The « + » card, or the profile menu. Shown while typing | light | 1440 × 1040 |
-| `supplement-edit-dark` | `/me?edit=:id` | « Modifier » in the sheet. The unit is locked: it has purchases | dark | 1440 × 1100 |
-| `supplement-delete-light` | `/me` | « Supprimer » in the sheet | light | 1440 × 900 |
+| `supplement-add-light` | `/me?add` | The « + » card, « Créer » or the profile menu. Shown while typing | light | 1440 × 1080 |
+| `supplement-edit-dark` | `/me?edit=:id` | « Modifier » in the sheet. The unit is locked: it has purchases, and a meal uses it | dark | 1440 × 1140 |
+| `supplement-edit-nutrition-light` | `/me?edit=:id` | The same form, for a supplement with a nutrition | light | 1440 × 1200 |
+| `supplement-delete-light` | `/me` | « Supprimer » in the sheet. A meal uses it | light | 1440 × 900 |
 | `supplement-added-toast-light` | `/me` | Just after adding a supplement | light | 1440 × 900 |
+| `meal-mine-dark` | `/me/meals?meal=:id` | Click one of your meals | dark | 1440 × 900 |
+| `meal-search-light` | `/me/meals?add` | « Créer un repas », while looking for a food | light | 1440 × 900 |
+| `meal-errors-light` | `/me/meals?add` | After « Créer le repas » on an empty form | light | 1440 × 900 |
+| `meal-edit-light` | `/me/meals?edit=:id` | « Modifier » in the meal | light | 1440 × 1040 |
+| `meal-delete-light` | `/me/meals` | « Supprimer » in a meal that days use | light | 1440 × 900 |
+| `meal-added-toast-light` | `/me/meals` | Just after duplicating a meal | light | 1440 × 900 |
+| `food-add-light` | `/me/meals?add` | « Créer » under a search that found nothing. Shown while typing | light | 1440 × 900 |
+| `foods-light` | `/me/meals?foods` | « Mes aliments » | light | 1440 × 900 |
+| `food-delete-light` | `/me/meals?foods` | The bin of a food that a meal uses | light | 1440 × 900 |
+| `day-mine-dark` | `/me/days?day=:id` | Click one of your days | dark | 1440 × 1180 |
+| `day-errors-light` | `/me/days?add` | After « Créer la journée » on an empty form | light | 1440 × 900 |
+| `day-edit-light` | `/me/days?edit=:id` | « Modifier » in the day, or on the home page | light | 1440 × 1040 |
+| `day-delete-light` | `/me/days` | « Supprimer » in the day | light | 1440 × 900 |
+| `days-reorder-light` | `/me/days?reorder` | « Ranger » | light | 1440 × 900 |
 | `settings-light` | `/settings` | Whole page | light | 1440 × 1850 |
 | `settings-dark` | `/settings` | Whole page | dark | 1440 × 1850 |
 | `account-delete-light` | `/settings` | Last button of the page | light | 1440 × 900 |
 | `mobile-login-light` | `/login` | Visitor | light | 390 × 844 |
+| `mobile-home-light` | `/` | Whole page | light | 390 × 3340 |
 | `mobile-home-dark` | `/` | Logged in | dark | 390 × 844 |
 | `mobile-profile-menu-light` | `/` | Tap the avatar | light | 390 × 844 |
 | `mobile-notifications-light` | `/` | Tap the bell | light | 390 × 844 |
 | `mobile-public-profile-light` | `/users/:userId` | Théo's page | light | 390 × 844 |
+| `mobile-public-days-light` | `/users/:userId/days` | Whole page | light | 390 × 1150 |
 | `mobile-supplement-public-dark` | `/users/:userId?supplement=:id` | Tap a card: the sheet comes from the bottom | dark | 390 × 844 |
-| `mobile-my-profile-light` | `/me` | Whole page | light | 390 × 1800 |
-| `mobile-my-profile-dark` | `/me` | Whole page | dark | 390 × 1800 |
+| `mobile-meal-public-light` | `/users/:userId/meals?meal=:id` | Tap a meal: the sheet comes from the bottom | light | 390 × 844 |
+| `mobile-my-profile-light` | `/me` | Whole page | light | 390 × 1840 |
+| `mobile-my-profile-dark` | `/me` | Whole page | dark | 390 × 1840 |
+| `mobile-my-meals-light` | `/me/meals` | Whole page | light | 390 × 2170 |
+| `mobile-my-days-dark` | `/me/days` | Whole page | dark | 390 × 1770 |
 | `mobile-supplement-stock-low-light` | `/me?supplement=:id&tab=stock` | A supplement that runs out within 7 days | light | 390 × 844 |
 | `mobile-supplement-add-dark` | `/me?add` | The form takes the whole screen | dark | 390 × 844 |
-| `mobile-settings-light` | `/settings` | Whole page | light | 390 × 2240 |
+| `mobile-meal-search-dark` | `/me/meals?add` | The form takes the whole screen, while looking for a food | dark | 390 × 844 |
+| `mobile-meal-edit-light` | `/me/meals?edit=:id` | The whole form | light | 390 × 1230 |
+| `mobile-food-add-light` | `/me/meals?add` | « Créer » under a search that found nothing. Shown while typing | light | 390 × 844 |
+| `mobile-day-mine-dark` | `/me/days?day=:id` | Tap one of your days: the sheet comes from the bottom | dark | 390 × 844 |
+| `mobile-day-edit-light` | `/me/days?edit=:id` | The whole form | light | 390 × 1240 |
+| `mobile-settings-light` | `/settings` | Whole page | light | 390 × 2264 |
 
 In the pictures of dialogs and menus, the page behind stops at the bottom of the window. The site scrolls normally.
+
+`later/` holds two pictures that are **not to build**. They show where training and health could go one day, so that nothing built now stands in their way.
 
 ## 2. Addresses
 
 | Address | Page | Who |
 |---|---|---|
-| `/` | Members | everyone |
+| `/` | Home: my day, the latest days of the members, then the members | everyone. A visitor has no « Ma journée » |
 | `/login`, `/register` | Log in, sign up | visitors. Someone already logged in goes to `/` |
-| `/users/:userId` | Public profile | everyone. Your own goes to `/me` |
-| `/me` | My profile | logged in |
+| `/users/:userId` | Public profile, on the supplements | everyone. Your own goes to `/me` |
+| `/users/:userId/meals`, `/users/:userId/days` | The other tabs of a public profile | everyone. Your own lead to `/me/meals` and `/me/days` |
+| `/me` | My profile, on the supplements | logged in |
+| `/me/meals`, `/me/days` | The other tabs of my profile | logged in |
 | `/settings` | Edit my profile | logged in |
 | anything else | Page not found | everyone |
 
 What is open on a profile is in the address, so that a link can be shared and the Back button closes it:
 
-- `?supplement=:id` opens the sheet of a supplement, and `&tab=stock` its second tab (`/me` only);
-- `?add` opens the empty form, and `?edit=:id` the filled one (`/me` only).
+| Tab | Address | What it opens |
+|---|---|---|
+| Supplements | `?supplement=:id` | a supplement, and `&tab=stock` its second tab (`/me` only) |
+| | `?add`, `?edit=:id` | the form of a supplement: empty or filled (`/me` only) |
+| Meals | `?meal=:id` | a meal |
+| | `?add`, `?edit=:id`, `?copy=:id` | the form of a meal: empty, filled, or filled as a new one (`/me/meals` only) |
+| | `?foods` | my foods (`/me/meals` only) |
+| Days | `?day=:id` | a day |
+| | `?meal=:id` | a meal of that day. Closing it goes back to the day |
+| | `?add`, `?edit=:id`, `?copy=:id` | the form of a day (`/me/days` only) |
+| | `?reorder` | the order of my days (`/me/days` only) |
+
+The form of a food is a step of the form of a meal, or of my foods. It has no address: opening it must never lose the meal being typed.
 
 A visitor who opens a page for members goes to `/login?next=…`, then comes back.
 
 ## 3. Foundations
+
+### Colours
+
+They are the tokens of `theme.css`. Three of them, `--carbs`, `--protein` and `--fat`, come from the capsules and only say what brings the calories.
 
 ### Text
 
@@ -104,6 +162,18 @@ Figtree everywhere. `text-base` is 15px here. `font-strong` (650) and the other 
 | Labels, second lines, stock line, table headers | `text-sm`, `font-semibold` for labels | |
 | Hints and errors under a field | `text-hint` | |
 | Chips | `text-xs font-semibold` | |
+| Energy at the top of a meal, of a day or of the home total | 26px, `leading-[1.2] font-bold tracking-[-0.02em]` | |
+| Energy at the bottom of a form | `text-xl font-bold tracking-[-0.015em]` | |
+| Name in the sheet of a meal or of a day | `text-2xl font-bold` | 22px |
+| Section title on the home page | `text-xl font-strong` | |
+| Title of a panel on the home page | `text-heading font-strong` | |
+| Name of a meal or of a day on a card | `text-name font-strong` | |
+| Energy on a card, amounts under « Glucides, Protéines, Fibres, Lipides » | `text-base font-strong` | |
+| Foods of a meal, times and meals of a day on a card, numbers of a member | `text-sm leading-[1.45]` | |
+| « Glucides, Protéines, Fibres, Lipides », source of the values | `text-hint` | |
+| Hours under the rack | `text-xs font-normal` | |
+
+Figures that line up use `tabular-nums`. The other sizes are in `html/mockup.css`.
 
 ### Sizes
 
@@ -114,6 +184,10 @@ Figtree everywhere. `text-base` is 15px here. `font-strong` (650) and the other 
 - Cards and panels have a border and no shadow. `shadow-lift` is only for what floats: menus, popovers, dialogs and toasts.
 - Icons come from Lucide, 18px with a stroke of 1.8, and 20px in icon buttons. In the HTML, `data-lucide` gives their name.
 
+### Icons
+
+The sizes are above. The ones that always mean the same thing: `utensils` for a meal, `calendar-days` for a day, `pill` for a supplement, `apple` for my foods, `arrow-up-down` to reorder, `arrow-up` and `arrow-down` to move a day, `search`, and `copy` to duplicate.
+
 ### Phone
 
 The phone layout applies below 768px (`md`). What changes, besides the sizes:
@@ -121,7 +195,11 @@ The phone layout applies below 768px (`md`). What changes, besides the sizes:
 - the bar shows « WDAWT » instead of the full name;
 - members are in two columns, with the avatar above the name; supplements are in one;
 - the cover touches the edges of the screen;
-- the sheet of a supplement comes from the bottom, and its form takes the whole screen;
+- the sheets come from the bottom, and every form takes the whole screen;
+- the tabs of a profile have short names. « Mes aliments » and « Ranger mes journées » become wide buttons under them;
+- the latest days scroll sideways, 306px each, and stop on a card;
+- tables only keep three columns: the name, the amount or the time, and the calories;
+- in the forms of a meal and of a day, each line takes two rows;
 - in the login pages, the strip of capsules replaces the left half.
 
 ### Languages and theme
@@ -130,6 +208,7 @@ The phone layout applies below 768px (`md`). What changes, besides the sizes:
 - First visit: French if the browser is in French, English otherwise. The theme is the one of the system.
 - The API stores neither: keep the language and the theme (`light`, `dark` or `system`) in `localStorage`. Apply the theme before the first paint, so that the page never flashes.
 - What users write, such as names or descriptions, is never translated.
+- English times are longer (« 8:00 AM »): their column is 60px wide on a card and 70px on the home page, instead of 40px and 44px.
 
 ### Motion
 
@@ -148,6 +227,25 @@ The signature of the site, on every supplement: seven capsules for the seven day
 
 It is hidden from screen readers: the words beside it say the same thing.
 
+### Hours rack
+
+Twenty-four capsules, from midnight to 11 PM. A capsule is full when a meal starts in that hour, and cut in as many equal parts as there are meals, 4 at most. They spread over the whole width.
+
+| | Capsule | Between parts | On a phone |
+|---|---|---|---|
+| on a card | 10 × 28px | 2px | 9px wide in the list that scrolls sideways |
+| on the home page, in the sheet and the form | 20 × 44px | 3px | 9.5 × 32px, 2px |
+
+Under the large one, « 0 h », « 6 h », « 12 h » and « 18 h » start at the left edge of their capsule. In English: « 12 AM », « 6 AM », « 12 PM » and « 6 PM ». It is hidden from screen readers. An empty rack is the empty state of a day.
+
+### Split capsule
+
+One capsule cut in three, in this order: carbs, protein, fat. Each part grows with the calories that it brings: 4 for a gram of carbs or of protein, 9 for a gram of fat. 10px high on a card, 14px in a sheet and on the home page, 2px between the parts, 3px wide at least. When nothing brings calories, it is empty (`bg-pill-empty`, or `bg-pill-empty-deep` on a `bg-muted` surface). It is hidden from screen readers: the figures beside it say the same thing.
+
+### Figures
+
+Carbs, protein, fibre and fat, always in this order. A small capsule of 5 × 11px in front of the name repeats the colour of the part. Fibre has only an outline: it is not in the capsule.
+
 ### Capsule pattern
 
 Two-tone capsules, for the login pages and for profiles without a cover. Each pair of digits gives one capsule: `12` is `bg-art-1` above `bg-art-2`. The order is fixed, never random, and the pattern is hidden from screen readers.
@@ -160,7 +258,7 @@ Two-tone capsules, for the login pages and for profiles without a cover. Each pa
 
 ### Avatar
 
-The picture, or the first letter of the username on `bg-accent`. It measures 40px in the bar and the menu, 52px on a member card (76px on a phone), 88px on a profile with a 4px border of the page colour, and 76px in the settings.
+The picture, or the first letter of the username on `bg-accent`. It measures 40px in the bar and the menu, 52px on a member card (76px on a phone), 28px on one of the latest days, 88px on a profile with a 4px border of the page colour, and 76px in the settings.
 
 ### Navigation bar
 
@@ -171,7 +269,7 @@ The picture, or the first letter of the username on `bg-accent`. It measures 40p
 - **Right:** a moon in light mode or a sun in dark mode, which changes the theme.
 - **Visitor:** « Se connecter » and « Créer un compte » on the left, the language button and the theme on the right.
 
-The profile menu holds the avatar, the username and the e-mail address, then: view my profile, edit my profile, add a supplement, the language, and log out, which leads to `/login`. Choosing a language keeps the menu open.
+The profile menu holds the avatar, the username and the e-mail address, then: view my profile, edit my profile, add a supplement (« Ajouter un complément »), create a meal (« Créer un repas »), create a day (« Créer une journée »), the language, and log out, which leads to `/login`. Choosing a language keeps the menu open.
 
 ### Notifications
 
@@ -198,6 +296,7 @@ The whole card is one link, whose border becomes `pill-soft` on hover.
 `Dialog` of 880px at most on a computer, `Drawer` from the bottom on a phone. On the left, the photo and the dose. On the right:
 
 - **For everyone:** the name, `strength`, `timing` and `description` (keep its line breaks). A button opens `purchase_url` in a new tab and names the shop: the host without `www.`. The code is copied on click, and its icon becomes a tick for 2 seconds.
+- **Its nutrition and its meals:** two lines between « Moment » and « Description ». « Valeurs », when there is a nutrition: « 113 kcal, 24 g de protéines, 1,5 g de glucides, 1,2 g de lipides par dose ». « Repas », when a meal uses it: their names.
 - **For its owner:** two tabs, the details above and the stock. A card opens the stock tab directly when the stock is not `ok` (section 6). At the bottom: delete and edit.
 - **For an admin,** on someone else's supplement: delete, at the bottom.
 
@@ -228,13 +327,99 @@ The stock tab holds:
 
 - An empty form starts with 1 capsule, once a day, every day.
 - The week rack and the dose in words follow what is typed.
-- When editing, a line says that the new dose starts today. The unit is locked once there is a purchase, that is when `estimated_stock` is not `null`.
+- **Nutrition:** after the dose, « Ajouter les valeurs nutritionnelles » opens five fields for one unit of the supplement (« Valeurs nutritionnelles pour 1 dose »), or for 100 g or 100 ml when it is counted in grams or in milliliters. Calories, carbs, protein and fat go together: all or none.
+- When editing, a line says that the new dose starts today. The unit is locked by a purchase, by a meal, or by both. The reason changes: `form.unitLocked`, `form.unitLockedByMeals` or `form.unitLockedByBoth`. There is a purchase when `estimated_stock` is not `null`.
+- **Deleting it** says how many meals lose it: `supplement.deleteTextInMeals`, or `supplement.deleteText` when none uses it.
 - A click outside does not close the form once something was typed.
+
+### Meal card
+
+Same grid, padding and hover as a supplement card. The whole card is one link.
+
+- The name and, on its right, the energy.
+- The short names of its foods (section 6), on one line that ends with an ellipsis.
+- The split capsule and the figures.
+- After a line at the bottom, the pictures of its supplements (28px) and their names, on one line.
+
+A meal without food says « Seulement des compléments », then lists each supplement with its picture (32px) and its amount. A meal that brings no calories has no energy, no capsule and no figures.
+
+### Day card
+
+- The name, the energy and « 5 repas, de 08:00 à 22:30 ».
+- The hours rack.
+- Its first 6 meals: time, name, energy without its unit. Then « et 2 autres ».
+- At the bottom, the split capsule, the figures and the pictures of its supplements, each one once, 10 at most.
+
+Among the latest days, the avatar (28px), the name of the member and the age come first: « **Nadia**, hier ».
+
+### Meal sheet
+
+`Dialog` of 880px at most on a computer, `Drawer` from the bottom on a phone.
+
+- The name, then `description` with its line breaks.
+- A `bg-muted` band: the energy, the weight of its foods (« 335 g d'aliments », where a milliliter counts as a gram), the split capsule and the figures. It is not there when nothing brings calories.
+- A table of its foods, then one of its supplements. The second only has values for the supplements that have a nutrition, and no other column than the amount when none has.
+- « Valeurs des aliments : table Ciqual 2025, Anses. » when a food comes from the catalogue. This line must stay: it names the source of the values.
+- **For its owner:** delete, duplicate, edit. **For an admin,** on someone else's: delete. Nothing for the others.
+
+### Day sheet
+
+Same frame and same buttons. After the name and `description`, the band has « 5 repas » under the energy. Then come the large hours rack and one table: time, meal, energy and figures. Under the name of a meal come the short names of its foods, then its supplements with their amounts. The name opens the meal. The source of the values is only in the sheet of a meal.
+
+### Meal form
+
+`Dialog` of 720px at most, the whole screen on a phone. The title, the total and the buttons stay in view while the fields scroll.
+
+| Field | Sent as | Rule |
+|---|---|---|
+| Name | `name` | required, 100 characters at most |
+| Foods | `foods` | an amount in grams or in milliliters, more than 0, 3 decimals at most. Accept both the comma and the point |
+| Supplements | `supplements` | an amount in the unit of the supplement, same rule |
+| Notes | `description` | 2000 characters at most |
+
+- **Search.** A `combobox` whose results open under the field and push the rest down. It starts at 2 letters and shows 5 foods at most, with their calories for 100 g and « Perso » on your own. Foods already in the meal are left out. The last line creates a food: « Créer un aliment », or « Créer « kéfir » » when nothing was found, and the name is then filled in: « Kéfir ».
+- **Choosing a food** adds a line with 100 and empties the search. The line shows « 155 kcal pour 100 g », the amount, the calories of that amount and a cross.
+- **Choosing a supplement** adds it with the amount of its dose. When it has a nutrition, « 113 kcal, 24 g de protéines » follows the amount. The button goes away when there is nothing left to add.
+- **The total** follows what is typed. It is one of the few figures that the browser computes.
+- A meal needs a food or a supplement. Its order is the one of the lines.
+- Duplicating opens the form with « (copie) » after the name, and creates another meal.
+
+### Food form
+
+It takes the place of the form of the meal, whose content waits behind. « Retour au repas » changes nothing. « Ajouter au repas » creates the food at once, then adds it to the meal with 100. From my foods, the buttons are « Annuler » and « Enregistrer ».
+
+| Field | Sent as | Rule |
+|---|---|---|
+| Name | `name` | required, 100 characters at most |
+| For 100 g or 100 ml | `unit` | `gram` or `milliliter` |
+| Calories | `energy_kcal` | required, from 0 to 900. Above, `errors.energy_too_high` appears while typing: the label probably gave kJ |
+| Carbs, protein, fat | `carbs`, `protein`, `fat` | required, from 0 to 100 |
+| Fibre | `fiber` | from 0 to 100, or empty: many labels do not give it |
+
+### My foods
+
+`Dialog` of 880px at most: a table of your own foods for 100 g or 100 ml, with a button to edit and one to delete each of them, then « Créer un aliment ». Correcting a value corrects every meal that uses it.
+
+### Day form
+
+Same frame as the form of a meal.
+
+- The name, the large hours rack on a `bg-muted` panel, which follows what is typed, the meals, the notes, then the total.
+- A line has a time (the native field of the browser), a meal chosen among yours, its energy and a cross.
+- « Ajouter un repas » proposes 08:00, then 4 hours after the last line, 23:00 at most, and the first of your meals that is not in the day yet.
+- The lines keep their place while you type. Once saved, the meals are always in the order of their times.
+- The same meal can come back at another time, and two meals can share a time. The same meal twice at the same time is refused at once.
+
+### Order of my days
+
+`Dialog` of 480px at most: one line for each day, with buttons to move it up and down. « Enregistrer » sends the order. The first day is the one that opens on the home page.
 
 ### Confirmations and toasts
 
-- `AlertDialog` before deleting a supplement, an account, or your own account. Nothing else asks for a confirmation.
+- `AlertDialog` before deleting a supplement, a meal, a day, one of your foods, an account, or your own account. Leaving a form in which something was typed asks for a confirmation too. Nothing else does.
+- The question names what loses it: « Ce repas est dans 3 journées : Journée ON, Journée OFF et Dimanche en famille. Il en sera retiré. » `Intl.ListFormat` writes the list. The title is always `supplement.deleteTitle`: « Supprimer Journée ON ? ».
 - Toasts stay at the bottom right for 4 seconds, or 6 when they have a button, with a tick on `bg-foreground`.
+- After an action on a meal or a day: `meal.added` and `day.added`, with « Voir » which opens it, `meal.deleted`, `day.deleted` and `day.reordered`. An edit says `common.saved`.
 
 ## 5. Pages
 
@@ -246,20 +431,36 @@ Two halves on a computer. The language and the theme can be changed at the top r
 - « Voir les membres sans me connecter » leads to `/`.
 - Errors appear under the field they are about (section 7). There is no « forgotten password » link: the API handles it in a later version.
 
-### Members
+### Home
+
+**My day**, for a member:
+
+- The title, the date of the day, and « Créer »: a meal, a day or a supplement. It opens the form on your profile.
+- The first of your days (section 4). A segmented control shows the others, and scrolls sideways when they are many. The next visit starts again with the first one.
+- « Modifier » opens the form of the day that is shown. It is not there on a phone.
+- The large hours rack, then the meals: time, name, foods, supplements with their amounts, energy. « Prochain » marks the first one from now on. A meal opens in `/me/meals?meal=:id`.
+- On the right, or below on a phone: the total of that day, then « À racheter ».
+- « À racheter » lists your supplements that are out of stock or run out within 7 days, the most urgent first, with the words and the colours of the stock line. Each one opens its stock tab.
+
+**Latest days of the members:** the 3 latest ones of the others, from the newest. A card opens `/users/:userId/days?day=:id`.
+
+**Members,** under a section title:
 
 - All the users, sorted by the API, with their total number beside the title. Load 48, then « Voir plus » while there are more.
-- A card shows the avatar and, on its right, the username, because the API gives nothing else. Yours has a chip, and leads to `/me`.
+- A card shows the avatar and, on its right, the username. Yours has a chip, and leads to `/me`.
+- Under the name, the numbers of supplements, of meals and of days, each with its icon. Meals and days are only there from 1. Screen readers hear « 7 compléments » (`members.supplements`…).
 
-### Public profile
+**A visitor** starts with the latest days, whose title becomes the one of the page with `home.latestDaysHint` under it, then the members.
 
-- The cover or the capsule pattern, the avatar, the username, the number of supplements, then their cards.
-- An admin can delete the account, and then goes back to `/` with the toast `profile.accountDeleted`.
+### Public profile and my profile
 
-### My profile
-
-- The same page with your stock. The first card, empty with a « + », opens the form.
-- After adding a supplement, a toast offers to add a purchase: it opens the stock tab of the new supplement.
+- The cover or the capsule pattern, the avatar and the username.
+- Three tabs, each with its number, and none at 0: « Compléments alimentaires », « Repas » and « Journées alimentaires ». They are links to their addresses, in a `nav`. More tabs will come: nothing may assume that there are three.
+- The first card of your own tabs, with a « + », opens the form. A day needs a meal first: without any, the tab shows the empty rack and « Crée d'abord un repas ».
+- Meals go from the first created to the last, like supplements. Your days follow your order, on your public profile too.
+- « Mes aliments » is on the right of the tabs, on « Repas ». « Ranger » is there on « Journées alimentaires », from 2 days.
+- On your own supplements, the cards show your stock. After adding one, a toast offers to add a purchase: it opens the stock tab of the new supplement.
+- An admin can delete the account of someone else, and then goes back to `/` with the toast `profile.accountDeleted`.
 
 ### Edit my profile
 
@@ -301,14 +502,71 @@ The API computes everything: never compute a stock in the browser. `days` is `ru
 - French is singular below 2, English at exactly 1. i18next follows this by itself with `_one` and `_other`.
 - On a card, a date is short: « 18 janv. », « Jan 18 ». Add the year when it is more than 11 months away.
 - In the sheet, a run-out date is long, with its year only when it is not the current one. A purchase always has its year.
-- A notification from today says « aujourd'hui », then « il y a 2 j » up to 13 days, then its short date.
+- A notification from today says « aujourd'hui », then « hier » (`time.yesterday`), then « il y a 3 j » up to 13 days, then its short date.
 - `purchased_on` and `runs_out_on` are days, without a time. `new Date("2026-12-24")` is midnight in London, and shows the day before in America: build them from their three numbers.
+
+### Nutrition
+
+- **Food:** `value × quantity ÷ 100`.
+- **Supplement** counted in grams or in milliliters: the same. In capsules, tablets, scoops, drops or sachets: `value × quantity`.
+- **Meal:** the sum of its foods and of the supplements that have a nutrition. **Day:** the sum of its meals.
+- **Round once,** at the end, to show a figure. Never add rounded figures.
+- **Unknown fibre** counts for 0, and the total says so: « ≥ 17 g ».
+- Totals come from the API. The browser only computes the lines of a table and the total of a form, with functions of `src/lib` that have their tests.
+
+| | Quantity | Calories | Carbs | Protein | Fibre | Fat |
+|---|---|---|---|---|---|---|
+| Riz blanc, cuit, sans sel ajouté | 200 g | 310 | 66,4 g | 6,6 g | 2,8 g | 1,4 g |
+| Poulet, filet sans peau grillé/poêlé, bio | 150 g | 216 | 0 g | 46,7 g | 0 g | 2,7 g |
+| Haricot vert, cuit | 350 g | 103 | 10,5 g | 7 g | 14 g | 0,6 g |
+| **Poulet, riz et haricots verts** | | **629 kcal** | **77 g** | **60 g** | **17 g** | **4,7 g** |
+
+### Figures in words
+
+| Where | Calories | Grams |
+|---|---|---|
+| Cards, bands, totals | « 2 067 kcal », no decimal | none from 10 up, one below: « 77 g », « 4,7 g » |
+| Tables | « 310 », and « 62 kcal » in my foods | one at most: « 66,4 g », « 7 g » |
+| Unknown fibre | | « – » in a table, « ≥ 17 g » in a total |
+
+### Names of foods
+
+- The catalogue has a French and an English name: show the one of the language. The names that members write are never translated.
+- **Short name,** on the cards: what comes before the first comma or parenthesis. The names are joined by commas, and all but the first start with a small letter: « Riz blanc, poulet, haricot vert ».
+
+### Finding a food
+
+The API searches. Its rule, for its tests and for the texts:
+
+- every word typed must start a word of the name, whatever the accents and the case. « œ » is read « oe »;
+- a word of 5 letters or more that ends in « s » or « x » also finds its singular: « haricots » finds « Haricot vert, cuit »;
+- your own foods come first, then the names that start with the first word, then the shortest ones.
+
+`prototype.html` works this way, with 71 foods.
+
+### Times and ages
+
+- A time is « 08:00 » in French and « 8:00 AM » in English. It belongs to no date and to no time zone.
+- « Prochain » compares it with the clock of the browser. After the last meal, nothing is next.
+- An age follows the rule of the notifications: « aujourd'hui », « hier », then « il y a 3 j » up to 13 days, then the short date.
 
 ## 7. API
 
 Its routes are described at <http://localhost:8000/docs> once `docker compose up` runs in the repository of the backend. Generate the types from there: `openapi-typescript http://localhost:8000/openapi.json -o src/api/schema.d.ts`.
 
 The site always calls `/api/v1/…` on its own address. In development, the Vite proxy sends it to `http://localhost:8000`. On the cluster, the ingress does the same. The image of the front end therefore has no address inside, and the same one serves `dev` and `prod`.
+
+`demo.json` has examples of each shape:
+
+| Shape | Fields |
+|---|---|
+| Nutrition | `energy_kcal`, `carbs`, `protein`, `fiber` (or `null`), `fat`. For 100 g or 100 ml of a food, and for one unit of a supplement as section 6 says |
+| Food | `id`, `owner_id` (`null` in the catalogue), `name`, `name_en`, `unit`, `nutrition` |
+| Meal | `id`, `owner_id`, `name`, `description`, `foods` (each with `quantity` and `food`), `supplements` (each with `quantity` and `supplement`: `id`, `name`, `image_url`, `dose_unit`, `nutrition`), `totals` |
+| Diet day | `id`, `owner_id`, `name`, `description`, `created_at`, `meals` (each with `time` as `"08:00"` and `meal`), `totals` |
+| Totals | the five values, not rounded, and `has_unknown_fiber` |
+| Supplement | the fields of its form, its stock, and `nutrition`, or `null` |
+| User in a list, public profile, my profile | among others, `supplements_count`, `meals_count` and `diet_days_count` |
 
 ### Session
 
@@ -335,28 +593,39 @@ The body is always `{"code": "…", "message": "…"}`. Show `errors.<code>`, ne
 | `email_taken`, `invalid_email` | under the e-mail address |
 | `invalid_password` | under the new password |
 | `wrong_password` | under the current password |
-| `invalid_dose`, `dose_unit_in_use`, `invalid_purchase_url` | under the field |
+| `invalid_dose`, `invalid_purchase_url` | under the field |
+| `dose_unit_in_use` | under the unit. A purchase or a meal causes it |
 | `invalid_quantity`, `future_purchase` | under the purchase form |
+| `invalid_nutrition` | under the values of a food or of a supplement |
+| `food_unit_in_use` | under the values of a food |
+| `empty_meal` | under the supplements of the meal form. So is `invalid_quantity` there, with `errors.invalid_amount` |
+| `empty_day`, `repeated_meal` | under the meals of the day form |
 | `invalid_image`, `image_too_large` | under the photo |
 | `invalid_input`, `validation_error` | toast |
 | `forbidden`, `not_found` | toast, then refresh |
 | any other code | toast with `errors.unknown` |
 | no answer at all | toast with `errors.network` |
 
-Check the same rules in the browser first, when the form is sent, to answer without waiting.
+Check the same rules in the browser first, when the form is sent, to answer without waiting. Its texts are more precise: `errors.nutrition_incomplete`, `errors.nutrition_all_or_none`, `errors.energy_too_high`, `errors.nutrient_out_of_range`, `errors.invalid_amount` and `errors.time_missing`.
 
 ### Who calls what
 
 | Action | Request | Then refresh |
 |---|---|---|
+| Home | `GET /users/me/diet-days`, `GET /users/me/supplements` and `GET /diet-days?limit=3&exclude_owner_id=:id`, where each day also has its `owner` | |
 | Members | `GET /users?limit=48&offset=…` | |
-| Public profile | `GET /users/:id` and `GET /users/:id/supplements` | |
-| My profile | `GET /users/me` and `GET /users/me/supplements` | |
-| Add a supplement | `POST /supplements`, then `PUT /supplements/:id/image` | my supplements |
-| Edit it | `PATCH /supplements/:id` with only what changed, `null` to clear a field. `PUT` or `DELETE` on its image | my supplements |
-| Delete it | `DELETE /supplements/:id` | the supplements shown, notifications |
+| Public profile | `GET /users/:id`, and the list of its open tab: `GET /users/:id/supplements`, `/meals` or `/diet-days` | |
+| My profile | `GET /users/me`, and `GET /users/me/supplements`, `/meals` or `/diet-days` | |
+| Add a supplement | `POST /supplements`, then `PUT /supplements/:id/image` | my supplements, my profile |
+| Edit it | `PATCH /supplements/:id` with only what changed, `null` to clear a field. `PUT` or `DELETE` on its image | my supplements, my meals, my days |
+| Delete it | `DELETE /supplements/:id` | the supplements shown, notifications, my meals, my days, my profile |
 | Its purchases | `GET /supplements/:id/restocks` | |
 | Add or delete one | `POST /supplements/:id/restocks`, `DELETE /restocks/:id` | its purchases, my supplements |
+| Find a food | `GET /foods?search=…&limit=10`, logged in. Show the first 5 that are not in the meal | |
+| My foods | `GET /users/me/foods`, `POST /foods`, `PATCH` or `DELETE` on `/foods/:id` | my foods, my meals, my days |
+| Create, edit or delete a meal | `POST /meals`, `PATCH` or `DELETE` on `/meals/:id`. `foods` and `supplements` are sent whole, with `food_id` or `supplement_id` and `quantity` | my meals, my days, my profile |
+| Create, edit or delete a day | `POST /diet-days`, `PATCH` or `DELETE` on `/diet-days/:id`. `meals` is sent whole, with `time` and `meal_id` | my days, my profile, the latest days |
+| Reorder my days | `PUT /users/me/diet-days/order`, with all their identifiers | my days |
 | Notifications | `GET /notifications?limit=20&offset=…` | |
 | Mark as read, delete | `PATCH /notifications/:id/read`, `DELETE /notifications/:id` | notifications |
 | Username, reminders | `PATCH /users/me` | my profile, members |
@@ -365,26 +634,44 @@ Check the same rules in the browser first, when the form is sent, to answer with
 | Delete my account | `DELETE /users/me` | |
 | Delete a user, as an admin | `DELETE /users/:id` | members |
 
+When the unit of a supplement changes, send its `nutrition` again: the values were for the former unit.
+
+The names in the questions (« Ce repas est dans… ») come from the lists already on the page.
+
 An admin is a user whose `roles` contain `admin`. The API checks it again anyway.
 
 ## 8. States without a picture
 
-- **Loading:** a `Skeleton` with the shape of what is coming, such as cards in the same grid. The buttons that wait are disabled, with a `Spinner`, and keep their width.
+- **Loading:** a `Skeleton` with the shape of what is coming, such as cards in the same grid. The buttons that wait are disabled, with a `Spinner`, and keep their width. While a search waits, the results of the previous one stay. Send it 200 ms after the last letter.
 - **A page that fails:** `errors.network` or `errors.unknown`, with a « Réessayer » button.
 - **A profile that does not exist:** `profile.notFound…`, for a 404 and also for a 422, which the API answers when the identifier is not a UUID.
-- **A public profile without supplements:** `profile.nothingYet`.
+- **An empty tab on a public profile:** `profile.noSupplements`, `profile.noMeals` or `profile.noDays`.
 - **An unknown address:** `notFound…`, with a button to `/`.
 - **Long texts:** a username is cut with an ellipsis on a card and wraps on a profile. The name of a supplement always wraps.
+- **A part of the home page that fails:** its error and « Réessayer » in its place. The other parts stay. A search that fails says `errors.network` instead of its results, and still offers to create a food.
+- **A single day:** no choice of days and no « Modifier » on the home page.
+- **Meals but no day:** the button of `home-first-light` is « Créer une journée ».
+- **Nothing to buy again:** « À racheter » is not there. Without a day either, the first panel takes the whole width.
+- **No day from anyone:** the section is not there. For a visitor, `members.title` becomes the title of the page.
+- **No meal yet:** « Mes aliments » is there as soon as you have a food of your own or a meal. Without any food of your own, it says `food.listEmpty`.
+- **A meal that lost everything it had:** its name and `meal.empty`. **A day that lost its meals:** `day.summary_zero` and empty racks.
+- **An address to something deleted:** the tab opens alone.
+- **A food used by a meal:** « 100 g » and « 100 ml » are disabled, with `form.unitLockedByMeals`.
+- **A wrong amount:** the field turns red, and `errors.invalid_amount` appears under the list.
+- **An admin who deletes someone's day:** `day.deleteTextAdmin` instead of `day.deleteText`.
+- **Leaving a form** in which something was typed asks for a confirmation. It counts for the food too.
 
 ### Demo mode
 
 `npm run demo` starts the site without a backend, to compare it with the pictures. MSW answers with `design/demo.json`, keeps the changes in memory until the page is reloaded, and serves `design/images` as `/demo`. Camille is logged in, and today is always December 24, 2026. None of it goes into the production build.
 
-`demo.json` holds real answers of the API: `me`, `users`, `mySupplements` and `notifications`, then `profiles` and `supplements` for each user, and `restocks` for each supplement of Camille.
+`demo.json` holds real answers of the API: `me`, `users`, `mySupplements`, `myFoods`, `foodSearch`, `latestDietDays` and `notifications`, then `profiles`, `supplements`, `meals` and `dietDays` for each user, and `restocks` for each supplement of Camille.
 
 ## 9. Order of work
 
 One lot is one pull request. A lot is finished when its screens match their pictures, its tests pass, and it works in both languages, both themes and both sizes.
+
+v0.1:
 
 | Lot | Content | Pictures |
 |---|---|---|
@@ -398,6 +685,16 @@ One lot is one pull request. A lot is finished when its screens match their pict
 | 8. Admin | Deletion of an account or of someone's supplement | `public-profile-admin-*` |
 | 9. Delivery | Image that serves the static files, CI and tags like the backend | |
 
+v0.2.0, Full Diet, whose lots all come in one pull request:
+
+| Lot | Content | Pictures |
+|---|---|---|
+| 1. Profiles | Colours, texts, rules of the nutrition, tabs and addresses, cards and sheets of meals and days, deletion by an admin | `my-profile-*` but not `my-profile-english-*`, `public-profile-*`, `public-meals-*`, `public-days-*`, `my-meals-*`, `my-days-*`, `meal-mine-*`, `meal-public-*`, `day-mine-*`, `day-public-*`, `supplement-stock-*`, `supplement-added-toast-*` |
+| 2. Home | My day, latest days, members, profile menu, texts of the login pages and of the settings | `home-*`, `profile-menu-*`, `notifications-*`, `my-profile-english-*`, `login-*`, `register-*`, `settings-*`, `account-delete-*` |
+| 3. Supplements | Nutrition in the sheet and the form, locked unit, deletion | `supplement-mine-*`, `supplement-nutrition-*`, `supplement-public-*`, `supplement-add-*`, `supplement-edit-*`, `supplement-delete-*` |
+| 4. Meals | Form, search, foods, duplicate, delete | `meal-search-*`, `meal-errors-*`, `meal-edit-*`, `meal-delete-*`, `meal-added-toast-*`, `food-*`, `foods-*` |
+| 5. Days | Form, duplicate, delete, reorder | `day-errors-*`, `day-edit-*`, `day-delete-*`, `days-reorder-*` |
+
 The names also stand for their `mobile-` versions.
 
-**Not in this version:** charts, search among the members, forgotten password, and a page for `POST /admin/jobs/restock-reminders`, which an admin can call from the documentation of the API.
+**Not in this version:** search among the members, a page for `POST /admin/jobs/restock-reminders`, which an admin can call from the documentation of the API, a dated log of what was really eaten, calorie goals, a day planned for each weekday, copying the meal of someone else, a photo of a meal, portions such as « 2 œufs », barcodes and brands, charts, and forgotten passwords.
