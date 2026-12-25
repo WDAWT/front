@@ -1,5 +1,4 @@
-import { PillBottleIcon } from "lucide-react"
-
+import { PillBottleIcon } from "@/components/pill-bottle-icon"
 import { cn } from "@/lib/utils"
 
 type SupplementPhotoProps = {

@@ -6,14 +6,11 @@ import { isNotFound, useProfile, useSupplements } from "@/api/members"
 import { LoadError } from "@/components/load-error"
 import { NotFound } from "@/components/not-found"
 import { ProfileHead } from "@/components/profile-head"
-import {
-  SupplementCard,
-  SupplementCardSkeleton,
-} from "@/components/supplement-card"
+import { ProfileGrid, ProfileSkeleton } from "@/components/profile-grid"
+import { SupplementCard } from "@/components/supplement-card"
 import { SupplementSheet } from "@/components/supplement-sheet"
-
-const gridClassName =
-  "grid gap-3.5 md:grid-cols-[repeat(auto-fill,minmax(340px,1fr))]"
+import { useOpened } from "@/lib/opened"
+import { useLatest } from "@/lib/use-latest"
 
 export function PublicProfilePage() {
   const { t } = useTranslation()
@@ -22,6 +19,11 @@ export function PublicProfilePage() {
   const me = useMe()
   const profile = useProfile(userId)
   const supplements = useSupplements(userId)
+  const { parameters, close } = useOpened()
+  const opened = supplements.data?.find(
+    ({ id }) => id === parameters.get("supplement")
+  )
+  const shown = useLatest(opened)
 
   if (me.data?.id === userId) {
     return <Navigate to={{ pathname: "/me", search }} replace />
@@ -60,28 +62,19 @@ export function PublicProfilePage() {
           {t("profile.nothingYet", { username: profile.data.username })}
         </p>
       ) : (
-        <ul className={gridClassName}>
+        <ProfileGrid>
           {supplements.data.map((supplement) => (
-            <li key={supplement.id} className="min-w-0">
+            <li key={supplement.id}>
               <SupplementCard supplement={supplement} />
             </li>
           ))}
-        </ul>
+        </ProfileGrid>
       )}
-      <SupplementSheet supplements={supplements.data} />
+      <SupplementSheet
+        isOpen={opened !== undefined}
+        supplement={shown}
+        onClose={close}
+      />
     </>
-  )
-}
-
-function ProfileSkeleton() {
-  return (
-    <div aria-hidden="true">
-      <ProfileHead />
-      <div className={gridClassName}>
-        {[0, 1, 2].map((index) => (
-          <SupplementCardSkeleton key={index} />
-        ))}
-      </div>
-    </div>
   )
 }

@@ -37,18 +37,18 @@ test("someone signs up, finds their name in the menu, logs out and logs in again
 test("a visitor who asks for a page of the members logs in, or signs up, then gets it", async ({
   page,
 }) => {
-  await page.goto("/me?add")
-  await expect(page).toHaveURL("/login?next=%2Fme%3Fadd")
+  await page.goto("/settings")
+  await expect(page).toHaveURL("/login?next=%2Fsettings")
   await page.getByRole("link", { name: "Créer un compte" }).click()
-  const { name, email } = await signUp(page)
-
-  await expect(page).toHaveURL("/me?add")
-  await expect(page.getByRole("heading")).toHaveText(name)
+  const { email } = await signUp(page)
+  await expect(page).toHaveURL("/settings")
 
   await logOut(page)
-  await page.goto("/settings")
+  await page.goto("/me?add")
+  await expect(page).toHaveURL("/login?next=%2Fme%3Fadd")
   await logIn(page, email)
-  await expect(page).toHaveURL("/settings")
+  await expect(page).toHaveURL("/me?add")
+  await expect(page.getByRole("heading")).toHaveText("Ajouter un complément")
 })
 
 test("logging in never leads to another site", async ({ page }) => {
@@ -192,7 +192,7 @@ test("a session that is over leads to the login page, then back", async ({
   page,
 }) => {
   await page.goto("/register")
-  const { name, email } = await signUp(page)
+  const { email } = await signUp(page)
   await spoil(page, "access_token", "refresh_token")
 
   await page.goto("/me?add")
@@ -203,7 +203,7 @@ test("a session that is over leads to the login page, then back", async ({
 
   await logIn(page, email)
   await expect(page).toHaveURL("/me?add")
-  await expect(page.getByRole("heading")).toHaveText(name)
+  await expect(page.getByRole("heading")).toHaveText("Ajouter un complément")
 
   await spoil(page, "access_token", "refresh_token")
   await page.goto("/")

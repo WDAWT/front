@@ -54,6 +54,14 @@ export function countCalls(context: BrowserContext, path: string): string[] {
   return calls
 }
 
+/** For the tests that are not about the other fields. */
+export const SUPPLEMENT = {
+  dose_amount: 2,
+  dose_unit: "capsule",
+  intakes_per_day: 1,
+  days_per_week: 7,
+}
+
 /** Asks something to the API for the member who is logged in, without the pages. */
 export async function callApi<Answer>(
   page: Page,

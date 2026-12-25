@@ -1,27 +1,48 @@
 import { Field as FieldPrimitive } from "@base-ui/react/field"
 import { CircleAlertIcon } from "lucide-react"
 import type { ComponentProps, ReactNode } from "react"
+import { useTranslation } from "react-i18next"
 
 import { cn } from "@/lib/utils"
 
 type FieldProps = {
   label: string
+  isOptional?: boolean
   /** Gives way to the error. */
   hint?: string
   error?: string
-  /** One `Input`, which gets the label and the message by itself. */
+  /** For an error that is written somewhere else, with more room. */
+  isInvalid?: boolean
+  /** One `Input`, `Select`, `Textarea` or `NumberField`, which gets the label and the message by itself. */
   children: ReactNode
 }
 
-export function Field({ label, hint, error, children }: FieldProps) {
+export function Field({
+  label,
+  isOptional,
+  hint,
+  error,
+  isInvalid = error !== undefined,
+  children,
+}: FieldProps) {
+  const { t } = useTranslation()
+
   return (
     <FieldPrimitive.Root
       data-slot="field"
-      invalid={error !== undefined}
-      className="grid min-w-0 gap-1.75"
+      invalid={isInvalid}
+      className="grid min-w-0 content-start gap-1.75"
     >
       <FieldPrimitive.Label className="text-sm font-semibold">
         {label}
+        {isOptional && (
+          <>
+            {" "}
+            <span className="font-normal text-muted-foreground">
+              {t("common.optional")}
+            </span>
+          </>
+        )}
       </FieldPrimitive.Label>
       {children}
       {error !== undefined ? (

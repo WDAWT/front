@@ -1,3 +1,5 @@
+import { PlusIcon } from "lucide-react"
+import type { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router"
 
@@ -6,18 +8,24 @@ import { SupplementPhoto } from "@/components/supplement-photo"
 import { Skeleton } from "@/components/ui/skeleton"
 import { WeekRack } from "@/components/week-rack"
 import { doseAmount, shortDoseFrequency } from "@/lib/dose"
-import { supplementLink } from "@/lib/open-supplement"
+import { ADD_LINK, sheetLink } from "@/lib/opened"
 import { cn } from "@/lib/utils"
 
 const cardClassName =
   "grid h-full grid-cols-[72px_minmax(0,1fr)] gap-x-3.5 rounded-card border bg-card p-3.5 md:grid-cols-[84px_minmax(0,1fr)]"
 
-export function SupplementCard({ supplement }: { supplement: Supplement }) {
+type SupplementCardProps = {
+  supplement: Supplement
+  /** What is left of it, for its owner. The others see when it is taken. */
+  stock?: ReactNode
+}
+
+export function SupplementCard({ supplement, stock }: SupplementCardProps) {
   const { i18n } = useTranslation()
 
   return (
     <Link
-      {...supplementLink(supplement.id)}
+      {...sheetLink(supplement.id)}
       className={cn(cardClassName, "hover:border-pill-soft")}
     >
       <SupplementPhoto
@@ -48,12 +56,34 @@ export function SupplementCard({ supplement }: { supplement: Supplement }) {
             {shortDoseFrequency(supplement, i18n)}
           </p>
         </div>
-        {supplement.timing && (
+        {stock && (
+          <div className="mt-auto flex min-h-8.5 flex-wrap items-center justify-between gap-x-2 gap-y-0.5 border-t pt-2.5 text-sm md:min-h-10.25">
+            {stock}
+          </div>
+        )}
+        {!stock && supplement.timing && (
           <p className="mt-auto border-t pt-2.5 text-sm text-muted-foreground max-md:min-h-8.5">
             {supplement.timing}
           </p>
         )}
       </div>
+    </Link>
+  )
+}
+
+/** The first card of your own profile: it opens the form. */
+export function AddCard() {
+  const { t } = useTranslation()
+
+  return (
+    <Link
+      {...ADD_LINK}
+      className="flex h-full min-h-37.5 items-center justify-center gap-3.5 rounded-card border-[1.5px] border-dashed border-input p-3.5 font-semibold text-accent-foreground hover:border-pill-soft"
+    >
+      <span className="grid size-11 place-items-center rounded-full bg-accent">
+        <PlusIcon className="size-6.5" />
+      </span>
+      {t("form.addTitle")}
     </Link>
   )
 }

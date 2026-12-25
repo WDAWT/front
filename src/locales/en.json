@@ -171,7 +171,11 @@
     "purchaseUrl": "Where to buy",
     "affiliateCode": "Affiliate code",
     "description": "Description",
-    "submitAdd": "Add the supplement"
+    "submitAdd": "Add the supplement",
+    "leaveTitle": "Leave without saving?",
+    "leaveText": "What you typed will be lost.",
+    "stay": "Stay",
+    "leave": "Leave"
   },
   "settings": {
     "title": "Edit my profile",

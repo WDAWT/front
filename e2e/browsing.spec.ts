@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
-import { API, callApi, logOut, menu, signUp } from "./helpers.ts"
+import { API, callApi, logOut, menu, signUp, SUPPLEMENT } from "./helpers.ts"
 
 test.use({ locale: "fr-FR" })
 
@@ -15,10 +15,7 @@ async function visitProfile(page: Page, ...supplements: object[]) {
   for (const supplement of supplements) {
     added.push(
       await callApi(page, "POST", "/supplements", {
-        dose_amount: 2,
-        dose_unit: "capsule",
-        intakes_per_day: 1,
-        days_per_week: 7,
+        ...SUPPLEMENT,
         ...supplement,
       })
     )

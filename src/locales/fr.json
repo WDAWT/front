@@ -171,7 +171,11 @@
     "purchaseUrl": "Lien d'achat",
     "affiliateCode": "Code d'affiliation",
     "description": "Description",
-    "submitAdd": "Ajouter le complément"
+    "submitAdd": "Ajouter le complément",
+    "leaveTitle": "Quitter sans enregistrer ?",
+    "leaveText": "Ce que tu as écrit sera perdu.",
+    "stay": "Rester",
+    "leave": "Quitter"
   },
   "settings": {
     "title": "Modifier mon profil",

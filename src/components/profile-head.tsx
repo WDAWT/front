@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 
 import type { components } from "@/api/schema"
@@ -13,9 +14,11 @@ type ProfileHeadProps = {
   user?: components["schemas"]["PublicProfile"]
   /** How many supplements. */
   count?: number
+  /** Its buttons. */
+  children?: ReactNode
 }
 
-export function ProfileHead({ user, count }: ProfileHeadProps) {
+export function ProfileHead({ user, count, children }: ProfileHeadProps) {
   const { t } = useTranslation()
 
   return (
@@ -36,13 +39,13 @@ export function ProfileHead({ user, count }: ProfileHeadProps) {
           />
         )}
       </div>
-      <div className="-mt-9 flex gap-4 px-5">
+      <div className="-mt-9 flex flex-wrap gap-4 px-5">
         <Avatar
           user={user}
           className="relative box-content size-22 border-4 border-background text-[30px]"
         />
         {/* As low as the avatar. A long name grows down, never over the cover. */}
-        <div className="flex min-h-24 min-w-0 flex-1 flex-col justify-end pt-9 pb-1.5">
+        <div className="flex min-h-24 min-w-0 flex-1 basis-2/5 flex-col justify-end pt-9 pb-1.5">
           {user ? (
             <h1 className="text-2xl leading-[1.2] font-bold tracking-[-0.02em] wrap-anywhere">
               {user.username}
@@ -56,6 +59,11 @@ export function ProfileHead({ user, count }: ProfileHeadProps) {
             </p>
           )}
         </div>
+        {children && (
+          <div className="flex w-full items-end gap-2.5 pt-4 pb-1.5 *:flex-1 md:w-auto md:pt-0 md:*:flex-none">
+            {children}
+          </div>
+        )}
       </div>
     </header>
   )

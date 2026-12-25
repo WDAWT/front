@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-const inputVariants = cva(
+export const inputVariants = cva(
   // Safari on iPhone zooms into a field whose text is smaller than 16px.
   "w-full min-w-0 rounded-lg border border-input bg-card px-3.25 text-foreground placeholder:text-muted-foreground aria-invalid:border-destructive pointer-coarse:text-[16px]",
   {
