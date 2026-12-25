@@ -1,6 +1,5 @@
 import { describe, expect, test } from "vitest"
 
-import demo from "../../design/demo.json"
 import {
   amountError,
   changesOf,
@@ -11,7 +10,21 @@ import {
   supplementOf,
 } from "./supplement-form"
 
-const magnesium = demo.mySupplements[0] as Parameters<typeof changesOf>[0]
+const magnesium: Parameters<typeof changesOf>[0] = {
+  id: "eb2b7666-3618-4ef7-93d8-a442d47e1eb9",
+  owner_id: "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+  name: "Magnésium bisglycinate",
+  strength: "100 mg de magnésium par gélule",
+  dose_amount: 2,
+  dose_unit: "capsule",
+  intakes_per_day: 1,
+  days_per_week: 7,
+  timing: "Au coucher",
+  description: "Plus doux pour le ventre que l'oxyde.",
+  purchase_url: "https://boutique.example/",
+  affiliate_code: "CAMILLE10",
+  image_url: null,
+}
 
 test("an empty form starts with 1 capsule, once a day, every day", () => {
   expect(
