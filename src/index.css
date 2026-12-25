@@ -5,10 +5,30 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* The package of Figtree has no « ≥ », and each device drew its own. These files only hold this sign, from Inter,
+   in the variant that lines up with figures. `no-inline` keeps them out of this file, where the security policy of
+   the site refuses fonts. */
+@font-face {
+  font-family: "Inter Signs";
+  src: url("./fonts/inter-signs-regular.woff2?no-inline") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+2265;
+}
+
+@font-face {
+  font-family: "Inter Signs";
+  src: url("./fonts/inter-signs-bold.woff2?no-inline") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+2265;
+}
+
 /* From design/theme.css. */
 
 @theme inline {
-  --font-sans: "Figtree Variable", "Segoe UI", system-ui, sans-serif;
+  --font-sans:
+    "Figtree Variable", "Inter Signs", "Segoe UI", system-ui, sans-serif;
   --font-weight-strong: 650;
 
   /* Text sizes: `text-base` is 15px here, not 16px. */

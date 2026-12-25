@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { textsInSystemFonts } from "../screens/fonts.ts"
 import { API, callApi, waitForOpening } from "./helpers.ts"
 import {
   addDay,
@@ -320,6 +321,10 @@ test("a food that nothing has is created without losing the meal", async ({
   await expect(card(page, "Goûter")).toContainText("51 kcal")
   // The label says nothing about fibre.
   await expect(card(page, "Goûter")).toContainText("≥ 0 g")
+  // The site ships this sign: its security policy lets it load.
+  await expect(async () => {
+    expect(await textsInSystemFonts(page)).toEqual([])
+  }).toPass({ timeout: 5_000 })
 
   // It is found by its name from now on.
   await card(page, "Créer un repas").click()

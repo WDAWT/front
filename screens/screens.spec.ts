@@ -6,6 +6,7 @@ import { expect, test, type Page } from "@playwright/test"
 import demo from "../design/demo.json" with { type: "json" }
 import { waitForOpening } from "../e2e/helpers.ts"
 import { compare, type Area } from "./compare.ts"
+import { textsInSystemFonts } from "./fonts.ts"
 
 type Screen = {
   /** The name of its picture, which also tells its theme. */
@@ -757,6 +758,9 @@ for (const screen of SCREENS) {
       expect(result.visible, "pixels that differ").toBe(0)
       expect(result.faint, "pixels that differ a little").toBeLessThanOrEqual(
         screen.faint ?? 0
+      )
+      expect(await textsInSystemFonts(page), "texts in another font").toEqual(
+        []
       )
     }).toPass({ timeout: 5_000 })
   })

@@ -144,7 +144,7 @@ They are the tokens of `theme.css`. Three of them, `--carbs`, `--protein` and `-
 
 ### Text
 
-Figtree everywhere. `text-base` is 15px here. `font-strong` (650) and the other names below come from `theme.css`.
+Figtree everywhere, except « ≥ », which its package does not have: this sign comes from Inter, in `html/inter-signs-*.woff2`. `text-base` is 15px here. `font-strong` (650) and the other names below come from `theme.css`.
 
 | Role | Classes | On a phone |
 |---|---|---|

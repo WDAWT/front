@@ -2,13 +2,15 @@
 
    In src/index.css, keep the @import and @custom-variant lines written by `shadcn init`, and replace
    its `@theme inline`, `:root`, `.dark` and `@layer base` blocks with this file.
-   Needs `npm install @fontsource-variable/figtree`, imported once in src/main.tsx. */
+   Needs `npm install @fontsource-variable/figtree`, imported once in src/main.tsx.
+   This package has no « ≥ »: "Inter Signs" holds this sign only, in html/inter-signs-*.woff2. */
 
 /* Without this, Tailwind would also look for classes in the mockups. */
 @source not "../design";
 
 @theme inline {
-  --font-sans: "Figtree Variable", "Segoe UI", system-ui, sans-serif;
+  --font-sans:
+    "Figtree Variable", "Inter Signs", "Segoe UI", system-ui, sans-serif;
   --font-weight-strong: 650;
 
   /* Text sizes: `text-base` is 15px here, not 16px. */
