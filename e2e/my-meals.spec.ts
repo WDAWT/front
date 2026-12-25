@@ -135,6 +135,19 @@ test("the meal of the specification brings 629 kcal, before and after it is save
   await isRight(card(page, "Poulet, riz et haricots verts"))
 })
 
+test("a meal can be made of supplements only", async ({ page }) => {
+  await openMyProfile(page, { name: "Zinc" })
+  await page.goto("/me/meals?add")
+  await page.getByLabel("Nom").fill("Avant de dormir")
+  await button(page, "Ajouter un complément").click()
+  await page.getByRole("button", { name: /^Zinc/ }).click()
+  await button(page, "Créer le repas").click()
+  await expect(card(page, "Avant de dormir")).toContainText("Zinc")
+  expect(await listMine(page)).toMatchObject([
+    { foods: [], supplements: [{ quantity: 2, supplement: { name: "Zinc" } }] },
+  ])
+})
+
 test("the search works with the keyboard", async ({ page }) => {
   await openMyMeals(page)
   await card(page, "Créer un repas").click()
