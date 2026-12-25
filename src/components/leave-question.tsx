@@ -2,10 +2,10 @@ import { useTranslation } from "react-i18next"
 
 import { Button } from "@/components/ui/button"
 import { AlertDialog, AlertDialogContent } from "@/components/ui/dialog"
-import type { LeaveQuestion as Question } from "@/lib/opened"
+import type { LeaveQuestion as Question } from "@/lib/use-leave-question"
 
-/** Goes inside the dialog of the form. */
-export function LeaveQuestion({ question }: { question: Question }) {
+/** Goes inside the dialog of the form, if there is one. */
+export function LeaveQuestion({ question }: { question?: Question }) {
   const { t } = useTranslation()
 
   return (

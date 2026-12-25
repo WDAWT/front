@@ -23,7 +23,11 @@ export function Input({ className, size, ...props }: InputProps) {
   return (
     <InputPrimitive
       data-slot="input"
-      className={cn(inputVariants({ size }), className)}
+      className={cn(
+        inputVariants({ size }),
+        "read-only:border-transparent read-only:bg-muted read-only:text-muted-foreground",
+        className
+      )}
       {...props}
     />
   )

@@ -16,6 +16,7 @@ export function Layout() {
   )
 
   if (session === "left") return <Navigate to="/login" replace />
+  if (session === "deleted" && isForMembers) return <Navigate to="/" replace />
   if (session === "expired" || (session === "visitor" && isForMembers)) {
     return (
       <Navigate

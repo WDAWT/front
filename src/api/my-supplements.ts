@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query"
 import { PHOTO_SIDES, shrinkPhoto } from "@/lib/photo"
 import { queryClient } from "@/lib/query-client"
 
-import { api, dataOf } from "./client"
+import { api, bodyOf, dataOf } from "./client"
 import type { components } from "./schema"
 
 export type MySupplement = components["schemas"]["MySupplement"]
@@ -51,10 +51,7 @@ export async function sendPhoto(id: string, file: File) {
   return dataOf(
     api.PUT("/api/v1/supplements/{supplement_id}/image", {
       params: of(id),
-      headers: { "Content-Type": photo.type },
-      // The body is the file itself: the generated types only know texts.
-      body: photo as unknown as string,
-      bodySerializer: (body) => body,
+      ...bodyOf(photo),
     })
   )
 }

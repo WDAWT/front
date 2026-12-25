@@ -1,10 +1,7 @@
 import { useCallback, useEffect, useRef } from "react"
-import {
-  useBlocker,
-  useLocation,
-  useNavigate,
-  useSearchParams,
-} from "react-router"
+import { useLocation, useNavigate, useSearchParams } from "react-router"
+
+import { useLeaveQuestion } from "./use-leave-question"
 
 // What is open above a profile is in its address, so that links and the Back button work:
 // `?supplement=:id` is a sheet, `?add` an empty form and `?edit=:id` a filled one.
@@ -38,13 +35,6 @@ export function onMyPage(link: ReturnType<typeof linkTo>, pathname: string) {
   }
 }
 
-/** What an address opens, whatever its tab. */
-function placeOf({ pathname, search }: { pathname: string; search: string }) {
-  const parameters = new URLSearchParams(search)
-  parameters.delete("tab")
-  return `${pathname}?${parameters}`
-}
-
 /**
  * What is open, and how to close it.
  *
@@ -60,16 +50,14 @@ export function useOpened() {
   const setHasChanges = useCallback((value: boolean) => {
     hasChanges.current = value
   }, [])
-  const blocker = useBlocker(
-    ({ currentLocation, nextLocation }) =>
-      hasChanges.current && placeOf(currentLocation) !== placeOf(nextLocation)
-  )
+  const question = useLeaveQuestion(() => hasChanges.current)
+  const isAsking = question !== undefined
 
   // Going back takes a moment: closing twice would leave the page.
   const isClosing = useRef(false)
   useEffect(() => {
     isClosing.current = false
-  }, [location, blocker.state])
+  }, [location, isAsking])
 
   function close(reason?: string) {
     // A click beside what was typed is often a mistake.
@@ -105,18 +93,13 @@ export function useOpened() {
     showTab,
     close,
     setHasChanges,
-    question:
-      blocker.state === "blocked"
-        ? {
-            stay: blocker.reset,
-            leave: () => {
-              // A form that is closing still holds what was typed.
-              setHasChanges(false)
-              blocker.proceed()
-            },
-          }
-        : undefined,
+    question: question && {
+      stay: question.stay,
+      leave: () => {
+        // A form that is closing still holds what was typed.
+        setHasChanges(false)
+        question.leave()
+      },
+    },
   }
 }
-
-export type LeaveQuestion = ReturnType<typeof useOpened>["question"]

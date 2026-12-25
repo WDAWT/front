@@ -7,8 +7,8 @@ import type { components, paths } from "./schema"
 
 type Tokens = components["schemas"]["TokensResponse"]
 
-/** `left` and `expired` say why the session ended, until the login page opens. */
-type Session = "member" | "visitor" | "left" | "expired"
+/** The last three say why the session ended, until the login page opens. */
+type Session = "member" | "visitor" | "left" | "expired" | "deleted"
 
 // Every tab of the browser reads the same tokens.
 const STORAGE_KEY = "wdawt-session"
@@ -39,6 +39,18 @@ export function onSessionChange(listener: () => void): () => void {
 export function openSession(tokens: Tokens): void {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(tokens))
   change("member")
+}
+
+/** Keeps the tokens that the API gives to someone who changes their password. */
+export function replaceTokens(tokens: Tokens): Promise<void> {
+  // Waits for a renewal in progress, which would put back tokens that are over.
+  return navigator.locks.request(LOCK, () => openSession(tokens))
+}
+
+/** The account is deleted, and its tokens with it. */
+export function forgetSession(): Promise<void> {
+  // Waits for a renewal in progress, like someone who logs out.
+  return navigator.locks.request(LOCK, () => endSession("deleted"))
 }
 
 /** The login page is open: why the session ended does not matter any more. */
@@ -129,7 +141,7 @@ function storedTokens(): Tokens | null {
   return JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null")
 }
 
-function endSession(reason: "left" | "expired"): void {
+function endSession(reason: "left" | "expired" | "deleted"): void {
   localStorage.removeItem(STORAGE_KEY)
   change(reason)
 }

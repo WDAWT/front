@@ -1,5 +1,5 @@
 /** The longest sides that the API keeps (src/domain/model/image.py). */
-export const PHOTO_SIDES = { supplement: 1200 }
+export const PHOTO_SIDES = { supplement: 1200, avatar: 512, background: 1920 }
 
 /**
  * Makes a photo as small as the API will store it, the right way up.

@@ -13,15 +13,25 @@ export function setTheme(theme: Theme): void {
   apply()
 }
 
+/** The choice made in this browser. */
+export function useTheme(): Theme {
+  return useSyncExternalStore(subscribe, storedTheme)
+}
+
 /** Whether the page is dark now, whatever the reason. */
 export function useIsDark(): boolean {
   return useSyncExternalStore(subscribe, isDark)
 }
 
+function storedTheme(): Theme {
+  const theme = localStorage.getItem(STORAGE_KEY)
+  return theme === "light" || theme === "dark" ? theme : "system"
+}
+
 /** The same rule as public/theme.js, which applies it before the first paint. */
 function isDark(): boolean {
-  const theme = localStorage.getItem(STORAGE_KEY)
-  return theme === "dark" || (theme !== "light" && system.matches)
+  const theme = storedTheme()
+  return theme === "dark" || (theme === "system" && system.matches)
 }
 
 function apply(): void {

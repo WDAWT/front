@@ -48,6 +48,16 @@ export async function dataOf<Data>(
   return data as Exclude<Data, undefined>
 }
 
+/** What to send a photo with: `api.PUT("…/image", { params, ...bodyOf(photo) })`. */
+export function bodyOf(photo: Blob) {
+  return {
+    headers: { "Content-Type": photo.type },
+    // The body is the file itself: the generated types only know texts.
+    body: photo as unknown as string,
+    bodySerializer: (body: string) => body,
+  }
+}
+
 /** The body is `{"code": "…", "message": "…"}`, unless something else answered for the API. */
 function codeOf(body: unknown): string {
   if (typeof body === "object" && body !== null && "code" in body) {
