@@ -25,6 +25,14 @@ export class ApiError extends Error {
   }
 }
 
+/** The page shows something that is not there any more: it must be refreshed. */
+export function isOutdated(error: unknown): boolean {
+  return (
+    error instanceof ApiError &&
+    (error.code === "not_found" || error.code === "forbidden")
+  )
+}
+
 /** What the API answered. Throws an `ApiError` when it refused, or did not answer. */
 export async function dataOf<Data>(
   call: Promise<{ data?: Data; error?: unknown; response: Response }>

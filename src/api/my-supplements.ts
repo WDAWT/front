@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query"
 import { PHOTO_SIDES, shrinkPhoto } from "@/lib/photo"
 import { queryClient } from "@/lib/query-client"
 
-import { api, ApiError, dataOf } from "./client"
+import { api, dataOf } from "./client"
 import type { components } from "./schema"
 
 export type MySupplement = components["schemas"]["MySupplement"]
@@ -11,8 +11,9 @@ export type MySupplement = components["schemas"]["MySupplement"]
 const QUERY_KEY = ["my-supplements"]
 
 /** Those of the member, with what is left of them. */
-export function useMySupplements() {
+export function useMySupplements({ enabled = true } = {}) {
   return useQuery({
+    enabled,
     queryKey: QUERY_KEY,
     queryFn: ({ signal }) =>
       dataOf(api.GET("/api/v1/users/me/supplements", { signal })),
@@ -22,14 +23,6 @@ export function useMySupplements() {
 /** To call after a change. Never fails: without an answer, the page keeps what it shows. */
 export function refreshMySupplements(): Promise<void> {
   return queryClient.invalidateQueries({ queryKey: QUERY_KEY })
-}
-
-/** The page shows something that is not there any more: it must be refreshed. */
-export function isOutdated(error: unknown): boolean {
-  return (
-    error instanceof ApiError &&
-    (error.code === "not_found" || error.code === "forbidden")
-  )
 }
 
 export function addSupplement(

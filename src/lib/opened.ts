@@ -27,6 +27,17 @@ export const sheetLink = (id: string, tab: SheetTab = "details") =>
 export const editLink = (id: string) => linkTo(`?edit=${id}`)
 export const ADD_LINK = linkTo("?add")
 
+/** The same link for your own page, from any page. */
+export function onMyPage(link: ReturnType<typeof linkTo>, pathname: string) {
+  const isThere = pathname === "/me"
+  return {
+    ...link,
+    to: `/me${link.to}`,
+    // Elsewhere, closing what it opens must stay on your page.
+    state: isThere ? link.state : undefined,
+  }
+}
+
 /** What an address opens, whatever its tab. */
 function placeOf({ pathname, search }: { pathname: string; search: string }) {
   const parameters = new URLSearchParams(search)

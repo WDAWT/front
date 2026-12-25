@@ -3,11 +3,10 @@ import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { useNavigate } from "react-router"
 
-import { ApiError } from "@/api/client"
+import { ApiError, isOutdated } from "@/api/client"
 import {
   addSupplement,
   editSupplement,
-  isOutdated,
   refreshMySupplements,
   removePhoto,
   sendPhoto,
@@ -22,7 +21,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { showErrorToast, showToast } from "@/components/ui/toast"
 import { errorKey, textOf, type ErrorKey } from "@/lib/errors"
-import { sheetLink } from "@/lib/opened"
+import { onMyPage, sheetLink } from "@/lib/opened"
 import {
   changesOf,
   fieldsOf,
@@ -125,9 +124,9 @@ export function SupplementForm({
     showToast(t("supplement.added"), {
       label: t("stock.addPurchase"),
       onClick: () => {
-        const { to, state, ...link } = sheetLink(id, "stock")
-        const isOnPage = window.location.pathname === "/me"
-        void navigate(`/me${to}`, { ...link, state: isOnPage ? state : null })
+        const { pathname } = window.location
+        const { to, ...options } = onMyPage(sheetLink(id, "stock"), pathname)
+        void navigate(to, options)
       },
     })
   }

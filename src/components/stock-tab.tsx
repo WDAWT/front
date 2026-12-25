@@ -2,8 +2,9 @@ import { BellIcon, Trash2Icon } from "lucide-react"
 import { useState, type ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 
-import { isOutdated, type MySupplement } from "@/api/my-supplements"
-import { editMe, useMe } from "@/api/me"
+import { isOutdated } from "@/api/client"
+import type { MySupplement } from "@/api/my-supplements"
+import { useMe } from "@/api/me"
 import {
   addRestock,
   deleteRestock,
@@ -13,6 +14,7 @@ import {
 } from "@/api/restocks"
 import { LoadError } from "@/components/load-error"
 import { PurchaseForm } from "@/components/purchase-form"
+import { TurnOnReminders } from "@/components/turn-on-reminders"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Table, TableBody, TableHead } from "@/components/ui/table"
@@ -210,37 +212,15 @@ function Purchase({
 /** Says if the bell will warn. Turning it on is only a click away. */
 function Reminder() {
   const { t } = useTranslation()
-  const me = useMe()
-  const [isPending, setIsPending] = useState(false)
+  const { data: me } = useMe()
 
-  async function turnOn() {
-    setIsPending(true)
-    try {
-      await editMe({ restock_reminders_enabled: true })
-    } catch (error) {
-      showErrorToast(t(errorKey(error)))
-    } finally {
-      setIsPending(false)
-    }
-  }
-
-  if (!me.data) return null
-  const isOn = me.data.restock_reminders_enabled
+  if (!me) return null
+  const isOn = me.restock_reminders_enabled
   return (
     <p className="flex items-center gap-2.5 text-sm text-muted-foreground">
       <BellIcon className="shrink-0" />
       {t(isOn ? "stock.reminderOn" : "stock.remindersOff")}
-      {!isOn && (
-        <Button
-          variant="link"
-          size="sm"
-          isPending={isPending}
-          onClick={() => void turnOn()}
-          className="ml-auto"
-        >
-          {t("notifications.turnOnReminders")}
-        </Button>
-      )}
+      {!isOn && <TurnOnReminders className="ml-auto" />}
     </p>
   )
 }

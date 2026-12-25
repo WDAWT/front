@@ -3,6 +3,7 @@ import { Link } from "react-router"
 
 import { useSession } from "@/api/session"
 import { LanguageButton, ThemeButton } from "@/components/display-buttons"
+import { NotificationBell } from "@/components/notification-bell"
 import { ProfileMenu } from "@/components/profile-menu"
 import { buttonVariants } from "@/components/ui/button"
 import { Wordmark } from "@/components/wordmark"
@@ -14,8 +15,14 @@ export function NavigationBar() {
   return (
     <header className="grid h-15.5 grid-cols-[1fr_auto_1fr] items-center gap-2 border-b bg-card px-2.5 md:h-17 md:gap-4 md:px-7">
       <nav className="flex items-center md:gap-1.5">
-        {/* Lot 7 adds the bell of the notifications. */}
-        {isMember ? <ProfileMenu /> : <VisitorLinks />}
+        {isMember ? (
+          <>
+            <ProfileMenu />
+            <NotificationBell />
+          </>
+        ) : (
+          <VisitorLinks />
+        )}
       </nav>
       <Wordmark />
       <div className="flex items-center justify-end md:gap-1.5">

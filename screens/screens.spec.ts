@@ -32,8 +32,9 @@ const LANGUAGES = 18
 const ALERT = 5
 /** User, languages and log out. */
 const MENU = 46
-// On a phone, the logo falls on half a pixel: Chromium draws it in two ways.
+// On a phone, the logo and the number of the bell fall on half a pixel: Chromium draws them in two ways.
 const PHONE_LOGO = 7
+const PHONE_NUMBER = 11
 // Chromium smooths one or two pixels of a round corner in several ways.
 const CORNERS = 16
 
@@ -42,11 +43,6 @@ const FOOTER = 40
 
 const THEO = "/users/7fde8b5c-5cda-4901-b643-1a251a5c20b9"
 
-/** The bell of the members comes with lot 7: its place is left out. */
-const BELL: Area = [106, 12, 150, 56]
-const PHONE_BELL: Area = [82, 8, 126, 52]
-/** What it opens, with its shadow. */
-const BELL_PANEL: Area = [70, 50, 562, 310]
 /** This picture writes « C’est » with a curved apostrophe, and the texts of the site a straight one. */
 const APOSTROPHE: Area = [854, 414, 882, 432]
 
@@ -115,7 +111,7 @@ const SCREENS: Screen[] = [
     name: "mobile-home-dark",
     path: "/",
     isMember: true,
-    faint: SUN + PHONE_LOGO,
+    faint: SUN + PHONE_LOGO + PHONE_NUMBER,
   },
   {
     name: "profile-menu-light",
@@ -129,7 +125,7 @@ const SCREENS: Screen[] = [
     path: "/",
     isMember: true,
     prepare: openMenu,
-    faint: MENU + MOON + CORNERS + PHONE_LOGO,
+    faint: MENU + MOON + CORNERS + PHONE_LOGO + PHONE_NUMBER,
   },
   {
     name: "public-profile-light",
@@ -147,7 +143,7 @@ const SCREENS: Screen[] = [
     name: "mobile-public-profile-light",
     path: THEO,
     isMember: true,
-    faint: MOON + CORNERS + PHONE_LOGO,
+    faint: MOON + CORNERS + PHONE_LOGO + PHONE_NUMBER,
   },
   {
     name: "supplement-public-light",
@@ -183,26 +179,32 @@ const SCREENS: Screen[] = [
     name: "my-profile-empty-light",
     path: "/me",
     isMember: true,
+    prepare: openNotifications,
     faint: MOON,
-    leftOut: BELL_PANEL,
     answers: {
       "/users/me": {
-        json: { ...demo.me, avatar_url: null, background_url: null },
+        json: {
+          ...demo.me,
+          avatar_url: null,
+          background_url: null,
+          restock_reminders_enabled: false,
+        },
       },
       "/users/me/supplements": { json: [] },
+      "/notifications": { json: { items: [], total: 0, unread: 0 } },
     },
   },
   {
     name: "mobile-my-profile-light",
     path: "/me",
     isMember: true,
-    faint: MOON + PHONE_LOGO,
+    faint: MOON + PHONE_LOGO + PHONE_NUMBER,
   },
   {
     name: "mobile-my-profile-dark",
     path: "/me",
     isMember: true,
-    faint: SUN + PHONE_LOGO,
+    faint: SUN + PHONE_LOGO + PHONE_NUMBER,
   },
   {
     name: "supplement-mine-light",
@@ -280,6 +282,20 @@ const SCREENS: Screen[] = [
     prepare: waitForStock,
     faint: CORNERS + FOOTER,
   },
+  {
+    name: "notifications-dark",
+    path: "/",
+    isMember: true,
+    prepare: openNotifications,
+    faint: SUN + CORNERS,
+  },
+  {
+    name: "mobile-notifications-light",
+    path: "/",
+    isMember: true,
+    prepare: openNotifications,
+    faint: MOON + PHONE_LOGO + PHONE_NUMBER,
+  },
 ]
 
 /** What the API answers. */
@@ -287,6 +303,7 @@ const ANSWERS: Answers = {
   "/users": { json: demo.users },
   "/users/me": { json: demo.me },
   "/users/me/supplements": { json: demo.mySupplements },
+  "/notifications": { json: demo.notifications },
   ...Object.fromEntries(
     Object.entries(demo.profiles).map(([id, json]) => [
       `/users/${id}`,
@@ -339,9 +356,7 @@ for (const screen of SCREENS) {
     await page.goto(screen.path)
     await screen.prepare?.(page)
 
-    const bell = screen.name.startsWith("mobile") ? PHONE_BELL : BELL
-    const leftOut = screen.isMember ? [bell] : []
-    if (screen.leftOut) leftOut.push(screen.leftOut)
+    const leftOut = screen.leftOut ? [screen.leftOut] : []
 
     // Tries again while the page loads.
     await expect(async () => {
@@ -449,6 +464,12 @@ async function addSupplement(page: Page) {
   await page.getByRole("button", { name: "Ajouter le complément" }).click()
   await page.getByRole("button", { name: "Noter un achat" }).waitFor()
   await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function openNotifications(page: Page) {
+  await page.getByRole("button", { name: /^Notifications, / }).click()
+  await page.getByRole("dialog").waitFor()
   await page.mouse.move(0, 0)
 }
 

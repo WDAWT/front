@@ -1,8 +1,8 @@
 import { useId, useState } from "react"
 import { useTranslation } from "react-i18next"
 
-import { ApiError } from "@/api/client"
-import { isOutdated, type MySupplement } from "@/api/my-supplements"
+import { ApiError, isOutdated } from "@/api/client"
+import type { MySupplement } from "@/api/my-supplements"
 import { addRestock, refreshStock } from "@/api/restocks"
 import { Button } from "@/components/ui/button"
 import { DateInput } from "@/components/ui/date-input"
