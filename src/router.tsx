@@ -9,8 +9,9 @@ import {
 import { AccountLayout } from "@/components/account-layout"
 import { Layout, MEMBERS_ONLY } from "@/components/layout"
 import { LoadError } from "@/components/load-error"
+import { HomePage } from "@/pages/home"
 import { LogInPage } from "@/pages/log-in"
-import { MembersPage } from "@/pages/members"
+
 import { MyDietDaysPage } from "@/pages/my-diet-days"
 import { MyMealsPage } from "@/pages/my-meals"
 import { MyProfilePage } from "@/pages/my-profile"
@@ -42,7 +43,7 @@ export const router = createBrowserRouter([
           {
             ErrorBoundary: BrokenPage,
             children: [
-              { path: "/", Component: MembersPage },
+              { path: "/", Component: HomePage },
               {
                 path: "/users/:userId",
                 Component: PublicProfilePage,

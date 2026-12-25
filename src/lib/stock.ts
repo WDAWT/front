@@ -25,6 +25,20 @@ export function stockLevel(
   return days <= LOW_DAYS ? "low" : "ok"
 }
 
+/** Those that are out of stock, or soon will be: the most urgent first. */
+export function toBuyAgain<Item extends Pick<Stock, "runs_out_on">>(
+  supplements: Item[],
+  today: string
+): (Item & { runs_out_on: string })[] {
+  return supplements
+    .filter(
+      (supplement): supplement is Item & { runs_out_on: string } =>
+        supplement.runs_out_on !== null &&
+        stockLevel(supplement, today) !== "ok"
+    )
+    .sort((one, other) => one.runs_out_on.localeCompare(other.runs_out_on))
+}
+
 /** « 50 gélules ». An estimate has no decimal from 10 up, and one below. */
 export function stockAmount(stock: Stock, i18n: I18n): string {
   const left = stock.estimated_stock ?? 0

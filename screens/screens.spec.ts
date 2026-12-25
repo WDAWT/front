@@ -18,7 +18,7 @@ type Screen = {
   /** How many pixels still differ a little. The reason is written beside it. */
   faint?: number
   /** Something that cannot be the same. The reason is written beside it. */
-  leftOut?: Area
+  leftOut?: Area[]
   /** What the API answers here, instead of `ANSWERS`. */
   answers?: Answers
 }
@@ -30,11 +30,16 @@ const LANGUAGES = 18
 const ALERT = 5
 /** Its foot is one stroke in the mockups, and two in Lucide. */
 const MONITOR = 2
-/** User, languages and log out. */
-const MENU = 46
+/** User, utensils, calendar, languages and log out. */
+const MENU = 52
+/** Utensils, calendar and pill. */
+const CREATE = 10
 // On a phone, the logo and the number of the bell fall on half a pixel: Chromium draws them in two ways.
 const PHONE_LOGO = 7
 const PHONE_NUMBER = 11
+/** The round letters of two members, on half a pixel too, and one corner of each card. */
+const LETTERS = 54
+const CARDS = 30
 // Chromium smooths one or two pixels of a round corner in several ways.
 const CORNERS = 16
 /** This page scrolls in a frame in its mockup: one pixel on a corner of each card and of the button. */
@@ -56,6 +61,13 @@ const slashOf = (top: number, left = 704): Area => [
   top + 16,
 ]
 
+/**
+ * The latest days scroll sideways, so Chromium draws them apart, and with them the page around.
+ * It moves the edges of a capsule and of a photo, in the mockup too when it is drawn again.
+ */
+const CAPSULE: Area = [252, 244, 262, 277]
+const PHOTO: Area = [249, 2944, 326, 3021]
+
 const stockOf = (index: number) =>
   `/me?supplement=${demo.mySupplements[index].id}&tab=stock`
 
@@ -73,6 +85,9 @@ const PROBIOTICS = {
   estimated_stock: null,
   runs_out_on: null,
 }
+
+/** Someone who only added supplements. */
+const NOTHING_TO_EAT = { meals_count: 0, diet_days_count: 0 }
 
 const SCREENS: Screen[] = [
   {
@@ -113,12 +128,44 @@ const SCREENS: Screen[] = [
   },
   { name: "home-light", path: "/", isMember: true },
   { name: "home-dark", path: "/", isMember: true },
+  {
+    name: "home-first-light",
+    path: "/",
+    isMember: true,
+    answers: {
+      "/users/me": { json: { ...demo.me, ...NOTHING_TO_EAT } },
+      "/users/me/diet-days": { json: [] },
+      "/users": {
+        json: {
+          ...demo.users,
+          items: demo.users.items.map((user) =>
+            user.id === demo.me.id ? { ...user, ...NOTHING_TO_EAT } : user
+          ),
+        },
+      },
+    },
+  },
   { name: "home-visitor-light", path: "/", faint: LANGUAGES },
+  {
+    name: "home-create-light",
+    path: "/",
+    isMember: true,
+    prepare: openCreate,
+    faint: CORNERS + CREATE,
+  },
+  {
+    name: "mobile-home-light",
+    path: "/",
+    isMember: true,
+    faint: PHONE_LOGO + PHONE_NUMBER + LETTERS + CARDS,
+    leftOut: [CAPSULE, PHOTO],
+  },
   {
     name: "mobile-home-dark",
     path: "/",
     isMember: true,
     faint: PHONE_LOGO + PHONE_NUMBER,
+    leftOut: [CAPSULE, PHOTO],
   },
   {
     name: "profile-menu-light",
@@ -294,7 +341,7 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: deleteWhey,
     faint: CORNERS,
-    leftOut: APOSTROPHE,
+    leftOut: [APOSTROPHE],
   },
   {
     name: "supplement-added-toast-light",
@@ -314,7 +361,7 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: waitForStock,
     faint: CORNERS + FOOTER,
-    leftOut: slashOf(459),
+    leftOut: [slashOf(459)],
   },
   {
     name: "supplement-stock-low-dark",
@@ -322,7 +369,7 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: waitForStock,
     faint: CORNERS + FOOTER,
-    leftOut: slashOf(483),
+    leftOut: [slashOf(483)],
   },
   {
     name: "supplement-stock-first-light",
@@ -330,7 +377,7 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: waitForStock,
     faint: CORNERS + FOOTER,
-    leftOut: slashOf(429),
+    leftOut: [slashOf(429)],
   },
   {
     name: "mobile-supplement-stock-low-light",
@@ -338,7 +385,7 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: waitForStock,
     faint: CORNERS + FOOTER,
-    leftOut: slashOf(528, 68),
+    leftOut: [slashOf(528, 68)],
   },
   {
     name: "notifications-dark",
@@ -461,8 +508,6 @@ for (const screen of SCREENS) {
     await page.goto(screen.path)
     await screen.prepare?.(page)
 
-    const leftOut = screen.leftOut ? [screen.leftOut] : []
-
     // Tries again while the page loads.
     await expect(async () => {
       await joinStrokes(page)
@@ -470,7 +515,7 @@ for (const screen of SCREENS) {
         path: `.screens/${screen.name}.png`,
         animations: "disabled",
       })
-      const result = await compare(page, mockup, site, leftOut)
+      const result = await compare(page, mockup, site, screen.leftOut ?? [])
       writeFileSync(`.screens/${screen.name}-differences.png`, result.picture)
       expect(result.visible, "pixels that differ").toBe(0)
       expect(result.faint, "pixels that differ a little").toBeLessThanOrEqual(
@@ -495,7 +540,7 @@ const ROUNDED = {
 async function joinStrokes(page: Page) {
   await page.evaluate((rounded) => {
     const icons = document.querySelectorAll(
-      ".lucide-x, .lucide-external-link, .lucide-plus, .lucide-trash-2, .lucide-sun"
+      ".lucide-x, .lucide-external-link, .lucide-plus, .lucide-trash-2, .lucide-sun, .lucide-pill"
     )
     for (const icon of icons) {
       const strokes = [...icon.querySelectorAll("path")]
@@ -543,6 +588,13 @@ async function openMenu(page: Page) {
   await page.getByRole("button", { name: "Ouvrir le menu du profil" }).click()
   await page.getByText("camille@example.com").waitFor()
   // The mockups never show what is under the mouse.
+  await page.mouse.move(0, 0)
+}
+
+async function openCreate(page: Page) {
+  await page.getByRole("button", { name: "Créer" }).click()
+  await page.getByRole("menuitem", { name: "Un repas" }).waitFor()
+  await hideFocus(page)
   await page.mouse.move(0, 0)
 }
 

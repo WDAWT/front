@@ -10,15 +10,16 @@ export const DropdownMenuLabel = MenuPrimitive.GroupLabel
 
 export function DropdownMenuContent({
   className,
+  align = "start",
   sideOffset,
   ...props
 }: MenuPrimitive.Popup.Props &
-  Pick<MenuPrimitive.Positioner.Props, "sideOffset">) {
+  Pick<MenuPrimitive.Positioner.Props, "align" | "sideOffset">) {
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner
         className="isolate z-50 outline-none"
-        align="start"
+        align={align}
         sideOffset={sideOffset}
       >
         <MenuPrimitive.Popup

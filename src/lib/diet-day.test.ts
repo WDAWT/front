@@ -1,11 +1,20 @@
 import { afterAll, beforeAll, expect, test } from "vitest"
 
 import demo from "../../design/demo.json" with { type: "json" }
-import { daySummary, nextMeal, supplementsOf } from "./diet-day"
+import {
+  daySummary,
+  daysWithMeal,
+  mealOfDay,
+  nextMeal,
+  supplementsOf,
+} from "./diet-day"
 import i18n, { type Language } from "./i18n"
 
-const [ON] = demo.dietDays["b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d"]
-const meals = ON.meals as Parameters<typeof daySummary>[0]
+const days = demo.dietDays[
+  "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d"
+] as Parameters<typeof daysWithMeal>[0]
+const [ON] = days
+const { meals } = ON
 
 let before: string
 beforeAll(() => void (before = i18n.language))
@@ -45,4 +54,23 @@ test.each([
   ["22:31", undefined],
 ])("at %s, the next meal is at %s", (clock, time) => {
   expect(nextMeal(meals, clock)?.time).toBe(time)
+})
+
+test("finds the days that hold a meal", () => {
+  const { meal } = meals[0]
+  const names = days
+    .filter((day) => day.meals.some((slot) => slot.meal.name === meal.name))
+    .map(({ name }) => name)
+
+  expect(daysWithMeal(days, meal.id).map(({ name }) => name)).toEqual(names)
+  expect(daysWithMeal(days, "unknown")).toEqual([])
+})
+
+test("opens a meal only from a day that still holds it", () => {
+  const { meal } = meals[1]
+
+  expect(mealOfDay(ON, meal.id)).toBe(meal)
+  expect(mealOfDay(ON, "unknown")).toBeUndefined()
+  expect(mealOfDay(ON, null)).toBeUndefined()
+  expect(mealOfDay(undefined, meal.id)).toBeUndefined()
 })

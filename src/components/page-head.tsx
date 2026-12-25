@@ -10,7 +10,7 @@ type PageHeadProps = {
 
 export function PageHead({ title, count, hint, children }: PageHeadProps) {
   return (
-    <div className="mb-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 md:mb-7">
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-7">
       <div>
         <h1 className="text-3xl font-bold max-md:text-[26px]">
           {title}

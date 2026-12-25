@@ -1,0 +1,172 @@
+import { PencilIcon } from "lucide-react"
+import { useState } from "react"
+import { useTranslation } from "react-i18next"
+import { Link } from "react-router"
+
+import { useMe } from "@/api/me"
+import type { DietDay } from "@/api/members"
+import { useMyDietDays } from "@/api/my-diet-days"
+import { useMySupplements } from "@/api/my-supplements"
+import { BuyAgain } from "@/components/buy-again"
+import { DayMeals } from "@/components/day-meals"
+import { EnergyTotal } from "@/components/diet-sheet"
+import { EmptyDay } from "@/components/empty-day"
+import { EnergySplit } from "@/components/energy-split"
+import { LargeHoursRack } from "@/components/hours-rack"
+import { LoadError } from "@/components/load-error"
+import { Nutrients } from "@/components/nutrients"
+import { buttonVariants } from "@/components/ui/button"
+import { Card, CardTitle } from "@/components/ui/card"
+import { Segment, Segments } from "@/components/ui/segments"
+import { Skeleton } from "@/components/ui/skeleton"
+import { dayOf } from "@/lib/dates"
+import { hasEnergy } from "@/lib/nutrition"
+import { ADD_LINK, editLink, onMyPage } from "@/lib/opened"
+import { toBuyAgain } from "@/lib/stock"
+import { cn } from "@/lib/utils"
+
+/** What to eat and to take today, then what to buy again. */
+export function MyDay({ now }: { now: Date }) {
+  const { t } = useTranslation()
+  const days = useMyDietDays()
+  const supplements = useMySupplements()
+  const missing = toBuyAgain(supplements.data ?? [], dayOf(now))
+
+  // The next visit starts with the first one again.
+  const [chosenId, setChosenId] = useState<string>()
+  const day = days.data?.find(({ id }) => id === chosenId) ?? days.data?.[0]
+  const hasTotal = day !== undefined && hasEnergy(day.totals)
+
+  const hasSide =
+    hasTotal ||
+    missing.length > 0 ||
+    supplements.isPending ||
+    supplements.isError
+  return (
+    <div className="grid items-start gap-3 md:grid-cols-3 md:gap-3.5">
+      <Card
+        aria-label={t("home.title")}
+        className={hasSide ? "md:col-span-2" : "md:col-span-full"}
+      >
+        {days.error && (
+          <LoadError
+            error={days.error}
+            onRetry={() => void days.refetch()}
+            className={cn(days.data && "mb-5")}
+          />
+        )}
+        {days.isPending && <DaySkeleton />}
+        {days.data &&
+          (day ? (
+            <>
+              {days.data.length > 1 && (
+                <DayChoice days={days.data} day={day} onChoose={setChosenId} />
+              )}
+              <LargeHoursRack times={day.meals.map(({ time }) => time)} />
+              <DayMeals day={day} now={now} />
+            </>
+          ) : (
+            <FirstDay />
+          ))}
+      </Card>
+      {hasSide && (
+        <div className="grid gap-3 md:gap-3.5">
+          {hasTotal && (
+            <Card>
+              <CardTitle>{t("home.total")}</CardTitle>
+              <div className="mb-3.5">
+                <EnergyTotal totals={day.totals} />
+              </div>
+              <div className="mb-2">
+                <EnergySplit totals={day.totals} size="lg" />
+              </div>
+              <Nutrients totals={day.totals} layout="rows" />
+            </Card>
+          )}
+          {(missing.length > 0 || supplements.isError) && (
+            <Card>
+              <CardTitle>{t("home.buyAgain")}</CardTitle>
+              {supplements.error && (
+                <LoadError
+                  error={supplements.error}
+                  onRetry={() => void supplements.refetch()}
+                />
+              )}
+              <BuyAgain supplements={missing} now={now} />
+            </Card>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+type DayChoiceProps = {
+  days: DietDay[]
+  day: DietDay
+  onChoose: (id: string) => void
+}
+
+function DayChoice({ days, day, onChoose }: DayChoiceProps) {
+  const { t } = useTranslation()
+
+  return (
+    <div className="mb-4 flex items-center justify-between gap-4 md:-mr-2.5 md:mb-5">
+      <Segments
+        aria-label={t("home.pickDay")}
+        value={day.id}
+        onValueChange={onChoose}
+        className="min-w-0 [scrollbar-width:none] flex-nowrap overflow-x-auto"
+      >
+        {days.map(({ id, name }) => (
+          <Segment
+            key={id}
+            value={id}
+            className="shrink-0 px-3.5 whitespace-nowrap"
+          >
+            {name}
+          </Segment>
+        ))}
+      </Segments>
+      <Link
+        {...onMyPage(editLink(day.id), "/me/days", "/")}
+        className={cn(
+          buttonVariants({ variant: "link", size: "sm" }),
+          "max-md:hidden"
+        )}
+      >
+        <PencilIcon className="size-3.75" />
+        {t("common.edit")}
+      </Link>
+    </div>
+  )
+}
+
+/** A day holds meals: without any, they come first. */
+function FirstDay() {
+  const { t } = useTranslation()
+  const { data: me } = useMe()
+  const hasMeals = me !== undefined && me.meals_count > 0
+
+  return (
+    <EmptyDay
+      title={t("home.firstTitle")}
+      text={t("home.firstText")}
+      link={onMyPage(ADD_LINK, hasMeals ? "/me/days" : "/me/meals", "/")}
+    >
+      {t(hasMeals ? "nav.createDay" : "nav.createMeal")}
+    </EmptyDay>
+  )
+}
+
+function DaySkeleton() {
+  return (
+    <div aria-hidden="true" className="grid gap-5">
+      <Skeleton className="h-11 w-2/3" />
+      <Skeleton className="h-11 w-full" />
+      {[0, 1, 2].map((index) => (
+        <Skeleton key={index} className="h-10 w-full" />
+      ))}
+    </div>
+  )
+}

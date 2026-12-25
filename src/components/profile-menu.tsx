@@ -1,10 +1,12 @@
 import {
+  CalendarDaysIcon,
   ChevronDownIcon,
   LanguagesIcon,
   LogOutIcon,
   PencilIcon,
-  PlusIcon,
+  PillIcon,
   UserIcon,
+  UtensilsIcon,
 } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { Link, useLocation } from "react-router"
@@ -67,13 +69,26 @@ export function ProfileMenu() {
             <PencilIcon />
             {t("nav.editProfile")}
           </DropdownMenuLink>
-          <DropdownMenuLink
-            render={<Link {...onMyPage(ADD_LINK, "/me", pathname)} />}
-          >
-            <PlusIcon />
-            {t("nav.addSupplement")}
-          </DropdownMenuLink>
         </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuLink
+          render={<Link {...onMyPage(ADD_LINK, "/me", pathname)} />}
+        >
+          <PillIcon />
+          {t("nav.addSupplement")}
+        </DropdownMenuLink>
+        <DropdownMenuLink
+          render={<Link {...onMyPage(ADD_LINK, "/me/meals", pathname)} />}
+        >
+          <UtensilsIcon />
+          {t("nav.createMeal")}
+        </DropdownMenuLink>
+        <DropdownMenuLink
+          render={<Link {...onMyPage(ADD_LINK, "/me/days", pathname)} />}
+        >
+          <CalendarDaysIcon />
+          {t("nav.createDay")}
+        </DropdownMenuLink>
         <DropdownMenuSeparator />
         <div className="flex items-center justify-between gap-3 py-1 pr-1.5 pl-2.5 font-medium">
           <span className="flex items-center gap-3">
