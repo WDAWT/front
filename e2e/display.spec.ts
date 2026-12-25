@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test"
 
+import { logOut } from "./helpers.ts"
+import { addDay, addFood, addMeal, openMyProfile } from "./my-page.ts"
+
 test.use({ locale: "fr-FR" })
 
 const LIGHT = "rgb(243, 246, 245)"
@@ -8,6 +11,19 @@ const DARK = "rgb(10, 11, 11)"
 test("changing the language changes everything at once, and is remembered", async ({
   page,
 }) => {
+  // The latest days are only on the page once someone has shared one.
+  await openMyProfile(page)
+  const food = await addFood(page, {})
+  const meal = await addMeal(page, {
+    name: "Skyr",
+    foods: [{ food_id: food.id, quantity: 100 }],
+  })
+  await addDay(page, {
+    name: "Journée ON",
+    meals: [{ time: "08:00", meal_id: meal.id }],
+  })
+  await logOut(page)
+
   await page.goto("/")
   await expect(page.locator("html")).toHaveAttribute("lang", "fr")
   await expect(page.getByRole("main")).toContainText("Membres")
