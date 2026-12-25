@@ -1,10 +1,17 @@
 import { useQuery } from "@tanstack/react-query"
 
+import { PHOTO_SIDES, shrinkPhoto } from "@/lib/photo"
 import { queryClient } from "@/lib/query-client"
 
-import { api, dataOf } from "./client"
+import { api, ApiError, bodyOf, dataOf } from "./client"
+import { refreshMembers } from "./members"
 import type { components } from "./schema"
-import { useSession } from "./session"
+import { forgetSession, replaceTokens, useSession } from "./session"
+
+export type Me = components["schemas"]["MyProfile"]
+
+/** The two photos of a member, with the names of the API. */
+export type ProfilePhoto = "avatar" | "background"
 
 const QUERY_KEY = ["me"]
 
@@ -19,7 +26,43 @@ export function useMe() {
 
 export async function editMe(
   body: components["schemas"]["EditProfileRequest"]
-) {
+): Promise<Me> {
   const me = await dataOf(api.PATCH("/api/v1/users/me", { body }))
   queryClient.setQueryData(QUERY_KEY, me)
+  if (body.username !== undefined) refreshMembers()
+  return me
+}
+
+export async function sendProfilePhoto(name: ProfilePhoto, file: File) {
+  const photo = await shrinkPhoto(file, PHOTO_SIDES[name]).catch((cause) => {
+    // The API would refuse this file for the same reason.
+    throw new ApiError("invalid_image", cause)
+  })
+  await dataOf(api.PUT(`/api/v1/users/me/${name}`, bodyOf(photo)))
+  await refreshPhotos()
+}
+
+export async function removeProfilePhoto(name: ProfilePhoto) {
+  await dataOf(api.DELETE(`/api/v1/users/me/${name}`))
+  await refreshPhotos()
+}
+
+async function refreshPhotos() {
+  refreshMembers()
+  await queryClient.invalidateQueries({ queryKey: QUERY_KEY })
+}
+
+/** Logs the other devices out. This one stays. */
+export async function changePassword(
+  body: components["schemas"]["ChangePasswordRequest"]
+) {
+  await replaceTokens(
+    await dataOf(api.PUT("/api/v1/users/me/password", { body }))
+  )
+}
+
+/** Deletes the account and all it holds, then leads to the members, as a visitor. */
+export async function deleteMe() {
+  await dataOf(api.DELETE("/api/v1/users/me"))
+  await forgetSession()
 }

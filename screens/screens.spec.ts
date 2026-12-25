@@ -26,10 +26,10 @@ type Screen = {
 type Answers = Record<string, { status?: number; json: unknown }>
 
 // The mockups round the drawings of these icons: a few pixels of their curves differ a little.
-const MOON = 7
-const SUN = 10
 const LANGUAGES = 18
 const ALERT = 5
+/** Its foot is one stroke in the mockups, and two in Lucide. */
+const MONITOR = 2
 /** User, languages and log out. */
 const MENU = 46
 // On a phone, the logo and the number of the bell fall on half a pixel: Chromium draws them in two ways.
@@ -72,78 +72,78 @@ const SCREENS: Screen[] = [
     name: "login-light",
     path: "/login",
     prepare: fillLogIn,
-    faint: LANGUAGES + MOON,
+    faint: LANGUAGES,
   },
   {
     name: "login-dark",
     path: "/login",
     prepare: fillLogIn,
-    faint: LANGUAGES + SUN,
+    faint: LANGUAGES,
   },
   {
     name: "mobile-login-light",
     path: "/login",
     prepare: fillLogIn,
-    faint: LANGUAGES + MOON,
+    faint: LANGUAGES,
   },
   {
     name: "login-error-light",
     path: "/login",
     prepare: failToLogIn,
-    faint: LANGUAGES + MOON,
+    faint: LANGUAGES,
   },
   {
     name: "register-dark",
     path: "/register",
     prepare: fillSignUp,
-    faint: LANGUAGES + SUN,
+    faint: LANGUAGES,
   },
   {
     name: "register-errors-light",
     path: "/register",
     prepare: failToSignUp,
-    faint: LANGUAGES + MOON + ALERT,
+    faint: LANGUAGES + ALERT,
   },
-  { name: "home-light", path: "/", isMember: true, faint: MOON },
-  { name: "home-dark", path: "/", isMember: true, faint: SUN },
-  { name: "home-visitor-light", path: "/", faint: LANGUAGES + MOON },
+  { name: "home-light", path: "/", isMember: true },
+  { name: "home-dark", path: "/", isMember: true },
+  { name: "home-visitor-light", path: "/", faint: LANGUAGES },
   {
     name: "mobile-home-dark",
     path: "/",
     isMember: true,
-    faint: SUN + PHONE_LOGO + PHONE_NUMBER,
+    faint: PHONE_LOGO + PHONE_NUMBER,
   },
   {
     name: "profile-menu-light",
     path: "/",
     isMember: true,
     prepare: openMenu,
-    faint: MENU + MOON + CORNERS,
+    faint: MENU + CORNERS,
   },
   {
     name: "mobile-profile-menu-light",
     path: "/",
     isMember: true,
     prepare: openMenu,
-    faint: MENU + MOON + CORNERS + PHONE_LOGO + PHONE_NUMBER,
+    faint: MENU + CORNERS + PHONE_LOGO + PHONE_NUMBER,
   },
   {
     name: "public-profile-light",
     path: THEO,
     isMember: true,
-    faint: MOON + CORNERS,
+    faint: CORNERS,
   },
   {
     name: "public-profile-dark",
     path: THEO,
     isMember: true,
-    faint: SUN + CORNERS,
+    faint: CORNERS,
   },
   {
     name: "mobile-public-profile-light",
     path: THEO,
     isMember: true,
-    faint: MOON + CORNERS + PHONE_LOGO + PHONE_NUMBER,
+    faint: CORNERS + PHONE_LOGO + PHONE_NUMBER,
   },
   {
     name: "supplement-public-light",
@@ -166,21 +166,20 @@ const SCREENS: Screen[] = [
     prepare: openWhey,
     faint: CORNERS,
   },
-  { name: "my-profile-light", path: "/me", isMember: true, faint: MOON },
-  { name: "my-profile-dark", path: "/me", isMember: true, faint: SUN },
+  { name: "my-profile-light", path: "/me", isMember: true },
+  { name: "my-profile-dark", path: "/me", isMember: true },
   {
     name: "my-profile-english-light",
     path: "/me",
     isMember: true,
     prepare: openEnglishMenu,
-    faint: MENU + MOON + CORNERS,
+    faint: MENU + CORNERS,
   },
   {
     name: "my-profile-empty-light",
     path: "/me",
     isMember: true,
     prepare: openNotifications,
-    faint: MOON,
     answers: {
       "/users/me": {
         json: {
@@ -198,13 +197,13 @@ const SCREENS: Screen[] = [
     name: "mobile-my-profile-light",
     path: "/me",
     isMember: true,
-    faint: MOON + PHONE_LOGO + PHONE_NUMBER,
+    faint: PHONE_LOGO + PHONE_NUMBER,
   },
   {
     name: "mobile-my-profile-dark",
     path: "/me",
     isMember: true,
-    faint: SUN + PHONE_LOGO + PHONE_NUMBER,
+    faint: PHONE_LOGO + PHONE_NUMBER,
   },
   {
     name: "supplement-mine-light",
@@ -245,7 +244,7 @@ const SCREENS: Screen[] = [
     path: "/me",
     isMember: true,
     prepare: addSupplement,
-    faint: MOON + CORNERS,
+    faint: CORNERS,
     answers: {
       "/supplements": { status: 201, json: PROBIOTICS },
       "/users/me/supplements": { json: [...demo.mySupplements, PROBIOTICS] },
@@ -287,14 +286,41 @@ const SCREENS: Screen[] = [
     path: "/",
     isMember: true,
     prepare: openNotifications,
-    faint: SUN + CORNERS,
+    faint: CORNERS,
   },
   {
     name: "mobile-notifications-light",
     path: "/",
     isMember: true,
     prepare: openNotifications,
-    faint: MOON + PHONE_LOGO + PHONE_NUMBER,
+    faint: PHONE_LOGO + PHONE_NUMBER,
+  },
+  {
+    name: "settings-light",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Clair"),
+    faint: MONITOR,
+  },
+  {
+    name: "settings-dark",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Sombre"),
+    faint: MONITOR,
+  },
+  {
+    name: "account-delete-light",
+    path: "/settings",
+    isMember: true,
+    prepare: deleteAccount,
+  },
+  {
+    name: "mobile-settings-light",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Clair"),
+    faint: MONITOR + PHONE_LOGO + PHONE_NUMBER,
   },
 ]
 
@@ -375,28 +401,38 @@ for (const screen of SCREENS) {
   })
 }
 
-/** The mockups round every number of this drawing, which is enough to change one of its pixels. */
-const PENCIL =
-  "M21.17 6.81a2.82 2.82 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4"
+/** The mockups round every number of these drawings, which is enough to change some of their pixels. */
+const ROUNDED = {
+  "lucide-moon":
+    "M20.99 12.49a9 9 0 1 1-9.48-9.48c.41-.02.62.46.4.8a6 6 0 0 0 8.27 8.27c.35-.21.83 0 .81.41",
+  "lucide-pencil":
+    "M21.17 6.81a2.82 2.82 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4",
+}
 
 /**
  * The mockups draw these icons in one stroke, and Lucide in several. Their crossings are lighter:
  * this is not a difference of drawing.
  */
 async function joinStrokes(page: Page) {
-  await page.evaluate((pencil) => {
+  await page.evaluate((rounded) => {
     const icons = document.querySelectorAll(
-      ".lucide-x, .lucide-external-link, .lucide-plus, .lucide-pencil, .lucide-trash-2"
+      ".lucide-x, .lucide-external-link, .lucide-plus, .lucide-trash-2, .lucide-sun"
     )
     for (const icon of icons) {
       const strokes = [...icon.querySelectorAll("path")]
       // Each one starts from the corner of the icon again.
       const all = strokes.map((stroke) => `M0 0${stroke.getAttribute("d")}`)
       strokes.forEach((stroke) => stroke.setAttribute("d", ""))
-      const isPencil = icon.classList.contains("lucide-pencil")
-      strokes[0].setAttribute("d", isPencil ? pencil : all.join(""))
+      strokes[0].setAttribute("d", all.join(""))
     }
-  }, PENCIL)
+    for (const [name, drawing] of Object.entries(rounded)) {
+      for (const icon of document.getElementsByClassName(name)) {
+        const [first, ...others] = icon.querySelectorAll("path")
+        first.setAttribute("d", drawing)
+        others.forEach((stroke) => stroke.setAttribute("d", ""))
+      }
+    }
+  }, ROUNDED)
 }
 
 async function fillLogIn(page: Page) {
@@ -488,6 +524,20 @@ async function deleteWhey(page: Page) {
   await page.getByRole("link", { name: "Whey native vanille" }).click()
   await page.getByRole("button", { name: "Supprimer" }).click()
   await page.getByRole("alertdialog").waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function chooseTheme(page: Page, theme: string) {
+  await page.getByRole("radio", { name: theme }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function deleteAccount(page: Page) {
+  await page.getByRole("button", { name: "Supprimer mon compte" }).click()
+  await page.getByRole("alertdialog").waitFor()
+  await page.evaluate(() => window.scrollTo(0, 0))
   await hideFocus(page)
   await page.mouse.move(0, 0)
 }

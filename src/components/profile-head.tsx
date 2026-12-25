@@ -2,12 +2,9 @@ import type { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 
 import type { components } from "@/api/schema"
-import { CapsulePattern } from "@/components/capsule-pattern"
+import { Cover } from "@/components/cover"
 import { Avatar } from "@/components/ui/avatar"
 import { Skeleton } from "@/components/ui/skeleton"
-
-const NO_COVER =
-  "42 34 24 43 34 42 23 34 42 43 24 43 32 24 42 34 24 43 24 42 34 42 43 24 32 42 34 24 43 42 34 24 23 43"
 
 type ProfileHeadProps = {
   /** Nothing while it loads. */
@@ -23,22 +20,7 @@ export function ProfileHead({ user, count, children }: ProfileHeadProps) {
 
   return (
     <header className="-mx-4 -mt-6.5 mb-6 md:mx-0 md:mt-0 md:mb-7">
-      <div className="h-30 overflow-hidden bg-muted md:h-37 md:rounded-cover">
-        {user?.background_url && (
-          <img
-            src={user.background_url}
-            alt=""
-            className="size-full object-cover"
-          />
-        )}
-        {user && !user.background_url && (
-          <CapsulePattern
-            pairs={NO_COVER}
-            className="auto-rows-[132px] grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-x-3 gap-y-4 px-3"
-            capsuleClassName="-mt-10 h-33"
-          />
-        )}
-      </div>
+      <Cover user={user} className="h-30 md:h-37 md:rounded-cover" />
       <div className="-mt-9 flex flex-wrap gap-4 px-5">
         <Avatar
           user={user}

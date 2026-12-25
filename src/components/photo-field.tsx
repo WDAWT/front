@@ -2,6 +2,7 @@ import { CameraIcon, ImagePlusIcon, Trash2Icon } from "lucide-react"
 import { useRef } from "react"
 import { useTranslation } from "react-i18next"
 
+import { PhotoInput } from "@/components/photo-input"
 import { ErrorText } from "@/components/ui/field"
 
 type PhotoFieldProps = {
@@ -31,18 +32,7 @@ export function PhotoField({
 
   return (
     <div className="flex flex-col gap-1.75">
-      <input
-        ref={input}
-        type="file"
-        accept="image/jpeg,image/png,image/webp"
-        hidden
-        onChange={({ target }) => {
-          const file = target.files?.[0]
-          // The same file can be chosen again.
-          target.value = ""
-          if (file) onChoose(file)
-        }}
-      />
+      <PhotoInput ref={input} onChoose={onChoose} />
       {url ? (
         <div className="relative flex min-h-37.5 items-end justify-center gap-1.5 overflow-hidden rounded-tile border-[1.5px] p-2 md:min-h-40">
           <img

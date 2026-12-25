@@ -1,5 +1,6 @@
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 
+import { segmentClassName, segmentsClassName } from "@/components/ui/segments"
 import { cn } from "@/lib/utils"
 
 export const DropdownMenu = MenuPrimitive.Root
@@ -72,10 +73,7 @@ export function DropdownMenuSegments({
   return (
     <MenuPrimitive.RadioGroup
       data-slot="dropdown-menu-segments"
-      className={cn(
-        "inline-flex gap-0.5 rounded-lg bg-muted p-0.75",
-        className
-      )}
+      className={cn(segmentsClassName, className)}
       {...props}
     />
   )
@@ -88,10 +86,7 @@ export function DropdownMenuSegment({
   return (
     <MenuPrimitive.RadioItem
       data-slot="dropdown-menu-segment"
-      className={cn(
-        "inline-flex min-h-9.5 min-w-10.5 cursor-pointer items-center justify-center rounded-md px-3 text-sm font-semibold text-muted-foreground select-none focus-visible:-outline-offset-2 data-checked:bg-segment data-checked:text-foreground data-checked:shadow-[0_1px_2px_rgb(0_0_0/0.12)]",
-        className
-      )}
+      className={cn(segmentClassName, className)}
       {...props}
     />
   )

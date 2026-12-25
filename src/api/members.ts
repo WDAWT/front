@@ -1,5 +1,7 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query"
 
+import { queryClient } from "@/lib/query-client"
+
 import { api, ApiError, dataOf } from "./client"
 import type { components } from "./schema"
 
@@ -31,6 +33,15 @@ export function useMembers() {
         total: pages.at(-1)!.total,
       }
     },
+  })
+}
+
+/** To call when the name or the photo of a member changes. Never fails, and nobody waits for it. */
+export function refreshMembers(): void {
+  void queryClient.invalidateQueries({
+    queryKey: ["members"],
+    // Even when their page is closed: it must not open with the old ones.
+    refetchType: "all",
   })
 }
 
