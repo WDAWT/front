@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Home dark</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<div class="app dark">
+  <div class="scroll">
+    <header class="nav">
+      <div class="nav-side">
+        <div class="nav-pop">
+          <button class="nav-user" aria-haspopup="menu" aria-label="Ouvrir le menu du profil">
+            <img class="avatar" src="../images/avatar-camille.webp" alt="">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </div>
+        <div class="nav-pop">
+          <button class="icon-btn" aria-haspopup="dialog" aria-label="Notifications, 2 non lues">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="bell"><path d="M10.27 21a2 2 0 0 0 3.46 0"></path><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"></path></svg>
+            <span class="badge-count">2</span>
+          </button>
+        </div>
+      </div>
+      <button class="wordmark" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M6.6 11.3V7a5.4 5.4 0 0 1 10.8 0v4.3z" style="fill: var(--primary)"></path><path d="M6.6 12.7V17a5.4 5.4 0 0 0 10.8 0v-4.3z" style="fill: var(--pill-soft)"></path></g></svg><span class="long">What Drugs Are We Taking</span><span class="short">WDAWT</span></button>
+      <div class="nav-side end">
+        <button class="icon-btn" aria-label="Passer en mode clair">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="page-head">
+        <div>
+          <h1>Ma journée</h1>
+          <p class="muted">Jeudi 24 décembre</p>
+        </div>
+        <div class="nav-pop create">
+          <button class="btn btn-primary" aria-haspopup="menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="plus"><path d="M5 12h14M12 5v14"></path></svg>Créer</button>
+        </div>
+      </div>
+      <div class="home-grid">
+        <section class="box home-main" aria-label="Ma journée">
+          <div class="pick-day"><div class="segmented" role="group" aria-label="Choisir une journée"><button class="on" aria-pressed="">Journée ON</button><button class="">Journée OFF</button><button class="">Dimanche en famille</button></div><button class="link-btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="pencil"><path d="M21.17 6.81a2.82 2.82 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4"></path></svg>Modifier</button></div>
+          <div class="hours big" aria-hidden="true"><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap"><i></i></span><span class="cap off"><i></i></span><span class="cap"><i></i></span><span class="cap off"><i></i></span></div>
+          <div class="scale" aria-hidden="true"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span></div>
+          <div class="slots">
+            <button class="slot">
+              <span class="slot-time">08:00</span>
+              <span class="slot-name"><span class="slot-title"><b>Porridge banane</b></span><span class="muted">Flocons d'avoine, lait demi-écrémé, banane, myrtille</span></span>
+              <span class="takes"><span class="take"><span class="mini"><img src="../images/produit-vitamine-d3.webp" alt=""></span><span><b>Vitamine D3</b><span class="muted">2&nbsp;gouttes</span></span></span></span>
+              <span class="slot-kcal">433&nbsp;kcal</span>
+            </button>
+            <button class="slot">
+              <span class="slot-time">12:00</span>
+              <span class="slot-name"><span class="slot-title"><b>Poulet, riz et haricots verts</b></span><span class="muted">Riz blanc, poulet, haricot vert</span></span>
+              <span class="takes"><span class="take"><span class="mini"><img src="../images/produit-creatine.webp" alt=""></span><span><b>Créatine monohydrate</b><span class="muted">5&nbsp;g</span></span></span><span class="take"><span class="mini"><img src="../images/produit-omega-3.webp" alt=""></span><span><b>Oméga-3</b><span class="muted">1&nbsp;gélule</span></span></span></span>
+              <span class="slot-kcal">629&nbsp;kcal</span>
+            </button>
+            <button class="slot">
+              <span class="slot-time">16:00</span>
+              <span class="slot-name"><span class="slot-title"><b>Skyr, amandes et whey</b><span class="chip">Prochain</span></span><span class="muted">Skyr nature, amande</span></span>
+              <span class="takes"><span class="take"><span class="mini"><img src="../images/produit-whey.webp" alt=""></span><span><b>Whey native vanille</b><span class="muted">1&nbsp;dose</span></span></span></span>
+              <span class="slot-kcal">329&nbsp;kcal</span>
+            </button>
+            <button class="slot">
+              <span class="slot-time">20:00</span>
+              <span class="slot-name"><span class="slot-title"><b>Saumon, patate douce et brocoli</b></span><span class="muted">Saumon, patate douce, brocoli, huile d'olive vierge extra</span></span>
+              <span class="takes"><span class="take"><span class="mini"><img src="../images/produit-omega-3.webp" alt=""></span><span><b>Oméga-3</b><span class="muted">1&nbsp;gélule</span></span></span></span>
+              <span class="slot-kcal">676&nbsp;kcal</span>
+            </button>
+            <button class="slot">
+              <span class="slot-time">22:30</span>
+              <span class="slot-name"><span class="slot-title"><b>Avant de dormir</b></span><span class="muted">Seulement des compléments</span></span>
+              <span class="takes"><span class="take"><span class="mini"><img src="../images/produit-magnesium.webp" alt=""></span><span><b>Magnésium bisglycinate</b><span class="muted">2&nbsp;gélules</span></span></span><span class="take"><span class="mini"><img src="../images/produit-zinc.webp" alt=""></span><span><b>Zinc</b><span class="muted">1&nbsp;comprimé</span></span></span></span>
+              <span class="slot-kcal"></span>
+            </button>
+          </div>
+        </section>
+        <div class="home-side">
+          <section class="box">
+            <h3>Total de la journée</h3>
+            <p class="total"><b>2 067&nbsp;kcal</b></p>
+            <span class="split" aria-hidden="true"><i class="c" style="flex-grow: 806.9"></i><i class="p" style="flex-grow: 674.6"></i><i class="f" style="flex-grow: 498.1"></i></span>
+            <div class="macros list"><span class="macro"><span><i class="key c"></i>Glucides</span><b>202&nbsp;g</b></span><span class="macro"><span><i class="key p"></i>Protéines</span><b>169&nbsp;g</b></span><span class="macro"><span><i class="key fi"></i>Fibres</span><b>42&nbsp;g</b></span><span class="macro"><span><i class="key f"></i>Lipides</span><b>55&nbsp;g</b></span></div>
+          </section>
+          <section class="box">
+            <h3>À racheter</h3>
+            <div class="buys"><button><span class="mini"><img src="../images/produit-omega-3.webp" alt=""></span><span>Oméga-3</span><span class="tag out">Épuisé</span></button><button><span class="mini"><img src="../images/produit-vitamine-d3.webp" alt=""></span><span>Vitamine D3</span><span class="tag low">Fin dans 5 jours</span></button></div>
+          </section>
+        </div>
+      </div>
+      <section class="section">
+        <div class="section-head"><h2>Dernières journées des membres</h2></div>
+        <div class="supps shared"><button class="eat"><span class="by"><img class="avatar" src="../images/avatar-nadia.webp" alt=""><span><b>Nadia</b>, hier</span></span><span class="eat-top"><span class="eat-name">Journée sans viande</span><span class="eat-kcal">1 715&nbsp;kcal</span><span class="eat-sub">3 repas, de 08:00 à 20:00</span></span>
+            <span class="hours" aria-hidden="true"><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span></span>
+            <span class="day-rows"><span class="day-row"><span>08:00</span><span>Tartines d'houmous</span><span>405</span></span><span class="day-row"><span>12:30</span><span>Tofu, boulgour et courgettes</span><span>628</span></span><span class="day-row"><span>20:00</span><span>Pois chiches, semoule et carottes</span><span>682</span></span></span>
+            <span class="eat-body low"><span class="split" aria-hidden="true"><i class="c" style="flex-grow: 812.3"></i><i class="p" style="flex-grow: 304.7"></i><i class="f" style="flex-grow: 509.9"></i></span><span class="macros"><span class="macro"><span><i class="key c"></i>Glucides</span><b>203&nbsp;g</b></span><span class="macro"><span><i class="key p"></i>Protéines</span><b>76&nbsp;g</b></span><span class="macro"><span><i class="key fi"></i>Fibres</span><b>48&nbsp;g</b></span><span class="macro"><span><i class="key f"></i>Lipides</span><b>57&nbsp;g</b></span></span></span>
+            <span class="eat-foot tight"><span class="minis"><span class="mini"><img src="../images/produit-vitamine-c.webp" alt=""></span><span class="mini"><img src="../images/produit-vitamine-d3.webp" alt=""></span><span class="mini"><img src="../images/produit-omega-3.webp" alt=""></span><span class="mini"><img src="../images/produit-zinc.webp" alt=""></span></span><span class="sr">Vitamine C, Vitamine D3, Oméga-3, Zinc</span></span></button><button class="eat"><span class="by"><img class="avatar" src="../images/avatar-theo.webp" alt=""><span><b>Théo</b>, il y a 3 j</span></span><span class="eat-top"><span class="eat-name">Jour de muscu</span><span class="eat-kcal">2 288&nbsp;kcal</span><span class="eat-sub">6 repas, de 07:00 à 23:00</span></span>
+            <span class="hours" aria-hidden="true"><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap"><i></i></span><span class="cap"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap"><i></i></span><span class="cap off"><i></i></span><span class="cap"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap"><i></i></span></span>
+            <span class="day-rows"><span class="day-row"><span>07:00</span><span>Au réveil</span><span>113</span></span><span class="day-row"><span>08:00</span><span>Bol d'avoine au yaourt grec</span><span>524</span></span><span class="day-row"><span>12:30</span><span>Bœuf, quinoa et avocat</span><span>697</span></span><span class="day-row"><span>18:00</span><span>Shaker et banane</span><span>344</span></span><span class="day-row"><span>20:30</span><span>Dinde, lentilles et épinards</span><span>610</span></span><span class="day-row"><span>23:00</span><span>Au coucher</span><span></span></span></span>
+            <span class="eat-body low"><span class="split" aria-hidden="true"><i class="c" style="flex-grow: 791.4"></i><i class="p" style="flex-grow: 811.6"></i><i class="f" style="flex-grow: 589.7"></i></span><span class="macros"><span class="macro"><span><i class="key c"></i>Glucides</span><b>198&nbsp;g</b></span><span class="macro"><span><i class="key p"></i>Protéines</span><b>203&nbsp;g</b></span><span class="macro"><span><i class="key fi"></i>Fibres</span><b>49&nbsp;g</b></span><span class="macro"><span><i class="key f"></i>Lipides</span><b>66&nbsp;g</b></span></span></span>
+            <span class="eat-foot tight"><span class="minis"><span class="mini"><img src="../images/produit-probiotiques.webp" alt=""></span><span class="mini"><img src="../images/produit-whey.webp" alt=""></span><span class="mini"><img src="../images/produit-spiruline.webp" alt=""></span><span class="mini"><img src="../images/produit-vitamine-c.webp" alt=""></span><span class="mini"><img src="../images/produit-creatine.webp" alt=""></span><span class="mini"><img src="../images/produit-collagene.webp" alt=""></span><span class="mini"><img src="../images/produit-magnesium.webp" alt=""></span></span><span class="sr">Probiotiques, Whey native chocolat, Spiruline, Vitamine C, Créatine monohydrate, Collagène marin, Magnésium bisglycinate</span></span></button><button class="eat"><span class="by"><img class="avatar" src="../images/avatar-sarah.webp" alt=""><span><b>Sarah</b>, il y a 5 j</span></span><span class="eat-top"><span class="eat-name">Veille de course</span><span class="eat-kcal">1 994&nbsp;kcal</span><span class="eat-sub">4 repas, de 08:30 à 20:00</span></span>
+            <span class="hours" aria-hidden="true"><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span><span class="cap off"><i></i></span></span>
+            <span class="day-rows"><span class="day-row"><span>08:30</span><span>Pain, beurre et miel</span><span>483</span></span><span class="day-row"><span>12:30</span><span>Cabillaud et pommes de terre</span><span>503</span></span><span class="day-row"><span>17:00</span><span>Banane et amandes</span><span>228</span></span><span class="day-row"><span>20:00</span><span>Grande assiette de pâtes</span><span>780</span></span></span>
+            <span class="eat-body low"><span class="split" aria-hidden="true"><i class="c" style="flex-grow: 1052"></i><i class="p" style="flex-grow: 428.8"></i><i class="f" style="flex-grow: 472.3"></i></span><span class="macros"><span class="macro"><span><i class="key c"></i>Glucides</span><b>263&nbsp;g</b></span><span class="macro"><span><i class="key p"></i>Protéines</span><b>107&nbsp;g</b></span><span class="macro"><span><i class="key fi"></i>Fibres</span><b>21&nbsp;g</b></span><span class="macro"><span><i class="key f"></i>Lipides</span><b>52&nbsp;g</b></span></span></span>
+            <span class="eat-foot tight"><span class="minis"><span class="mini"><img src="../images/produit-spiruline.webp" alt=""></span><span class="mini"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="pill-bottle"><path d="M7 3h10v3.5L18.5 9v10a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V9L7 6.5zM7 6.5h10M9 13h6"></path></svg></span><span class="mini"><img src="../images/produit-magnesium.webp" alt=""></span></span><span class="sr">Spiruline, Électrolytes, Magnésium bisglycinate</span></span></button></div>
+      </section>
+      <section class="section">
+        <div class="section-head"><h2>Membres<span class="count">12</span></h2></div>
+        <div class="members">
+          <button class="member">
+            <img class="avatar" src="../images/avatar-alice.webp" alt="">
+            <span class="member-info">
+              <span class="member-name"><span>Alice</span></span>
+              <span class="counts">
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="pill"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7"></path></svg>3<span class="sr">compléments</span></span>
+              </span>
+            </span>
+          </button>
+          <button class="member">
+            <img class="avatar" src="../images/avatar-camille.webp" alt="">
+            <span class="member-info">
+              <span class="member-name"><span>Camille</span><span class="chip">Toi</span></span>
+              <span class="counts">
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="pill"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7"></path></svg>7<span class="sr">compléments</span></span>
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="utensils"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"></path></svg>7<span class="sr">repas</span></span>
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="calendar-days"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg>3<span class="sr">journées</span></span>
+              </span>
+            </span>
+          </button>
+          <button class="member">
+            <span class="avatar" aria-hidden="true">E</span>
+            <span class="member-info">
+              <span class="member-name"><span>Emma</span></span>
+              <span class="counts">
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="pill"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7"></path></svg>2<span class="sr">compléments</span></span>
+              </span>
+            </span>
+          </button>
+          <button class="member">
+            <img class="avatar" src="../images/avatar-hugo.webp" alt="">
+            <span class="member-info">
+              <span class="member-name"><span>Hugo</span></span>
+              <span class="counts">
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="pill"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7"></path></svg>4<span class="sr">compléments</span></span>
+              </span>
+            </span>
+          </button>
+          <button class="member">
+            <img class="avatar" src="../images/avatar-ines.webp" alt="">
+            <span class="member-info">
+              <span class="member-name"><span>Inès</span></span>
+              <span class="counts">
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="pill"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7"></path></svg>4<span class="sr">compléments</span></span>
+              </span>
+            </span>
+          </button>
+          <button class="member">
+            <span class="avatar" aria-hidden="true">J</span>
+            <span class="member-info">
+              <span class="member-name"><span>Jules</span></span>
+              <span class="counts">
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="pill"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7"></path></svg>3<span class="sr">compléments</span></span>
+              </span>
+            </span>
+          </button>
+          <button class="member">
+            <img class="avatar" src="../images/avatar-maxime.webp" alt="">
+            <span class="member-info">
+              <span class="member-name"><span>Maxime</span></span>
+              <span class="counts">
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="pill"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7"></path></svg>2<span class="sr">compléments</span></span>
+              </span>
+            </span>
+          </button>
+          <button class="member">
+            <img class="avatar" src="../images/avatar-nadia.webp" alt="">
+            <span class="member-info">
+              <span class="member-name"><span>Nadia</span></span>
+              <span class="counts">
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="pill"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7"></path></svg>5<span class="sr">compléments</span></span>
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="utensils"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"></path></svg>3<span class="sr">repas</span></span>
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="calendar-days"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg>1<span class="sr">journées</span></span>
+              </span>
+            </span>
+          </button>
+          <button class="member">
+            <span class="avatar" aria-hidden="true">P</span>
+            <span class="member-info">
+              <span class="member-name"><span>Paul</span></span>
+              <span class="counts">
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="pill"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7"></path></svg>1<span class="sr">compléments</span></span>
+              </span>
+            </span>
+          </button>
+          <button class="member">
+            <img class="avatar" src="../images/avatar-sarah.webp" alt="">
+            <span class="member-info">
+              <span class="member-name"><span>Sarah</span></span>
+              <span class="counts">
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="pill"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7"></path></svg>3<span class="sr">compléments</span></span>
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="utensils"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"></path></svg>4<span class="sr">repas</span></span>
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="calendar-days"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg>1<span class="sr">journées</span></span>
+              </span>
+            </span>
+          </button>
+          <button class="member">
+            <img class="avatar" src="../images/avatar-theo.webp" alt="">
+            <span class="member-info">
+              <span class="member-name"><span>Théo</span></span>
+              <span class="counts">
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="pill"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7"></path></svg>7<span class="sr">compléments</span></span>
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="utensils"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7"></path></svg>7<span class="sr">repas</span></span>
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="calendar-days"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg>2<span class="sr">journées</span></span>
+              </span>
+            </span>
+          </button>
+          <button class="member">
+            <span class="avatar" aria-hidden="true">Y</span>
+            <span class="member-info">
+              <span class="member-name"><span>Yanis</span></span>
+              <span class="counts">
+                <span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="pill"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7"></path></svg>3<span class="sr">compléments</span></span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

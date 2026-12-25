@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Meal public light</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<div class="app shell">
+  <div class="scroll">
+    <header class="nav">
+      <div class="nav-side">
+        <div class="nav-pop">
+          <button class="nav-user" aria-haspopup="menu" aria-label="Ouvrir le menu du profil">
+            <img class="avatar" src="../images/avatar-camille.webp" alt="">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </div>
+        <div class="nav-pop">
+          <button class="icon-btn" aria-haspopup="dialog" aria-label="Notifications, 2 non lues">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="bell"><path d="M10.27 21a2 2 0 0 0 3.46 0"></path><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"></path></svg>
+            <span class="badge-count">2</span>
+          </button>
+        </div>
+      </div>
+      <button class="wordmark" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M6.6 11.3V7a5.4 5.4 0 0 1 10.8 0v4.3z" style="fill: var(--primary)"></path><path d="M6.6 12.7V17a5.4 5.4 0 0 0 10.8 0v-4.3z" style="fill: var(--pill-soft)"></path></g></svg><span class="long">What Drugs Are We Taking</span><span class="short">WDAWT</span></button>
+      <div class="nav-side end">
+        <button class="icon-btn" aria-label="Passer en mode sombre">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="moon"><path d="M20.99 12.49a9 9 0 1 1-9.48-9.48c.41-.02.62.46.4.8a6 6 0 0 0 8.27 8.27c.35-.21.83 0 .81.41"></path></svg>
+        </button>
+      </div>
+    </header>
+    <main class="wrap profile">
+      <header class="profile-head">
+        <img class="cover" src="../images/couverture-mer.webp" alt="">
+        <div class="profile-id">
+          <img class="avatar" src="../images/avatar-theo.webp" alt="">
+          <div class="profile-name alone"><h1>Théo</h1></div>
+        </div>
+      </header>
+      <div class="profile-tabs">
+        <div class="tabs" role="tablist" aria-label="Rubriques du profil">
+          <button role="tab" class=""><span class="long">Compléments alimentaires</span><span class="short">Compléments</span><span class="n">&nbsp;7</span></button><button role="tab" aria-selected="" class="on"><span class="long">Repas</span><span class="short">Repas</span><span class="n">&nbsp;7</span></button><button role="tab" class=""><span class="long">Journées alimentaires</span><span class="short">Journées</span><span class="n">&nbsp;2</span></button>
+        </div>
+      </div>
+      <section class="supps">
+        <button class="eat">
+          <span class="eat-top"><span class="eat-name">Au réveil</span><span class="eat-kcal">113&nbsp;kcal</span><span class="eat-sub">Seulement des compléments</span></span>
+          <span class="eat-body"><span class="split" aria-hidden="true"><i class="c" style="flex-grow: 6"></i><i class="p" style="flex-grow: 96"></i><i class="f" style="flex-grow: 10.8"></i></span><span class="macros"><span class="macro"><span><i class="key c"></i>Glucides</span><b>1,5&nbsp;g</b></span><span class="macro"><span><i class="key p"></i>Protéines</span><b>24&nbsp;g</b></span><span class="macro"><span><i class="key fi"></i>Fibres</span><b>0&nbsp;g</b></span><span class="macro"><span><i class="key f"></i>Lipides</span><b>1,2&nbsp;g</b></span></span></span>
+          <span class="takes"><span class="take"><span class="mini"><img src="../images/produit-probiotiques.webp" alt=""></span><span><b>Probiotiques</b><span class="muted">1&nbsp;gélule</span></span></span><span class="take"><span class="mini"><img src="../images/produit-whey.webp" alt=""></span><span><b>Whey native chocolat</b><span class="muted">1&nbsp;dose</span></span></span></span>
+        </button><button class="eat">
+          <span class="eat-top"><span class="eat-name">Bol d'avoine au yaourt grec</span><span class="eat-kcal">524&nbsp;kcal</span><span class="eat-sub">Flocons d'avoine, yaourt à la grecque nature, fraise, miel</span></span>
+          <span class="eat-body"><span class="split" aria-hidden="true"><i class="c" style="flex-grow: 278.9"></i><i class="p" style="flex-grow: 56"></i><i class="f" style="flex-grow: 161.4"></i></span><span class="macros"><span class="macro"><span><i class="key c"></i>Glucides</span><b>70&nbsp;g</b></span><span class="macro"><span><i class="key p"></i>Protéines</span><b>14&nbsp;g</b></span><span class="macro"><span><i class="key fi"></i>Fibres</span><b>13&nbsp;g</b></span><span class="macro"><span><i class="key f"></i>Lipides</span><b>18&nbsp;g</b></span></span></span>
+          <span class="eat-foot"><span class="minis"><span class="mini"><img src="../images/produit-spiruline.webp" alt=""></span><span class="mini"><img src="../images/produit-vitamine-c.webp" alt=""></span></span><span>Spiruline, Vitamine C</span></span>
+        </button><button class="eat">
+          <span class="eat-top"><span class="eat-name">Bœuf, quinoa et avocat</span><span class="eat-kcal">697&nbsp;kcal</span><span class="eat-sub">Quinoa, bœuf, avocat, épinard</span></span>
+          <span class="eat-body"><span class="split" aria-hidden="true"><i class="c" style="flex-grow: 230.5"></i><i class="p" style="flex-grow: 194.2"></i><i class="f" style="flex-grow: 243.9"></i></span><span class="macros"><span class="macro"><span><i class="key c"></i>Glucides</span><b>58&nbsp;g</b></span><span class="macro"><span><i class="key p"></i>Protéines</span><b>49&nbsp;g</b></span><span class="macro"><span><i class="key fi"></i>Fibres</span><b>12&nbsp;g</b></span><span class="macro"><span><i class="key f"></i>Lipides</span><b>27&nbsp;g</b></span></span></span>
+        </button><button class="eat">
+          <span class="eat-top"><span class="eat-name">Shaker et banane</span><span class="eat-kcal">344&nbsp;kcal</span><span class="eat-sub">Lait demi-écrémé, banane</span></span>
+          <span class="eat-body"><span class="split" aria-hidden="true"><i class="c" style="flex-grow: 144.8"></i><i class="p" style="flex-grow: 141.2"></i><i class="f" style="flex-grow: 55.2"></i></span><span class="macros"><span class="macro"><span><i class="key c"></i>Glucides</span><b>36&nbsp;g</b></span><span class="macro"><span><i class="key p"></i>Protéines</span><b>35&nbsp;g</b></span><span class="macro"><span><i class="key fi"></i>Fibres</span><b>2,7&nbsp;g</b></span><span class="macro"><span><i class="key f"></i>Lipides</span><b>6,1&nbsp;g</b></span></span></span>
+          <span class="eat-foot"><span class="minis"><span class="mini"><img src="../images/produit-whey.webp" alt=""></span><span class="mini"><img src="../images/produit-creatine.webp" alt=""></span></span><span>Whey native chocolat, Créatine monohydrate</span></span>
+        </button><button class="eat">
+          <span class="eat-top"><span class="eat-name">Dinde, lentilles et épinards</span><span class="eat-kcal">610&nbsp;kcal</span><span class="eat-sub">Dinde, lentille verte, épinard, huile d'olive vierge extra</span></span>
+          <span class="eat-body"><span class="split" aria-hidden="true"><i class="c" style="flex-grow: 131.1"></i><i class="p" style="flex-grow: 324.2"></i><i class="f" style="flex-grow: 118.4"></i></span><span class="macros"><span class="macro"><span><i class="key c"></i>Glucides</span><b>33&nbsp;g</b></span><span class="macro"><span><i class="key p"></i>Protéines</span><b>81&nbsp;g</b></span><span class="macro"><span><i class="key fi"></i>Fibres</span><b>21&nbsp;g</b></span><span class="macro"><span><i class="key f"></i>Lipides</span><b>13&nbsp;g</b></span></span></span>
+          <span class="eat-foot"><span class="minis"><span class="mini"><img src="../images/produit-collagene.webp" alt=""></span></span><span>Collagène marin</span></span>
+        </button><button class="eat">
+          <span class="eat-top"><span class="eat-name">Pâtes au thon</span><span class="eat-kcal">722&nbsp;kcal</span><span class="eat-sub">Pâtes sèches, thon, tomate ronde, huile d'olive vierge extra</span></span>
+          <span class="eat-body"><span class="split" aria-hidden="true"><i class="c" style="flex-grow: 347.1"></i><i class="p" style="flex-grow: 201.3"></i><i class="f" style="flex-grow: 161.6"></i></span><span class="macros"><span class="macro"><span><i class="key c"></i>Glucides</span><b>87&nbsp;g</b></span><span class="macro"><span><i class="key p"></i>Protéines</span><b>50&nbsp;g</b></span><span class="macro"><span><i class="key fi"></i>Fibres</span><b>7,2&nbsp;g</b></span><span class="macro"><span><i class="key f"></i>Lipides</span><b>18&nbsp;g</b></span></span></span>
+        </button><button class="eat">
+          <span class="eat-top"><span class="eat-name">Au coucher</span><span class="eat-sub">Seulement des compléments</span></span>
+          <span class="takes"><span class="take"><span class="mini"><img src="../images/produit-magnesium.webp" alt=""></span><span><b>Magnésium bisglycinate</b><span class="muted">2&nbsp;gélules</span></span></span></span>
+        </button>
+      </section>
+    </main>
+  </div>
+  <div class="overlay">
+    <button class="scrim" aria-label="Fermer"></button>
+    <div class="dialog" role="dialog" aria-modal="true" aria-label="Bol d'avoine au yaourt grec" style="max-width: 880px">
+      <button class="icon-btn dialog-close" aria-label="Fermer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="x"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+      <div class="view">
+        <div class="view-head">
+          <h2>Bol d'avoine au yaourt grec</h2>
+          <p class="muted">Je le prépare la veille et je le laisse au frais toute la nuit.</p>
+        </div>
+        <div class="band">
+          <div class="band-kcal"><b>524&nbsp;kcal</b><span class="muted">335&nbsp;g d'aliments</span></div>
+          <div class="band-more"><span class="split" aria-hidden="true"><i class="c" style="flex-grow: 278.9"></i><i class="p" style="flex-grow: 56"></i><i class="f" style="flex-grow: 161.4"></i></span><span class="macros"><span class="macro"><span><i class="key c"></i>Glucides</span><b>70&nbsp;g</b></span><span class="macro"><span><i class="key p"></i>Protéines</span><b>14&nbsp;g</b></span><span class="macro"><span><i class="key fi"></i>Fibres</span><b>13&nbsp;g</b></span><span class="macro"><span><i class="key f"></i>Lipides</span><b>18&nbsp;g</b></span></span></div>
+        </div>
+        <table class="table">
+          <thead><tr><th scope="col" style="width: 36%">Aliments</th><th scope="col" class="num" style="width: 11%">Quantité</th><th scope="col" class="num" style="width: 11%">Calories</th><th scope="col" class="num wide" style="width: 11%">Glucides</th><th scope="col" class="num wide" style="width: 11%">Protéines</th><th scope="col" class="num wide" style="width: 10%">Fibres</th><th scope="col" class="num wide" style="width: 10%">Lipides</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Flocons d'avoine</th><td class="num">80&nbsp;g</td><td class="num"><b>295</b></td><td class="num wide">46,2&nbsp;g</td><td class="num wide">9,1&nbsp;g</td><td class="num wide">9&nbsp;g</td><td class="num wide">6,3&nbsp;g</td></tr>
+            <tr><th scope="row">Yaourt à la grecque nature</th><td class="num">140&nbsp;g</td><td class="num"><b>144</b></td><td class="num wide">5,2&nbsp;g</td><td class="num wide">4,1&nbsp;g</td><td class="num wide">0,1&nbsp;g</td><td class="num wide">11,4&nbsp;g</td></tr>
+            <tr><th scope="row">Fraise, crue</th><td class="num">100&nbsp;g</td><td class="num"><b>35</b></td><td class="num wide">6&nbsp;g</td><td class="num wide">0,6&nbsp;g</td><td class="num wide">3,8&nbsp;g</td><td class="num wide">0,3&nbsp;g</td></tr>
+            <tr><th scope="row">Miel</th><td class="num">15&nbsp;g</td><td class="num"><b>50</b></td><td class="num wide">12,3&nbsp;g</td><td class="num wide">0,1&nbsp;g</td><td class="num wide">0&nbsp;g</td><td class="num wide">0&nbsp;g</td></tr>
+          </tbody>
+        </table>
+        <table class="table">
+          <thead><tr><th scope="col" style="width: 36%">Compléments</th><th scope="col" class="num" style="width: 11%">Quantité</th><th scope="col" class="num wide" style="width: 11%"></th><th scope="col" class="num wide" style="width: 11%"></th><th scope="col" class="num wide" style="width: 11%"></th><th scope="col" class="num wide" style="width: 10%"></th><th scope="col" class="num wide" style="width: 10%"></th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="cell"><span class="mini"><img src="../images/produit-spiruline.webp" alt=""></span><span>Spiruline</span></span></th><td class="num">6&nbsp;comprimés</td><td class="num wide"><b></b></td><td class="num wide"></td><td class="num wide"></td><td class="num wide"></td><td class="num wide"></td></tr>
+            <tr><th scope="row"><span class="cell"><span class="mini"><img src="../images/produit-vitamine-c.webp" alt=""></span><span>Vitamine C</span></span></th><td class="num">1&nbsp;comprimé</td><td class="num wide"><b></b></td><td class="num wide"></td><td class="num wide"></td><td class="num wide"></td><td class="num wide"></td></tr>
+          </tbody>
+        </table>
+        <p class="source">Valeurs des aliments : table Ciqual 2025, Anses.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
