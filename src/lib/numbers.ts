@@ -10,6 +10,11 @@ export function formatNumber(
   return value.toLocaleString(localeOf(language), options)
 }
 
+/** For a field: « 1250,5 ». */
+export function numberField(value: number, language: string): string {
+  return formatNumber(value, language, { useGrouping: false })
+}
+
 /** The most that the API stores. */
 const MOST = 9_999_999.999
 

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from "react"
 import { useLocation, useNavigate, useSearchParams } from "react-router"
 
+import { useLatest } from "./use-latest"
 import { useLeaveQuestion } from "./use-leave-question"
 
 // What is open above a profile is in its address, so that links and the Back button work:
@@ -18,7 +19,13 @@ const OPENED = [
   "reorder",
 ]
 
+/** Those that open a form. */
+const FORMS = ["add", "edit", "copy"] as const
+
 export type SheetTab = "details" | "stock"
+
+/** A step of a form takes what would close its dialog, and gives it back when it ends. */
+export type SetBack = (back: ((reason?: string) => void) | undefined) => void
 
 /** For a link that opens something above its own page: `<Link {...sheetLink(id)}>`. */
 function linkTo(search: string) {
@@ -61,11 +68,21 @@ export function onMyPage(
   }
 }
 
+/** From a toast, which stays when the member goes on: the page is the one of the click. */
+export function useOpenOnMyPage() {
+  const navigate = useNavigate()
+  return (link: ReturnType<typeof linkTo>, page: MyPage) => {
+    const { to, ...options } = onMyPage(link, page, window.location.pathname)
+    void navigate(to, options)
+  }
+}
+
 /**
  * What is open, and how to close it.
  *
  * A form says with `setHasChanges` that something typed would be lost. Then nothing leaves it, not
- * even the Back button, before `question` has its answer.
+ * even the Back button, before `question` has its answer. While it shows a step, only the Back
+ * button leaves it.
  */
 export function useOpened() {
   const location = useLocation()
@@ -85,7 +102,13 @@ export function useOpened() {
     isClosing.current = false
   }, [location, isAsking])
 
+  const back = useRef<(reason?: string) => void>(undefined)
+  const setBack: SetBack = useCallback((value) => {
+    back.current = value
+  }, [])
+
   function close(reason?: string) {
+    if (back.current) return back.current(reason)
     // A click beside what was typed is often a mistake.
     if (reason === "outside-press" && hasChanges.current) return
     if (isClosing.current) return
@@ -119,6 +142,7 @@ export function useOpened() {
     tab,
     showTab,
     close,
+    setBack,
     setHasChanges,
     question: question && {
       stay: question.stay,
@@ -129,4 +153,21 @@ export function useOpened() {
       },
     },
   }
+}
+
+/** The form that the address opens for one of these. While it closes, it is still there. */
+export function useOpenedForm<Item extends { id: string }>(
+  parameters: URLSearchParams,
+  items: Item[]
+) {
+  const find = (id: string | null | undefined) =>
+    items.find((item) => item.id === id)
+
+  const action = FORMS.find((name) => parameters.has(name))
+  const id = action && find(parameters.get(action))?.id
+  const isOpen = action === "add" || id !== undefined
+
+  const key = useLatest(isOpen ? [action, id].join(" ") : undefined)
+  const [shownAction, shownId] = key?.split(" ") ?? []
+  return { isOpen, key, item: find(shownId), isCopy: shownAction === "copy" }
 }

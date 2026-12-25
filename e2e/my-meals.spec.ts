@@ -1,0 +1,400 @@
+import { expect, test, type Page } from "@playwright/test"
+
+import { API, callApi, waitForOpening } from "./helpers.ts"
+import {
+  addDay,
+  addFood,
+  addMeal,
+  button,
+  card,
+  findFood,
+  link,
+  openMyProfile,
+  question,
+  sheet,
+  toast,
+  type Food,
+  type Meal,
+} from "./my-page.ts"
+
+test.use({ locale: "fr-FR" })
+
+const form = (page: Page) =>
+  page.getByRole("dialog", { name: /^(Créer un|Modifier le) repas$/ })
+const search = (page: Page) => page.getByRole("combobox")
+const results = (page: Page) => page.getByRole("option")
+const listMine = (page: Page) => callApi<Meal[]>(page, "GET", "/users/me/meals")
+
+/** A new member with a whey that has a nutrition, on the page of their meals. */
+async function openMyMeals(page: Page) {
+  const [whey] = await openMyProfile(page, {
+    name: "Whey native",
+    dose_amount: 30,
+    dose_unit: "gram",
+    nutrition: { energy_kcal: 380, carbs: 5, protein: 80, fiber: 0, fat: 5 },
+  })
+  await page.getByRole("link", { name: "Repas", exact: true }).click()
+  await expect(card(page, "Créer un repas")).toBeVisible()
+  return whey
+}
+
+test("a meal is created with foods and a supplement, and its total follows", async ({
+  page,
+}) => {
+  await openMyMeals(page)
+  await card(page, "Créer un repas").click()
+  await expect(page).toHaveURL("/me/meals?add")
+  await page.getByLabel("Nom").fill("  Riz et whey ")
+  await page.getByLabel("Notes").fill("Rapide")
+
+  // One letter is not enough.
+  await search(page).fill("r")
+  await expect(results(page)).toHaveCount(0)
+  await search(page).fill("riz blanc cuit")
+  await expect(page.getByText("Table Ciqual 2025, Anses.")).toBeVisible()
+  const rice = results(page)
+    .filter({ hasText: /^Riz blanc, cuit/ })
+    .first()
+  const name = (await rice.locator("span").first().textContent())!
+  await rice.click()
+
+  // The next thing to type is the amount.
+  const amount = page.getByLabel(`Quantité de ${name}`)
+  await expect(amount).toBeFocused()
+  await expect(amount).toHaveValue("100")
+  await expect(search(page)).toHaveValue("")
+  await page.keyboard.type("200")
+  await expect(form(page)).toContainText("310 kcal")
+
+  // A food is only once in a meal.
+  await search(page).fill("riz blanc cuit")
+  await expect(results(page).first()).toBeVisible()
+  await expect(results(page).filter({ hasText: name })).toHaveCount(0)
+
+  await button(page, "Ajouter un complément").click()
+  await expect(results(page)).toHaveCount(0)
+  await page.getByRole("button", { name: /^Whey native/ }).click()
+  await expect(page.getByLabel("Quantité de Whey native")).toBeFocused()
+  await expect(page.getByLabel("Quantité de Whey native")).toHaveValue("30")
+  await expect(form(page)).toContainText("114 kcal, 24 g de protéines")
+  // There is nothing else to add.
+  await expect(button(page, "Ajouter un complément")).toBeHidden()
+  await expect(form(page)).toContainText("424 kcal")
+
+  await button(page, "Créer le repas").click()
+  await expect(toast(page, "Repas créé")).toBeVisible()
+  await expect(page).toHaveURL("/me/meals")
+  await expect(card(page, "Riz et whey")).toContainText("424 kcal")
+  await expect(
+    page.getByRole("link", { name: "Repas 1", exact: true })
+  ).toBeVisible()
+  expect(await listMine(page)).toMatchObject([
+    {
+      name: "Riz et whey",
+      description: "Rapide",
+      foods: [{ quantity: 200, food: { name } }],
+      supplements: [{ quantity: 30, supplement: { name: "Whey native" } }],
+    },
+  ])
+
+  await button(page, "Voir").click()
+  await expect(sheet(page, "Riz et whey")).toContainText("200 g d'aliments")
+  await page.goBack()
+  await expect(page).toHaveURL("/me/meals")
+})
+
+test("the search works with the keyboard", async ({ page }) => {
+  await openMyMeals(page)
+  await card(page, "Créer un repas").click()
+  await search(page).focus()
+  await page.keyboard.type("banane")
+  await expect(results(page).nth(1)).toBeVisible()
+  const second = (await results(page)
+    .nth(1)
+    .locator("span")
+    .first()
+    .textContent())!
+
+  await page.keyboard.press("ArrowDown")
+  await page.keyboard.press("ArrowDown")
+  await expect(results(page).nth(1)).toHaveAttribute("data-highlighted", "")
+  await page.keyboard.press("Enter")
+  await expect(page.getByLabel(`Quantité de ${second}`)).toBeFocused()
+
+  // Escape empties the search first, then closes the form.
+  await search(page).fill("pomme")
+  await expect(results(page).first()).toBeVisible()
+  await search(page).press("Escape")
+  await expect(search(page)).toHaveValue("")
+  await expect(results(page)).toHaveCount(0)
+  await expect(form(page)).toBeVisible()
+  await search(page).press("Escape")
+  await expect(question(page)).toBeVisible()
+  await button(page, "Rester").click()
+  await expect(form(page)).toBeVisible()
+
+  // Enter alone sends nothing while a search is typed.
+  await search(page).fill("pomme")
+  await search(page).press("Enter")
+  await expect(page.getByText("Il faut un nom.")).toBeHidden()
+})
+
+test("a food that nothing has is created without losing the meal", async ({
+  page,
+}) => {
+  await openMyMeals(page)
+  await card(page, "Créer un repas").click()
+  await page.getByLabel("Nom").fill("Goûter")
+  await search(page).fill("zzkéfir")
+  await expect(page.getByText("Aucun aliment pour « zzkéfir ».")).toBeVisible()
+  await results(page).filter({ hasText: "Créer « zzkéfir »" }).click()
+
+  await expect(page.getByLabel("Nom")).toHaveValue("Zzkéfir")
+  await expect(page.getByLabel("Calories")).toBeFocused()
+  // Nothing was typed yet: leaving asks nothing, and only leaves this step.
+  await page.keyboard.press("Escape")
+  await expect(page.getByLabel("Nom")).toHaveValue("Goûter")
+  await expect(search(page)).toBeFocused()
+  await expect(search(page)).toHaveValue("zzkéfir")
+
+  await results(page).filter({ hasText: "Créer « zzkéfir »" }).click()
+  await page.getByRole("radio", { name: "100 ml" }).click()
+  await page.getByLabel("Calories").fill("51")
+  await button(page, "Ajouter au repas").click()
+  await expect(
+    page.getByText("Il faut les calories, les glucides")
+  ).toBeVisible()
+  await button(page, "Retour au repas").click()
+  await expect(question(page)).toBeVisible()
+  await button(page, "Rester").click()
+
+  await page.getByLabel("Glucides").fill("4,5")
+  await page.getByLabel("Protéines").fill("3,3")
+  await page.getByLabel("Lipides").fill("2")
+  await button(page, "Ajouter au repas").click()
+
+  await expect(page.getByLabel("Nom")).toHaveValue("Goûter")
+  await expect(page.getByLabel("Quantité de Zzkéfir")).toHaveValue("100")
+  await expect(page.getByLabel("Quantité de Zzkéfir")).toBeFocused()
+  await expect(form(page)).toContainText("51 kcal pour 100 ml")
+  await button(page, "Créer le repas").click()
+  await expect(card(page, "Goûter")).toContainText("51 kcal")
+  // The label says nothing about fibre.
+  await expect(card(page, "Goûter")).toContainText("≥ 0 g")
+
+  // It is found by its name from now on.
+  await card(page, "Créer un repas").click()
+  await search(page).fill("zzkef")
+  await expect(results(page).first()).toContainText("ZzkéfirPerso")
+})
+
+test("each mistake is written at its place, and what was typed stays", async ({
+  page,
+}) => {
+  await openMyMeals(page)
+  await card(page, "Créer un repas").click()
+  await button(page, "Créer le repas").click()
+  await expect(page.getByText("Il faut un nom.")).toBeVisible()
+  const empty = page.getByText("Ajoute au moins un aliment ou un complément.")
+  await expect(empty).toBeVisible()
+
+  await search(page).fill("banane")
+  await results(page).first().click()
+  await expect(empty).toBeHidden()
+  await page.keyboard.type("0")
+  const wrong = page.getByText("Vérifie les quantités : plus de 0")
+  await expect(wrong).toBeVisible()
+  await page.getByLabel("Nom").fill("Banane")
+  await button(page, "Créer le repas").click()
+  await expect(form(page)).toBeVisible()
+  expect(await listMine(page)).toEqual([])
+
+  // Nothing answers: the form says it and keeps everything.
+  await page.getByLabel(/^Quantité de/).fill("120,5")
+  await expect(wrong).toBeHidden()
+  await page.route(`${API}/meals`, (route) => route.abort())
+  await button(page, "Créer le repas").click()
+  await expect(toast(page, "Impossible de joindre le serveur.")).toBeVisible()
+  await expect(page.getByLabel(/^Quantité de/)).toHaveValue("120,5")
+  await page.unroute(`${API}/meals`)
+  // The message is above the button for a moment.
+  await page.getByLabel("Nom").press("Enter")
+  await expect(toast(page, "Repas créé")).toBeVisible()
+  expect(await listMine(page)).toMatchObject([{ foods: [{ quantity: 120.5 }] }])
+})
+
+test("a meal is edited, copied, then deleted after a question", async ({
+  page,
+}) => {
+  await openMyMeals(page)
+  const rice = await findFood(page, "riz blanc cuit")
+  const chicken = await findFood(page, "poulet filet")
+  const meal = await addMeal(page, {
+    name: "Poulet et riz",
+    foods: [
+      { food_id: rice.id, quantity: 200 },
+      { food_id: chicken.id, quantity: 150 },
+    ],
+  })
+  await addDay(page, {
+    name: "Journée ON",
+    meals: [{ time: "12:30", meal_id: meal.id }],
+  })
+  await page.reload()
+
+  await card(page, "Poulet et riz").click()
+  await link(page, "Modifier").click()
+  await expect(form(page)).toBeVisible()
+  await button(page, `Retirer ${rice.name}`).click()
+  await expect(button(page, `Retirer ${chicken.name}`)).toBeFocused()
+  await page.getByLabel("Nom").fill("Poulet seul")
+  await button(page, "Enregistrer").click()
+  await expect(toast(page, "Modifications enregistrées")).toBeVisible()
+  // Back on the sheet, which already shows them.
+  await expect(sheet(page, "Poulet seul")).toContainText("150 g d'aliments")
+
+  await link(page, "Dupliquer").click()
+  await expect(form(page)).toBeVisible()
+  await expect(page.getByLabel("Nom")).toHaveValue("Poulet seul (copie)")
+  await button(page, "Créer le repas").click()
+  await expect(page).toHaveURL("/me/meals")
+  await expect(card(page, "Poulet seul (copie)")).toBeVisible()
+  await expect(form(page)).toBeHidden()
+  expect(await listMine(page)).toHaveLength(2)
+
+  await card(page, "Poulet seul").first().click()
+  await sheet(page, "Poulet seul")
+    .getByRole("button", { name: "Supprimer" })
+    .click()
+  await expect(question(page)).toContainText(
+    "Ce repas est dans 1 journée : Journée ON. Il en sera retiré."
+  )
+  await question(page).getByRole("button", { name: "Annuler" }).click()
+  expect(await listMine(page)).toHaveLength(2)
+
+  await card(page, "Poulet seul").first().click()
+  await sheet(page, "Poulet seul")
+    .getByRole("button", { name: "Supprimer" })
+    .click()
+  await question(page).getByRole("button", { name: "Supprimer" }).click()
+  await expect(toast(page, "Repas supprimé")).toBeVisible()
+  await expect(
+    page.getByRole("link", { name: "Repas 1", exact: true })
+  ).toBeVisible()
+  expect(await listMine(page)).toMatchObject([{ name: "Poulet seul (copie)" }])
+})
+
+test("leaving a meal that was typed asks first, with Back too", async ({
+  page,
+}) => {
+  await openMyMeals(page)
+  await card(page, "Créer un repas").click()
+  await search(page).fill("banane")
+  await results(page).first().click()
+  await page.goBack()
+  await expect(question(page)).toBeVisible()
+  await button(page, "Rester").click()
+  await expect(page.getByLabel(/^Quantité de/)).toHaveValue("100")
+  // Once more, from the form of a food: the question is about the meal behind it.
+  await search(page).fill("rien de tel")
+  await results(page).filter({ hasText: "Créer « rien de tel »" }).click()
+  await page.goBack()
+  await expect(question(page)).toBeVisible()
+  await button(page, "Quitter").click()
+  await expect(page).toHaveURL("/me/meals")
+  await expect(page.getByRole("dialog")).toHaveCount(0)
+  expect(await listMine(page)).toEqual([])
+})
+
+test("correcting a food corrects its meals, and deleting it says which", async ({
+  page,
+}) => {
+  await openMyMeals(page)
+  await expect(page.getByRole("link", { name: "Mes aliments" })).toHaveCount(0)
+  const skyr = await addFood(page, {})
+  await addFood(page, { name: "Pancake" })
+  await addMeal(page, {
+    name: "Collation",
+    foods: [{ food_id: skyr.id, quantity: 200 }],
+  })
+  await page.reload()
+  await expect(card(page, "Collation")).toContainText("124 kcal")
+
+  await page.getByRole("link", { name: "Mes aliments" }).click()
+  await expect(page).toHaveURL("/me/meals?foods")
+  await button(page, "Modifier Skyr nature").click()
+  // A meal uses it: its unit cannot change.
+  await expect(page.getByRole("radio", { name: "100 ml" })).toBeDisabled()
+  await page.getByLabel("Calories").fill("70")
+  await button(page, "Enregistrer").click()
+  await expect(toast(page, "Modifications enregistrées")).toBeVisible()
+  await expect(page.getByRole("cell", { name: "70 kcal" })).toBeVisible()
+  await expect(button(page, "Modifier Skyr nature")).toBeFocused()
+
+  await button(page, "Créer un aliment").click()
+  await page.getByLabel("Nom").fill("Sauce")
+  await button(page, "Annuler").click()
+  await button(page, "Quitter").click()
+  await expect(button(page, "Créer un aliment")).toBeFocused()
+
+  await button(page, "Supprimer Pancake").click()
+  await expect(question(page)).toContainText("Aucun repas ne l'utilise.")
+  await question(page).getByRole("button", { name: "Supprimer" }).click()
+  await expect(page.getByRole("rowheader", { name: "Pancake" })).toHaveCount(0)
+
+  await button(page, "Supprimer Skyr nature").click()
+  await expect(question(page)).toContainText(
+    "Cet aliment est dans 1 repas : Collation."
+  )
+  await question(page).getByRole("button", { name: "Supprimer" }).click()
+  await expect(page.getByText("Aucun pour l'instant.")).toBeVisible()
+  expect(await callApi<Food[]>(page, "GET", "/users/me/foods")).toEqual([])
+
+  await page.goBack()
+  await expect(card(page, "Collation")).toContainText("Plus rien dedans")
+})
+
+test("the catalogue is in the language of the page", async ({ page }) => {
+  await openMyMeals(page)
+  await page.evaluate(() => localStorage.setItem("wdawt-language", "en"))
+  await page.reload()
+  await card(page, "Create a meal").click()
+  await search(page).fill("banana")
+  await expect(results(page).first()).toContainText(/banana/i)
+  await results(page).first().click()
+  await page.keyboard.type("1.5")
+  await page.getByLabel("Name").fill("Snack")
+  await button(page, "Create the meal").click()
+  await expect(toast(page, "Meal created")).toBeVisible()
+  expect(await listMine(page)).toMatchObject([{ foods: [{ quantity: 1.5 }] }])
+})
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+
+  test("the form takes the whole screen and stays usable", async ({ page }) => {
+    await openMyMeals(page)
+    await card(page, "Créer un repas").tap()
+    await waitForOpening(page)
+    const { width, height } = page.viewportSize()!
+    expect(await form(page).boundingBox()).toEqual({
+      x: 0,
+      y: 0,
+      width,
+      height,
+    })
+
+    await page.getByLabel("Nom").fill("Goûter")
+    await search(page).fill("banane")
+    await results(page).first().tap()
+    await expect(page.getByLabel(/^Quantité de/)).toBeFocused()
+    await button(page, "Créer le repas").tap()
+    await expect(card(page, "Goûter")).toBeVisible()
+    // Nothing goes past the edge of the screen.
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth)
+    ).toBe(width)
+    await page.getByRole("link", { name: "Mes aliments" }).tap()
+    await expect(page.getByText("Aucun pour l'instant.")).toBeVisible()
+  })
+})

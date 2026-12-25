@@ -1,8 +1,7 @@
 import { PlusIcon } from "lucide-react"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import { Controller, useForm, useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
-import { useNavigate } from "react-router"
 
 import { ApiError, isOutdated } from "@/api/client"
 import { refreshMyCard } from "@/api/me"
@@ -29,7 +28,7 @@ import { errorKey, textOf, type ErrorKey } from "@/lib/errors"
 import { mealsWithSupplement } from "@/lib/meal"
 import { isWeighed, valuesAmount } from "@/lib/nutrition"
 import { nutritionProblem } from "@/lib/nutrition-form"
-import { onMyPage, sheetLink } from "@/lib/opened"
+import { sheetLink, useOpenOnMyPage } from "@/lib/opened"
 import {
   changesOf,
   fieldsOf,
@@ -38,6 +37,7 @@ import {
   supplementOf,
   type SupplementFields,
 } from "@/lib/supplement-form"
+import { useIsShown } from "@/lib/use-is-shown"
 import { useUnsaved } from "@/lib/use-unsaved"
 
 /** The field that each refusal of the API is about. */
@@ -73,7 +73,7 @@ export function SupplementForm({
   onClose,
 }: SupplementFormProps) {
   const { t, i18n } = useTranslation()
-  const navigate = useNavigate()
+  const open = useOpenOnMyPage()
   // As it was when the form opened: only what is typed counts as a change.
   const [supplement] = useState(current)
   const form = useForm({
@@ -92,14 +92,7 @@ export function SupplementForm({
 
   useUnsaved(isDirty || photo !== undefined, onChange)
 
-  // Someone may leave while it is being saved: the page they went to must stay.
-  const isShown = useRef(false)
-  useEffect(() => {
-    isShown.current = true
-    return () => {
-      isShown.current = false
-    }
-  }, [])
+  const isShown = useIsShown()
 
   async function save(fields: SupplementFields) {
     try {
@@ -125,7 +118,12 @@ export function SupplementForm({
 
       if (isPhotoLost) showErrorToast(t("supplement.photoFailed"))
       else if (supplement) showToast(t("common.saved"))
-      else offerPurchase(id)
+      else {
+        showToast(t("supplement.added"), {
+          label: t("stock.addPurchase"),
+          onClick: () => open(sheetLink(id, "stock"), "/me"),
+        })
+      }
       if (isShown.current) {
         onChange(false)
         onClose()
@@ -140,22 +138,6 @@ export function SupplementForm({
         if (isOutdated(error)) await refreshMySupplements()
       }
     }
-  }
-
-  /** From any page: the toast stays when the member goes on. */
-  function offerPurchase(id: string) {
-    showToast(t("supplement.added"), {
-      label: t("stock.addPurchase"),
-      onClick: () => {
-        const { pathname } = window.location
-        const { to, ...options } = onMyPage(
-          sheetLink(id, "stock"),
-          "/me",
-          pathname
-        )
-        void navigate(to, options)
-      },
-    })
   }
 
   const unit = useWatch({ control, name: "dose_unit" })

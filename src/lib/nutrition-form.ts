@@ -1,5 +1,5 @@
 import type { ErrorKey } from "./errors"
-import { formatNumber, parseNumber } from "./numbers"
+import { numberField, parseNumber } from "./numbers"
 import { NUTRIENTS, type Nutrition } from "./nutrition"
 
 /** What the five fields hold, as people write it. */
@@ -16,7 +16,7 @@ export function nutritionFieldsOf(
   language: string
 ): NutritionFields {
   const textOf = (value: number | null | undefined) =>
-    value == null ? "" : formatNumber(value, language, { useGrouping: false })
+    value == null ? "" : numberField(value, language)
   return {
     energy_kcal: textOf(nutrition?.energy_kcal),
     carbs: textOf(nutrition?.carbs),

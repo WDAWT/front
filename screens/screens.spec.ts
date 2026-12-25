@@ -45,7 +45,8 @@ const CORNERS = 16
 /** This page scrolls in a frame in its mockup: one pixel on a corner of each card and of the button. */
 const FRAME = 8
 
-// The icons under these sheets fall between two pixels, at the same place as in the mockups.
+// The icons under these sheets, or in a table, fall between two pixels, at the same place as in the
+// mockups.
 const FOOTER = 40
 
 const THEO = "/users/7fde8b5c-5cda-4901-b643-1a251a5c20b9"
@@ -103,6 +104,34 @@ const PROBIOTICS = {
 
 /** Someone who only added supplements. */
 const NOTHING_TO_EAT = { meals_count: 0, diet_days_count: 0 }
+
+/** Someone who has just signed up. */
+const NEW_MEMBER = {
+  "/users/me": {
+    json: {
+      ...demo.me,
+      ...NOTHING_TO_EAT,
+      supplements_count: 0,
+      avatar_url: null,
+      background_url: null,
+      restock_reminders_enabled: false,
+    },
+  },
+  "/users/me/supplements": { json: [] },
+  "/notifications": { json: { items: [], total: 0, unread: 0 } },
+  "/users/me/meals": { json: [] },
+  "/users/me/foods": { json: [] },
+  "/users/me/diet-days": { json: [] },
+}
+
+/** Three days hold this meal. */
+const CHICKEN = "Poulet, riz et haricots verts"
+const MY_MEALS = demo.meals[demo.me.id as keyof typeof demo.meals]
+const CHICKEN_COPY = {
+  ...MY_MEALS.find(({ name }) => name === CHICKEN)!,
+  id: "4f0c1c52-6e2e-4a0b-9d1d-3f6b2c1f7a90",
+  name: `${CHICKEN} (copie)`,
+}
 
 const SCREENS: Screen[] = [
   {
@@ -302,18 +331,7 @@ const SCREENS: Screen[] = [
     path: "/me",
     isMember: true,
     prepare: openNotifications,
-    answers: {
-      "/users/me": {
-        json: {
-          ...demo.me,
-          avatar_url: null,
-          background_url: null,
-          restock_reminders_enabled: false,
-        },
-      },
-      "/users/me/supplements": { json: [] },
-      "/notifications": { json: { items: [], total: 0, unread: 0 } },
-    },
+    answers: NEW_MEMBER,
   },
   {
     name: "mobile-my-profile-light",
@@ -375,7 +393,7 @@ const SCREENS: Screen[] = [
     name: "supplement-delete-light",
     path: "/me",
     isMember: true,
-    prepare: deleteWhey,
+    prepare: (page) => askToDelete(page, "Whey native vanille"),
     faint: CORNERS,
     leftOut: [APOSTROPHE],
   },
@@ -438,6 +456,102 @@ const SCREENS: Screen[] = [
     faint: PHONE_LOGO + PHONE_NUMBER,
   },
   {
+    name: "my-meals-light",
+    path: "/me/meals",
+    isMember: true,
+  },
+  {
+    name: "my-meals-empty-light",
+    path: "/me/meals",
+    isMember: true,
+    answers: NEW_MEMBER,
+  },
+  {
+    name: "mobile-my-meals-light",
+    path: "/me/meals",
+    isMember: true,
+  },
+  {
+    name: "meal-mine-dark",
+    path: "/me/meals",
+    isMember: true,
+    prepare: (page) => openCard(page, CHICKEN),
+    faint: FOOTER,
+  },
+  {
+    name: "meal-search-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: searchFood,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-meal-search-dark",
+    path: "/me/meals",
+    isMember: true,
+    prepare: searchFood,
+  },
+  {
+    name: "meal-errors-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: sendEmptyMeal,
+    faint: CORNERS + 2 * ALERT,
+  },
+  {
+    name: "meal-edit-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: (page) => openEdit(page, CHICKEN),
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-meal-edit-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: (page) => openEdit(page, CHICKEN),
+  },
+  {
+    name: "meal-delete-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: (page) => askToDelete(page, CHICKEN),
+    faint: CORNERS,
+  },
+  {
+    name: "meal-added-toast-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: duplicateChicken,
+  },
+  {
+    name: "food-add-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: fillFood,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-food-add-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: fillFood,
+  },
+  {
+    name: "foods-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: openFoods,
+    faint: CORNERS + FOOTER,
+  },
+  {
+    name: "food-delete-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: deleteSkyr,
+    faint: CORNERS,
+  },
+  {
     name: "settings-light",
     path: "/settings",
     isMember: true,
@@ -466,14 +580,15 @@ const SCREENS: Screen[] = [
   },
 ]
 
+/** What the search of a food finds. */
+const SEARCHES: Record<string, unknown> = demo.foodSearch
+
 /** What the API answers. */
 const ANSWERS: Answers = {
   "/users": { json: demo.users },
   "/users/me": { json: demo.me },
   "/users/me/supplements": { json: demo.mySupplements },
-  "/users/me/meals": {
-    json: demo.meals[demo.me.id as keyof typeof demo.meals],
-  },
+  "/users/me/meals": { json: MY_MEALS },
   "/users/me/diet-days": {
     json: demo.dietDays[demo.me.id as keyof typeof demo.dietDays],
   },
@@ -510,6 +625,7 @@ const ANSWERS: Answers = {
       { json },
     ])
   ),
+  "/meals": { status: 201, json: CHICKEN_COPY },
   "/auth/login": { status: 401, json: { code: "wrong_credentials" } },
   "/auth/register": { status: 409, json: { code: "username_taken" } },
 }
@@ -527,8 +643,10 @@ for (const screen of SCREENS) {
     })
     await page.clock.setFixedTime(`${demo.today}T${demo.now}:00+01:00`)
     await page.route("http://localhost:8100/api/v1/**", (route) => {
-      const { pathname } = new URL(route.request().url())
+      const { pathname, searchParams } = new URL(route.request().url())
       const answers = { ...ANSWERS, ...screen.answers }
+      const search = searchParams.get("search")
+      if (search) return route.fulfill({ json: SEARCHES[search] })
       return route.fulfill(answers[pathname.replace("/api/v1", "")])
     })
     await page.route("**/demo/*", (route) =>
@@ -681,8 +799,68 @@ async function openEdit(page: Page, name: string) {
   await page.mouse.move(0, 0)
 }
 
-async function deleteWhey(page: Page) {
-  await page.getByRole("link", { name: "Whey native vanille" }).click()
+async function searchFood(page: Page) {
+  await page.getByRole("link", { name: "Créer un repas" }).click()
+  await waitForOpening(page)
+  await page.getByLabel("Aliments").fill("poulet filet")
+  await page.getByRole("option", { name: "Poulet" }).first().waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function sendEmptyMeal(page: Page) {
+  await page.getByRole("link", { name: "Créer un repas" }).click()
+  await page.getByRole("button", { name: "Créer le repas" }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function duplicateChicken(page: Page) {
+  await openCard(page, CHICKEN)
+  await page.getByRole("link", { name: "Dupliquer" }).click()
+  await page.route("**/users/me/meals", (route) =>
+    route.fulfill({ json: [...MY_MEALS, CHICKEN_COPY] })
+  )
+  await page.route("**/users/me", (route) =>
+    route.fulfill({ json: { ...demo.me, meals_count: MY_MEALS.length + 1 } })
+  )
+  await page.getByRole("button", { name: "Créer le repas" }).click()
+  await page.getByRole("button", { name: "Voir" }).waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+/** « Créer » under a search that found nothing. */
+async function fillFood(page: Page) {
+  await page.getByRole("link", { name: "Créer un repas" }).click()
+  await waitForOpening(page)
+  await page.getByLabel("Aliments").fill("kéfir")
+  await page.getByRole("option", { name: "Créer « kéfir »" }).click()
+  await page.getByRole("radio", { name: "100 ml" }).click()
+  await page.getByLabel("Calories").fill("51")
+  await page.getByLabel("Glucides").fill("4,5")
+  await page.getByLabel("Protéines").fill("3,3")
+  await page.getByLabel("Lipides").fill("2")
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function openFoods(page: Page) {
+  await page.getByRole("link", { name: "Mes aliments" }).click()
+  await page.getByRole("cell", { name: "62 kcal" }).waitFor()
+  await page.mouse.move(0, 0)
+}
+
+async function deleteSkyr(page: Page) {
+  await openFoods(page)
+  await page.getByRole("button", { name: "Supprimer Skyr nature" }).click()
+  await page.getByRole("alertdialog").waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function askToDelete(page: Page, name: string) {
+  await openCard(page, name)
   await page.getByRole("button", { name: "Supprimer" }).click()
   await page.getByRole("alertdialog").waitFor()
   await hideFocus(page)

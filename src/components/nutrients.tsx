@@ -34,7 +34,7 @@ const LAYOUTS = {
   },
   /** One line for all of them, at the bottom of a form. */
   line: {
-    list: "flex justify-between gap-x-2.5 md:justify-end md:gap-x-6",
+    list: "grid grid-cols-[repeat(4,auto)] justify-between gap-x-2.5 md:justify-end md:gap-x-6",
     item: "md:flex md:items-center md:gap-1.75",
     name: "text-hint",
     value: "text-sm leading-[1.45]",

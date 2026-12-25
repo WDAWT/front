@@ -1,7 +1,7 @@
 import type { components } from "@/api/schema"
 
 import type { ErrorKey } from "./errors"
-import { formatNumber, parseNumber } from "./numbers"
+import { numberField, parseNumber } from "./numbers"
 import {
   areSameValues,
   nutritionFieldsOf,
@@ -46,9 +46,7 @@ export function fieldsOf(
   return {
     name: supplement?.name ?? "",
     strength: supplement?.strength ?? "",
-    dose_amount: formatNumber(supplement?.dose_amount ?? 1, language, {
-      useGrouping: false,
-    }),
+    dose_amount: numberField(supplement?.dose_amount ?? 1, language),
     dose_unit: supplement?.dose_unit ?? "capsule",
     intakes_per_day: supplement?.intakes_per_day ?? 1,
     days_per_week: supplement?.days_per_week ?? 7,
