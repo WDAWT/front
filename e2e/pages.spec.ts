@@ -57,9 +57,9 @@ test("when the network comes back, the message goes away by itself", async ({
 test("a page with a bug keeps the bar, and can be loaded again", async ({
   page,
 }) => {
-  // React cannot display an object.
+  // The page cannot display a member who is not one.
   await page.route("**/api/v1/users?*", (route) =>
-    route.fulfill({ json: { items: [], total: {} } })
+    route.fulfill({ json: { items: [null], total: 1 } })
   )
   await page.goto("/")
   const alert = page.getByRole("alert")
