@@ -1,39 +1,18 @@
 import { expect, test, type Page } from "@playwright/test"
 
-import { API, callApi, menu, signUp, SUPPLEMENT } from "./helpers.ts"
+import { API, buy, callApi, menu } from "./helpers.ts"
+import {
+  button,
+  card,
+  form,
+  openMyProfile,
+  question,
+  sheet,
+  toast,
+  type Supplement,
+} from "./my-page.ts"
 
 test.use({ locale: "fr-FR" })
-
-type Supplement = { id: string; image_url: string | null }
-
-const sheet = (page: Page, name = "Zinc") => page.getByRole("dialog", { name })
-const form = (page: Page) =>
-  page.getByRole("dialog", { name: /^(Ajouter un|Modifier le) complément$/ })
-const question = (page: Page) => page.getByRole("alertdialog", { name: /\?$/ })
-const toast = (page: Page, text: string) =>
-  page.getByRole("region", { name: "Notifications" }).getByText(text)
-const button = (page: Page, name: string) =>
-  page.getByRole("button", { name, exact: true })
-const card = (page: Page, name: string) =>
-  page.getByRole("main").getByRole("link", { name })
-
-/** A new member on their own page, with some supplements. */
-async function openMyProfile(page: Page, ...supplements: object[]) {
-  await page.goto("/register")
-  await signUp(page)
-  const added: Supplement[] = []
-  for (const supplement of supplements) {
-    added.push(
-      await callApi(page, "POST", "/supplements", {
-        ...SUPPLEMENT,
-        ...supplement,
-      })
-    )
-  }
-  await page.goto("/me")
-  await expect(card(page, "Ajouter un complément")).toBeVisible()
-  return added
-}
 
 const listMine = (page: Page) =>
   callApi<Supplement[]>(page, "GET", "/users/me/supplements")
@@ -107,13 +86,22 @@ test("only what changed is sent, and an empty field is cleared", async ({
   page,
 }) => {
   const changes = await listenToChanges(page)
-  await openMyProfile(page, { name: "Zinc", timing: "Le matin", strength: "x" })
+  const [{ id }] = await openMyProfile(page, {
+    name: "Zinc",
+    timing: "Le matin",
+    strength: "x",
+  })
+  await buy(page, id, 60)
+  await page.reload()
   await card(page, "Zinc").click()
+  await expect(sheet(page)).toContainText("Le matin")
   await page.getByRole("link", { name: "Modifier", exact: true }).click()
-  await expect(page.getByLabel("Quantité")).toHaveValue("2")
+  // The sheet that goes away has a quantity too.
+  const dose = form(page).getByLabel("Quantité")
+  await expect(dose).toHaveValue("2")
 
   await page.getByLabel("Moment de la prise").fill("")
-  await page.getByLabel("Quantité").fill("2,5")
+  await dose.fill("2,5")
   await page.getByLabel("Nom").fill("Zinc ")
   await button(page, "Enregistrer").click()
 
@@ -362,14 +350,8 @@ test("the stock is on the card, and purchases lock the unit", async ({
     { name: "Zinc" },
     { name: "Fer" }
   )
-  const day = new Date().toISOString().slice(0, 10)
-  for (const [{ id }, quantity] of [
-    [zinc, 10],
-    [iron, 200],
-  ] as const) {
-    const purchase = { purchased_on: day, quantity }
-    await callApi(page, "POST", `/supplements/${id}/restocks`, purchase)
-  }
+  await buy(page, zinc.id, 10)
+  await buy(page, iron.id, 200)
   await page.reload()
 
   await expect(card(page, "Zinc")).toContainText(/Reste \d+\sgélules/)
@@ -391,13 +373,18 @@ test("the stock is on the card, and purchases lock the unit", async ({
 test("the second tab has its address, and Back closes the sheet", async ({
   page,
 }) => {
-  await openMyProfile(page, { name: "Zinc", timing: "Le matin" })
+  const [{ id }] = await openMyProfile(page, {
+    name: "Zinc",
+    timing: "Le matin",
+  })
+  await buy(page, id, 60)
+  await page.reload()
   await card(page, "Zinc").click()
   await expect(sheet(page)).toContainText("Le matin")
 
   await page.getByRole("tab", { name: "Stock et achats" }).click()
   await expect(page).toHaveURL(/\?supplement=[0-9a-f-]{36}&tab=stock$/)
-  await expect(sheet(page)).toContainText("Aucun achat noté")
+  await expect(sheet(page)).toContainText("Il te reste60 gélules")
   await expect(sheet(page)).not.toContainText("Le matin")
   await page.reload()
   await expect(

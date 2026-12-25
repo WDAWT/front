@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from "vitest"
 
-import { doseAmount, doseFrequency, shortDoseFrequency } from "./dose"
+import { doseAmount, doseFrequency, shortDoseFrequency, unitOf } from "./dose"
 import i18n, { type Language } from "./i18n"
 
 function dose(amount: number, unit: "capsule" | "drop" | "gram" | "scoop") {
@@ -21,6 +21,7 @@ const EXAMPLES: Record<
   {
     amounts: [ReturnType<typeof dose>, string][]
     frequencies: [times: number, days: number, short: string, long: string][]
+    units: [amount: number | undefined, text: string][]
   }
 > = {
   fr: {
@@ -40,6 +41,12 @@ const EXAMPLES: Record<
       [2, 5, "2 fois par jour, 5 j/7", "2 fois par jour, 5 jours par semaine"],
       [3, 1, "3 fois par jour, 1 j/7", "3 fois par jour, 1 jour par semaine"],
     ],
+    units: [
+      [undefined, "gélules"],
+      [1, "gélule"],
+      [1.5, "gélule"],
+      [60, "gélules"],
+    ],
   },
   en: {
     amounts: [
@@ -57,6 +64,12 @@ const EXAMPLES: Record<
       [1, 1, "1 day a week", "once a day, 1 day a week"],
       [2, 5, "twice a day, 5 days a week", "twice a day, 5 days a week"],
       [3, 1, "3 times a day, 1 day a week", "3 times a day, 1 day a week"],
+    ],
+    units: [
+      [undefined, "capsules"],
+      [1, "capsule"],
+      [1.5, "capsules"],
+      [60, "capsules"],
     ],
   },
 }
@@ -86,4 +99,8 @@ describe.each(["fr", "en"] as const)("in %s", (language) => {
       expect(withoutHardSpaces(doseFrequency(dose, i18n))).toBe(long)
     }
   )
+
+  test.each(EXAMPLES[language].units)("beside %s, « %s »", (amount, text) => {
+    expect(unitOf(amount, "capsule", i18n)).toBe(text)
+  })
 })

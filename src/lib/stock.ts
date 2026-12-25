@@ -51,3 +51,10 @@ export function stockEnd(
       return t("stock.ends", { date: shortDate(day, language, today) })
   }
 }
+
+/** « dans 5 jours », « épuisé aujourd'hui » or « épuisé depuis 3 jours », in the sheet. */
+export function stockCountdown(day: string, today: string, { t }: I18n) {
+  const days = daysBetween(today, day)
+  if (days > 0) return t("stock.inDays", { count: days })
+  return days === 0 ? t("stock.outToday") : t("stock.outFor", { count: -days })
+}

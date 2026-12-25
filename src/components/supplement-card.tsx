@@ -8,7 +8,7 @@ import { SupplementPhoto } from "@/components/supplement-photo"
 import { Skeleton } from "@/components/ui/skeleton"
 import { WeekRack } from "@/components/week-rack"
 import { doseAmount, shortDoseFrequency } from "@/lib/dose"
-import { ADD_LINK, sheetLink } from "@/lib/opened"
+import { ADD_LINK, sheetLink, type SheetTab } from "@/lib/opened"
 import { cn } from "@/lib/utils"
 
 const cardClassName =
@@ -18,14 +18,20 @@ type SupplementCardProps = {
   supplement: Supplement
   /** What is left of it, for its owner. The others see when it is taken. */
   stock?: ReactNode
+  /** The part of the sheet that it opens. */
+  tab?: SheetTab
 }
 
-export function SupplementCard({ supplement, stock }: SupplementCardProps) {
+export function SupplementCard({
+  supplement,
+  stock,
+  tab,
+}: SupplementCardProps) {
   const { i18n } = useTranslation()
 
   return (
     <Link
-      {...sheetLink(supplement.id)}
+      {...sheetLink(supplement.id, tab)}
       className={cn(cardClassName, "hover:border-pill-soft")}
     >
       <SupplementPhoto

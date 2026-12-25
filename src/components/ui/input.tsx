@@ -1,7 +1,7 @@
 import { Input as InputPrimitive } from "@base-ui/react/input"
 import { cva, type VariantProps } from "class-variance-authority"
 import { EyeIcon, EyeOffIcon } from "lucide-react"
-import { useState } from "react"
+import { useId, useState } from "react"
 import { useTranslation } from "react-i18next"
 
 import { Button } from "@/components/ui/button"
@@ -26,6 +26,32 @@ export function Input({ className, size, ...props }: InputProps) {
       className={cn(inputVariants({ size }), className)}
       {...props}
     />
+  )
+}
+
+/** For a number, with its unit at the end of the field. */
+export function UnitInput({
+  unit,
+  className,
+  "aria-describedby": description,
+  ...props
+}: InputProps & { unit: string }) {
+  const unitId = useId()
+
+  return (
+    <div className="relative">
+      <Input
+        className={cn("pr-24", className)}
+        aria-describedby={cn(unitId, description)}
+        {...props}
+      />
+      <span
+        id={unitId}
+        className="pointer-events-none absolute inset-y-0 right-3.25 flex items-center text-muted-foreground"
+      >
+        {unit}
+      </span>
+    </div>
   )
 }
 

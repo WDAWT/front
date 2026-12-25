@@ -13,18 +13,27 @@ export function daysBetween(start: string, end: string): number {
   return (Date.parse(end) - Date.parse(start)) / DAY
 }
 
+const localeOf = (language: string) => (language === "fr" ? "fr-FR" : "en-US")
+
 /** « 18 janv. », with the year when it is more than 11 months away. */
 export function shortDate(day: string, language: string, now: string): string {
   const [year, month, date] = now.split("-").map(Number)
   // Date.UTC puts a thirteenth month in the next year.
   const isFar = Date.parse(day) > Date.UTC(year, month - 1 + 11, date)
-  return new Date(day).toLocaleDateString(
-    language === "fr" ? "fr-FR" : "en-US",
-    {
-      day: "numeric",
-      month: "short",
-      year: isFar ? "numeric" : undefined,
-      timeZone: "UTC",
-    }
-  )
+  return new Date(day).toLocaleDateString(localeOf(language), {
+    day: "numeric",
+    month: "short",
+    year: isFar ? "numeric" : undefined,
+    timeZone: "UTC",
+  })
+}
+
+/** « 18 janvier 2027 ». With `now`, the current year goes without saying. */
+export function longDate(day: string, language: string, now?: string): string {
+  return new Date(day).toLocaleDateString(localeOf(language), {
+    day: "numeric",
+    month: "long",
+    year: day.slice(0, 4) === now?.slice(0, 4) ? undefined : "numeric",
+    timeZone: "UTC",
+  })
 }

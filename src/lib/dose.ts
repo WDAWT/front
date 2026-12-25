@@ -29,6 +29,15 @@ export function amountOf(
   })
 }
 
+/** « gélules » or « g », beside a field. Several, as long as there is no number. */
+export function unitOf(
+  value: number | undefined,
+  unit: Dose["dose_unit"],
+  { t }: I18n
+): string {
+  return t(`dose.${unit}`, { count: value ?? 2, value: "" }).trim()
+}
+
 /** « 2 fois par jour, 5 jours par semaine », in the sheet and in the form. */
 export function doseFrequency(dose: Frequency, { t }: I18n): string {
   return t("dose.both", {

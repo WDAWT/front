@@ -1,4 +1,4 @@
-import { PillBottleIcon } from "@/components/pill-bottle-icon"
+import { PillBottleIcon } from "@/components/icons"
 import { cn } from "@/lib/utils"
 
 type SupplementPhotoProps = {

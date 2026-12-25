@@ -13,6 +13,8 @@ export default defineConfig({
     // The pictures were taken this way: every letter falls on the same pixels.
     launchOptions: {
       args: ["--font-render-hinting=none", "--disable-lcd-text"],
+      // Chromium writes the dates of its fields in its own language, not in the `locale` above.
+      env: { ...process.env, LANGUAGE: "fr" },
     },
   },
   webServer: {
