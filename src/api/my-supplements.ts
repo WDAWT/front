@@ -40,6 +40,7 @@ export function editSupplement(
   )
 }
 
+/** An admin can also delete those of others. */
 export function deleteSupplement(id: string) {
   return dataOf(
     api.DELETE("/api/v1/supplements/{supplement_id}", { params: of(id) })

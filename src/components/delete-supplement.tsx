@@ -1,73 +1,41 @@
-import { Trash2Icon } from "lucide-react"
-import { useState } from "react"
 import { useTranslation } from "react-i18next"
 
-import { isOutdated } from "@/api/client"
-import {
-  deleteSupplement,
-  refreshMySupplements,
-  type MySupplement,
-} from "@/api/my-supplements"
-import { refreshNotifications } from "@/api/notifications"
-import { Button } from "@/components/ui/button"
-import { AlertDialog, AlertDialogContent } from "@/components/ui/dialog"
-import { showErrorToast, showToast } from "@/components/ui/toast"
-import { errorKey } from "@/lib/errors"
+import type { Supplement } from "@/api/members"
+import { deleteSupplement } from "@/api/my-supplements"
+import { DeleteQuestion } from "@/components/delete-question"
+import { showToast } from "@/components/ui/toast"
 import { useLatest } from "@/lib/use-latest"
 
 type DeleteSupplementProps = {
   /** Asks before it deletes this one. Nothing to ask without it. */
-  supplement?: MySupplement
+  supplement?: Supplement
+  /** Shows the page without it. */
+  refresh: () => Promise<unknown>
   onClose: () => void
 }
 
 export function DeleteSupplement({
   supplement,
+  refresh,
   onClose,
 }: DeleteSupplementProps) {
   const { t } = useTranslation()
   const shown = useLatest(supplement)
-  const [isPending, setIsPending] = useState(false)
-
-  async function remove(id: string) {
-    setIsPending(true)
-    try {
-      await deleteSupplement(id)
-      // Its reminders go away with it.
-      await Promise.all([refreshMySupplements(), refreshNotifications()])
-      showToast(t("supplement.deleted"))
-      onClose()
-    } catch (error) {
-      showErrorToast(t(errorKey(error)))
-      if (isOutdated(error)) {
-        await refreshMySupplements()
-        onClose()
-      }
-    } finally {
-      setIsPending(false)
-    }
-  }
+  if (!shown) return null
 
   return (
-    <AlertDialog open={supplement !== undefined} onOpenChange={onClose}>
-      {shown && (
-        <AlertDialogContent
-          title={t("supplement.deleteTitle", { name: shown.name })}
-          text={t("supplement.deleteText")}
-        >
-          <Button variant="outline" onClick={onClose}>
-            {t("common.cancel")}
-          </Button>
-          <Button
-            variant="destructive"
-            isPending={isPending}
-            onClick={() => void remove(shown.id)}
-          >
-            <Trash2Icon />
-            {t("common.delete")}
-          </Button>
-        </AlertDialogContent>
-      )}
-    </AlertDialog>
+    <DeleteQuestion
+      isOpen={supplement !== undefined}
+      onClose={onClose}
+      title={t("supplement.deleteTitle", { name: shown.name })}
+      text={t("supplement.deleteText")}
+      onConfirm={async () => {
+        await deleteSupplement(shown.id)
+        await refresh()
+        showToast(t("supplement.deleted"))
+        onClose()
+      }}
+      onOutdated={refresh}
+    />
   )
 }

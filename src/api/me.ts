@@ -24,6 +24,16 @@ export function useMe() {
   })
 }
 
+/** Only decides what the site shows. The API checks it again. */
+export function isAdmin(me: Me | undefined): boolean {
+  return me?.roles.includes("admin") ?? false
+}
+
+/** To call after a change. Never fails: without an answer, the page keeps what it shows. */
+export function refreshMe(): Promise<void> {
+  return queryClient.invalidateQueries({ queryKey: QUERY_KEY })
+}
+
 export async function editMe(
   body: components["schemas"]["EditProfileRequest"]
 ): Promise<Me> {
@@ -49,7 +59,7 @@ export async function removeProfilePhoto(name: ProfilePhoto) {
 
 async function refreshPhotos() {
   refreshMembers()
-  await queryClient.invalidateQueries({ queryKey: QUERY_KEY })
+  await refreshMe()
 }
 
 /** Logs the other devices out. This one stays. */

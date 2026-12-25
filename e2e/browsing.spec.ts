@@ -7,34 +7,10 @@ import {
   menu,
   pullDown,
   signUp,
-  SUPPLEMENT,
+  visitProfile,
 } from "./helpers.ts"
 
 test.use({ locale: "fr-FR" })
-
-type Supplement = { id: string; owner_id: string; name: string }
-
-/** A new member with some supplements, seen by a visitor. */
-async function visitProfile(page: Page, ...supplements: object[]) {
-  await page.goto("/register")
-  const { name } = await signUp(page)
-  const { id } = await callApi<{ id: string }>(page, "GET", "/users/me")
-  const added: Supplement[] = []
-  for (const supplement of supplements) {
-    added.push(
-      await callApi(page, "POST", "/supplements", {
-        ...SUPPLEMENT,
-        ...supplement,
-      })
-    )
-  }
-  await logOut(page)
-  await page.goto("/")
-  await expect(page.getByRole("heading")).toContainText("Membres")
-  await page.goto(`/users/${id}`)
-  await expect(page.getByRole("heading")).toHaveText(name)
-  return { id, name, supplements: added }
-}
 
 const sheet = (page: Page) => page.getByRole("dialog")
 

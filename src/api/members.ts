@@ -71,6 +71,17 @@ export function useSupplements(userId: string) {
   })
 }
 
+/** Only an admin can. It also deletes everything that this member added. */
+export async function deleteMember(userId: string) {
+  await dataOf(
+    api.DELETE("/api/v1/users/{user_id}", {
+      params: { path: { user_id: userId } },
+    })
+  )
+  // The list is asked again when it opens: nobody must see them there before the answer.
+  queryClient.removeQueries({ queryKey: ["members"] })
+}
+
 /** Nobody has this address. The second code is for an address that no account could have. */
 export function isNotFound(error: unknown): boolean {
   return (

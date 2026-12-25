@@ -17,7 +17,7 @@ type Screen = {
   prepare?: (page: Page) => Promise<void>
   /** How many pixels still differ a little. The reason is written beside it. */
   faint?: number
-  /** Something the site does not have yet. */
+  /** Something that cannot be the same. The reason is written beside it. */
   leftOut?: Area
   /** What the API answers here, instead of `ANSWERS`. */
   answers?: Answers
@@ -37,6 +37,8 @@ const PHONE_LOGO = 7
 const PHONE_NUMBER = 11
 // Chromium smooths one or two pixels of a round corner in several ways.
 const CORNERS = 16
+/** This page scrolls in a frame in its mockup: one pixel on a corner of each card and of the button. */
+const FRAME = 8
 
 // The icons under these sheets fall between two pixels, at the same place as in the mockups.
 const FOOTER = 40
@@ -144,6 +146,15 @@ const SCREENS: Screen[] = [
     path: THEO,
     isMember: true,
     faint: CORNERS + PHONE_LOGO + PHONE_NUMBER,
+  },
+  {
+    name: "public-profile-admin-light",
+    path: THEO,
+    isMember: true,
+    faint: CORNERS + FRAME,
+    answers: {
+      "/users/me": { json: { ...demo.me, roles: ["user", "admin"] } },
+    },
   },
   {
     name: "supplement-public-light",
