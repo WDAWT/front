@@ -5,6 +5,7 @@ import {
   countCalls,
   logIn,
   logOut,
+  members,
   menu,
   PASSWORD,
   signUp,
@@ -102,8 +103,14 @@ test("two tabs whose access has expired at the same time both stay logged in", a
   await page.goto("/register")
   await signUp(page)
   const otherTab = await context.newPage()
+  // The menu is there before the profile: the calls are only counted after it.
+  const profile = otherTab.waitForResponse(
+    (response) =>
+      response.url().endsWith("/users/me") &&
+      response.request().method() === "GET"
+  )
   await otherTab.goto("/")
-  await expect(menu(otherTab)).toBeVisible()
+  await (await profile).finished()
 
   await spoil(page, "access_token")
   const renewals = countCalls(context, "/auth/refresh")
@@ -168,7 +175,7 @@ test("nobody sees the profile of the member who was there before", async ({
 
   await menu(page).click()
   await expect(page.getByRole("menu")).toHaveText(
-    "Voir mon profilModifier mon profilAjouter un complémentLangueFRENSe déconnecter"
+    "Voir mon profilModifier mon profilAjouter un complémentCréer un repasCréer une journéeLangueFRENSe déconnecter"
   )
 })
 
@@ -212,7 +219,7 @@ test("a session that is over leads to the login page, then back", async ({
     .getByRole("link", { name: "Voir les membres sans me connecter" })
     .click()
   await expect(page).toHaveURL("/")
-  await expect(page.getByRole("heading")).toContainText("Membres")
+  await expect(members(page)).toBeVisible()
 })
 
 test("when nothing answers, the form says it and keeps what was typed", async ({

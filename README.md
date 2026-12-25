@@ -1,6 +1,6 @@
 # WDAWT – front end
 
-_What Drugs Are We Taking_. The name is a joke: the site is about **food supplements**. Users list the supplements they take, anyone can browse their programs, and the site warns them one week before they run out.
+_What Drugs Are We Taking_. The name is a joke: the site is about **food supplements**. Users list the supplements they take, compose their meals and put them in diet days, with their calories, carbs, protein, fibre and fat. Anyone can browse their programs, and the site warns them one week before a supplement runs out.
 
 This repository contains the site. The API lives in [WDAWT/back](https://github.com/WDAWT/back).
 
@@ -36,6 +36,8 @@ npm run dev
 
 The site is then at <http://localhost:5173>.
 
+The 3,323 foods of the search come from the Ciqual table 2025 of Anses. The API brings them, there is nothing to import.
+
 The types of the API are generated from the one that runs in Docker. After changing its version in `docker-compose.yml`, generate them again:
 
 ```bash
@@ -66,7 +68,7 @@ Every pull request goes through the same checks, then builds, starts and scans t
 
 - [Deployment](docs/deployment.md): everything needed to write the manifests
 - [GitHub settings](docs/github-settings.md) the delivery relies on
-- [Specification of the screens](design/SPEC.md), with their pictures in `design/screens`
+- [Specification of the screens](design/SPEC.md), with their pictures in `design/screens`. `design/prototype.html` shows them all in a browser, without a server
 - [Working rules](CLAUDE.md), for contributors and coding agents
 
 ## License

@@ -4,7 +4,7 @@ import type { Notification } from "@/api/notifications"
 
 import { dayOf, daysBetween, shortDate } from "./dates"
 
-/** « aujourd'hui », « il y a 2 j », then « 2 nov. » after 13 days. */
+/** « aujourd'hui », « hier », « il y a 3 j », then « 2 nov. » after 13 days. For a diet day too. */
 export function ageOf(
   createdAt: string,
   today: string,
@@ -13,6 +13,7 @@ export function ageOf(
   const day = dayOf(new Date(createdAt))
   const days = daysBetween(day, today)
   if (days <= 0) return t("time.today")
+  if (days === 1) return t("time.yesterday")
   if (days <= 13) return t("time.daysAgo", { count: days })
   return shortDate(day, language, today)
 }

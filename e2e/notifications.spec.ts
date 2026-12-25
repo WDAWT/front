@@ -277,6 +277,8 @@ test("a purchase link that is not a web page is not shown", async ({
 
   await expect(button(page, "Copier le code CAMILLE10")).toBeVisible()
   await expect(items(page).getByRole("link")).toHaveCount(1)
+  // A request may still be on its way: it must not outlive the test.
+  await page.unrouteAll({ behavior: "wait" })
 })
 
 test("someone who logs in does not see the notifications of another", async ({

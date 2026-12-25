@@ -4,11 +4,13 @@ import {
   API,
   callApi,
   logOut,
+  members,
   menu,
   pullDown,
   signUp,
   visitProfile,
 } from "./helpers.ts"
+import { tab } from "./my-page.ts"
 
 test.use({ locale: "fr-FR" })
 
@@ -18,14 +20,15 @@ test("a visitor goes from the members to a profile", async ({ page }) => {
   await page.goto("/register")
   await signUp(page)
   await logOut(page)
+
+  const answer = page.waitForResponse(`${API}/users?*`)
   await page.goto("/")
+  const [first] = (await (await answer).json()).items
+  // The days of the same member may be above.
+  await page.getByRole("link", { name: first.username }).last().click()
 
-  const member = page.getByRole("main").getByRole("link").first()
-  const name = await member.locator("span").last().innerText()
-  await member.click()
-
-  await expect(page).toHaveURL(/\/users\/[0-9a-f-]{36}$/)
-  await expect(page.getByRole("heading")).toHaveText(name)
+  await expect(page).toHaveURL(`/users/${first.id}`)
+  await expect(page.getByRole("heading")).toHaveText(first.username)
 })
 
 test("a sheet says everything, in the language of the page", async ({
@@ -72,6 +75,30 @@ test("a sheet says everything, in the language of the page", async ({
       - link "Buy at example.com"
       - button "Copy the code THEO10"
   `)
+})
+
+test("the tabs of a profile are links, for the keyboard too", async ({
+  page,
+}) => {
+  const { id, name } = await visitProfile(page, { name: "Zinc" })
+  const supplements = tab(page, "Compléments")
+  await expect(supplements).toHaveAttribute("aria-current", "page")
+  await expect(supplements).toHaveText(/1$/)
+
+  await supplements.focus()
+  await page.keyboard.press("Tab")
+  await expect(tab(page, "Repas")).toBeFocused()
+  await page.keyboard.press("Enter")
+  await expect(page).toHaveURL(`/users/${id}/meals`)
+  await expect(tab(page, "Repas")).toHaveAttribute("aria-current", "page")
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(name)
+  await tab(page, "Journées").click()
+  await expect(page).toHaveURL(`/users/${id}/days`)
+
+  await page.goBack()
+  await expect(tab(page, "Repas")).toHaveAttribute("aria-current", "page")
+  await page.goBack()
+  await expect(page.getByRole("link", { name: "Zinc" })).toBeVisible()
 })
 
 test("the link of a sheet can be shared", async ({ page, context }) => {
@@ -121,7 +148,7 @@ test("Back closes a sheet, and a closed sheet is not in the way of Back", async 
   await expect(card).toBeFocused()
 
   await page.goBack()
-  await expect(page.getByRole("heading")).toContainText("Membres")
+  await expect(members(page)).toBeVisible()
 })
 
 test("the page does not move when a sheet opens and closes", async ({
@@ -183,7 +210,7 @@ test("a purchase link that is not a web page is not shown", async ({
   await page.route(`${API}/users/*/supplements`, async (route) => {
     const response = await route.fetch()
     const supplements = await response.json()
-    supplements[0].purchase_url = "javascript:alert(1)"
+    if (supplements[0]) supplements[0].purchase_url = "javascript:alert(1)"
     await route.fulfill({ response, json: supplements })
   })
   await visitProfile(page, {
@@ -194,13 +221,14 @@ test("a purchase link that is not a web page is not shown", async ({
 
   await expect(sheet(page).getByRole("heading")).toHaveText("Zinc")
   await expect(sheet(page).getByRole("link")).toHaveCount(0)
+  // A request may still be on its way: it must not outlive the test.
+  await page.unrouteAll({ behavior: "wait" })
 })
 
 test("a profile can be empty, or not exist at all", async ({ page }) => {
   const { name } = await visitProfile(page)
-  await expect(page.getByRole("main")).toContainText("Aucun complément")
   await expect(page.getByRole("main")).toContainText(
-    `${name} n'a encore rien ajouté.`
+    `${name} n'a pas encore ajouté de complément.`
   )
 
   for (const id of [crypto.randomUUID(), "not-an-id"]) {
@@ -228,6 +256,9 @@ test("the members come 48 at a time", async ({ page }) => {
     id: crypto.randomUUID(),
     username: `Membre ${index + 1}`,
     avatar_url: null,
+    supplements_count: 0,
+    meals_count: 0,
+    diet_days_count: 0,
   }))
   let isBroken = false
   await page.route(`${API}/users?*`, (route) => {
@@ -244,24 +275,24 @@ test("the members come 48 at a time", async ({ page }) => {
     })
   })
   await page.goto("/")
-  const members = page.getByRole("main").getByRole("listitem")
+  const cards = page.getByRole("link", { name: /^Membre \d+/ })
   const more = page.getByRole("button", { name: "Voir plus" })
-  await expect(page.getByRole("heading")).toHaveText("Membres100")
-  await expect(members).toHaveCount(48)
+  await expect(members(page)).toHaveText("Membres100")
+  await expect(cards).toHaveCount(48)
 
   await more.click()
-  await expect(members).toHaveCount(95)
+  await expect(cards).toHaveCount(95)
 
   isBroken = true
   await more.click()
   await expect(page.getByRole("alert")).toContainText(
     "Impossible de joindre le serveur."
   )
-  await expect(members).toHaveCount(95)
+  await expect(cards).toHaveCount(95)
   isBroken = false
   await page.getByRole("button", { name: "Réessayer" }).click()
 
-  await expect(members).toHaveCount(100)
+  await expect(cards).toHaveCount(100)
   await expect(more).toBeHidden()
   await expect(page.getByRole("alert")).toBeHidden()
 })

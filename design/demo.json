@@ -1,79 +1,117 @@
 {
- "about": "Real answers of the API, recorded on a fictional Christmas Eve. People, products and shops are invented. Serve ../images as /demo.",
+ "about": "Fictional data, on a fictional Christmas Eve, at 14:30 in Paris. People, products and shops are invented. Foods come from the Ciqual table 2025, Anses. What v0.1 already had is a real answer of the API. What is new (counts, nutrition, foods, meals, diet days) has the shapes proposed in SPEC.md, section 7: the real API will be right. Serve images/ as /demo.",
  "today": "2026-12-24",
+ "now": "14:30",
  "me": {
   "id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
   "username": "Camille",
   "avatar_url": "/demo/avatar-camille.webp",
   "background_url": "/demo/couverture-collines.webp",
   "email": "camille@example.com",
-  "roles": [
-   "user"
-  ],
+  "roles": ["user"],
   "restock_reminders_enabled": true,
-  "created_at": "2026-06-01T07:00:00Z"
+  "created_at": "2026-06-01T07:00:00Z",
+  "supplements_count": 7,
+  "meals_count": 7,
+  "diet_days_count": 3
  },
  "users": {
   "items": [
    {
     "id": "588686f7-5697-4b6b-99bc-c165c3ec1deb",
     "username": "Alice",
-    "avatar_url": "/demo/avatar-alice.webp"
+    "avatar_url": "/demo/avatar-alice.webp",
+    "supplements_count": 3,
+    "meals_count": 0,
+    "diet_days_count": 0
    },
    {
     "id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
     "username": "Camille",
-    "avatar_url": "/demo/avatar-camille.webp"
+    "avatar_url": "/demo/avatar-camille.webp",
+    "supplements_count": 7,
+    "meals_count": 7,
+    "diet_days_count": 3
    },
    {
     "id": "a94b2ce1-5ce2-4401-947f-09f085495258",
     "username": "Emma",
-    "avatar_url": null
+    "avatar_url": null,
+    "supplements_count": 2,
+    "meals_count": 0,
+    "diet_days_count": 0
    },
    {
     "id": "e74ebb9a-abad-496b-bdc9-b82a4c7b883c",
     "username": "Hugo",
-    "avatar_url": "/demo/avatar-hugo.webp"
+    "avatar_url": "/demo/avatar-hugo.webp",
+    "supplements_count": 4,
+    "meals_count": 0,
+    "diet_days_count": 0
    },
    {
     "id": "913180bc-c108-4526-a2a8-b5541bb8053c",
     "username": "Inès",
-    "avatar_url": "/demo/avatar-ines.webp"
+    "avatar_url": "/demo/avatar-ines.webp",
+    "supplements_count": 4,
+    "meals_count": 0,
+    "diet_days_count": 0
    },
    {
     "id": "fb7537e8-61d1-4889-bfad-831b398f3409",
     "username": "Jules",
-    "avatar_url": null
+    "avatar_url": null,
+    "supplements_count": 3,
+    "meals_count": 0,
+    "diet_days_count": 0
    },
    {
     "id": "f7488719-e428-4a9f-ad92-a27266d2bbd6",
     "username": "Maxime",
-    "avatar_url": "/demo/avatar-maxime.webp"
+    "avatar_url": "/demo/avatar-maxime.webp",
+    "supplements_count": 2,
+    "meals_count": 0,
+    "diet_days_count": 0
    },
    {
     "id": "434538ba-b8c2-45e3-8d96-beffb775069d",
     "username": "Nadia",
-    "avatar_url": "/demo/avatar-nadia.webp"
+    "avatar_url": "/demo/avatar-nadia.webp",
+    "supplements_count": 5,
+    "meals_count": 3,
+    "diet_days_count": 1
    },
    {
     "id": "df782d19-2c31-4e1b-af67-b36ff8ccc25c",
     "username": "Paul",
-    "avatar_url": null
+    "avatar_url": null,
+    "supplements_count": 1,
+    "meals_count": 0,
+    "diet_days_count": 0
    },
    {
     "id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
     "username": "Sarah",
-    "avatar_url": "/demo/avatar-sarah.webp"
+    "avatar_url": "/demo/avatar-sarah.webp",
+    "supplements_count": 3,
+    "meals_count": 4,
+    "diet_days_count": 1
    },
    {
     "id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
     "username": "Théo",
-    "avatar_url": "/demo/avatar-theo.webp"
+    "avatar_url": "/demo/avatar-theo.webp",
+    "supplements_count": 7,
+    "meals_count": 7,
+    "diet_days_count": 2
    },
    {
     "id": "bfabcd4d-5d94-4bb3-968a-f706685d2d97",
     "username": "Yanis",
-    "avatar_url": null
+    "avatar_url": null,
+    "supplements_count": 3,
+    "meals_count": 0,
+    "diet_days_count": 0
    }
   ],
   "total": 12
@@ -83,73 +121,109 @@
    "id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
    "username": "Camille",
    "avatar_url": "/demo/avatar-camille.webp",
-   "background_url": "/demo/couverture-collines.webp"
+   "background_url": "/demo/couverture-collines.webp",
+   "supplements_count": 7,
+   "meals_count": 7,
+   "diet_days_count": 3
   },
   "7fde8b5c-5cda-4901-b643-1a251a5c20b9": {
    "id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
    "username": "Théo",
    "avatar_url": "/demo/avatar-theo.webp",
-   "background_url": "/demo/couverture-mer.webp"
+   "background_url": "/demo/couverture-mer.webp",
+   "supplements_count": 7,
+   "meals_count": 7,
+   "diet_days_count": 2
   },
   "588686f7-5697-4b6b-99bc-c165c3ec1deb": {
    "id": "588686f7-5697-4b6b-99bc-c165c3ec1deb",
    "username": "Alice",
    "avatar_url": "/demo/avatar-alice.webp",
-   "background_url": null
+   "background_url": null,
+   "supplements_count": 3,
+   "meals_count": 0,
+   "diet_days_count": 0
   },
   "e74ebb9a-abad-496b-bdc9-b82a4c7b883c": {
    "id": "e74ebb9a-abad-496b-bdc9-b82a4c7b883c",
    "username": "Hugo",
    "avatar_url": "/demo/avatar-hugo.webp",
-   "background_url": "/demo/couverture-mer.webp"
+   "background_url": "/demo/couverture-mer.webp",
+   "supplements_count": 4,
+   "meals_count": 0,
+   "diet_days_count": 0
   },
   "913180bc-c108-4526-a2a8-b5541bb8053c": {
    "id": "913180bc-c108-4526-a2a8-b5541bb8053c",
    "username": "Inès",
    "avatar_url": "/demo/avatar-ines.webp",
-   "background_url": "/demo/couverture-collines.webp"
+   "background_url": "/demo/couverture-collines.webp",
+   "supplements_count": 4,
+   "meals_count": 0,
+   "diet_days_count": 0
   },
   "f7488719-e428-4a9f-ad92-a27266d2bbd6": {
    "id": "f7488719-e428-4a9f-ad92-a27266d2bbd6",
    "username": "Maxime",
    "avatar_url": "/demo/avatar-maxime.webp",
-   "background_url": null
+   "background_url": null,
+   "supplements_count": 2,
+   "meals_count": 0,
+   "diet_days_count": 0
   },
   "434538ba-b8c2-45e3-8d96-beffb775069d": {
    "id": "434538ba-b8c2-45e3-8d96-beffb775069d",
    "username": "Nadia",
    "avatar_url": "/demo/avatar-nadia.webp",
-   "background_url": "/demo/couverture-collines.webp"
+   "background_url": "/demo/couverture-collines.webp",
+   "supplements_count": 5,
+   "meals_count": 3,
+   "diet_days_count": 1
   },
   "1b7b4950-946c-4668-a815-bf5b39c912c2": {
    "id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
    "username": "Sarah",
    "avatar_url": "/demo/avatar-sarah.webp",
-   "background_url": "/demo/couverture-mer.webp"
+   "background_url": "/demo/couverture-mer.webp",
+   "supplements_count": 3,
+   "meals_count": 4,
+   "diet_days_count": 1
   },
   "a94b2ce1-5ce2-4401-947f-09f085495258": {
    "id": "a94b2ce1-5ce2-4401-947f-09f085495258",
    "username": "Emma",
    "avatar_url": null,
-   "background_url": null
+   "background_url": null,
+   "supplements_count": 2,
+   "meals_count": 0,
+   "diet_days_count": 0
   },
   "fb7537e8-61d1-4889-bfad-831b398f3409": {
    "id": "fb7537e8-61d1-4889-bfad-831b398f3409",
    "username": "Jules",
    "avatar_url": null,
-   "background_url": null
+   "background_url": null,
+   "supplements_count": 3,
+   "meals_count": 0,
+   "diet_days_count": 0
   },
   "df782d19-2c31-4e1b-af67-b36ff8ccc25c": {
    "id": "df782d19-2c31-4e1b-af67-b36ff8ccc25c",
    "username": "Paul",
    "avatar_url": null,
-   "background_url": null
+   "background_url": null,
+   "supplements_count": 1,
+   "meals_count": 0,
+   "diet_days_count": 0
   },
   "bfabcd4d-5d94-4bb3-968a-f706685d2d97": {
    "id": "bfabcd4d-5d94-4bb3-968a-f706685d2d97",
    "username": "Yanis",
    "avatar_url": null,
-   "background_url": null
+   "background_url": null,
+   "supplements_count": 3,
+   "meals_count": 0,
+   "diet_days_count": 0
   }
  },
  "supplements": {
@@ -167,7 +241,8 @@
     "dose_unit": "capsule",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Au coucher"
+    "timing": "Au coucher",
+    "nutrition": null
    },
    {
     "id": "19a0b157-9ba4-40b3-b089-4863a2ec347d",
@@ -182,7 +257,8 @@
     "dose_unit": "drop",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Au petit-déjeuner"
+    "timing": "Au petit-déjeuner",
+    "nutrition": null
    },
    {
     "id": "c742c988-da52-4102-b6d8-46e483f96bbf",
@@ -197,7 +273,8 @@
     "dose_unit": "gram",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Après l’entraînement"
+    "timing": "Après l’entraînement",
+    "nutrition": null
    },
    {
     "id": "3ca0407a-060f-4222-8771-a0bfa31d538c",
@@ -212,7 +289,8 @@
     "dose_unit": "capsule",
     "intakes_per_day": 2,
     "days_per_week": 7,
-    "timing": "Midi et soir, pendant le repas"
+    "timing": "Midi et soir, pendant le repas",
+    "nutrition": null
    },
    {
     "id": "033dae40-648b-459b-8b9e-2d81be1cfef3",
@@ -227,7 +305,8 @@
     "dose_unit": "scoop",
     "intakes_per_day": 1,
     "days_per_week": 4,
-    "timing": "Après l’entraînement"
+    "timing": "Après l’entraînement",
+    "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
    },
    {
     "id": "3cef12ab-d539-4373-ac51-dd8340854a8b",
@@ -242,7 +321,8 @@
     "dose_unit": "sachet",
     "intakes_per_day": 1,
     "days_per_week": 3,
-    "timing": "Pendant le sport"
+    "timing": "Pendant le sport",
+    "nutrition": null
    },
    {
     "id": "c30dc5b9-6868-4b5c-9964-fa15eeff6ae2",
@@ -257,7 +337,8 @@
     "dose_unit": "tablet",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Le matin"
+    "timing": "Le matin",
+    "nutrition": null
    }
   ],
   "7fde8b5c-5cda-4901-b643-1a251a5c20b9": [
@@ -274,7 +355,8 @@
     "dose_unit": "gram",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Après l’entraînement"
+    "timing": "Après l’entraînement",
+    "nutrition": null
    },
    {
     "id": "f7fdcbca-3632-4abc-b0e2-14723b05ac0a",
@@ -289,7 +371,8 @@
     "dose_unit": "scoop",
     "intakes_per_day": 2,
     "days_per_week": 5,
-    "timing": "Au réveil et après l’entraînement"
+    "timing": "Au réveil et après l’entraînement",
+    "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
    },
    {
     "id": "34dc4d3a-0404-448e-ac05-9bfac840dacb",
@@ -304,7 +387,8 @@
     "dose_unit": "tablet",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Au petit-déjeuner"
+    "timing": "Au petit-déjeuner",
+    "nutrition": null
    },
    {
     "id": "484ca090-a3ff-4cd1-ac27-136acf5124b9",
@@ -319,7 +403,8 @@
     "dose_unit": "tablet",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Le matin"
+    "timing": "Le matin",
+    "nutrition": null
    },
    {
     "id": "d060321a-6ae3-47d6-91c6-ead18c93bfee",
@@ -334,7 +419,8 @@
     "dose_unit": "sachet",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Dans le café"
+    "timing": "Dans le café",
+    "nutrition": {"energy_kcal": 36.0, "carbs": 0.0, "protein": 9.0, "fiber": 0.0, "fat": 0.0}
    },
    {
     "id": "c7249895-6894-4869-b217-7dcc79b56770",
@@ -349,7 +435,8 @@
     "dose_unit": "capsule",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "À jeun"
+    "timing": "À jeun",
+    "nutrition": null
    },
    {
     "id": "db30f679-fecb-4140-8ed1-5a1afaccca6c",
@@ -364,7 +451,8 @@
     "dose_unit": "capsule",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Au coucher"
+    "timing": "Au coucher",
+    "nutrition": null
    }
   ],
   "588686f7-5697-4b6b-99bc-c165c3ec1deb": [
@@ -381,7 +469,8 @@
     "dose_unit": "drop",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Au petit-déjeuner"
+    "timing": "Au petit-déjeuner",
+    "nutrition": null
    },
    {
     "id": "b570dd0f-1749-48de-80f3-0c656100693d",
@@ -396,7 +485,8 @@
     "dose_unit": "capsule",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "À jeun"
+    "timing": "À jeun",
+    "nutrition": null
    },
    {
     "id": "4cd2934d-b238-429a-aeee-76ed2bfb3fd6",
@@ -411,7 +501,8 @@
     "dose_unit": "sachet",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Dans le café"
+    "timing": "Dans le café",
+    "nutrition": {"energy_kcal": 36.0, "carbs": 0.0, "protein": 9.0, "fiber": 0.0, "fat": 0.0}
    }
   ],
   "e74ebb9a-abad-496b-bdc9-b82a4c7b883c": [
@@ -428,7 +519,8 @@
     "dose_unit": "gram",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Après l’entraînement"
+    "timing": "Après l’entraînement",
+    "nutrition": null
    },
    {
     "id": "19721945-9eb1-4162-958a-8af969d2cdc7",
@@ -443,7 +535,8 @@
     "dose_unit": "scoop",
     "intakes_per_day": 1,
     "days_per_week": 4,
-    "timing": "Après l’entraînement"
+    "timing": "Après l’entraînement",
+    "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
    },
    {
     "id": "0d7bb451-b186-419e-8d11-2f7834cb168e",
@@ -458,7 +551,8 @@
     "dose_unit": "sachet",
     "intakes_per_day": 1,
     "days_per_week": 3,
-    "timing": "Pendant le sport"
+    "timing": "Pendant le sport",
+    "nutrition": null
    },
    {
     "id": "9f805319-28fc-4e09-8f82-a5d3d9e18ae1",
@@ -473,7 +567,8 @@
     "dose_unit": "capsule",
     "intakes_per_day": 2,
     "days_per_week": 7,
-    "timing": "Midi et soir, pendant le repas"
+    "timing": "Midi et soir, pendant le repas",
+    "nutrition": null
    }
   ],
   "913180bc-c108-4526-a2a8-b5541bb8053c": [
@@ -490,7 +585,8 @@
     "dose_unit": "capsule",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Au coucher"
+    "timing": "Au coucher",
+    "nutrition": null
    },
    {
     "id": "fcb32fa5-94a1-4e70-8d1a-0bc94c06f7d3",
@@ -505,7 +601,8 @@
     "dose_unit": "drop",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Au petit-déjeuner"
+    "timing": "Au petit-déjeuner",
+    "nutrition": null
    },
    {
     "id": "ad518507-4338-4713-95fb-e3dc6c270d9f",
@@ -520,7 +617,8 @@
     "dose_unit": "tablet",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Le matin"
+    "timing": "Le matin",
+    "nutrition": null
    },
    {
     "id": "4664a302-5c48-4966-a5d0-2258e36cb531",
@@ -535,7 +633,8 @@
     "dose_unit": "tablet",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Au petit-déjeuner"
+    "timing": "Au petit-déjeuner",
+    "nutrition": null
    }
   ],
   "f7488719-e428-4a9f-ad92-a27266d2bbd6": [
@@ -552,7 +651,8 @@
     "dose_unit": "scoop",
     "intakes_per_day": 2,
     "days_per_week": 5,
-    "timing": "Au réveil et après l’entraînement"
+    "timing": "Au réveil et après l’entraînement",
+    "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
    },
    {
     "id": "75c16e84-4714-4971-aeff-02d406acaed1",
@@ -567,7 +667,8 @@
     "dose_unit": "gram",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Après l’entraînement"
+    "timing": "Après l’entraînement",
+    "nutrition": null
    }
   ],
   "434538ba-b8c2-45e3-8d96-beffb775069d": [
@@ -584,7 +685,8 @@
     "dose_unit": "tablet",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Le matin"
+    "timing": "Le matin",
+    "nutrition": null
    },
    {
     "id": "c05c6b35-6a6b-4397-a853-9ab897176f8f",
@@ -599,7 +701,8 @@
     "dose_unit": "tablet",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Le matin"
+    "timing": "Le matin",
+    "nutrition": null
    },
    {
     "id": "e18a1a6d-7de6-4c29-89c3-373c23becd76",
@@ -614,7 +717,8 @@
     "dose_unit": "capsule",
     "intakes_per_day": 2,
     "days_per_week": 7,
-    "timing": "Midi et soir, pendant le repas"
+    "timing": "Midi et soir, pendant le repas",
+    "nutrition": null
    },
    {
     "id": "4b9d3786-61bc-493b-bc2e-f51cd18d104e",
@@ -629,7 +733,8 @@
     "dose_unit": "sachet",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Dans le café"
+    "timing": "Dans le café",
+    "nutrition": {"energy_kcal": 36.0, "carbs": 0.0, "protein": 9.0, "fiber": 0.0, "fat": 0.0}
    },
    {
     "id": "76cf1cc2-32fc-457f-a428-46c63659f30b",
@@ -644,7 +749,8 @@
     "dose_unit": "drop",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Au petit-déjeuner"
+    "timing": "Au petit-déjeuner",
+    "nutrition": null
    }
   ],
   "1b7b4950-946c-4668-a815-bf5b39c912c2": [
@@ -661,7 +767,8 @@
     "dose_unit": "sachet",
     "intakes_per_day": 1,
     "days_per_week": 3,
-    "timing": "Pendant le sport"
+    "timing": "Pendant le sport",
+    "nutrition": null
    },
    {
     "id": "990131dc-6e24-4817-b434-2e779d7d549e",
@@ -676,7 +783,8 @@
     "dose_unit": "capsule",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Au coucher"
+    "timing": "Au coucher",
+    "nutrition": null
    },
    {
     "id": "1b98e524-f149-4fa6-9f4f-8e1d12df1d98",
@@ -691,7 +799,8 @@
     "dose_unit": "tablet",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Au petit-déjeuner"
+    "timing": "Au petit-déjeuner",
+    "nutrition": null
    }
   ],
   "a94b2ce1-5ce2-4401-947f-09f085495258": [
@@ -708,7 +817,8 @@
     "dose_unit": "drop",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Au petit-déjeuner"
+    "timing": "Au petit-déjeuner",
+    "nutrition": null
    },
    {
     "id": "9b935b1b-81cd-4bb6-806c-a6f6ee8d03da",
@@ -723,7 +833,8 @@
     "dose_unit": "capsule",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Au coucher"
+    "timing": "Au coucher",
+    "nutrition": null
    }
   ],
   "fb7537e8-61d1-4889-bfad-831b398f3409": [
@@ -740,7 +851,8 @@
     "dose_unit": "gram",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Après l’entraînement"
+    "timing": "Après l’entraînement",
+    "nutrition": null
    },
    {
     "id": "23f63d21-3c12-4b97-9d7e-931420700a63",
@@ -755,7 +867,8 @@
     "dose_unit": "scoop",
     "intakes_per_day": 1,
     "days_per_week": 4,
-    "timing": "Après l’entraînement"
+    "timing": "Après l’entraînement",
+    "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
    },
    {
     "id": "065877bc-0f64-4769-8d83-2950fea37d44",
@@ -770,7 +883,8 @@
     "dose_unit": "tablet",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Le matin"
+    "timing": "Le matin",
+    "nutrition": null
    }
   ],
   "df782d19-2c31-4e1b-af67-b36ff8ccc25c": [
@@ -787,7 +901,8 @@
     "dose_unit": "tablet",
     "intakes_per_day": 1,
     "days_per_week": 7,
-    "timing": "Le matin"
+    "timing": "Le matin",
+    "nutrition": null
    }
   ],
   "bfabcd4d-5d94-4bb3-968a-f706685d2d97": [
@@ -804,7 +919,8 @@
     "dose_unit": "scoop",
     "intakes_per_day": 1,
     "days_per_week": 4,
-    "timing": "Après l’entraînement"
+    "timing": "Après l’entraînement",
+    "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
    },
    {
     "id": "05792c11-2d65-4f09-bacc-9f5acf3cadd9",
@@ -819,7 +935,8 @@
     "dose_unit": "capsule",
     "intakes_per_day": 2,
     "days_per_week": 7,
-    "timing": "Midi et soir, pendant le repas"
+    "timing": "Midi et soir, pendant le repas",
+    "nutrition": null
    },
    {
     "id": "277016dd-7876-438c-bc03-e2d88e231e22",
@@ -834,7 +951,8 @@
     "dose_unit": "sachet",
     "intakes_per_day": 1,
     "days_per_week": 3,
-    "timing": "Pendant le sport"
+    "timing": "Pendant le sport",
+    "nutrition": null
    }
   ]
  },
@@ -854,7 +972,8 @@
    "days_per_week": 7,
    "timing": "Au coucher",
    "estimated_stock": 50.0,
-   "runs_out_on": "2027-01-18"
+   "runs_out_on": "2027-01-18",
+   "nutrition": null
   },
   {
    "id": "19a0b157-9ba4-40b3-b089-4863a2ec347d",
@@ -871,7 +990,8 @@
    "days_per_week": 7,
    "timing": "Au petit-déjeuner",
    "estimated_stock": 10.0,
-   "runs_out_on": "2026-12-29"
+   "runs_out_on": "2026-12-29",
+   "nutrition": null
   },
   {
    "id": "c742c988-da52-4102-b6d8-46e483f96bbf",
@@ -888,7 +1008,8 @@
    "days_per_week": 7,
    "timing": "Après l’entraînement",
    "estimated_stock": 305.0,
-   "runs_out_on": "2027-02-23"
+   "runs_out_on": "2027-02-23",
+   "nutrition": null
   },
   {
    "id": "3ca0407a-060f-4222-8771-a0bfa31d538c",
@@ -905,7 +1026,8 @@
    "days_per_week": 7,
    "timing": "Midi et soir, pendant le repas",
    "estimated_stock": 0.0,
-   "runs_out_on": "2026-12-21"
+   "runs_out_on": "2026-12-21",
+   "nutrition": null
   },
   {
    "id": "033dae40-648b-459b-8b9e-2d81be1cfef3",
@@ -922,7 +1044,8 @@
    "days_per_week": 4,
    "timing": "Après l’entraînement",
    "estimated_stock": 20.0,
-   "runs_out_on": "2027-01-28"
+   "runs_out_on": "2027-01-28",
+   "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
   },
   {
    "id": "3cef12ab-d539-4373-ac51-dd8340854a8b",
@@ -939,7 +1062,8 @@
    "days_per_week": 3,
    "timing": "Pendant le sport",
    "estimated_stock": null,
-   "runs_out_on": null
+   "runs_out_on": null,
+   "nutrition": null
   },
   {
    "id": "c30dc5b9-6868-4b5c-9964-fa15eeff6ae2",
@@ -956,63 +1080,24 @@
    "days_per_week": 7,
    "timing": "Le matin",
    "estimated_stock": 66.0,
-   "runs_out_on": "2027-02-28"
+   "runs_out_on": "2027-02-28",
+   "nutrition": null
   }
  ],
  "restocks": {
   "eb2b7666-3618-4ef7-93d8-a442d47e1eb9": [
-   {
-    "id": "811ae52c-053f-4ba6-a769-0f7b6ff9b2c6",
-    "purchased_on": "2026-12-03",
-    "quantity": 60.0
-   },
-   {
-    "id": "e56743a3-31a7-495a-ac2e-cd57c8071548",
-    "purchased_on": "2026-11-04",
-    "quantity": 90.0
-   }
+   {"id": "811ae52c-053f-4ba6-a769-0f7b6ff9b2c6", "purchased_on": "2026-12-03", "quantity": 60.0},
+   {"id": "e56743a3-31a7-495a-ac2e-cd57c8071548", "purchased_on": "2026-11-04", "quantity": 90.0}
   ],
-  "19a0b157-9ba4-40b3-b089-4863a2ec347d": [
-   {
-    "id": "9515a8fd-74bf-48c7-84e2-f0a8795f9aa3",
-    "purchased_on": "2026-07-02",
-    "quantity": 360.0
-   }
-  ],
+  "19a0b157-9ba4-40b3-b089-4863a2ec347d": [{"id": "9515a8fd-74bf-48c7-84e2-f0a8795f9aa3", "purchased_on": "2026-07-02", "quantity": 360.0}],
   "c742c988-da52-4102-b6d8-46e483f96bbf": [
-   {
-    "id": "21d17c89-d493-4653-a461-8f5a32333581",
-    "purchased_on": "2026-11-15",
-    "quantity": 500.0
-   },
-   {
-    "id": "29dc30c8-3d40-4e7f-b4bb-b3cca04fea76",
-    "purchased_on": "2026-09-10",
-    "quantity": 300.0
-   }
+   {"id": "21d17c89-d493-4653-a461-8f5a32333581", "purchased_on": "2026-11-15", "quantity": 500.0},
+   {"id": "29dc30c8-3d40-4e7f-b4bb-b3cca04fea76", "purchased_on": "2026-09-10", "quantity": 300.0}
   ],
-  "3ca0407a-060f-4222-8771-a0bfa31d538c": [
-   {
-    "id": "0f675c6a-d9e1-460f-97d1-2d5932a6d226",
-    "purchased_on": "2026-11-21",
-    "quantity": 60.0
-   }
-  ],
-  "033dae40-648b-459b-8b9e-2d81be1cfef3": [
-   {
-    "id": "cbeaea3e-d334-4ef3-9a30-8d31ad5c8d22",
-    "purchased_on": "2026-12-10",
-    "quantity": 28.0
-   }
-  ],
+  "3ca0407a-060f-4222-8771-a0bfa31d538c": [{"id": "0f675c6a-d9e1-460f-97d1-2d5932a6d226", "purchased_on": "2026-11-21", "quantity": 60.0}],
+  "033dae40-648b-459b-8b9e-2d81be1cfef3": [{"id": "cbeaea3e-d334-4ef3-9a30-8d31ad5c8d22", "purchased_on": "2026-12-10", "quantity": 28.0}],
   "3cef12ab-d539-4373-ac51-dd8340854a8b": [],
-  "c30dc5b9-6868-4b5c-9964-fa15eeff6ae2": [
-   {
-    "id": "cd29255e-9575-457c-ab81-1b3973110eaf",
-    "purchased_on": "2026-11-30",
-    "quantity": 90.0
-   }
-  ]
+  "c30dc5b9-6868-4b5c-9964-fa15eeff6ae2": [{"id": "cd29255e-9575-457c-ab81-1b3973110eaf", "purchased_on": "2026-11-30", "quantity": 90.0}]
  },
  "notifications": {
   "items": [
@@ -1049,5 +1134,3663 @@
   ],
   "total": 3,
   "unread": 2
- }
+ },
+ "foodSearch": {
+  "poulet filet": [
+   {
+    "id": "a1ec3ea1-d385-4996-a4b1-963ae0af9f73",
+    "owner_id": null,
+    "name": "Poulet, filet sans peau cru",
+    "name_en": "Chicken, breast, without skin, raw",
+    "unit": "gram",
+    "nutrition": {"energy_kcal": 110.0, "carbs": 0.0, "protein": 23.4, "fiber": 0.0, "fat": 1.5}
+   },
+   {
+    "id": "7fe7ec21-e719-4b20-899f-21b0c542ba87",
+    "owner_id": null,
+    "name": "Poulet, filet sans peau cru, bio",
+    "name_en": "Chicken, breast, without skin, raw, organic",
+    "unit": "gram",
+    "nutrition": {"energy_kcal": 118.0, "carbs": 0.0, "protein": 24.6, "fiber": 0.0, "fat": 1.8}
+   },
+   {
+    "id": "b163fe8d-4d90-4e98-88de-ac07d97514a0",
+    "owner_id": null,
+    "name": "Poulet, filet sans peau grillé/poêlé",
+    "name_en": "Chicken, breast, without skin, grilled/pan-fried",
+    "unit": "gram",
+    "nutrition": {"energy_kcal": 141.0, "carbs": 0.0, "protein": 30.1, "fiber": 0.0, "fat": 2.0}
+   },
+   {
+    "id": "4f9903a4-9245-4565-9acf-777106aab1fb",
+    "owner_id": null,
+    "name": "Poulet, filet sans peau cru, label rouge",
+    "name_en": "Chicken, breast, without skin, raw, label rouge",
+    "unit": "gram",
+    "nutrition": {"energy_kcal": 113.0, "carbs": 0.0, "protein": 25.2, "fiber": 0.0, "fat": 1.0}
+   },
+   {
+    "id": "7fab1de4-8d07-41c1-986c-33bba07ed893",
+    "owner_id": null,
+    "name": "Poulet, filet sans peau grillé/poêlé, bio",
+    "name_en": "Chicken, breast, without skin, grilled/pan-fried, organic",
+    "unit": "gram",
+    "nutrition": {"energy_kcal": 144.0, "carbs": 0.0, "protein": 31.1, "fiber": 0.0, "fat": 1.8}
+   }
+  ],
+  "kéfir": []
+ },
+ "myFoods": [
+  {
+   "id": "b5c22dd7-d73d-4378-ace1-cf2c4b4ff292",
+   "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+   "name": "Skyr nature",
+   "name_en": null,
+   "unit": "gram",
+   "nutrition": {"energy_kcal": 62.0, "carbs": 4.0, "protein": 11.0, "fiber": 0.0, "fat": 0.2}
+  },
+  {
+   "id": "cab53763-950f-4e79-b98c-88ae2b36c945",
+   "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+   "name": "Sauce tomate maison",
+   "name_en": null,
+   "unit": "gram",
+   "nutrition": {"energy_kcal": 43.0, "carbs": 6.0, "protein": 1.3, "fiber": null, "fat": 1.5}
+  },
+  {
+   "id": "6a0da9ea-f2db-4490-985d-afe43cc0f24b",
+   "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+   "name": "Pancake protéiné",
+   "name_en": null,
+   "unit": "gram",
+   "nutrition": {"energy_kcal": 214.0, "carbs": 24.0, "protein": 18.0, "fiber": 2.5, "fat": 5.0}
+  }
+ ],
+ "meals": {
+  "588686f7-5697-4b6b-99bc-c165c3ec1deb": [],
+  "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d": [
+   {
+    "id": "41d64541-8a87-4071-b725-665cd99b7e99",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Porridge banane",
+    "description": "Laisser gonfler les flocons 5 minutes dans le lait chaud, puis ajouter les fruits.",
+    "foods": [
+     {
+      "quantity": 60.0,
+      "food": {
+       "id": "dc4d42b5-9222-4ccf-aee9-a2ead0fcecc2",
+       "owner_id": null,
+       "name": "Flocons d'avoine",
+       "name_en": "Oat flakes",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 369.0, "carbs": 57.7, "protein": 11.4, "fiber": 11.2, "fat": 7.82}
+      }
+     },
+     {
+      "quantity": 200.0,
+      "food": {
+       "id": "3052a116-d2b7-44d3-b1fe-b002335a0610",
+       "owner_id": null,
+       "name": "Lait demi-écrémé, UHT",
+       "name_en": "Milk, semi-skimmed, UHT",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 47.7, "carbs": 5.0, "protein": 3.41, "fiber": 0.0, "fat": 1.56}
+      }
+     },
+     {
+      "quantity": 100.0,
+      "food": {
+       "id": "35357a65-d993-4f20-ab32-917295d11aa3",
+       "owner_id": null,
+       "name": "Banane, chair sans peau, crue",
+       "name_en": "Banana, flesh without skin, raw",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25}
+      }
+     },
+     {
+      "quantity": 50.0,
+      "food": {
+       "id": "9f18d140-f047-4d9b-bff4-2c3921ab047a",
+       "owner_id": null,
+       "name": "Myrtille, crue",
+       "name_en": "Blueberry, raw",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 57.7, "carbs": 10.6, "protein": 0.87, "fiber": 2.4, "fat": 0.33}
+      }
+     }
+    ],
+    "supplements": [
+     {
+      "quantity": 2.0,
+      "supplement": {
+       "id": "19a0b157-9ba4-40b3-b089-4863a2ec347d",
+       "name": "Vitamine D3",
+       "image_url": "/demo/produit-vitamine-d3.webp",
+       "dose_unit": "drop",
+       "nutrition": null
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 433.25, "carbs": 69.62, "protein": 15.155, "fiber": 10.62, "fat": 8.227, "has_unknown_fiber": false}
+   },
+   {
+    "id": "5b423799-7b69-4e2b-8d2e-9cefc58c11ba",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Poulet, riz et haricots verts",
+    "description": "Je cuis le riz et le poulet le dimanche pour trois jours.",
+    "foods": [
+     {
+      "quantity": 200.0,
+      "food": {
+       "id": "8ebc9270-a8a8-48d8-92f4-713592c74280",
+       "owner_id": null,
+       "name": "Riz blanc, cuit, sans sel ajouté",
+       "name_en": "Rice, white, cooked, no added salt",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 155.0, "carbs": 33.2, "protein": 3.31, "fiber": 1.4, "fat": 0.7}
+      }
+     },
+     {
+      "quantity": 150.0,
+      "food": {
+       "id": "7fab1de4-8d07-41c1-986c-33bba07ed893",
+       "owner_id": null,
+       "name": "Poulet, filet sans peau grillé/poêlé, bio",
+       "name_en": "Chicken, breast, without skin, grilled/pan-fried, organic",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 144.0, "carbs": 0.0, "protein": 31.1, "fiber": 0.0, "fat": 1.8}
+      }
+     },
+     {
+      "quantity": 350.0,
+      "food": {
+       "id": "41cf3394-f96b-4ec8-b087-a81a97b32f7d",
+       "owner_id": null,
+       "name": "Haricot vert, cuit",
+       "name_en": "French bean, cooked",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 29.4, "carbs": 3.0, "protein": 2.0, "fiber": 4.0, "fat": 0.17}
+      }
+     }
+    ],
+    "supplements": [
+     {
+      "quantity": 5.0,
+      "supplement": {
+       "id": "c742c988-da52-4102-b6d8-46e483f96bbf",
+       "name": "Créatine monohydrate",
+       "image_url": "/demo/produit-creatine.webp",
+       "dose_unit": "gram",
+       "nutrition": null
+      }
+     },
+     {
+      "quantity": 1.0,
+      "supplement": {
+       "id": "3ca0407a-060f-4222-8771-a0bfa31d538c",
+       "name": "Oméga-3",
+       "image_url": "/demo/produit-omega-3.webp",
+       "dose_unit": "capsule",
+       "nutrition": null
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 628.9, "carbs": 76.9, "protein": 60.27, "fiber": 16.8, "fat": 4.695, "has_unknown_fiber": false}
+   },
+   {
+    "id": "ef6ef136-5c00-40eb-b55f-e34b97f9e5cc",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Skyr, amandes et whey",
+    "description": null,
+    "foods": [
+     {
+      "quantity": 150.0,
+      "food": {
+       "id": "b5c22dd7-d73d-4378-ace1-cf2c4b4ff292",
+       "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+       "name": "Skyr nature",
+       "name_en": null,
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 62.0, "carbs": 4.0, "protein": 11.0, "fiber": 0.0, "fat": 0.2}
+      }
+     },
+     {
+      "quantity": 20.0,
+      "food": {
+       "id": "e4bfde30-d251-43c1-9f15-525cddac2fef",
+       "owner_id": null,
+       "name": "Amande, avec peau, sans sel ajouté",
+       "name_en": "Almond, with peel, no added salt",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 615.0, "carbs": 9.51, "protein": 22.6, "fiber": 12.5, "fat": 51.3}
+      }
+     }
+    ],
+    "supplements": [
+     {
+      "quantity": 1.0,
+      "supplement": {
+       "id": "033dae40-648b-459b-8b9e-2d81be1cfef3",
+       "name": "Whey native vanille",
+       "image_url": "/demo/produit-whey.webp",
+       "dose_unit": "scoop",
+       "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 329.0, "carbs": 9.402, "protein": 45.02, "fiber": 2.5, "fat": 11.76, "has_unknown_fiber": false}
+   },
+   {
+    "id": "65543dda-568e-40dc-b6cf-ed8b15f1a0c1",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Saumon, patate douce et brocoli",
+    "description": null,
+    "foods": [
+     {
+      "quantity": 140.0,
+      "food": {
+       "id": "53355b33-d416-417b-9dd3-71578c3dc929",
+       "owner_id": null,
+       "name": "Saumon, grillé/poêlé",
+       "name_en": "Salmon, grilled/pan-fried without added fat",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 223.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 13.5}
+      }
+     },
+     {
+      "quantity": 250.0,
+      "food": {
+       "id": "d513cf3c-5603-4750-ae7e-ea7c9dfe9a71",
+       "owner_id": null,
+       "name": "Patate douce, cuite",
+       "name_en": "Sweet potato, cooked",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 79.1, "carbs": 16.3, "protein": 1.69, "fiber": 2.9, "fat": 0.15}
+      }
+     },
+     {
+      "quantity": 200.0,
+      "food": {
+       "id": "dfe066e4-00ff-4f9e-b759-6fb18f21f004",
+       "owner_id": null,
+       "name": "Brocoli, cuit à la vapeur",
+       "name_en": "Broccoli, steamed",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 38.0, "carbs": 2.53, "protein": 4.13, "fiber": 2.2, "fat": 0.7}
+      }
+     },
+     {
+      "quantity": 10.0,
+      "food": {
+       "id": "9ebaacc8-04a4-4bb4-9da9-1a593e2b2389",
+       "owner_id": null,
+       "name": "Huile d'olive vierge extra",
+       "name_en": "Olive oil, extra virgin",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
+      }
+     }
+    ],
+    "supplements": [
+     {
+      "quantity": 1.0,
+      "supplement": {
+       "id": "3ca0407a-060f-4222-8771-a0bfa31d538c",
+       "name": "Oméga-3",
+       "image_url": "/demo/produit-omega-3.webp",
+       "dose_unit": "capsule",
+       "nutrition": null
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 675.85, "carbs": 45.81, "protein": 48.21, "fiber": 11.65, "fat": 30.665, "has_unknown_fiber": false}
+   },
+   {
+    "id": "a1477ebd-f1d1-474c-8dbc-6658047b0f67",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Avant de dormir",
+    "description": null,
+    "foods": [],
+    "supplements": [
+     {
+      "quantity": 2.0,
+      "supplement": {
+       "id": "eb2b7666-3618-4ef7-93d8-a442d47e1eb9",
+       "name": "Magnésium bisglycinate",
+       "image_url": "/demo/produit-magnesium.webp",
+       "dose_unit": "capsule",
+       "nutrition": null
+      }
+     },
+     {
+      "quantity": 1.0,
+      "supplement": {"id": "c30dc5b9-6868-4b5c-9964-fa15eeff6ae2", "name": "Zinc", "image_url": "/demo/produit-zinc.webp", "dose_unit": "tablet", "nutrition": null}
+     }
+    ],
+    "totals": {"energy_kcal": 0.0, "carbs": 0.0, "protein": 0.0, "fiber": 0.0, "fat": 0.0, "has_unknown_fiber": false}
+   },
+   {
+    "id": "c2701189-1aa1-4d2f-9e95-dcb9c91b3600",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Œufs, pain complet et avocat",
+    "description": null,
+    "foods": [
+     {
+      "quantity": 120.0,
+      "food": {
+       "id": "92af1000-b32f-4570-8236-7eafbde4346f",
+       "owner_id": null,
+       "name": "Œuf dur",
+       "name_en": "Egg, hard-boiled",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 134.0, "carbs": 0.52, "protein": 13.5, "fiber": 0.0, "fat": 8.62}
+      }
+     },
+     {
+      "quantity": 80.0,
+      "food": {
+       "id": "930ab43a-2926-42e6-8842-918e1409dc1d",
+       "owner_id": null,
+       "name": "Pain complet ou intégral (à la farine T150)",
+       "name_en": "Bread, French bread, wholemeal or integral bread (made with flour type 150)",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 234.0, "carbs": 41.2, "protein": 9.5, "fiber": 7.3, "fat": 1.7}
+      }
+     },
+     {
+      "quantity": 70.0,
+      "food": {
+       "id": "1b0deb5b-91e1-4e3a-99e4-59e8a5782601",
+       "owner_id": null,
+       "name": "Avocat, chair sans peau, sans noyau, cru",
+       "name_en": "Avocado, flesh without skin, pitted, raw",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 203.0, "carbs": 0.0, "protein": 1.56, "fiber": 3.6, "fat": 20.6}
+      }
+     }
+    ],
+    "supplements": [
+     {
+      "quantity": 2.0,
+      "supplement": {
+       "id": "19a0b157-9ba4-40b3-b089-4863a2ec347d",
+       "name": "Vitamine D3",
+       "image_url": "/demo/produit-vitamine-d3.webp",
+       "dose_unit": "drop",
+       "nutrition": null
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 490.1, "carbs": 33.584, "protein": 24.892, "fiber": 8.36, "fat": 26.124, "has_unknown_fiber": false}
+   },
+   {
+    "id": "01f689c9-3cd6-4874-b061-c4c6d0f6b605",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Pâtes bolognaise",
+    "description": null,
+    "foods": [
+     {
+      "quantity": 240.0,
+      "food": {
+       "id": "2c5a7010-4af2-4d9e-a8c0-a3afeeb8eb26",
+       "owner_id": null,
+       "name": "Pâtes sèches, standard, cuites, sans sel ajouté",
+       "name_en": "Pasta, dry, regular, cooked, no added salt",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1}
+      }
+     },
+     {
+      "quantity": 120.0,
+      "food": {
+       "id": "5f858ac0-161a-4347-9b6b-1130ff130042",
+       "owner_id": null,
+       "name": "Bœuf, steak haché 5% MG cuit",
+       "name_en": "Beef, minced steak, 5% fat, cooked",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 155.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 5.85}
+      }
+     },
+     {
+      "quantity": 100.0,
+      "food": {
+       "id": "cab53763-950f-4e79-b98c-88ae2b36c945",
+       "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+       "name": "Sauce tomate maison",
+       "name_en": null,
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 43.0, "carbs": 6.0, "protein": 1.3, "fiber": null, "fat": 1.5}
+      }
+     }
+    ],
+    "supplements": [
+     {
+      "quantity": 1.0,
+      "supplement": {
+       "id": "3ca0407a-060f-4222-8771-a0bfa31d538c",
+       "name": "Oméga-3",
+       "image_url": "/demo/produit-omega-3.webp",
+       "dose_unit": "capsule",
+       "nutrition": null
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 629.8, "carbs": 81.36, "protein": 47.956, "fiber": 5.28, "fat": 11.16, "has_unknown_fiber": true}
+   }
+  ],
+  "a94b2ce1-5ce2-4401-947f-09f085495258": [],
+  "e74ebb9a-abad-496b-bdc9-b82a4c7b883c": [],
+  "913180bc-c108-4526-a2a8-b5541bb8053c": [],
+  "fb7537e8-61d1-4889-bfad-831b398f3409": [],
+  "f7488719-e428-4a9f-ad92-a27266d2bbd6": [],
+  "434538ba-b8c2-45e3-8d96-beffb775069d": [
+   {
+    "id": "acd0253c-8962-4b03-83e0-9cf122b679b3",
+    "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
+    "name": "Tofu, boulgour et courgettes",
+    "description": null,
+    "foods": [
+     {
+      "quantity": 160.0,
+      "food": {
+       "id": "75597525-3577-4757-8992-cc80611602ce",
+       "owner_id": null,
+       "name": "Tofu nature, préemballé",
+       "name_en": "Tofu, plain, prepacked",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 147.0, "carbs": 2.87, "protein": 14.7, "fiber": 0.25, "fat": 8.5}
+      }
+     },
+     {
+      "quantity": 200.0,
+      "food": {
+       "id": "7b1fe8bb-a1af-476a-b0c9-a5b5774bf001",
+       "owner_id": null,
+       "name": "Boulgour de blé, cuit, sans sel ajouté",
+       "name_en": "Wheat bulgur, cooked, no added salt",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 131.0, "carbs": 24.1, "protein": 4.63, "fiber": 3.7, "fat": 1.0}
+      }
+     },
+     {
+      "quantity": 200.0,
+      "food": {
+       "id": "129100bd-559a-4414-83a4-16ef6e5fbf93",
+       "owner_id": null,
+       "name": "Courgette, chair et peau, rôtie/cuite au four",
+       "name_en": "Courgette or zucchini, flesh and skin, roasted/baked",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 20.3, "carbs": 3.13, "protein": 1.5, "fiber": 1.7, "fat": 0.15}
+      }
+     },
+     {
+      "quantity": 10.0,
+      "food": {
+       "id": "9ebaacc8-04a4-4bb4-9da9-1a593e2b2389",
+       "owner_id": null,
+       "name": "Huile d'olive vierge extra",
+       "name_en": "Olive oil, extra virgin",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
+      }
+     }
+    ],
+    "supplements": [
+     {
+      "quantity": 1.0,
+      "supplement": {
+       "id": "e18a1a6d-7de6-4c29-89c3-373c23becd76",
+       "name": "Oméga-3",
+       "image_url": "/demo/produit-omega-3.webp",
+       "dose_unit": "capsule",
+       "nutrition": null
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 627.7, "carbs": 59.052, "protein": 35.805, "fiber": 11.2, "fat": 25.89, "has_unknown_fiber": false}
+   },
+   {
+    "id": "588580a2-35cf-4395-9949-2021cc69c65d",
+    "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
+    "name": "Tartines d'houmous",
+    "description": null,
+    "foods": [
+     {
+      "quantity": 80.0,
+      "food": {
+       "id": "930ab43a-2926-42e6-8842-918e1409dc1d",
+       "owner_id": null,
+       "name": "Pain complet ou intégral (à la farine T150)",
+       "name_en": "Bread, French bread, wholemeal or integral bread (made with flour type 150)",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 234.0, "carbs": 41.2, "protein": 9.5, "fiber": 7.3, "fat": 1.7}
+      }
+     },
+     {
+      "quantity": 60.0,
+      "food": {
+       "id": "c4ab5bb6-13bf-4d75-8b8d-fefc1a3bd55a",
+       "owner_id": null,
+       "name": "Houmous, préemballé",
+       "name_en": "Hummus, prepacked",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 258.0, "carbs": 9.0, "protein": 8.06, "fiber": 5.18, "fat": 19.9}
+      }
+     },
+     {
+      "quantity": 150.0,
+      "food": {
+       "id": "e3f29853-2ebd-4abb-a472-55f07adc6ffb",
+       "owner_id": null,
+       "name": "Orange, chair sans peau, sans pépins, crue",
+       "name_en": "Orange, flesh without skin, without seeds, raw",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 42.0, "carbs": 8.03, "protein": 0.75, "fiber": 2.7, "fat": 0.25}
+      }
+     }
+    ],
+    "supplements": [
+     {
+      "quantity": 1.0,
+      "supplement": {
+       "id": "a8af00bc-86ac-4890-8dfc-3eb3196a7631",
+       "name": "Vitamine C",
+       "image_url": "/demo/produit-vitamine-c.webp",
+       "dose_unit": "tablet",
+       "nutrition": null
+      }
+     },
+     {
+      "quantity": 2.0,
+      "supplement": {
+       "id": "76cf1cc2-32fc-457f-a428-46c63659f30b",
+       "name": "Vitamine D3",
+       "image_url": "/demo/produit-vitamine-d3.webp",
+       "dose_unit": "drop",
+       "nutrition": null
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 405.0, "carbs": 50.405, "protein": 13.561, "fiber": 12.998, "fat": 13.675, "has_unknown_fiber": false}
+   },
+   {
+    "id": "1da20c9b-1a43-4ecc-a694-8aa688c1c89b",
+    "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
+    "name": "Pois chiches, semoule et carottes",
+    "description": null,
+    "foods": [
+     {
+      "quantity": 170.0,
+      "food": {
+       "id": "ae84b64a-30ad-45a9-b6ee-369a24e9a8b3",
+       "owner_id": null,
+       "name": "Pois chiche, bouilli/cuit à l'eau",
+       "name_en": "Chick pea, boiled/cooked in water",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 148.0, "carbs": 17.7, "protein": 8.31, "fiber": 8.2, "fat": 3.0}
+      }
+     },
+     {
+      "quantity": 180.0,
+      "food": {
+       "id": "86b5b801-8207-4147-b115-7b7e856c6d15",
+       "owner_id": null,
+       "name": "Semoule ou graine de couscous, cuite, sans sel ajouté",
+       "name_en": "Couscous grain, cooked, no added salt",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 164.0, "carbs": 31.0, "protein": 6.38, "fiber": 2.8, "fat": 0.9}
+      }
+     },
+     {
+      "quantity": 150.0,
+      "food": {
+       "id": "115e8c97-1c0d-47d1-bcfa-605dbbcb7bb7",
+       "owner_id": null,
+       "name": "Carotte, crue",
+       "name_en": "Carrot, raw",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 30.2, "carbs": 5.16, "protein": 0.78, "fiber": 2.9, "fat": 0.25}
+      }
+     },
+     {
+      "quantity": 10.0,
+      "food": {
+       "id": "9ebaacc8-04a4-4bb4-9da9-1a593e2b2389",
+       "owner_id": null,
+       "name": "Huile d'olive vierge extra",
+       "name_en": "Olive oil, extra virgin",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
+      }
+     }
+    ],
+    "supplements": [
+     {
+      "quantity": 1.0,
+      "supplement": {"id": "c05c6b35-6a6b-4397-a853-9ab897176f8f", "name": "Zinc", "image_url": "/demo/produit-zinc.webp", "dose_unit": "tablet", "nutrition": null}
+     }
+    ],
+    "totals": {"energy_kcal": 682.0, "carbs": 93.63, "protein": 26.806, "fiber": 23.33, "fat": 17.085, "has_unknown_fiber": false}
+   }
+  ],
+  "df782d19-2c31-4e1b-af67-b36ff8ccc25c": [],
+  "1b7b4950-946c-4668-a815-bf5b39c912c2": [
+   {
+    "id": "f4650966-2094-4c30-9179-286b100d814b",
+    "owner_id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+    "name": "Pain, beurre et miel",
+    "description": null,
+    "foods": [
+     {
+      "quantity": 100.0,
+      "food": {
+       "id": "bbd26ba8-c53c-4da5-b45c-8de8b990a96c",
+       "owner_id": null,
+       "name": "Pain blanc (par ex. : baguette, boule…)",
+       "name_en": "Bread, French bread, baguette",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 287.0, "carbs": 58.3, "protein": 9.06, "fiber": 2.7, "fat": 1.4}
+      }
+     },
+     {
+      "quantity": 15.0,
+      "food": {
+       "id": "1c8eadd5-9bd2-4003-9cab-5c5492ee8f7d",
+       "owner_id": null,
+       "name": "Beurre à 80% MG minimum, doux",
+       "name_en": "Butter, 80% fat minimum, unsalted",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 753.0, "carbs": 0.71, "protein": 0.63, "fiber": 0.0, "fat": 83.0}
+      }
+     },
+     {
+      "quantity": 25.0,
+      "food": {
+       "id": "9a3acb61-c551-4d16-aa4b-1826659ca843",
+       "owner_id": null,
+       "name": "Miel",
+       "name_en": "Honey",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0}
+      }
+     }
+    ],
+    "supplements": [
+     {
+      "quantity": 6.0,
+      "supplement": {
+       "id": "1b98e524-f149-4fa6-9f4f-8e1d12df1d98",
+       "name": "Spiruline",
+       "image_url": "/demo/produit-spiruline.webp",
+       "dose_unit": "tablet",
+       "nutrition": null
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 482.7, "carbs": 78.9315, "protein": 9.317, "fiber": 2.7, "fat": 13.85, "has_unknown_fiber": false}
+   },
+   {
+    "id": "d0844962-8fab-4139-bafc-35acab3a2bb7",
+    "owner_id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+    "name": "Cabillaud et pommes de terre",
+    "description": null,
+    "foods": [
+     {
+      "quantity": 180.0,
+      "food": {
+       "id": "829e94ad-f748-4ff9-96b7-db903a059a23",
+       "owner_id": null,
+       "name": "Cabillaud, rôti/cuit au four",
+       "name_en": "Cod, roasted/baked",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 94.6, "carbs": 0.0, "protein": 22.3, "fiber": 0.0, "fat": 0.6}
+      }
+     },
+     {
+      "quantity": 300.0,
+      "food": {
+       "id": "4120c746-8ec8-4fdc-ab69-0645440c4314",
+       "owner_id": null,
+       "name": "Pomme de terre, bouillie/cuite à l'eau",
+       "name_en": "Potato, boiled/cooked in water",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 81.0, "carbs": 16.8, "protein": 1.8, "fiber": 1.8, "fat": 0.34}
+      }
+     },
+     {
+      "quantity": 10.0,
+      "food": {
+       "id": "9ebaacc8-04a4-4bb4-9da9-1a593e2b2389",
+       "owner_id": null,
+       "name": "Huile d'olive vierge extra",
+       "name_en": "Olive oil, extra virgin",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
+      }
+     }
+    ],
+    "supplements": [],
+    "totals": {"energy_kcal": 503.18, "carbs": 50.4, "protein": 45.565, "fiber": 5.4, "fat": 12.09, "has_unknown_fiber": false}
+   },
+   {
+    "id": "315d4590-11c1-4749-844f-d7ee5aa258e2",
+    "owner_id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+    "name": "Banane et amandes",
+    "description": null,
+    "foods": [
+     {
+      "quantity": 120.0,
+      "food": {
+       "id": "35357a65-d993-4f20-ab32-917295d11aa3",
+       "owner_id": null,
+       "name": "Banane, chair sans peau, crue",
+       "name_en": "Banana, flesh without skin, raw",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25}
+      }
+     },
+     {
+      "quantity": 20.0,
+      "food": {
+       "id": "e4bfde30-d251-43c1-9f15-525cddac2fef",
+       "owner_id": null,
+       "name": "Amande, avec peau, sans sel ajouté",
+       "name_en": "Almond, with peel, no added salt",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 615.0, "carbs": 9.51, "protein": 22.6, "fiber": 12.5, "fat": 51.3}
+      }
+     }
+    ],
+    "supplements": [
+     {
+      "quantity": 1.0,
+      "supplement": {"id": "51aeb57c-3171-4584-a162-b1e81492333b", "name": "Électrolytes", "image_url": null, "dose_unit": "sachet", "nutrition": null}
+     }
+    ],
+    "totals": {"energy_kcal": 228.12, "carbs": 25.542, "protein": 5.792, "fiber": 5.74, "fat": 10.56, "has_unknown_fiber": false}
+   },
+   {
+    "id": "1b9b4c60-bb45-4112-a8f3-24c6c62d49cc",
+    "owner_id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+    "name": "Grande assiette de pâtes",
+    "description": null,
+    "foods": [
+     {
+      "quantity": 340.0,
+      "food": {
+       "id": "2c5a7010-4af2-4d9e-a8c0-a3afeeb8eb26",
+       "owner_id": null,
+       "name": "Pâtes sèches, standard, cuites, sans sel ajouté",
+       "name_en": "Pasta, dry, regular, cooked, no added salt",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1}
+      }
+     },
+     {
+      "quantity": 80.0,
+      "food": {
+       "id": "9c7962bd-d4d9-4117-a3ad-6bc84070bce1",
+       "owner_id": null,
+       "name": "Jambon cuit, choix",
+       "name_en": "Cooked ham, choice",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 125.0, "carbs": 1.7, "protein": 19.5, "fiber": 0.08, "fat": 4.5}
+      }
+     },
+     {
+      "quantity": 30.0,
+      "food": {
+       "id": "4e2561ba-a963-4ef6-af05-a835505308f6",
+       "owner_id": null,
+       "name": "Emmental ou emmenthal",
+       "name_en": "Emmental cheese, from cow's milk",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 373.0, "carbs": 0.0, "protein": 27.3, "fiber": 0.0, "fat": 28.8}
+      }
+     }
+    ],
+    "supplements": [
+     {
+      "quantity": 2.0,
+      "supplement": {
+       "id": "990131dc-6e24-4817-b434-2e779d7d549e",
+       "name": "Magnésium bisglycinate",
+       "image_url": "/demo/produit-magnesium.webp",
+       "dose_unit": "capsule",
+       "nutrition": null
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 779.7, "carbs": 108.12, "protein": 46.536, "fiber": 7.544, "fat": 15.98, "has_unknown_fiber": false}
+   }
+  ],
+  "7fde8b5c-5cda-4901-b643-1a251a5c20b9": [
+   {
+    "id": "b665a7ec-d8a8-437a-859e-5149b57b1daa",
+    "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "name": "Au réveil",
+    "description": null,
+    "foods": [],
+    "supplements": [
+     {
+      "quantity": 1.0,
+      "supplement": {
+       "id": "c7249895-6894-4869-b217-7dcc79b56770",
+       "name": "Probiotiques",
+       "image_url": "/demo/produit-probiotiques.webp",
+       "dose_unit": "capsule",
+       "nutrition": null
+      }
+     },
+     {
+      "quantity": 1.0,
+      "supplement": {
+       "id": "f7fdcbca-3632-4abc-b0e2-14723b05ac0a",
+       "name": "Whey native chocolat",
+       "image_url": "/demo/produit-whey.webp",
+       "dose_unit": "scoop",
+       "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2, "has_unknown_fiber": false}
+   },
+   {
+    "id": "957cb3f7-813d-4167-9d1a-29eda9c11e41",
+    "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "name": "Bol d'avoine au yaourt grec",
+    "description": "Je le prépare la veille et je le laisse au frais toute la nuit.",
+    "foods": [
+     {
+      "quantity": 80.0,
+      "food": {
+       "id": "dc4d42b5-9222-4ccf-aee9-a2ead0fcecc2",
+       "owner_id": null,
+       "name": "Flocons d'avoine",
+       "name_en": "Oat flakes",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 369.0, "carbs": 57.7, "protein": 11.4, "fiber": 11.2, "fat": 7.82}
+      }
+     },
+     {
+      "quantity": 140.0,
+      "food": {
+       "id": "87432bc6-d0fe-4f97-8e36-0d3e5a9dc90a",
+       "owner_id": null,
+       "name": "Yaourt à la grecque nature",
+       "name_en": "Yogurt, Greek-style, plain",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 103.0, "carbs": 3.73, "protein": 2.96, "fiber": 0.071, "fat": 8.16}
+      }
+     },
+     {
+      "quantity": 100.0,
+      "food": {
+       "id": "5ce51694-80a8-4f4f-81fd-50b0d18005da",
+       "owner_id": null,
+       "name": "Fraise, crue",
+       "name_en": "Strawberry, raw",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 35.1, "carbs": 6.03, "protein": 0.63, "fiber": 3.8, "fat": 0.25}
+      }
+     },
+     {
+      "quantity": 15.0,
+      "food": {
+       "id": "9a3acb61-c551-4d16-aa4b-1826659ca843",
+       "owner_id": null,
+       "name": "Miel",
+       "name_en": "Honey",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0}
+      }
+     }
+    ],
+    "supplements": [
+     {
+      "quantity": 6.0,
+      "supplement": {
+       "id": "34dc4d3a-0404-448e-ac05-9bfac840dacb",
+       "name": "Spiruline",
+       "image_url": "/demo/produit-spiruline.webp",
+       "dose_unit": "tablet",
+       "nutrition": null
+      }
+     },
+     {
+      "quantity": 1.0,
+      "supplement": {
+       "id": "484ca090-a3ff-4cd1-ac27-136acf5124b9",
+       "name": "Vitamine C",
+       "image_url": "/demo/produit-vitamine-c.webp",
+       "dose_unit": "tablet",
+       "nutrition": null
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 524.15, "carbs": 69.727, "protein": 13.9915, "fiber": 12.8594, "fat": 17.93, "has_unknown_fiber": false}
+   },
+   {
+    "id": "6efd303b-0392-4278-ab10-c36e9cc7b644",
+    "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "name": "Bœuf, quinoa et avocat",
+    "description": null,
+    "foods": [
+     {
+      "quantity": 200.0,
+      "food": {
+       "id": "9cef5d4d-6061-4382-9386-6ffacad1138c",
+       "owner_id": null,
+       "name": "Quinoa, bouilli/cuit à l'eau, sans sel ajouté",
+       "name_en": "Quinoa, boiled/cooked in water, no added salt",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 149.0, "carbs": 27.9, "protein": 5.0, "fiber": 3.8, "fat": 1.1}
+      }
+     },
+     {
+      "quantity": 140.0,
+      "food": {
+       "id": "5f858ac0-161a-4347-9b6b-1130ff130042",
+       "owner_id": null,
+       "name": "Bœuf, steak haché 5% MG cuit",
+       "name_en": "Beef, minced steak, 5% fat, cooked",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 155.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 5.85}
+      }
+     },
+     {
+      "quantity": 80.0,
+      "food": {
+       "id": "1b0deb5b-91e1-4e3a-99e4-59e8a5782601",
+       "owner_id": null,
+       "name": "Avocat, chair sans peau, sans noyau, cru",
+       "name_en": "Avocado, flesh without skin, pitted, raw",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 203.0, "carbs": 0.0, "protein": 1.56, "fiber": 3.6, "fat": 20.6}
+      }
+     },
+     {
+      "quantity": 60.0,
+      "food": {
+       "id": "6c95e978-4813-4e77-8d5a-d3e455d91a3f",
+       "owner_id": null,
+       "name": "Épinard, cru",
+       "name_en": "Spinach, raw",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 33.3, "carbs": 3.06, "protein": 2.68, "fiber": 2.6, "fat": 0.39}
+      }
+     }
+    ],
+    "supplements": [],
+    "totals": {"energy_kcal": 697.38, "carbs": 57.636, "protein": 48.556, "fiber": 12.04, "fat": 27.104, "has_unknown_fiber": false}
+   },
+   {
+    "id": "4785c602-da23-492e-a708-6ebbded2e860",
+    "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "name": "Shaker et banane",
+    "description": null,
+    "foods": [
+     {
+      "quantity": 300.0,
+      "food": {
+       "id": "3052a116-d2b7-44d3-b1fe-b002335a0610",
+       "owner_id": null,
+       "name": "Lait demi-écrémé, UHT",
+       "name_en": "Milk, semi-skimmed, UHT",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 47.7, "carbs": 5.0, "protein": 3.41, "fiber": 0.0, "fat": 1.56}
+      }
+     },
+     {
+      "quantity": 100.0,
+      "food": {
+       "id": "35357a65-d993-4f20-ab32-917295d11aa3",
+       "owner_id": null,
+       "name": "Banane, chair sans peau, crue",
+       "name_en": "Banana, flesh without skin, raw",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25}
+      }
+     }
+    ],
+    "supplements": [
+     {
+      "quantity": 1.0,
+      "supplement": {
+       "id": "f7fdcbca-3632-4abc-b0e2-14723b05ac0a",
+       "name": "Whey native chocolat",
+       "image_url": "/demo/produit-whey.webp",
+       "dose_unit": "scoop",
+       "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
+      }
+     },
+     {
+      "quantity": 5.0,
+      "supplement": {
+       "id": "fdbf0110-61e7-4d2f-ab54-a27d2ae8926f",
+       "name": "Créatine monohydrate",
+       "image_url": "/demo/produit-creatine.webp",
+       "dose_unit": "gram",
+       "nutrition": null
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 343.7, "carbs": 36.2, "protein": 35.29, "fiber": 2.7, "fat": 6.13, "has_unknown_fiber": false}
+   },
+   {
+    "id": "9c21d7e9-ef3e-478f-a994-80e8cc734fdb",
+    "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "name": "Dinde, lentilles et épinards",
+    "description": null,
+    "foods": [
+     {
+      "quantity": 165.0,
+      "food": {
+       "id": "2266e0da-5eb2-4728-ae64-73b1814f19e1",
+       "owner_id": null,
+       "name": "Dinde, escalope grillée/poêlée",
+       "name_en": "Turkey, escalope, grilled/pan-fried",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 124.0, "carbs": 0.0, "protein": 28.5, "fiber": 0.0, "fat": 1.09}
+      }
+     },
+     {
+      "quantity": 200.0,
+      "food": {
+       "id": "b498b0dd-2070-4e6a-9e4b-88c50598e65d",
+       "owner_id": null,
+       "name": "Lentille verte, bouillie/cuite à l'eau",
+       "name_en": "Lentil, green, boiled/cooked in water",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 125.0, "carbs": 16.2, "protein": 10.1, "fiber": 8.45, "fat": 0.58}
+      }
+     },
+     {
+      "quantity": 150.0,
+      "food": {
+       "id": "fb2dc070-5c70-40de-9eab-1449210563ab",
+       "owner_id": null,
+       "name": "Épinard, cuit",
+       "name_en": "Spinach, cooked",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 19.6, "carbs": 0.25, "protein": 3.2, "fiber": 2.7, "fat": 0.14}
+      }
+     },
+     {
+      "quantity": 10.0,
+      "food": {
+       "id": "9ebaacc8-04a4-4bb4-9da9-1a593e2b2389",
+       "owner_id": null,
+       "name": "Huile d'olive vierge extra",
+       "name_en": "Olive oil, extra virgin",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
+      }
+     }
+    ],
+    "supplements": [
+     {
+      "quantity": 1.0,
+      "supplement": {
+       "id": "d060321a-6ae3-47d6-91c6-ead18c93bfee",
+       "name": "Collagène marin",
+       "image_url": "/demo/produit-collagene.webp",
+       "dose_unit": "sachet",
+       "nutrition": {"energy_kcal": 36.0, "carbs": 0.0, "protein": 9.0, "fiber": 0.0, "fat": 0.0}
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 609.9, "carbs": 32.775, "protein": 81.05, "fiber": 20.95, "fat": 13.1585, "has_unknown_fiber": false}
+   },
+   {
+    "id": "61bed28e-cd87-41cb-81b4-3f73a8116763",
+    "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "name": "Pâtes au thon",
+    "description": null,
+    "foods": [
+     {
+      "quantity": 260.0,
+      "food": {
+       "id": "2c5a7010-4af2-4d9e-a8c0-a3afeeb8eb26",
+       "owner_id": null,
+       "name": "Pâtes sèches, standard, cuites, sans sel ajouté",
+       "name_en": "Pasta, dry, regular, cooked, no added salt",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1}
+      }
+     },
+     {
+      "quantity": 120.0,
+      "food": {
+       "id": "41c8551c-e983-405b-9342-ede46345186c",
+       "owner_id": null,
+       "name": "Thon, au naturel, appertisé, égoutté",
+       "name_en": "Tuna, canned in brine, drained",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 143.0, "carbs": 0.0, "protein": 26.8, "fiber": 0.0, "fat": 3.94}
+      }
+     },
+     {
+      "quantity": 150.0,
+      "food": {
+       "id": "7615797d-eafc-4324-a8fc-12a763354e0f",
+       "owner_id": null,
+       "name": "Tomate ronde, crue",
+       "name_en": "Tomato, round, raw",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 17.5, "carbs": 3.42, "protein": 0.5, "fiber": 1.0, "fat": 0.25}
+      }
+     },
+     {
+      "quantity": 10.0,
+      "food": {
+       "id": "9ebaacc8-04a4-4bb4-9da9-1a593e2b2389",
+       "owner_id": null,
+       "name": "Huile d'olive vierge extra",
+       "name_en": "Olive oil, extra virgin",
+       "unit": "gram",
+       "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
+      }
+     }
+    ],
+    "supplements": [],
+    "totals": {"energy_kcal": 721.95, "carbs": 86.77, "protein": 50.329, "fiber": 7.22, "fat": 17.953, "has_unknown_fiber": false}
+   },
+   {
+    "id": "36b660d1-035e-43ee-a278-df9663141410",
+    "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "name": "Au coucher",
+    "description": null,
+    "foods": [],
+    "supplements": [
+     {
+      "quantity": 2.0,
+      "supplement": {
+       "id": "db30f679-fecb-4140-8ed1-5a1afaccca6c",
+       "name": "Magnésium bisglycinate",
+       "image_url": "/demo/produit-magnesium.webp",
+       "dose_unit": "capsule",
+       "nutrition": null
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 0.0, "carbs": 0.0, "protein": 0.0, "fiber": 0.0, "fat": 0.0, "has_unknown_fiber": false}
+   }
+  ],
+  "bfabcd4d-5d94-4bb3-968a-f706685d2d97": []
+ },
+ "dietDays": {
+  "588686f7-5697-4b6b-99bc-c165c3ec1deb": [],
+  "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d": [
+   {
+    "id": "5d4adce4-5016-4dc0-bf76-940c0cc92a1b",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Journée ON",
+    "description": "Les jours de musculation : lundi, mercredi, vendredi et samedi.",
+    "created_at": "2026-12-08T18:00:00Z",
+    "meals": [
+     {
+      "time": "08:00",
+      "meal": {
+       "id": "41d64541-8a87-4071-b725-665cd99b7e99",
+       "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+       "name": "Porridge banane",
+       "description": "Laisser gonfler les flocons 5 minutes dans le lait chaud, puis ajouter les fruits.",
+       "foods": [
+        {
+         "quantity": 60.0,
+         "food": {
+          "id": "dc4d42b5-9222-4ccf-aee9-a2ead0fcecc2",
+          "owner_id": null,
+          "name": "Flocons d'avoine",
+          "name_en": "Oat flakes",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 369.0, "carbs": 57.7, "protein": 11.4, "fiber": 11.2, "fat": 7.82}
+         }
+        },
+        {
+         "quantity": 200.0,
+         "food": {
+          "id": "3052a116-d2b7-44d3-b1fe-b002335a0610",
+          "owner_id": null,
+          "name": "Lait demi-écrémé, UHT",
+          "name_en": "Milk, semi-skimmed, UHT",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 47.7, "carbs": 5.0, "protein": 3.41, "fiber": 0.0, "fat": 1.56}
+         }
+        },
+        {
+         "quantity": 100.0,
+         "food": {
+          "id": "35357a65-d993-4f20-ab32-917295d11aa3",
+          "owner_id": null,
+          "name": "Banane, chair sans peau, crue",
+          "name_en": "Banana, flesh without skin, raw",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25}
+         }
+        },
+        {
+         "quantity": 50.0,
+         "food": {
+          "id": "9f18d140-f047-4d9b-bff4-2c3921ab047a",
+          "owner_id": null,
+          "name": "Myrtille, crue",
+          "name_en": "Blueberry, raw",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 57.7, "carbs": 10.6, "protein": 0.87, "fiber": 2.4, "fat": 0.33}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 2.0,
+         "supplement": {
+          "id": "19a0b157-9ba4-40b3-b089-4863a2ec347d",
+          "name": "Vitamine D3",
+          "image_url": "/demo/produit-vitamine-d3.webp",
+          "dose_unit": "drop",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 433.25, "carbs": 69.62, "protein": 15.155, "fiber": 10.62, "fat": 8.227, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "12:00",
+      "meal": {
+       "id": "5b423799-7b69-4e2b-8d2e-9cefc58c11ba",
+       "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+       "name": "Poulet, riz et haricots verts",
+       "description": "Je cuis le riz et le poulet le dimanche pour trois jours.",
+       "foods": [
+        {
+         "quantity": 200.0,
+         "food": {
+          "id": "8ebc9270-a8a8-48d8-92f4-713592c74280",
+          "owner_id": null,
+          "name": "Riz blanc, cuit, sans sel ajouté",
+          "name_en": "Rice, white, cooked, no added salt",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 155.0, "carbs": 33.2, "protein": 3.31, "fiber": 1.4, "fat": 0.7}
+         }
+        },
+        {
+         "quantity": 150.0,
+         "food": {
+          "id": "7fab1de4-8d07-41c1-986c-33bba07ed893",
+          "owner_id": null,
+          "name": "Poulet, filet sans peau grillé/poêlé, bio",
+          "name_en": "Chicken, breast, without skin, grilled/pan-fried, organic",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 144.0, "carbs": 0.0, "protein": 31.1, "fiber": 0.0, "fat": 1.8}
+         }
+        },
+        {
+         "quantity": 350.0,
+         "food": {
+          "id": "41cf3394-f96b-4ec8-b087-a81a97b32f7d",
+          "owner_id": null,
+          "name": "Haricot vert, cuit",
+          "name_en": "French bean, cooked",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 29.4, "carbs": 3.0, "protein": 2.0, "fiber": 4.0, "fat": 0.17}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 5.0,
+         "supplement": {
+          "id": "c742c988-da52-4102-b6d8-46e483f96bbf",
+          "name": "Créatine monohydrate",
+          "image_url": "/demo/produit-creatine.webp",
+          "dose_unit": "gram",
+          "nutrition": null
+         }
+        },
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "3ca0407a-060f-4222-8771-a0bfa31d538c",
+          "name": "Oméga-3",
+          "image_url": "/demo/produit-omega-3.webp",
+          "dose_unit": "capsule",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 628.9, "carbs": 76.9, "protein": 60.27, "fiber": 16.8, "fat": 4.695, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "16:00",
+      "meal": {
+       "id": "ef6ef136-5c00-40eb-b55f-e34b97f9e5cc",
+       "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+       "name": "Skyr, amandes et whey",
+       "description": null,
+       "foods": [
+        {
+         "quantity": 150.0,
+         "food": {
+          "id": "b5c22dd7-d73d-4378-ace1-cf2c4b4ff292",
+          "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+          "name": "Skyr nature",
+          "name_en": null,
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 62.0, "carbs": 4.0, "protein": 11.0, "fiber": 0.0, "fat": 0.2}
+         }
+        },
+        {
+         "quantity": 20.0,
+         "food": {
+          "id": "e4bfde30-d251-43c1-9f15-525cddac2fef",
+          "owner_id": null,
+          "name": "Amande, avec peau, sans sel ajouté",
+          "name_en": "Almond, with peel, no added salt",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 615.0, "carbs": 9.51, "protein": 22.6, "fiber": 12.5, "fat": 51.3}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "033dae40-648b-459b-8b9e-2d81be1cfef3",
+          "name": "Whey native vanille",
+          "image_url": "/demo/produit-whey.webp",
+          "dose_unit": "scoop",
+          "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 329.0, "carbs": 9.402, "protein": 45.02, "fiber": 2.5, "fat": 11.76, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "20:00",
+      "meal": {
+       "id": "65543dda-568e-40dc-b6cf-ed8b15f1a0c1",
+       "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+       "name": "Saumon, patate douce et brocoli",
+       "description": null,
+       "foods": [
+        {
+         "quantity": 140.0,
+         "food": {
+          "id": "53355b33-d416-417b-9dd3-71578c3dc929",
+          "owner_id": null,
+          "name": "Saumon, grillé/poêlé",
+          "name_en": "Salmon, grilled/pan-fried without added fat",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 223.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 13.5}
+         }
+        },
+        {
+         "quantity": 250.0,
+         "food": {
+          "id": "d513cf3c-5603-4750-ae7e-ea7c9dfe9a71",
+          "owner_id": null,
+          "name": "Patate douce, cuite",
+          "name_en": "Sweet potato, cooked",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 79.1, "carbs": 16.3, "protein": 1.69, "fiber": 2.9, "fat": 0.15}
+         }
+        },
+        {
+         "quantity": 200.0,
+         "food": {
+          "id": "dfe066e4-00ff-4f9e-b759-6fb18f21f004",
+          "owner_id": null,
+          "name": "Brocoli, cuit à la vapeur",
+          "name_en": "Broccoli, steamed",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 38.0, "carbs": 2.53, "protein": 4.13, "fiber": 2.2, "fat": 0.7}
+         }
+        },
+        {
+         "quantity": 10.0,
+         "food": {
+          "id": "9ebaacc8-04a4-4bb4-9da9-1a593e2b2389",
+          "owner_id": null,
+          "name": "Huile d'olive vierge extra",
+          "name_en": "Olive oil, extra virgin",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "3ca0407a-060f-4222-8771-a0bfa31d538c",
+          "name": "Oméga-3",
+          "image_url": "/demo/produit-omega-3.webp",
+          "dose_unit": "capsule",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 675.85, "carbs": 45.81, "protein": 48.21, "fiber": 11.65, "fat": 30.665, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "22:30",
+      "meal": {
+       "id": "a1477ebd-f1d1-474c-8dbc-6658047b0f67",
+       "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+       "name": "Avant de dormir",
+       "description": null,
+       "foods": [],
+       "supplements": [
+        {
+         "quantity": 2.0,
+         "supplement": {
+          "id": "eb2b7666-3618-4ef7-93d8-a442d47e1eb9",
+          "name": "Magnésium bisglycinate",
+          "image_url": "/demo/produit-magnesium.webp",
+          "dose_unit": "capsule",
+          "nutrition": null
+         }
+        },
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "c30dc5b9-6868-4b5c-9964-fa15eeff6ae2",
+          "name": "Zinc",
+          "image_url": "/demo/produit-zinc.webp",
+          "dose_unit": "tablet",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 0.0, "carbs": 0.0, "protein": 0.0, "fiber": 0.0, "fat": 0.0, "has_unknown_fiber": false}
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 2067.0, "carbs": 201.732, "protein": 168.655, "fiber": 41.57, "fat": 55.347, "has_unknown_fiber": false}
+   },
+   {
+    "id": "69bcd108-9503-492d-a4a0-3874daa7bc18",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Journée OFF",
+    "description": "Sans entraînement, donc sans collation.",
+    "created_at": "2026-12-08T18:00:00Z",
+    "meals": [
+     {
+      "time": "09:30",
+      "meal": {
+       "id": "c2701189-1aa1-4d2f-9e95-dcb9c91b3600",
+       "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+       "name": "Œufs, pain complet et avocat",
+       "description": null,
+       "foods": [
+        {
+         "quantity": 120.0,
+         "food": {
+          "id": "92af1000-b32f-4570-8236-7eafbde4346f",
+          "owner_id": null,
+          "name": "Œuf dur",
+          "name_en": "Egg, hard-boiled",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 134.0, "carbs": 0.52, "protein": 13.5, "fiber": 0.0, "fat": 8.62}
+         }
+        },
+        {
+         "quantity": 80.0,
+         "food": {
+          "id": "930ab43a-2926-42e6-8842-918e1409dc1d",
+          "owner_id": null,
+          "name": "Pain complet ou intégral (à la farine T150)",
+          "name_en": "Bread, French bread, wholemeal or integral bread (made with flour type 150)",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 234.0, "carbs": 41.2, "protein": 9.5, "fiber": 7.3, "fat": 1.7}
+         }
+        },
+        {
+         "quantity": 70.0,
+         "food": {
+          "id": "1b0deb5b-91e1-4e3a-99e4-59e8a5782601",
+          "owner_id": null,
+          "name": "Avocat, chair sans peau, sans noyau, cru",
+          "name_en": "Avocado, flesh without skin, pitted, raw",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 203.0, "carbs": 0.0, "protein": 1.56, "fiber": 3.6, "fat": 20.6}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 2.0,
+         "supplement": {
+          "id": "19a0b157-9ba4-40b3-b089-4863a2ec347d",
+          "name": "Vitamine D3",
+          "image_url": "/demo/produit-vitamine-d3.webp",
+          "dose_unit": "drop",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 490.1, "carbs": 33.584, "protein": 24.892, "fiber": 8.36, "fat": 26.124, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "13:00",
+      "meal": {
+       "id": "5b423799-7b69-4e2b-8d2e-9cefc58c11ba",
+       "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+       "name": "Poulet, riz et haricots verts",
+       "description": "Je cuis le riz et le poulet le dimanche pour trois jours.",
+       "foods": [
+        {
+         "quantity": 200.0,
+         "food": {
+          "id": "8ebc9270-a8a8-48d8-92f4-713592c74280",
+          "owner_id": null,
+          "name": "Riz blanc, cuit, sans sel ajouté",
+          "name_en": "Rice, white, cooked, no added salt",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 155.0, "carbs": 33.2, "protein": 3.31, "fiber": 1.4, "fat": 0.7}
+         }
+        },
+        {
+         "quantity": 150.0,
+         "food": {
+          "id": "7fab1de4-8d07-41c1-986c-33bba07ed893",
+          "owner_id": null,
+          "name": "Poulet, filet sans peau grillé/poêlé, bio",
+          "name_en": "Chicken, breast, without skin, grilled/pan-fried, organic",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 144.0, "carbs": 0.0, "protein": 31.1, "fiber": 0.0, "fat": 1.8}
+         }
+        },
+        {
+         "quantity": 350.0,
+         "food": {
+          "id": "41cf3394-f96b-4ec8-b087-a81a97b32f7d",
+          "owner_id": null,
+          "name": "Haricot vert, cuit",
+          "name_en": "French bean, cooked",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 29.4, "carbs": 3.0, "protein": 2.0, "fiber": 4.0, "fat": 0.17}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 5.0,
+         "supplement": {
+          "id": "c742c988-da52-4102-b6d8-46e483f96bbf",
+          "name": "Créatine monohydrate",
+          "image_url": "/demo/produit-creatine.webp",
+          "dose_unit": "gram",
+          "nutrition": null
+         }
+        },
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "3ca0407a-060f-4222-8771-a0bfa31d538c",
+          "name": "Oméga-3",
+          "image_url": "/demo/produit-omega-3.webp",
+          "dose_unit": "capsule",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 628.9, "carbs": 76.9, "protein": 60.27, "fiber": 16.8, "fat": 4.695, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "20:00",
+      "meal": {
+       "id": "65543dda-568e-40dc-b6cf-ed8b15f1a0c1",
+       "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+       "name": "Saumon, patate douce et brocoli",
+       "description": null,
+       "foods": [
+        {
+         "quantity": 140.0,
+         "food": {
+          "id": "53355b33-d416-417b-9dd3-71578c3dc929",
+          "owner_id": null,
+          "name": "Saumon, grillé/poêlé",
+          "name_en": "Salmon, grilled/pan-fried without added fat",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 223.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 13.5}
+         }
+        },
+        {
+         "quantity": 250.0,
+         "food": {
+          "id": "d513cf3c-5603-4750-ae7e-ea7c9dfe9a71",
+          "owner_id": null,
+          "name": "Patate douce, cuite",
+          "name_en": "Sweet potato, cooked",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 79.1, "carbs": 16.3, "protein": 1.69, "fiber": 2.9, "fat": 0.15}
+         }
+        },
+        {
+         "quantity": 200.0,
+         "food": {
+          "id": "dfe066e4-00ff-4f9e-b759-6fb18f21f004",
+          "owner_id": null,
+          "name": "Brocoli, cuit à la vapeur",
+          "name_en": "Broccoli, steamed",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 38.0, "carbs": 2.53, "protein": 4.13, "fiber": 2.2, "fat": 0.7}
+         }
+        },
+        {
+         "quantity": 10.0,
+         "food": {
+          "id": "9ebaacc8-04a4-4bb4-9da9-1a593e2b2389",
+          "owner_id": null,
+          "name": "Huile d'olive vierge extra",
+          "name_en": "Olive oil, extra virgin",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "3ca0407a-060f-4222-8771-a0bfa31d538c",
+          "name": "Oméga-3",
+          "image_url": "/demo/produit-omega-3.webp",
+          "dose_unit": "capsule",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 675.85, "carbs": 45.81, "protein": 48.21, "fiber": 11.65, "fat": 30.665, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "22:30",
+      "meal": {
+       "id": "a1477ebd-f1d1-474c-8dbc-6658047b0f67",
+       "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+       "name": "Avant de dormir",
+       "description": null,
+       "foods": [],
+       "supplements": [
+        {
+         "quantity": 2.0,
+         "supplement": {
+          "id": "eb2b7666-3618-4ef7-93d8-a442d47e1eb9",
+          "name": "Magnésium bisglycinate",
+          "image_url": "/demo/produit-magnesium.webp",
+          "dose_unit": "capsule",
+          "nutrition": null
+         }
+        },
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "c30dc5b9-6868-4b5c-9964-fa15eeff6ae2",
+          "name": "Zinc",
+          "image_url": "/demo/produit-zinc.webp",
+          "dose_unit": "tablet",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 0.0, "carbs": 0.0, "protein": 0.0, "fiber": 0.0, "fat": 0.0, "has_unknown_fiber": false}
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 1794.85, "carbs": 156.294, "protein": 133.372, "fiber": 36.81, "fat": 61.484, "has_unknown_fiber": false}
+   },
+   {
+    "id": "5c057562-1235-4dab-a339-2952a4cad8e4",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Dimanche en famille",
+    "description": null,
+    "created_at": "2026-12-13T18:00:00Z",
+    "meals": [
+     {
+      "time": "10:30",
+      "meal": {
+       "id": "c2701189-1aa1-4d2f-9e95-dcb9c91b3600",
+       "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+       "name": "Œufs, pain complet et avocat",
+       "description": null,
+       "foods": [
+        {
+         "quantity": 120.0,
+         "food": {
+          "id": "92af1000-b32f-4570-8236-7eafbde4346f",
+          "owner_id": null,
+          "name": "Œuf dur",
+          "name_en": "Egg, hard-boiled",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 134.0, "carbs": 0.52, "protein": 13.5, "fiber": 0.0, "fat": 8.62}
+         }
+        },
+        {
+         "quantity": 80.0,
+         "food": {
+          "id": "930ab43a-2926-42e6-8842-918e1409dc1d",
+          "owner_id": null,
+          "name": "Pain complet ou intégral (à la farine T150)",
+          "name_en": "Bread, French bread, wholemeal or integral bread (made with flour type 150)",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 234.0, "carbs": 41.2, "protein": 9.5, "fiber": 7.3, "fat": 1.7}
+         }
+        },
+        {
+         "quantity": 70.0,
+         "food": {
+          "id": "1b0deb5b-91e1-4e3a-99e4-59e8a5782601",
+          "owner_id": null,
+          "name": "Avocat, chair sans peau, sans noyau, cru",
+          "name_en": "Avocado, flesh without skin, pitted, raw",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 203.0, "carbs": 0.0, "protein": 1.56, "fiber": 3.6, "fat": 20.6}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 2.0,
+         "supplement": {
+          "id": "19a0b157-9ba4-40b3-b089-4863a2ec347d",
+          "name": "Vitamine D3",
+          "image_url": "/demo/produit-vitamine-d3.webp",
+          "dose_unit": "drop",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 490.1, "carbs": 33.584, "protein": 24.892, "fiber": 8.36, "fat": 26.124, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "13:30",
+      "meal": {
+       "id": "01f689c9-3cd6-4874-b061-c4c6d0f6b605",
+       "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+       "name": "Pâtes bolognaise",
+       "description": null,
+       "foods": [
+        {
+         "quantity": 240.0,
+         "food": {
+          "id": "2c5a7010-4af2-4d9e-a8c0-a3afeeb8eb26",
+          "owner_id": null,
+          "name": "Pâtes sèches, standard, cuites, sans sel ajouté",
+          "name_en": "Pasta, dry, regular, cooked, no added salt",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1}
+         }
+        },
+        {
+         "quantity": 120.0,
+         "food": {
+          "id": "5f858ac0-161a-4347-9b6b-1130ff130042",
+          "owner_id": null,
+          "name": "Bœuf, steak haché 5% MG cuit",
+          "name_en": "Beef, minced steak, 5% fat, cooked",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 155.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 5.85}
+         }
+        },
+        {
+         "quantity": 100.0,
+         "food": {
+          "id": "cab53763-950f-4e79-b98c-88ae2b36c945",
+          "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+          "name": "Sauce tomate maison",
+          "name_en": null,
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 43.0, "carbs": 6.0, "protein": 1.3, "fiber": null, "fat": 1.5}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "3ca0407a-060f-4222-8771-a0bfa31d538c",
+          "name": "Oméga-3",
+          "image_url": "/demo/produit-omega-3.webp",
+          "dose_unit": "capsule",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 629.8, "carbs": 81.36, "protein": 47.956, "fiber": 5.28, "fat": 11.16, "has_unknown_fiber": true}
+      }
+     },
+     {
+      "time": "20:00",
+      "meal": {
+       "id": "5b423799-7b69-4e2b-8d2e-9cefc58c11ba",
+       "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+       "name": "Poulet, riz et haricots verts",
+       "description": "Je cuis le riz et le poulet le dimanche pour trois jours.",
+       "foods": [
+        {
+         "quantity": 200.0,
+         "food": {
+          "id": "8ebc9270-a8a8-48d8-92f4-713592c74280",
+          "owner_id": null,
+          "name": "Riz blanc, cuit, sans sel ajouté",
+          "name_en": "Rice, white, cooked, no added salt",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 155.0, "carbs": 33.2, "protein": 3.31, "fiber": 1.4, "fat": 0.7}
+         }
+        },
+        {
+         "quantity": 150.0,
+         "food": {
+          "id": "7fab1de4-8d07-41c1-986c-33bba07ed893",
+          "owner_id": null,
+          "name": "Poulet, filet sans peau grillé/poêlé, bio",
+          "name_en": "Chicken, breast, without skin, grilled/pan-fried, organic",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 144.0, "carbs": 0.0, "protein": 31.1, "fiber": 0.0, "fat": 1.8}
+         }
+        },
+        {
+         "quantity": 350.0,
+         "food": {
+          "id": "41cf3394-f96b-4ec8-b087-a81a97b32f7d",
+          "owner_id": null,
+          "name": "Haricot vert, cuit",
+          "name_en": "French bean, cooked",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 29.4, "carbs": 3.0, "protein": 2.0, "fiber": 4.0, "fat": 0.17}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 5.0,
+         "supplement": {
+          "id": "c742c988-da52-4102-b6d8-46e483f96bbf",
+          "name": "Créatine monohydrate",
+          "image_url": "/demo/produit-creatine.webp",
+          "dose_unit": "gram",
+          "nutrition": null
+         }
+        },
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "3ca0407a-060f-4222-8771-a0bfa31d538c",
+          "name": "Oméga-3",
+          "image_url": "/demo/produit-omega-3.webp",
+          "dose_unit": "capsule",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 628.9, "carbs": 76.9, "protein": 60.27, "fiber": 16.8, "fat": 4.695, "has_unknown_fiber": false}
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 1748.8, "carbs": 191.844, "protein": 133.118, "fiber": 30.44, "fat": 41.979, "has_unknown_fiber": true}
+   }
+  ],
+  "a94b2ce1-5ce2-4401-947f-09f085495258": [],
+  "e74ebb9a-abad-496b-bdc9-b82a4c7b883c": [],
+  "913180bc-c108-4526-a2a8-b5541bb8053c": [],
+  "fb7537e8-61d1-4889-bfad-831b398f3409": [],
+  "f7488719-e428-4a9f-ad92-a27266d2bbd6": [],
+  "434538ba-b8c2-45e3-8d96-beffb775069d": [
+   {
+    "id": "111785c8-ff98-402b-a224-a4b4bade8d39",
+    "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
+    "name": "Journée sans viande",
+    "description": null,
+    "created_at": "2026-12-23T18:00:00Z",
+    "meals": [
+     {
+      "time": "08:00",
+      "meal": {
+       "id": "588580a2-35cf-4395-9949-2021cc69c65d",
+       "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
+       "name": "Tartines d'houmous",
+       "description": null,
+       "foods": [
+        {
+         "quantity": 80.0,
+         "food": {
+          "id": "930ab43a-2926-42e6-8842-918e1409dc1d",
+          "owner_id": null,
+          "name": "Pain complet ou intégral (à la farine T150)",
+          "name_en": "Bread, French bread, wholemeal or integral bread (made with flour type 150)",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 234.0, "carbs": 41.2, "protein": 9.5, "fiber": 7.3, "fat": 1.7}
+         }
+        },
+        {
+         "quantity": 60.0,
+         "food": {
+          "id": "c4ab5bb6-13bf-4d75-8b8d-fefc1a3bd55a",
+          "owner_id": null,
+          "name": "Houmous, préemballé",
+          "name_en": "Hummus, prepacked",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 258.0, "carbs": 9.0, "protein": 8.06, "fiber": 5.18, "fat": 19.9}
+         }
+        },
+        {
+         "quantity": 150.0,
+         "food": {
+          "id": "e3f29853-2ebd-4abb-a472-55f07adc6ffb",
+          "owner_id": null,
+          "name": "Orange, chair sans peau, sans pépins, crue",
+          "name_en": "Orange, flesh without skin, without seeds, raw",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 42.0, "carbs": 8.03, "protein": 0.75, "fiber": 2.7, "fat": 0.25}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "a8af00bc-86ac-4890-8dfc-3eb3196a7631",
+          "name": "Vitamine C",
+          "image_url": "/demo/produit-vitamine-c.webp",
+          "dose_unit": "tablet",
+          "nutrition": null
+         }
+        },
+        {
+         "quantity": 2.0,
+         "supplement": {
+          "id": "76cf1cc2-32fc-457f-a428-46c63659f30b",
+          "name": "Vitamine D3",
+          "image_url": "/demo/produit-vitamine-d3.webp",
+          "dose_unit": "drop",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 405.0, "carbs": 50.405, "protein": 13.561, "fiber": 12.998, "fat": 13.675, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "12:30",
+      "meal": {
+       "id": "acd0253c-8962-4b03-83e0-9cf122b679b3",
+       "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
+       "name": "Tofu, boulgour et courgettes",
+       "description": null,
+       "foods": [
+        {
+         "quantity": 160.0,
+         "food": {
+          "id": "75597525-3577-4757-8992-cc80611602ce",
+          "owner_id": null,
+          "name": "Tofu nature, préemballé",
+          "name_en": "Tofu, plain, prepacked",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 147.0, "carbs": 2.87, "protein": 14.7, "fiber": 0.25, "fat": 8.5}
+         }
+        },
+        {
+         "quantity": 200.0,
+         "food": {
+          "id": "7b1fe8bb-a1af-476a-b0c9-a5b5774bf001",
+          "owner_id": null,
+          "name": "Boulgour de blé, cuit, sans sel ajouté",
+          "name_en": "Wheat bulgur, cooked, no added salt",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 131.0, "carbs": 24.1, "protein": 4.63, "fiber": 3.7, "fat": 1.0}
+         }
+        },
+        {
+         "quantity": 200.0,
+         "food": {
+          "id": "129100bd-559a-4414-83a4-16ef6e5fbf93",
+          "owner_id": null,
+          "name": "Courgette, chair et peau, rôtie/cuite au four",
+          "name_en": "Courgette or zucchini, flesh and skin, roasted/baked",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 20.3, "carbs": 3.13, "protein": 1.5, "fiber": 1.7, "fat": 0.15}
+         }
+        },
+        {
+         "quantity": 10.0,
+         "food": {
+          "id": "9ebaacc8-04a4-4bb4-9da9-1a593e2b2389",
+          "owner_id": null,
+          "name": "Huile d'olive vierge extra",
+          "name_en": "Olive oil, extra virgin",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "e18a1a6d-7de6-4c29-89c3-373c23becd76",
+          "name": "Oméga-3",
+          "image_url": "/demo/produit-omega-3.webp",
+          "dose_unit": "capsule",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 627.7, "carbs": 59.052, "protein": 35.805, "fiber": 11.2, "fat": 25.89, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "20:00",
+      "meal": {
+       "id": "1da20c9b-1a43-4ecc-a694-8aa688c1c89b",
+       "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
+       "name": "Pois chiches, semoule et carottes",
+       "description": null,
+       "foods": [
+        {
+         "quantity": 170.0,
+         "food": {
+          "id": "ae84b64a-30ad-45a9-b6ee-369a24e9a8b3",
+          "owner_id": null,
+          "name": "Pois chiche, bouilli/cuit à l'eau",
+          "name_en": "Chick pea, boiled/cooked in water",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 148.0, "carbs": 17.7, "protein": 8.31, "fiber": 8.2, "fat": 3.0}
+         }
+        },
+        {
+         "quantity": 180.0,
+         "food": {
+          "id": "86b5b801-8207-4147-b115-7b7e856c6d15",
+          "owner_id": null,
+          "name": "Semoule ou graine de couscous, cuite, sans sel ajouté",
+          "name_en": "Couscous grain, cooked, no added salt",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 164.0, "carbs": 31.0, "protein": 6.38, "fiber": 2.8, "fat": 0.9}
+         }
+        },
+        {
+         "quantity": 150.0,
+         "food": {
+          "id": "115e8c97-1c0d-47d1-bcfa-605dbbcb7bb7",
+          "owner_id": null,
+          "name": "Carotte, crue",
+          "name_en": "Carrot, raw",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 30.2, "carbs": 5.16, "protein": 0.78, "fiber": 2.9, "fat": 0.25}
+         }
+        },
+        {
+         "quantity": 10.0,
+         "food": {
+          "id": "9ebaacc8-04a4-4bb4-9da9-1a593e2b2389",
+          "owner_id": null,
+          "name": "Huile d'olive vierge extra",
+          "name_en": "Olive oil, extra virgin",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "c05c6b35-6a6b-4397-a853-9ab897176f8f",
+          "name": "Zinc",
+          "image_url": "/demo/produit-zinc.webp",
+          "dose_unit": "tablet",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 682.0, "carbs": 93.63, "protein": 26.806, "fiber": 23.33, "fat": 17.085, "has_unknown_fiber": false}
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 1714.7, "carbs": 203.087, "protein": 76.172, "fiber": 47.528, "fat": 56.65, "has_unknown_fiber": false}
+   }
+  ],
+  "df782d19-2c31-4e1b-af67-b36ff8ccc25c": [],
+  "1b7b4950-946c-4668-a815-bf5b39c912c2": [
+   {
+    "id": "69b7d91f-75ef-4e46-8b1d-6ba8ee512072",
+    "owner_id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+    "name": "Veille de course",
+    "description": null,
+    "created_at": "2026-12-19T18:00:00Z",
+    "meals": [
+     {
+      "time": "08:30",
+      "meal": {
+       "id": "f4650966-2094-4c30-9179-286b100d814b",
+       "owner_id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+       "name": "Pain, beurre et miel",
+       "description": null,
+       "foods": [
+        {
+         "quantity": 100.0,
+         "food": {
+          "id": "bbd26ba8-c53c-4da5-b45c-8de8b990a96c",
+          "owner_id": null,
+          "name": "Pain blanc (par ex. : baguette, boule…)",
+          "name_en": "Bread, French bread, baguette",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 287.0, "carbs": 58.3, "protein": 9.06, "fiber": 2.7, "fat": 1.4}
+         }
+        },
+        {
+         "quantity": 15.0,
+         "food": {
+          "id": "1c8eadd5-9bd2-4003-9cab-5c5492ee8f7d",
+          "owner_id": null,
+          "name": "Beurre à 80% MG minimum, doux",
+          "name_en": "Butter, 80% fat minimum, unsalted",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 753.0, "carbs": 0.71, "protein": 0.63, "fiber": 0.0, "fat": 83.0}
+         }
+        },
+        {
+         "quantity": 25.0,
+         "food": {
+          "id": "9a3acb61-c551-4d16-aa4b-1826659ca843",
+          "owner_id": null,
+          "name": "Miel",
+          "name_en": "Honey",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 6.0,
+         "supplement": {
+          "id": "1b98e524-f149-4fa6-9f4f-8e1d12df1d98",
+          "name": "Spiruline",
+          "image_url": "/demo/produit-spiruline.webp",
+          "dose_unit": "tablet",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 482.7, "carbs": 78.9315, "protein": 9.317, "fiber": 2.7, "fat": 13.85, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "12:30",
+      "meal": {
+       "id": "d0844962-8fab-4139-bafc-35acab3a2bb7",
+       "owner_id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+       "name": "Cabillaud et pommes de terre",
+       "description": null,
+       "foods": [
+        {
+         "quantity": 180.0,
+         "food": {
+          "id": "829e94ad-f748-4ff9-96b7-db903a059a23",
+          "owner_id": null,
+          "name": "Cabillaud, rôti/cuit au four",
+          "name_en": "Cod, roasted/baked",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 94.6, "carbs": 0.0, "protein": 22.3, "fiber": 0.0, "fat": 0.6}
+         }
+        },
+        {
+         "quantity": 300.0,
+         "food": {
+          "id": "4120c746-8ec8-4fdc-ab69-0645440c4314",
+          "owner_id": null,
+          "name": "Pomme de terre, bouillie/cuite à l'eau",
+          "name_en": "Potato, boiled/cooked in water",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 81.0, "carbs": 16.8, "protein": 1.8, "fiber": 1.8, "fat": 0.34}
+         }
+        },
+        {
+         "quantity": 10.0,
+         "food": {
+          "id": "9ebaacc8-04a4-4bb4-9da9-1a593e2b2389",
+          "owner_id": null,
+          "name": "Huile d'olive vierge extra",
+          "name_en": "Olive oil, extra virgin",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
+         }
+        }
+       ],
+       "supplements": [],
+       "totals": {"energy_kcal": 503.18, "carbs": 50.4, "protein": 45.565, "fiber": 5.4, "fat": 12.09, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "17:00",
+      "meal": {
+       "id": "315d4590-11c1-4749-844f-d7ee5aa258e2",
+       "owner_id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+       "name": "Banane et amandes",
+       "description": null,
+       "foods": [
+        {
+         "quantity": 120.0,
+         "food": {
+          "id": "35357a65-d993-4f20-ab32-917295d11aa3",
+          "owner_id": null,
+          "name": "Banane, chair sans peau, crue",
+          "name_en": "Banana, flesh without skin, raw",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25}
+         }
+        },
+        {
+         "quantity": 20.0,
+         "food": {
+          "id": "e4bfde30-d251-43c1-9f15-525cddac2fef",
+          "owner_id": null,
+          "name": "Amande, avec peau, sans sel ajouté",
+          "name_en": "Almond, with peel, no added salt",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 615.0, "carbs": 9.51, "protein": 22.6, "fiber": 12.5, "fat": 51.3}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 1.0,
+         "supplement": {"id": "51aeb57c-3171-4584-a162-b1e81492333b", "name": "Électrolytes", "image_url": null, "dose_unit": "sachet", "nutrition": null}
+        }
+       ],
+       "totals": {"energy_kcal": 228.12, "carbs": 25.542, "protein": 5.792, "fiber": 5.74, "fat": 10.56, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "20:00",
+      "meal": {
+       "id": "1b9b4c60-bb45-4112-a8f3-24c6c62d49cc",
+       "owner_id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+       "name": "Grande assiette de pâtes",
+       "description": null,
+       "foods": [
+        {
+         "quantity": 340.0,
+         "food": {
+          "id": "2c5a7010-4af2-4d9e-a8c0-a3afeeb8eb26",
+          "owner_id": null,
+          "name": "Pâtes sèches, standard, cuites, sans sel ajouté",
+          "name_en": "Pasta, dry, regular, cooked, no added salt",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1}
+         }
+        },
+        {
+         "quantity": 80.0,
+         "food": {
+          "id": "9c7962bd-d4d9-4117-a3ad-6bc84070bce1",
+          "owner_id": null,
+          "name": "Jambon cuit, choix",
+          "name_en": "Cooked ham, choice",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 125.0, "carbs": 1.7, "protein": 19.5, "fiber": 0.08, "fat": 4.5}
+         }
+        },
+        {
+         "quantity": 30.0,
+         "food": {
+          "id": "4e2561ba-a963-4ef6-af05-a835505308f6",
+          "owner_id": null,
+          "name": "Emmental ou emmenthal",
+          "name_en": "Emmental cheese, from cow's milk",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 373.0, "carbs": 0.0, "protein": 27.3, "fiber": 0.0, "fat": 28.8}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 2.0,
+         "supplement": {
+          "id": "990131dc-6e24-4817-b434-2e779d7d549e",
+          "name": "Magnésium bisglycinate",
+          "image_url": "/demo/produit-magnesium.webp",
+          "dose_unit": "capsule",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 779.7, "carbs": 108.12, "protein": 46.536, "fiber": 7.544, "fat": 15.98, "has_unknown_fiber": false}
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 1993.7, "carbs": 262.9935, "protein": 107.21, "fiber": 21.384, "fat": 52.48, "has_unknown_fiber": false}
+   }
+  ],
+  "7fde8b5c-5cda-4901-b643-1a251a5c20b9": [
+   {
+    "id": "2588b325-6389-44cf-b34d-c5dda2313162",
+    "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "name": "Jour de muscu",
+    "description": "Cinq jours sur sept. Le shaker se prend juste après la séance.",
+    "created_at": "2026-12-21T18:00:00Z",
+    "meals": [
+     {
+      "time": "07:00",
+      "meal": {
+       "id": "b665a7ec-d8a8-437a-859e-5149b57b1daa",
+       "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+       "name": "Au réveil",
+       "description": null,
+       "foods": [],
+       "supplements": [
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "c7249895-6894-4869-b217-7dcc79b56770",
+          "name": "Probiotiques",
+          "image_url": "/demo/produit-probiotiques.webp",
+          "dose_unit": "capsule",
+          "nutrition": null
+         }
+        },
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "f7fdcbca-3632-4abc-b0e2-14723b05ac0a",
+          "name": "Whey native chocolat",
+          "image_url": "/demo/produit-whey.webp",
+          "dose_unit": "scoop",
+          "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "08:00",
+      "meal": {
+       "id": "957cb3f7-813d-4167-9d1a-29eda9c11e41",
+       "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+       "name": "Bol d'avoine au yaourt grec",
+       "description": "Je le prépare la veille et je le laisse au frais toute la nuit.",
+       "foods": [
+        {
+         "quantity": 80.0,
+         "food": {
+          "id": "dc4d42b5-9222-4ccf-aee9-a2ead0fcecc2",
+          "owner_id": null,
+          "name": "Flocons d'avoine",
+          "name_en": "Oat flakes",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 369.0, "carbs": 57.7, "protein": 11.4, "fiber": 11.2, "fat": 7.82}
+         }
+        },
+        {
+         "quantity": 140.0,
+         "food": {
+          "id": "87432bc6-d0fe-4f97-8e36-0d3e5a9dc90a",
+          "owner_id": null,
+          "name": "Yaourt à la grecque nature",
+          "name_en": "Yogurt, Greek-style, plain",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 103.0, "carbs": 3.73, "protein": 2.96, "fiber": 0.071, "fat": 8.16}
+         }
+        },
+        {
+         "quantity": 100.0,
+         "food": {
+          "id": "5ce51694-80a8-4f4f-81fd-50b0d18005da",
+          "owner_id": null,
+          "name": "Fraise, crue",
+          "name_en": "Strawberry, raw",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 35.1, "carbs": 6.03, "protein": 0.63, "fiber": 3.8, "fat": 0.25}
+         }
+        },
+        {
+         "quantity": 15.0,
+         "food": {
+          "id": "9a3acb61-c551-4d16-aa4b-1826659ca843",
+          "owner_id": null,
+          "name": "Miel",
+          "name_en": "Honey",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 6.0,
+         "supplement": {
+          "id": "34dc4d3a-0404-448e-ac05-9bfac840dacb",
+          "name": "Spiruline",
+          "image_url": "/demo/produit-spiruline.webp",
+          "dose_unit": "tablet",
+          "nutrition": null
+         }
+        },
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "484ca090-a3ff-4cd1-ac27-136acf5124b9",
+          "name": "Vitamine C",
+          "image_url": "/demo/produit-vitamine-c.webp",
+          "dose_unit": "tablet",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 524.15, "carbs": 69.727, "protein": 13.9915, "fiber": 12.8594, "fat": 17.93, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "12:30",
+      "meal": {
+       "id": "6efd303b-0392-4278-ab10-c36e9cc7b644",
+       "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+       "name": "Bœuf, quinoa et avocat",
+       "description": null,
+       "foods": [
+        {
+         "quantity": 200.0,
+         "food": {
+          "id": "9cef5d4d-6061-4382-9386-6ffacad1138c",
+          "owner_id": null,
+          "name": "Quinoa, bouilli/cuit à l'eau, sans sel ajouté",
+          "name_en": "Quinoa, boiled/cooked in water, no added salt",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 149.0, "carbs": 27.9, "protein": 5.0, "fiber": 3.8, "fat": 1.1}
+         }
+        },
+        {
+         "quantity": 140.0,
+         "food": {
+          "id": "5f858ac0-161a-4347-9b6b-1130ff130042",
+          "owner_id": null,
+          "name": "Bœuf, steak haché 5% MG cuit",
+          "name_en": "Beef, minced steak, 5% fat, cooked",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 155.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 5.85}
+         }
+        },
+        {
+         "quantity": 80.0,
+         "food": {
+          "id": "1b0deb5b-91e1-4e3a-99e4-59e8a5782601",
+          "owner_id": null,
+          "name": "Avocat, chair sans peau, sans noyau, cru",
+          "name_en": "Avocado, flesh without skin, pitted, raw",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 203.0, "carbs": 0.0, "protein": 1.56, "fiber": 3.6, "fat": 20.6}
+         }
+        },
+        {
+         "quantity": 60.0,
+         "food": {
+          "id": "6c95e978-4813-4e77-8d5a-d3e455d91a3f",
+          "owner_id": null,
+          "name": "Épinard, cru",
+          "name_en": "Spinach, raw",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 33.3, "carbs": 3.06, "protein": 2.68, "fiber": 2.6, "fat": 0.39}
+         }
+        }
+       ],
+       "supplements": [],
+       "totals": {"energy_kcal": 697.38, "carbs": 57.636, "protein": 48.556, "fiber": 12.04, "fat": 27.104, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "18:00",
+      "meal": {
+       "id": "4785c602-da23-492e-a708-6ebbded2e860",
+       "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+       "name": "Shaker et banane",
+       "description": null,
+       "foods": [
+        {
+         "quantity": 300.0,
+         "food": {
+          "id": "3052a116-d2b7-44d3-b1fe-b002335a0610",
+          "owner_id": null,
+          "name": "Lait demi-écrémé, UHT",
+          "name_en": "Milk, semi-skimmed, UHT",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 47.7, "carbs": 5.0, "protein": 3.41, "fiber": 0.0, "fat": 1.56}
+         }
+        },
+        {
+         "quantity": 100.0,
+         "food": {
+          "id": "35357a65-d993-4f20-ab32-917295d11aa3",
+          "owner_id": null,
+          "name": "Banane, chair sans peau, crue",
+          "name_en": "Banana, flesh without skin, raw",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "f7fdcbca-3632-4abc-b0e2-14723b05ac0a",
+          "name": "Whey native chocolat",
+          "image_url": "/demo/produit-whey.webp",
+          "dose_unit": "scoop",
+          "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
+         }
+        },
+        {
+         "quantity": 5.0,
+         "supplement": {
+          "id": "fdbf0110-61e7-4d2f-ab54-a27d2ae8926f",
+          "name": "Créatine monohydrate",
+          "image_url": "/demo/produit-creatine.webp",
+          "dose_unit": "gram",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 343.7, "carbs": 36.2, "protein": 35.29, "fiber": 2.7, "fat": 6.13, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "20:30",
+      "meal": {
+       "id": "9c21d7e9-ef3e-478f-a994-80e8cc734fdb",
+       "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+       "name": "Dinde, lentilles et épinards",
+       "description": null,
+       "foods": [
+        {
+         "quantity": 165.0,
+         "food": {
+          "id": "2266e0da-5eb2-4728-ae64-73b1814f19e1",
+          "owner_id": null,
+          "name": "Dinde, escalope grillée/poêlée",
+          "name_en": "Turkey, escalope, grilled/pan-fried",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 124.0, "carbs": 0.0, "protein": 28.5, "fiber": 0.0, "fat": 1.09}
+         }
+        },
+        {
+         "quantity": 200.0,
+         "food": {
+          "id": "b498b0dd-2070-4e6a-9e4b-88c50598e65d",
+          "owner_id": null,
+          "name": "Lentille verte, bouillie/cuite à l'eau",
+          "name_en": "Lentil, green, boiled/cooked in water",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 125.0, "carbs": 16.2, "protein": 10.1, "fiber": 8.45, "fat": 0.58}
+         }
+        },
+        {
+         "quantity": 150.0,
+         "food": {
+          "id": "fb2dc070-5c70-40de-9eab-1449210563ab",
+          "owner_id": null,
+          "name": "Épinard, cuit",
+          "name_en": "Spinach, cooked",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 19.6, "carbs": 0.25, "protein": 3.2, "fiber": 2.7, "fat": 0.14}
+         }
+        },
+        {
+         "quantity": 10.0,
+         "food": {
+          "id": "9ebaacc8-04a4-4bb4-9da9-1a593e2b2389",
+          "owner_id": null,
+          "name": "Huile d'olive vierge extra",
+          "name_en": "Olive oil, extra virgin",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "d060321a-6ae3-47d6-91c6-ead18c93bfee",
+          "name": "Collagène marin",
+          "image_url": "/demo/produit-collagene.webp",
+          "dose_unit": "sachet",
+          "nutrition": {"energy_kcal": 36.0, "carbs": 0.0, "protein": 9.0, "fiber": 0.0, "fat": 0.0}
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 609.9, "carbs": 32.775, "protein": 81.05, "fiber": 20.95, "fat": 13.1585, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "23:00",
+      "meal": {
+       "id": "36b660d1-035e-43ee-a278-df9663141410",
+       "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+       "name": "Au coucher",
+       "description": null,
+       "foods": [],
+       "supplements": [
+        {
+         "quantity": 2.0,
+         "supplement": {
+          "id": "db30f679-fecb-4140-8ed1-5a1afaccca6c",
+          "name": "Magnésium bisglycinate",
+          "image_url": "/demo/produit-magnesium.webp",
+          "dose_unit": "capsule",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 0.0, "carbs": 0.0, "protein": 0.0, "fiber": 0.0, "fat": 0.0, "has_unknown_fiber": false}
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 2288.13, "carbs": 197.838, "protein": 202.8875, "fiber": 48.5494, "fat": 65.5225, "has_unknown_fiber": false}
+   },
+   {
+    "id": "08b4299c-75cf-46c3-9de5-435773f4b987",
+    "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "name": "Jour de repos",
+    "description": null,
+    "created_at": "2026-12-15T18:00:00Z",
+    "meals": [
+     {
+      "time": "08:30",
+      "meal": {
+       "id": "957cb3f7-813d-4167-9d1a-29eda9c11e41",
+       "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+       "name": "Bol d'avoine au yaourt grec",
+       "description": "Je le prépare la veille et je le laisse au frais toute la nuit.",
+       "foods": [
+        {
+         "quantity": 80.0,
+         "food": {
+          "id": "dc4d42b5-9222-4ccf-aee9-a2ead0fcecc2",
+          "owner_id": null,
+          "name": "Flocons d'avoine",
+          "name_en": "Oat flakes",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 369.0, "carbs": 57.7, "protein": 11.4, "fiber": 11.2, "fat": 7.82}
+         }
+        },
+        {
+         "quantity": 140.0,
+         "food": {
+          "id": "87432bc6-d0fe-4f97-8e36-0d3e5a9dc90a",
+          "owner_id": null,
+          "name": "Yaourt à la grecque nature",
+          "name_en": "Yogurt, Greek-style, plain",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 103.0, "carbs": 3.73, "protein": 2.96, "fiber": 0.071, "fat": 8.16}
+         }
+        },
+        {
+         "quantity": 100.0,
+         "food": {
+          "id": "5ce51694-80a8-4f4f-81fd-50b0d18005da",
+          "owner_id": null,
+          "name": "Fraise, crue",
+          "name_en": "Strawberry, raw",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 35.1, "carbs": 6.03, "protein": 0.63, "fiber": 3.8, "fat": 0.25}
+         }
+        },
+        {
+         "quantity": 15.0,
+         "food": {
+          "id": "9a3acb61-c551-4d16-aa4b-1826659ca843",
+          "owner_id": null,
+          "name": "Miel",
+          "name_en": "Honey",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 6.0,
+         "supplement": {
+          "id": "34dc4d3a-0404-448e-ac05-9bfac840dacb",
+          "name": "Spiruline",
+          "image_url": "/demo/produit-spiruline.webp",
+          "dose_unit": "tablet",
+          "nutrition": null
+         }
+        },
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "484ca090-a3ff-4cd1-ac27-136acf5124b9",
+          "name": "Vitamine C",
+          "image_url": "/demo/produit-vitamine-c.webp",
+          "dose_unit": "tablet",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 524.15, "carbs": 69.727, "protein": 13.9915, "fiber": 12.8594, "fat": 17.93, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "13:00",
+      "meal": {
+       "id": "61bed28e-cd87-41cb-81b4-3f73a8116763",
+       "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+       "name": "Pâtes au thon",
+       "description": null,
+       "foods": [
+        {
+         "quantity": 260.0,
+         "food": {
+          "id": "2c5a7010-4af2-4d9e-a8c0-a3afeeb8eb26",
+          "owner_id": null,
+          "name": "Pâtes sèches, standard, cuites, sans sel ajouté",
+          "name_en": "Pasta, dry, regular, cooked, no added salt",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1}
+         }
+        },
+        {
+         "quantity": 120.0,
+         "food": {
+          "id": "41c8551c-e983-405b-9342-ede46345186c",
+          "owner_id": null,
+          "name": "Thon, au naturel, appertisé, égoutté",
+          "name_en": "Tuna, canned in brine, drained",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 143.0, "carbs": 0.0, "protein": 26.8, "fiber": 0.0, "fat": 3.94}
+         }
+        },
+        {
+         "quantity": 150.0,
+         "food": {
+          "id": "7615797d-eafc-4324-a8fc-12a763354e0f",
+          "owner_id": null,
+          "name": "Tomate ronde, crue",
+          "name_en": "Tomato, round, raw",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 17.5, "carbs": 3.42, "protein": 0.5, "fiber": 1.0, "fat": 0.25}
+         }
+        },
+        {
+         "quantity": 10.0,
+         "food": {
+          "id": "9ebaacc8-04a4-4bb4-9da9-1a593e2b2389",
+          "owner_id": null,
+          "name": "Huile d'olive vierge extra",
+          "name_en": "Olive oil, extra virgin",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
+         }
+        }
+       ],
+       "supplements": [],
+       "totals": {"energy_kcal": 721.95, "carbs": 86.77, "protein": 50.329, "fiber": 7.22, "fat": 17.953, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "20:00",
+      "meal": {
+       "id": "9c21d7e9-ef3e-478f-a994-80e8cc734fdb",
+       "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+       "name": "Dinde, lentilles et épinards",
+       "description": null,
+       "foods": [
+        {
+         "quantity": 165.0,
+         "food": {
+          "id": "2266e0da-5eb2-4728-ae64-73b1814f19e1",
+          "owner_id": null,
+          "name": "Dinde, escalope grillée/poêlée",
+          "name_en": "Turkey, escalope, grilled/pan-fried",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 124.0, "carbs": 0.0, "protein": 28.5, "fiber": 0.0, "fat": 1.09}
+         }
+        },
+        {
+         "quantity": 200.0,
+         "food": {
+          "id": "b498b0dd-2070-4e6a-9e4b-88c50598e65d",
+          "owner_id": null,
+          "name": "Lentille verte, bouillie/cuite à l'eau",
+          "name_en": "Lentil, green, boiled/cooked in water",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 125.0, "carbs": 16.2, "protein": 10.1, "fiber": 8.45, "fat": 0.58}
+         }
+        },
+        {
+         "quantity": 150.0,
+         "food": {
+          "id": "fb2dc070-5c70-40de-9eab-1449210563ab",
+          "owner_id": null,
+          "name": "Épinard, cuit",
+          "name_en": "Spinach, cooked",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 19.6, "carbs": 0.25, "protein": 3.2, "fiber": 2.7, "fat": 0.14}
+         }
+        },
+        {
+         "quantity": 10.0,
+         "food": {
+          "id": "9ebaacc8-04a4-4bb4-9da9-1a593e2b2389",
+          "owner_id": null,
+          "name": "Huile d'olive vierge extra",
+          "name_en": "Olive oil, extra virgin",
+          "unit": "gram",
+          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
+         }
+        }
+       ],
+       "supplements": [
+        {
+         "quantity": 1.0,
+         "supplement": {
+          "id": "d060321a-6ae3-47d6-91c6-ead18c93bfee",
+          "name": "Collagène marin",
+          "image_url": "/demo/produit-collagene.webp",
+          "dose_unit": "sachet",
+          "nutrition": {"energy_kcal": 36.0, "carbs": 0.0, "protein": 9.0, "fiber": 0.0, "fat": 0.0}
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 609.9, "carbs": 32.775, "protein": 81.05, "fiber": 20.95, "fat": 13.1585, "has_unknown_fiber": false}
+      }
+     },
+     {
+      "time": "23:00",
+      "meal": {
+       "id": "36b660d1-035e-43ee-a278-df9663141410",
+       "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+       "name": "Au coucher",
+       "description": null,
+       "foods": [],
+       "supplements": [
+        {
+         "quantity": 2.0,
+         "supplement": {
+          "id": "db30f679-fecb-4140-8ed1-5a1afaccca6c",
+          "name": "Magnésium bisglycinate",
+          "image_url": "/demo/produit-magnesium.webp",
+          "dose_unit": "capsule",
+          "nutrition": null
+         }
+        }
+       ],
+       "totals": {"energy_kcal": 0.0, "carbs": 0.0, "protein": 0.0, "fiber": 0.0, "fat": 0.0, "has_unknown_fiber": false}
+      }
+     }
+    ],
+    "totals": {"energy_kcal": 1856.0, "carbs": 189.272, "protein": 145.3705, "fiber": 41.0294, "fat": 49.0415, "has_unknown_fiber": false}
+   }
+  ],
+  "bfabcd4d-5d94-4bb3-968a-f706685d2d97": []
+ },
+ "latestDietDays": [
+  {
+   "id": "111785c8-ff98-402b-a224-a4b4bade8d39",
+   "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
+   "name": "Journée sans viande",
+   "description": null,
+   "created_at": "2026-12-23T18:00:00Z",
+   "meals": [
+    {
+     "time": "08:00",
+     "meal": {
+      "id": "588580a2-35cf-4395-9949-2021cc69c65d",
+      "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
+      "name": "Tartines d'houmous",
+      "description": null,
+      "foods": [
+       {
+        "quantity": 80.0,
+        "food": {
+         "id": "930ab43a-2926-42e6-8842-918e1409dc1d",
+         "owner_id": null,
+         "name": "Pain complet ou intégral (à la farine T150)",
+         "name_en": "Bread, French bread, wholemeal or integral bread (made with flour type 150)",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 234.0, "carbs": 41.2, "protein": 9.5, "fiber": 7.3, "fat": 1.7}
+        }
+       },
+       {
+        "quantity": 60.0,
+        "food": {
+         "id": "c4ab5bb6-13bf-4d75-8b8d-fefc1a3bd55a",
+         "owner_id": null,
+         "name": "Houmous, préemballé",
+         "name_en": "Hummus, prepacked",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 258.0, "carbs": 9.0, "protein": 8.06, "fiber": 5.18, "fat": 19.9}
+        }
+       },
+       {
+        "quantity": 150.0,
+        "food": {
+         "id": "e3f29853-2ebd-4abb-a472-55f07adc6ffb",
+         "owner_id": null,
+         "name": "Orange, chair sans peau, sans pépins, crue",
+         "name_en": "Orange, flesh without skin, without seeds, raw",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 42.0, "carbs": 8.03, "protein": 0.75, "fiber": 2.7, "fat": 0.25}
+        }
+       }
+      ],
+      "supplements": [
+       {
+        "quantity": 1.0,
+        "supplement": {
+         "id": "a8af00bc-86ac-4890-8dfc-3eb3196a7631",
+         "name": "Vitamine C",
+         "image_url": "/demo/produit-vitamine-c.webp",
+         "dose_unit": "tablet",
+         "nutrition": null
+        }
+       },
+       {
+        "quantity": 2.0,
+        "supplement": {
+         "id": "76cf1cc2-32fc-457f-a428-46c63659f30b",
+         "name": "Vitamine D3",
+         "image_url": "/demo/produit-vitamine-d3.webp",
+         "dose_unit": "drop",
+         "nutrition": null
+        }
+       }
+      ],
+      "totals": {"energy_kcal": 405.0, "carbs": 50.405, "protein": 13.561, "fiber": 12.998, "fat": 13.675, "has_unknown_fiber": false}
+     }
+    },
+    {
+     "time": "12:30",
+     "meal": {
+      "id": "acd0253c-8962-4b03-83e0-9cf122b679b3",
+      "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
+      "name": "Tofu, boulgour et courgettes",
+      "description": null,
+      "foods": [
+       {
+        "quantity": 160.0,
+        "food": {
+         "id": "75597525-3577-4757-8992-cc80611602ce",
+         "owner_id": null,
+         "name": "Tofu nature, préemballé",
+         "name_en": "Tofu, plain, prepacked",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 147.0, "carbs": 2.87, "protein": 14.7, "fiber": 0.25, "fat": 8.5}
+        }
+       },
+       {
+        "quantity": 200.0,
+        "food": {
+         "id": "7b1fe8bb-a1af-476a-b0c9-a5b5774bf001",
+         "owner_id": null,
+         "name": "Boulgour de blé, cuit, sans sel ajouté",
+         "name_en": "Wheat bulgur, cooked, no added salt",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 131.0, "carbs": 24.1, "protein": 4.63, "fiber": 3.7, "fat": 1.0}
+        }
+       },
+       {
+        "quantity": 200.0,
+        "food": {
+         "id": "129100bd-559a-4414-83a4-16ef6e5fbf93",
+         "owner_id": null,
+         "name": "Courgette, chair et peau, rôtie/cuite au four",
+         "name_en": "Courgette or zucchini, flesh and skin, roasted/baked",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 20.3, "carbs": 3.13, "protein": 1.5, "fiber": 1.7, "fat": 0.15}
+        }
+       },
+       {
+        "quantity": 10.0,
+        "food": {
+         "id": "9ebaacc8-04a4-4bb4-9da9-1a593e2b2389",
+         "owner_id": null,
+         "name": "Huile d'olive vierge extra",
+         "name_en": "Olive oil, extra virgin",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
+        }
+       }
+      ],
+      "supplements": [
+       {
+        "quantity": 1.0,
+        "supplement": {
+         "id": "e18a1a6d-7de6-4c29-89c3-373c23becd76",
+         "name": "Oméga-3",
+         "image_url": "/demo/produit-omega-3.webp",
+         "dose_unit": "capsule",
+         "nutrition": null
+        }
+       }
+      ],
+      "totals": {"energy_kcal": 627.7, "carbs": 59.052, "protein": 35.805, "fiber": 11.2, "fat": 25.89, "has_unknown_fiber": false}
+     }
+    },
+    {
+     "time": "20:00",
+     "meal": {
+      "id": "1da20c9b-1a43-4ecc-a694-8aa688c1c89b",
+      "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
+      "name": "Pois chiches, semoule et carottes",
+      "description": null,
+      "foods": [
+       {
+        "quantity": 170.0,
+        "food": {
+         "id": "ae84b64a-30ad-45a9-b6ee-369a24e9a8b3",
+         "owner_id": null,
+         "name": "Pois chiche, bouilli/cuit à l'eau",
+         "name_en": "Chick pea, boiled/cooked in water",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 148.0, "carbs": 17.7, "protein": 8.31, "fiber": 8.2, "fat": 3.0}
+        }
+       },
+       {
+        "quantity": 180.0,
+        "food": {
+         "id": "86b5b801-8207-4147-b115-7b7e856c6d15",
+         "owner_id": null,
+         "name": "Semoule ou graine de couscous, cuite, sans sel ajouté",
+         "name_en": "Couscous grain, cooked, no added salt",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 164.0, "carbs": 31.0, "protein": 6.38, "fiber": 2.8, "fat": 0.9}
+        }
+       },
+       {
+        "quantity": 150.0,
+        "food": {
+         "id": "115e8c97-1c0d-47d1-bcfa-605dbbcb7bb7",
+         "owner_id": null,
+         "name": "Carotte, crue",
+         "name_en": "Carrot, raw",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 30.2, "carbs": 5.16, "protein": 0.78, "fiber": 2.9, "fat": 0.25}
+        }
+       },
+       {
+        "quantity": 10.0,
+        "food": {
+         "id": "9ebaacc8-04a4-4bb4-9da9-1a593e2b2389",
+         "owner_id": null,
+         "name": "Huile d'olive vierge extra",
+         "name_en": "Olive oil, extra virgin",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
+        }
+       }
+      ],
+      "supplements": [
+       {
+        "quantity": 1.0,
+        "supplement": {
+         "id": "c05c6b35-6a6b-4397-a853-9ab897176f8f",
+         "name": "Zinc",
+         "image_url": "/demo/produit-zinc.webp",
+         "dose_unit": "tablet",
+         "nutrition": null
+        }
+       }
+      ],
+      "totals": {"energy_kcal": 682.0, "carbs": 93.63, "protein": 26.806, "fiber": 23.33, "fat": 17.085, "has_unknown_fiber": false}
+     }
+    }
+   ],
+   "totals": {"energy_kcal": 1714.7, "carbs": 203.087, "protein": 76.172, "fiber": 47.528, "fat": 56.65, "has_unknown_fiber": false},
+   "owner": {"id": "434538ba-b8c2-45e3-8d96-beffb775069d", "username": "Nadia", "avatar_url": "/demo/avatar-nadia.webp"}
+  },
+  {
+   "id": "2588b325-6389-44cf-b34d-c5dda2313162",
+   "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+   "name": "Jour de muscu",
+   "description": "Cinq jours sur sept. Le shaker se prend juste après la séance.",
+   "created_at": "2026-12-21T18:00:00Z",
+   "meals": [
+    {
+     "time": "07:00",
+     "meal": {
+      "id": "b665a7ec-d8a8-437a-859e-5149b57b1daa",
+      "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+      "name": "Au réveil",
+      "description": null,
+      "foods": [],
+      "supplements": [
+       {
+        "quantity": 1.0,
+        "supplement": {
+         "id": "c7249895-6894-4869-b217-7dcc79b56770",
+         "name": "Probiotiques",
+         "image_url": "/demo/produit-probiotiques.webp",
+         "dose_unit": "capsule",
+         "nutrition": null
+        }
+       },
+       {
+        "quantity": 1.0,
+        "supplement": {
+         "id": "f7fdcbca-3632-4abc-b0e2-14723b05ac0a",
+         "name": "Whey native chocolat",
+         "image_url": "/demo/produit-whey.webp",
+         "dose_unit": "scoop",
+         "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
+        }
+       }
+      ],
+      "totals": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2, "has_unknown_fiber": false}
+     }
+    },
+    {
+     "time": "08:00",
+     "meal": {
+      "id": "957cb3f7-813d-4167-9d1a-29eda9c11e41",
+      "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+      "name": "Bol d'avoine au yaourt grec",
+      "description": "Je le prépare la veille et je le laisse au frais toute la nuit.",
+      "foods": [
+       {
+        "quantity": 80.0,
+        "food": {
+         "id": "dc4d42b5-9222-4ccf-aee9-a2ead0fcecc2",
+         "owner_id": null,
+         "name": "Flocons d'avoine",
+         "name_en": "Oat flakes",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 369.0, "carbs": 57.7, "protein": 11.4, "fiber": 11.2, "fat": 7.82}
+        }
+       },
+       {
+        "quantity": 140.0,
+        "food": {
+         "id": "87432bc6-d0fe-4f97-8e36-0d3e5a9dc90a",
+         "owner_id": null,
+         "name": "Yaourt à la grecque nature",
+         "name_en": "Yogurt, Greek-style, plain",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 103.0, "carbs": 3.73, "protein": 2.96, "fiber": 0.071, "fat": 8.16}
+        }
+       },
+       {
+        "quantity": 100.0,
+        "food": {
+         "id": "5ce51694-80a8-4f4f-81fd-50b0d18005da",
+         "owner_id": null,
+         "name": "Fraise, crue",
+         "name_en": "Strawberry, raw",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 35.1, "carbs": 6.03, "protein": 0.63, "fiber": 3.8, "fat": 0.25}
+        }
+       },
+       {
+        "quantity": 15.0,
+        "food": {
+         "id": "9a3acb61-c551-4d16-aa4b-1826659ca843",
+         "owner_id": null,
+         "name": "Miel",
+         "name_en": "Honey",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0}
+        }
+       }
+      ],
+      "supplements": [
+       {
+        "quantity": 6.0,
+        "supplement": {
+         "id": "34dc4d3a-0404-448e-ac05-9bfac840dacb",
+         "name": "Spiruline",
+         "image_url": "/demo/produit-spiruline.webp",
+         "dose_unit": "tablet",
+         "nutrition": null
+        }
+       },
+       {
+        "quantity": 1.0,
+        "supplement": {
+         "id": "484ca090-a3ff-4cd1-ac27-136acf5124b9",
+         "name": "Vitamine C",
+         "image_url": "/demo/produit-vitamine-c.webp",
+         "dose_unit": "tablet",
+         "nutrition": null
+        }
+       }
+      ],
+      "totals": {"energy_kcal": 524.15, "carbs": 69.727, "protein": 13.9915, "fiber": 12.8594, "fat": 17.93, "has_unknown_fiber": false}
+     }
+    },
+    {
+     "time": "12:30",
+     "meal": {
+      "id": "6efd303b-0392-4278-ab10-c36e9cc7b644",
+      "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+      "name": "Bœuf, quinoa et avocat",
+      "description": null,
+      "foods": [
+       {
+        "quantity": 200.0,
+        "food": {
+         "id": "9cef5d4d-6061-4382-9386-6ffacad1138c",
+         "owner_id": null,
+         "name": "Quinoa, bouilli/cuit à l'eau, sans sel ajouté",
+         "name_en": "Quinoa, boiled/cooked in water, no added salt",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 149.0, "carbs": 27.9, "protein": 5.0, "fiber": 3.8, "fat": 1.1}
+        }
+       },
+       {
+        "quantity": 140.0,
+        "food": {
+         "id": "5f858ac0-161a-4347-9b6b-1130ff130042",
+         "owner_id": null,
+         "name": "Bœuf, steak haché 5% MG cuit",
+         "name_en": "Beef, minced steak, 5% fat, cooked",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 155.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 5.85}
+        }
+       },
+       {
+        "quantity": 80.0,
+        "food": {
+         "id": "1b0deb5b-91e1-4e3a-99e4-59e8a5782601",
+         "owner_id": null,
+         "name": "Avocat, chair sans peau, sans noyau, cru",
+         "name_en": "Avocado, flesh without skin, pitted, raw",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 203.0, "carbs": 0.0, "protein": 1.56, "fiber": 3.6, "fat": 20.6}
+        }
+       },
+       {
+        "quantity": 60.0,
+        "food": {
+         "id": "6c95e978-4813-4e77-8d5a-d3e455d91a3f",
+         "owner_id": null,
+         "name": "Épinard, cru",
+         "name_en": "Spinach, raw",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 33.3, "carbs": 3.06, "protein": 2.68, "fiber": 2.6, "fat": 0.39}
+        }
+       }
+      ],
+      "supplements": [],
+      "totals": {"energy_kcal": 697.38, "carbs": 57.636, "protein": 48.556, "fiber": 12.04, "fat": 27.104, "has_unknown_fiber": false}
+     }
+    },
+    {
+     "time": "18:00",
+     "meal": {
+      "id": "4785c602-da23-492e-a708-6ebbded2e860",
+      "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+      "name": "Shaker et banane",
+      "description": null,
+      "foods": [
+       {
+        "quantity": 300.0,
+        "food": {
+         "id": "3052a116-d2b7-44d3-b1fe-b002335a0610",
+         "owner_id": null,
+         "name": "Lait demi-écrémé, UHT",
+         "name_en": "Milk, semi-skimmed, UHT",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 47.7, "carbs": 5.0, "protein": 3.41, "fiber": 0.0, "fat": 1.56}
+        }
+       },
+       {
+        "quantity": 100.0,
+        "food": {
+         "id": "35357a65-d993-4f20-ab32-917295d11aa3",
+         "owner_id": null,
+         "name": "Banane, chair sans peau, crue",
+         "name_en": "Banana, flesh without skin, raw",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25}
+        }
+       }
+      ],
+      "supplements": [
+       {
+        "quantity": 1.0,
+        "supplement": {
+         "id": "f7fdcbca-3632-4abc-b0e2-14723b05ac0a",
+         "name": "Whey native chocolat",
+         "image_url": "/demo/produit-whey.webp",
+         "dose_unit": "scoop",
+         "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
+        }
+       },
+       {
+        "quantity": 5.0,
+        "supplement": {
+         "id": "fdbf0110-61e7-4d2f-ab54-a27d2ae8926f",
+         "name": "Créatine monohydrate",
+         "image_url": "/demo/produit-creatine.webp",
+         "dose_unit": "gram",
+         "nutrition": null
+        }
+       }
+      ],
+      "totals": {"energy_kcal": 343.7, "carbs": 36.2, "protein": 35.29, "fiber": 2.7, "fat": 6.13, "has_unknown_fiber": false}
+     }
+    },
+    {
+     "time": "20:30",
+     "meal": {
+      "id": "9c21d7e9-ef3e-478f-a994-80e8cc734fdb",
+      "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+      "name": "Dinde, lentilles et épinards",
+      "description": null,
+      "foods": [
+       {
+        "quantity": 165.0,
+        "food": {
+         "id": "2266e0da-5eb2-4728-ae64-73b1814f19e1",
+         "owner_id": null,
+         "name": "Dinde, escalope grillée/poêlée",
+         "name_en": "Turkey, escalope, grilled/pan-fried",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 124.0, "carbs": 0.0, "protein": 28.5, "fiber": 0.0, "fat": 1.09}
+        }
+       },
+       {
+        "quantity": 200.0,
+        "food": {
+         "id": "b498b0dd-2070-4e6a-9e4b-88c50598e65d",
+         "owner_id": null,
+         "name": "Lentille verte, bouillie/cuite à l'eau",
+         "name_en": "Lentil, green, boiled/cooked in water",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 125.0, "carbs": 16.2, "protein": 10.1, "fiber": 8.45, "fat": 0.58}
+        }
+       },
+       {
+        "quantity": 150.0,
+        "food": {
+         "id": "fb2dc070-5c70-40de-9eab-1449210563ab",
+         "owner_id": null,
+         "name": "Épinard, cuit",
+         "name_en": "Spinach, cooked",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 19.6, "carbs": 0.25, "protein": 3.2, "fiber": 2.7, "fat": 0.14}
+        }
+       },
+       {
+        "quantity": 10.0,
+        "food": {
+         "id": "9ebaacc8-04a4-4bb4-9da9-1a593e2b2389",
+         "owner_id": null,
+         "name": "Huile d'olive vierge extra",
+         "name_en": "Olive oil, extra virgin",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
+        }
+       }
+      ],
+      "supplements": [
+       {
+        "quantity": 1.0,
+        "supplement": {
+         "id": "d060321a-6ae3-47d6-91c6-ead18c93bfee",
+         "name": "Collagène marin",
+         "image_url": "/demo/produit-collagene.webp",
+         "dose_unit": "sachet",
+         "nutrition": {"energy_kcal": 36.0, "carbs": 0.0, "protein": 9.0, "fiber": 0.0, "fat": 0.0}
+        }
+       }
+      ],
+      "totals": {"energy_kcal": 609.9, "carbs": 32.775, "protein": 81.05, "fiber": 20.95, "fat": 13.1585, "has_unknown_fiber": false}
+     }
+    },
+    {
+     "time": "23:00",
+     "meal": {
+      "id": "36b660d1-035e-43ee-a278-df9663141410",
+      "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+      "name": "Au coucher",
+      "description": null,
+      "foods": [],
+      "supplements": [
+       {
+        "quantity": 2.0,
+        "supplement": {
+         "id": "db30f679-fecb-4140-8ed1-5a1afaccca6c",
+         "name": "Magnésium bisglycinate",
+         "image_url": "/demo/produit-magnesium.webp",
+         "dose_unit": "capsule",
+         "nutrition": null
+        }
+       }
+      ],
+      "totals": {"energy_kcal": 0.0, "carbs": 0.0, "protein": 0.0, "fiber": 0.0, "fat": 0.0, "has_unknown_fiber": false}
+     }
+    }
+   ],
+   "totals": {"energy_kcal": 2288.13, "carbs": 197.838, "protein": 202.8875, "fiber": 48.5494, "fat": 65.5225, "has_unknown_fiber": false},
+   "owner": {"id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9", "username": "Théo", "avatar_url": "/demo/avatar-theo.webp"}
+  },
+  {
+   "id": "69b7d91f-75ef-4e46-8b1d-6ba8ee512072",
+   "owner_id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+   "name": "Veille de course",
+   "description": null,
+   "created_at": "2026-12-19T18:00:00Z",
+   "meals": [
+    {
+     "time": "08:30",
+     "meal": {
+      "id": "f4650966-2094-4c30-9179-286b100d814b",
+      "owner_id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+      "name": "Pain, beurre et miel",
+      "description": null,
+      "foods": [
+       {
+        "quantity": 100.0,
+        "food": {
+         "id": "bbd26ba8-c53c-4da5-b45c-8de8b990a96c",
+         "owner_id": null,
+         "name": "Pain blanc (par ex. : baguette, boule…)",
+         "name_en": "Bread, French bread, baguette",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 287.0, "carbs": 58.3, "protein": 9.06, "fiber": 2.7, "fat": 1.4}
+        }
+       },
+       {
+        "quantity": 15.0,
+        "food": {
+         "id": "1c8eadd5-9bd2-4003-9cab-5c5492ee8f7d",
+         "owner_id": null,
+         "name": "Beurre à 80% MG minimum, doux",
+         "name_en": "Butter, 80% fat minimum, unsalted",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 753.0, "carbs": 0.71, "protein": 0.63, "fiber": 0.0, "fat": 83.0}
+        }
+       },
+       {
+        "quantity": 25.0,
+        "food": {
+         "id": "9a3acb61-c551-4d16-aa4b-1826659ca843",
+         "owner_id": null,
+         "name": "Miel",
+         "name_en": "Honey",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0}
+        }
+       }
+      ],
+      "supplements": [
+       {
+        "quantity": 6.0,
+        "supplement": {
+         "id": "1b98e524-f149-4fa6-9f4f-8e1d12df1d98",
+         "name": "Spiruline",
+         "image_url": "/demo/produit-spiruline.webp",
+         "dose_unit": "tablet",
+         "nutrition": null
+        }
+       }
+      ],
+      "totals": {"energy_kcal": 482.7, "carbs": 78.9315, "protein": 9.317, "fiber": 2.7, "fat": 13.85, "has_unknown_fiber": false}
+     }
+    },
+    {
+     "time": "12:30",
+     "meal": {
+      "id": "d0844962-8fab-4139-bafc-35acab3a2bb7",
+      "owner_id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+      "name": "Cabillaud et pommes de terre",
+      "description": null,
+      "foods": [
+       {
+        "quantity": 180.0,
+        "food": {
+         "id": "829e94ad-f748-4ff9-96b7-db903a059a23",
+         "owner_id": null,
+         "name": "Cabillaud, rôti/cuit au four",
+         "name_en": "Cod, roasted/baked",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 94.6, "carbs": 0.0, "protein": 22.3, "fiber": 0.0, "fat": 0.6}
+        }
+       },
+       {
+        "quantity": 300.0,
+        "food": {
+         "id": "4120c746-8ec8-4fdc-ab69-0645440c4314",
+         "owner_id": null,
+         "name": "Pomme de terre, bouillie/cuite à l'eau",
+         "name_en": "Potato, boiled/cooked in water",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 81.0, "carbs": 16.8, "protein": 1.8, "fiber": 1.8, "fat": 0.34}
+        }
+       },
+       {
+        "quantity": 10.0,
+        "food": {
+         "id": "9ebaacc8-04a4-4bb4-9da9-1a593e2b2389",
+         "owner_id": null,
+         "name": "Huile d'olive vierge extra",
+         "name_en": "Olive oil, extra virgin",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
+        }
+       }
+      ],
+      "supplements": [],
+      "totals": {"energy_kcal": 503.18, "carbs": 50.4, "protein": 45.565, "fiber": 5.4, "fat": 12.09, "has_unknown_fiber": false}
+     }
+    },
+    {
+     "time": "17:00",
+     "meal": {
+      "id": "315d4590-11c1-4749-844f-d7ee5aa258e2",
+      "owner_id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+      "name": "Banane et amandes",
+      "description": null,
+      "foods": [
+       {
+        "quantity": 120.0,
+        "food": {
+         "id": "35357a65-d993-4f20-ab32-917295d11aa3",
+         "owner_id": null,
+         "name": "Banane, chair sans peau, crue",
+         "name_en": "Banana, flesh without skin, raw",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25}
+        }
+       },
+       {
+        "quantity": 20.0,
+        "food": {
+         "id": "e4bfde30-d251-43c1-9f15-525cddac2fef",
+         "owner_id": null,
+         "name": "Amande, avec peau, sans sel ajouté",
+         "name_en": "Almond, with peel, no added salt",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 615.0, "carbs": 9.51, "protein": 22.6, "fiber": 12.5, "fat": 51.3}
+        }
+       }
+      ],
+      "supplements": [
+       {
+        "quantity": 1.0,
+        "supplement": {"id": "51aeb57c-3171-4584-a162-b1e81492333b", "name": "Électrolytes", "image_url": null, "dose_unit": "sachet", "nutrition": null}
+       }
+      ],
+      "totals": {"energy_kcal": 228.12, "carbs": 25.542, "protein": 5.792, "fiber": 5.74, "fat": 10.56, "has_unknown_fiber": false}
+     }
+    },
+    {
+     "time": "20:00",
+     "meal": {
+      "id": "1b9b4c60-bb45-4112-a8f3-24c6c62d49cc",
+      "owner_id": "1b7b4950-946c-4668-a815-bf5b39c912c2",
+      "name": "Grande assiette de pâtes",
+      "description": null,
+      "foods": [
+       {
+        "quantity": 340.0,
+        "food": {
+         "id": "2c5a7010-4af2-4d9e-a8c0-a3afeeb8eb26",
+         "owner_id": null,
+         "name": "Pâtes sèches, standard, cuites, sans sel ajouté",
+         "name_en": "Pasta, dry, regular, cooked, no added salt",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1}
+        }
+       },
+       {
+        "quantity": 80.0,
+        "food": {
+         "id": "9c7962bd-d4d9-4117-a3ad-6bc84070bce1",
+         "owner_id": null,
+         "name": "Jambon cuit, choix",
+         "name_en": "Cooked ham, choice",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 125.0, "carbs": 1.7, "protein": 19.5, "fiber": 0.08, "fat": 4.5}
+        }
+       },
+       {
+        "quantity": 30.0,
+        "food": {
+         "id": "4e2561ba-a963-4ef6-af05-a835505308f6",
+         "owner_id": null,
+         "name": "Emmental ou emmenthal",
+         "name_en": "Emmental cheese, from cow's milk",
+         "unit": "gram",
+         "nutrition": {"energy_kcal": 373.0, "carbs": 0.0, "protein": 27.3, "fiber": 0.0, "fat": 28.8}
+        }
+       }
+      ],
+      "supplements": [
+       {
+        "quantity": 2.0,
+        "supplement": {
+         "id": "990131dc-6e24-4817-b434-2e779d7d549e",
+         "name": "Magnésium bisglycinate",
+         "image_url": "/demo/produit-magnesium.webp",
+         "dose_unit": "capsule",
+         "nutrition": null
+        }
+       }
+      ],
+      "totals": {"energy_kcal": 779.7, "carbs": 108.12, "protein": 46.536, "fiber": 7.544, "fat": 15.98, "has_unknown_fiber": false}
+     }
+    }
+   ],
+   "totals": {"energy_kcal": 1993.7, "carbs": 262.9935, "protein": 107.21, "fiber": 21.384, "fat": 52.48, "has_unknown_fiber": false},
+   "owner": {"id": "1b7b4950-946c-4668-a815-bf5b39c912c2", "username": "Sarah", "avatar_url": "/demo/avatar-sarah.webp"}
+  }
+ ]
 }

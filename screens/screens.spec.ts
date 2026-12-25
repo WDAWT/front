@@ -6,6 +6,7 @@ import { expect, test, type Page } from "@playwright/test"
 import demo from "../design/demo.json" with { type: "json" }
 import { waitForOpening } from "../e2e/helpers.ts"
 import { compare, type Area } from "./compare.ts"
+import { textsInSystemFonts } from "./fonts.ts"
 
 type Screen = {
   /** The name of its picture, which also tells its theme. */
@@ -18,7 +19,7 @@ type Screen = {
   /** How many pixels still differ a little. The reason is written beside it. */
   faint?: number
   /** Something that cannot be the same. The reason is written beside it. */
-  leftOut?: Area
+  leftOut?: Area[]
   /** What the API answers here, instead of `ANSWERS`. */
   answers?: Answers
 }
@@ -30,18 +31,32 @@ const LANGUAGES = 18
 const ALERT = 5
 /** Its foot is one stroke in the mockups, and two in Lucide. */
 const MONITOR = 2
-/** User, languages and log out. */
-const MENU = 46
+/** User, utensils, calendar, languages and log out. */
+const MENU = 52
+/** Utensils, calendar and pill. */
+const CREATE = 10
 // On a phone, the logo and the number of the bell fall on half a pixel: Chromium draws them in two ways.
 const PHONE_LOGO = 7
 const PHONE_NUMBER = 11
+/** The round letters of two members, on half a pixel too, and one corner of each card. */
+const LETTERS = 54
+const CARDS = 30
 // Chromium smooths one or two pixels of a round corner in several ways.
 const CORNERS = 16
 /** This page scrolls in a frame in its mockup: one pixel on a corner of each card and of the button. */
 const FRAME = 8
 
-// The icons under these sheets fall between two pixels, at the same place as in the mockups.
+// The icons under these sheets, in a table or in a line fall between two pixels, at the same place as in the
+// mockups.
 const FOOTER = 40
+
+/**
+ * Chromium draws a page by tiles of 256 pixels. Two dialogs that are not in the same frame do not
+ * have the same ones: the edges of what crosses two tiles differ a little, at the same place.
+ */
+const TILES = 61
+/** The bottom of the capsules crosses two of them. */
+const RACK: Area = [409, 252, 1031, 262]
 
 const THEO = "/users/7fde8b5c-5cda-4901-b643-1a251a5c20b9"
 
@@ -49,7 +64,34 @@ const THEO = "/users/7fde8b5c-5cda-4901-b643-1a251a5c20b9"
 const APOSTROPHE: Area = [854, 414, 882, 432]
 
 /** The browser draws the parts of a date one by one: its second stroke falls one pixel aside. */
-const slashOf = (top: number): Area => [704, top, 712, top + 16]
+const slashOf = (top: number, left = 704): Area => [
+  left,
+  top,
+  left + 8,
+  top + 16,
+]
+
+/**
+ * The latest days scroll sideways, so Chromium draws them apart, and with them the page around.
+ * It moves the edges of a capsule and of a photo, in the mockup too when it is drawn again.
+ */
+const CAPSULE: Area = [252, 244, 262, 277]
+const PHOTO: Area = [249, 2944, 326, 3021]
+
+// These letters fall between two pixels. Opened again, the mockup draws them like the site.
+/** The « q » of « boutique ». */
+const shopLetter = (left: number, top: number): Area => [
+  left,
+  top,
+  left + 8,
+  top + 10,
+]
+/** One of « bloquée », of « car » and of « sont ». */
+const lockedLetters = (top: number): Area[] => [
+  [768, top, 778, top + 11],
+  [827, top, 833, top + 11],
+  [997, top, 1002, top + 11],
+]
 
 const stockOf = (index: number) =>
   `/me?supplement=${demo.mySupplements[index].id}&tab=stock`
@@ -67,6 +109,38 @@ const PROBIOTICS = {
   image_url: null,
   estimated_stock: null,
   runs_out_on: null,
+}
+
+/** Someone who only added supplements. */
+const NOTHING_TO_EAT = { meals_count: 0, diet_days_count: 0 }
+
+/** Someone who has just signed up. */
+const NEW_MEMBER = {
+  "/users/me": {
+    json: {
+      ...demo.me,
+      ...NOTHING_TO_EAT,
+      supplements_count: 0,
+      avatar_url: null,
+      background_url: null,
+      restock_reminders_enabled: false,
+    },
+  },
+  "/users/me/supplements": { json: [] },
+  "/notifications": { json: { items: [], total: 0, unread: 0 } },
+  "/users/me/meals": { json: [] },
+  "/users/me/foods": { json: [] },
+  "/users/me/diet-days": { json: [] },
+}
+
+/** Three days hold this meal. */
+const CHICKEN = "Poulet, riz et haricots verts"
+const MY_MEALS = demo.meals[demo.me.id as keyof typeof demo.meals]
+const MY_DAYS = demo.dietDays[demo.me.id as keyof typeof demo.dietDays]
+const CHICKEN_COPY = {
+  ...MY_MEALS.find(({ name }) => name === CHICKEN)!,
+  id: "4f0c1c52-6e2e-4a0b-9d1d-3f6b2c1f7a90",
+  name: `${CHICKEN} (copie)`,
 }
 
 const SCREENS: Screen[] = [
@@ -108,12 +182,44 @@ const SCREENS: Screen[] = [
   },
   { name: "home-light", path: "/", isMember: true },
   { name: "home-dark", path: "/", isMember: true },
+  {
+    name: "home-first-light",
+    path: "/",
+    isMember: true,
+    answers: {
+      "/users/me": { json: { ...demo.me, ...NOTHING_TO_EAT } },
+      "/users/me/diet-days": { json: [] },
+      "/users": {
+        json: {
+          ...demo.users,
+          items: demo.users.items.map((user) =>
+            user.id === demo.me.id ? { ...user, ...NOTHING_TO_EAT } : user
+          ),
+        },
+      },
+    },
+  },
   { name: "home-visitor-light", path: "/", faint: LANGUAGES },
+  {
+    name: "home-create-light",
+    path: "/",
+    isMember: true,
+    prepare: openCreate,
+    faint: CORNERS + CREATE,
+  },
+  {
+    name: "mobile-home-light",
+    path: "/",
+    isMember: true,
+    faint: PHONE_LOGO + PHONE_NUMBER + LETTERS + CARDS,
+    leftOut: [CAPSULE, PHOTO],
+  },
   {
     name: "mobile-home-dark",
     path: "/",
     isMember: true,
     faint: PHONE_LOGO + PHONE_NUMBER,
+    leftOut: [CAPSULE, PHOTO],
   },
   {
     name: "profile-menu-light",
@@ -157,25 +263,69 @@ const SCREENS: Screen[] = [
     },
   },
   {
+    name: "public-meals-light",
+    path: `${THEO}/meals`,
+    isMember: true,
+  },
+  {
+    name: "public-meals-dark",
+    path: `${THEO}/meals`,
+    isMember: true,
+  },
+  {
+    name: "public-days-light",
+    path: `${THEO}/days`,
+    isMember: true,
+  },
+  {
+    name: "mobile-public-days-light",
+    path: `${THEO}/days`,
+    isMember: true,
+  },
+  {
+    name: "meal-public-light",
+    path: `${THEO}/meals`,
+    isMember: true,
+    prepare: (page) => openCard(page, "Bol d'avoine au yaourt grec"),
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-meal-public-light",
+    path: `${THEO}/meals`,
+    isMember: true,
+    prepare: (page) => openCard(page, "Bol d'avoine au yaourt grec"),
+    faint: CORNERS,
+  },
+  {
+    name: "day-public-light",
+    path: `${THEO}/days`,
+    isMember: true,
+    prepare: (page) => openCard(page, "Jour de muscu"),
+    faint: CORNERS,
+  },
+  {
     name: "supplement-public-light",
     path: THEO,
     isMember: true,
-    prepare: openWhey,
+    prepare: (page) => openCard(page, "Whey native chocolat"),
     faint: CORNERS,
+    leftOut: [shopLetter(799, 614)],
   },
   {
     name: "supplement-public-dark",
     path: THEO,
     isMember: true,
-    prepare: openWhey,
+    prepare: (page) => openCard(page, "Whey native chocolat"),
     faint: CORNERS,
+    leftOut: [shopLetter(799, 614)],
   },
   {
     name: "mobile-supplement-public-dark",
     path: THEO,
     isMember: true,
-    prepare: openWhey,
+    prepare: (page) => openCard(page, "Whey native chocolat"),
     faint: CORNERS,
+    leftOut: [shopLetter(115, 742)],
   },
   { name: "my-profile-light", path: "/me", isMember: true },
   { name: "my-profile-dark", path: "/me", isMember: true },
@@ -191,18 +341,7 @@ const SCREENS: Screen[] = [
     path: "/me",
     isMember: true,
     prepare: openNotifications,
-    answers: {
-      "/users/me": {
-        json: {
-          ...demo.me,
-          avatar_url: null,
-          background_url: null,
-          restock_reminders_enabled: false,
-        },
-      },
-      "/users/me/supplements": { json: [] },
-      "/notifications": { json: { items: [], total: 0, unread: 0 } },
-    },
+    answers: NEW_MEMBER,
   },
   {
     name: "mobile-my-profile-light",
@@ -220,8 +359,17 @@ const SCREENS: Screen[] = [
     name: "supplement-mine-light",
     path: "/me",
     isMember: true,
-    prepare: openMagnesium,
+    prepare: (page) => openCard(page, "Magnésium"),
     faint: CORNERS,
+    leftOut: [shopLetter(799, 575)],
+  },
+  {
+    name: "supplement-nutrition-light",
+    path: "/me",
+    isMember: true,
+    prepare: (page) => openCard(page, "Whey native vanille"),
+    faint: CORNERS,
+    leftOut: [shopLetter(799, 575)],
   },
   {
     name: "supplement-add-light",
@@ -240,15 +388,24 @@ const SCREENS: Screen[] = [
     name: "supplement-edit-dark",
     path: "/me",
     isMember: true,
-    prepare: editMagnesium,
+    prepare: (page) => openEdit(page, "Magnésium"),
+    leftOut: lockedLetters(563),
+  },
+  {
+    name: "supplement-edit-nutrition-light",
+    path: "/me",
+    isMember: true,
+    prepare: (page) => openEdit(page, "Whey native vanille"),
+    faint: CORNERS,
+    leftOut: lockedLetters(546),
   },
   {
     name: "supplement-delete-light",
     path: "/me",
     isMember: true,
-    prepare: deleteWhey,
+    prepare: (page) => askToDelete(page, "Whey native vanille"),
     faint: CORNERS,
-    leftOut: APOSTROPHE,
+    leftOut: [APOSTROPHE],
   },
   {
     name: "supplement-added-toast-light",
@@ -258,6 +415,7 @@ const SCREENS: Screen[] = [
     faint: CORNERS,
     answers: {
       "/supplements": { status: 201, json: PROBIOTICS },
+      "/users/me": { json: { ...demo.me, supplements_count: 8 } },
       "/users/me/supplements": { json: [...demo.mySupplements, PROBIOTICS] },
     },
   },
@@ -267,7 +425,7 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: waitForStock,
     faint: CORNERS + FOOTER,
-    leftOut: slashOf(459),
+    leftOut: [slashOf(459)],
   },
   {
     name: "supplement-stock-low-dark",
@@ -275,7 +433,7 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: waitForStock,
     faint: CORNERS + FOOTER,
-    leftOut: slashOf(483),
+    leftOut: [slashOf(483)],
   },
   {
     name: "supplement-stock-first-light",
@@ -283,7 +441,7 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: waitForStock,
     faint: CORNERS + FOOTER,
-    leftOut: slashOf(429),
+    leftOut: [slashOf(429)],
   },
   {
     name: "mobile-supplement-stock-low-light",
@@ -291,6 +449,7 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: waitForStock,
     faint: CORNERS + FOOTER,
+    leftOut: [slashOf(528, 68)],
   },
   {
     name: "notifications-dark",
@@ -305,6 +464,177 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: openNotifications,
     faint: PHONE_LOGO + PHONE_NUMBER,
+  },
+  {
+    name: "my-meals-light",
+    path: "/me/meals",
+    isMember: true,
+  },
+  {
+    name: "my-meals-empty-light",
+    path: "/me/meals",
+    isMember: true,
+    answers: NEW_MEMBER,
+  },
+  {
+    name: "mobile-my-meals-light",
+    path: "/me/meals",
+    isMember: true,
+  },
+  {
+    name: "meal-mine-dark",
+    path: "/me/meals",
+    isMember: true,
+    prepare: (page) => openCard(page, CHICKEN),
+    faint: FOOTER,
+  },
+  {
+    name: "meal-search-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: searchFood,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-meal-search-dark",
+    path: "/me/meals",
+    isMember: true,
+    prepare: searchFood,
+  },
+  {
+    name: "meal-errors-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: sendEmptyMeal,
+    faint: CORNERS + 2 * ALERT,
+  },
+  {
+    name: "meal-edit-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: (page) => openEdit(page, CHICKEN),
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-meal-edit-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: (page) => openEdit(page, CHICKEN),
+  },
+  {
+    name: "meal-delete-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: (page) => askToDelete(page, CHICKEN),
+    faint: CORNERS,
+  },
+  {
+    name: "meal-added-toast-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: duplicateChicken,
+  },
+  {
+    name: "food-add-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: fillFood,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-food-add-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: fillFood,
+  },
+  {
+    name: "foods-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: openFoods,
+    faint: CORNERS + FOOTER,
+  },
+  {
+    name: "food-delete-light",
+    path: "/me/meals",
+    isMember: true,
+    prepare: deleteSkyr,
+    faint: CORNERS,
+  },
+  {
+    name: "my-days-light",
+    path: "/me/days",
+    isMember: true,
+  },
+  {
+    name: "my-days-dark",
+    path: "/me/days",
+    isMember: true,
+  },
+  {
+    name: "my-days-empty-light",
+    path: "/me/days",
+    isMember: true,
+    answers: NEW_MEMBER,
+  },
+  {
+    name: "my-days-english-light",
+    path: "/me/days",
+    isMember: true,
+    prepare: speakEnglish,
+  },
+  {
+    name: "mobile-my-days-dark",
+    path: "/me/days",
+    isMember: true,
+  },
+  {
+    name: "day-mine-dark",
+    path: "/me/days",
+    isMember: true,
+    prepare: (page) => openCard(page, "Journée ON"),
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-day-mine-dark",
+    path: `/me/days?day=${MY_DAYS[0].id}`,
+    isMember: true,
+  },
+  {
+    name: "day-errors-light",
+    path: "/me/days",
+    isMember: true,
+    prepare: sendEmptyDay,
+    faint: CORNERS + TILES,
+  },
+  {
+    name: "day-edit-light",
+    path: "/me/days",
+    isMember: true,
+    prepare: (page) => openEdit(page, "Journée ON"),
+    faint: CORNERS + TILES,
+    leftOut: [RACK],
+  },
+  {
+    name: "mobile-day-edit-light",
+    path: "/me/days",
+    isMember: true,
+    prepare: (page) => openEdit(page, "Journée ON"),
+    faint: FOOTER,
+  },
+  {
+    name: "day-delete-light",
+    path: "/me/days",
+    isMember: true,
+    prepare: (page) => askToDelete(page, "Journée ON"),
+    faint: CORNERS,
+  },
+  {
+    name: "days-reorder-light",
+    path: "/me/days",
+    isMember: true,
+    prepare: openOrder,
+    faint: CORNERS,
   },
   {
     name: "settings-light",
@@ -325,6 +655,7 @@ const SCREENS: Screen[] = [
     path: "/settings",
     isMember: true,
     prepare: deleteAccount,
+    faint: CORNERS,
   },
   {
     name: "mobile-settings-light",
@@ -335,11 +666,18 @@ const SCREENS: Screen[] = [
   },
 ]
 
+/** What the search of a food finds. */
+const SEARCHES: Record<string, unknown> = demo.foodSearch
+
 /** What the API answers. */
 const ANSWERS: Answers = {
   "/users": { json: demo.users },
   "/users/me": { json: demo.me },
   "/users/me/supplements": { json: demo.mySupplements },
+  "/users/me/meals": { json: MY_MEALS },
+  "/users/me/diet-days": { json: MY_DAYS },
+  "/users/me/foods": { json: demo.myFoods },
+  "/diet-days": { json: demo.latestDietDays },
   "/notifications": { json: demo.notifications },
   ...Object.fromEntries(
     Object.entries(demo.profiles).map(([id, json]) => [
@@ -354,11 +692,24 @@ const ANSWERS: Answers = {
     ])
   ),
   ...Object.fromEntries(
+    Object.entries(demo.meals).map(([id, json]) => [
+      `/users/${id}/meals`,
+      { json },
+    ])
+  ),
+  ...Object.fromEntries(
+    Object.entries(demo.dietDays).map(([id, json]) => [
+      `/users/${id}/diet-days`,
+      { json },
+    ])
+  ),
+  ...Object.fromEntries(
     Object.entries(demo.restocks).map(([id, json]) => [
       `/supplements/${id}/restocks`,
       { json },
     ])
   ),
+  "/meals": { status: 201, json: CHICKEN_COPY },
   "/auth/login": { status: 401, json: { code: "wrong_credentials" } },
   "/auth/register": { status: 409, json: { code: "username_taken" } },
 }
@@ -374,10 +725,12 @@ for (const screen of SCREENS) {
     await page.emulateMedia({
       colorScheme: screen.name.endsWith("dark") ? "dark" : "light",
     })
-    await page.clock.setFixedTime(demo.today)
+    await page.clock.setFixedTime(`${demo.today}T${demo.now}:00+01:00`)
     await page.route("http://localhost:8100/api/v1/**", (route) => {
-      const { pathname } = new URL(route.request().url())
+      const { pathname, searchParams } = new URL(route.request().url())
       const answers = { ...ANSWERS, ...screen.answers }
+      const search = searchParams.get("search")
+      if (search) return route.fulfill({ json: SEARCHES[search] })
       return route.fulfill(answers[pathname.replace("/api/v1", "")])
     })
     await page.route("**/demo/*", (route) =>
@@ -393,8 +746,6 @@ for (const screen of SCREENS) {
     await page.goto(screen.path)
     await screen.prepare?.(page)
 
-    const leftOut = screen.leftOut ? [screen.leftOut] : []
-
     // Tries again while the page loads.
     await expect(async () => {
       await joinStrokes(page)
@@ -402,11 +753,14 @@ for (const screen of SCREENS) {
         path: `.screens/${screen.name}.png`,
         animations: "disabled",
       })
-      const result = await compare(page, mockup, site, leftOut)
+      const result = await compare(page, mockup, site, screen.leftOut ?? [])
       writeFileSync(`.screens/${screen.name}-differences.png`, result.picture)
       expect(result.visible, "pixels that differ").toBe(0)
       expect(result.faint, "pixels that differ a little").toBeLessThanOrEqual(
         screen.faint ?? 0
+      )
+      expect(await textsInSystemFonts(page), "texts in another font").toEqual(
+        []
       )
     }).toPass({ timeout: 5_000 })
   })
@@ -427,7 +781,7 @@ const ROUNDED = {
 async function joinStrokes(page: Page) {
   await page.evaluate((rounded) => {
     const icons = document.querySelectorAll(
-      ".lucide-x, .lucide-external-link, .lucide-plus, .lucide-trash-2, .lucide-sun"
+      ".lucide-x, .lucide-external-link, .lucide-plus, .lucide-trash-2, .lucide-sun, .lucide-pill"
     )
     for (const icon of icons) {
       const strokes = [...icon.querySelectorAll("path")]
@@ -478,8 +832,15 @@ async function openMenu(page: Page) {
   await page.mouse.move(0, 0)
 }
 
-async function openWhey(page: Page) {
-  await page.getByRole("link", { name: "Whey native chocolat" }).click()
+async function openCreate(page: Page) {
+  await page.getByRole("button", { name: "Créer" }).click()
+  await page.getByRole("menuitem", { name: "Un repas" }).waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function openCard(page: Page, name: string) {
+  await page.getByRole("main").getByRole("link", { name }).click()
   await page.getByRole("dialog").waitFor()
   await page.mouse.move(0, 0)
 }
@@ -490,10 +851,9 @@ async function openEnglishMenu(page: Page) {
   await page.mouse.move(0, 0)
 }
 
-async function openMagnesium(page: Page) {
-  await page.getByRole("link", { name: "Magnésium" }).click()
-  await page.getByRole("dialog").waitFor()
-  await page.mouse.move(0, 0)
+async function speakEnglish(page: Page) {
+  await page.evaluate(() => localStorage.setItem("wdawt-language", "en"))
+  await page.reload()
 }
 
 async function fillSupplement(page: Page) {
@@ -524,15 +884,88 @@ async function waitForStock(page: Page) {
   await page.getByRole("dialog").getByLabel("Quantité").waitFor()
 }
 
-async function editMagnesium(page: Page) {
-  await openMagnesium(page)
+async function openEdit(page: Page, name: string) {
+  await openCard(page, name)
   await page.getByRole("link", { name: "Modifier", exact: true }).click()
   await page.getByLabel("Nom").waitFor()
   await page.mouse.move(0, 0)
 }
 
-async function deleteWhey(page: Page) {
-  await page.getByRole("link", { name: "Whey native vanille" }).click()
+async function searchFood(page: Page) {
+  await page.getByRole("link", { name: "Créer un repas" }).click()
+  await waitForOpening(page)
+  await page.getByLabel("Aliments").fill("poulet filet")
+  await page.getByRole("option", { name: "Poulet" }).first().waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function sendEmptyMeal(page: Page) {
+  await page.getByRole("link", { name: "Créer un repas" }).click()
+  await page.getByRole("button", { name: "Créer le repas" }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function duplicateChicken(page: Page) {
+  await openCard(page, CHICKEN)
+  await page.getByRole("link", { name: "Dupliquer" }).click()
+  await page.route("**/users/me/meals", (route) =>
+    route.fulfill({ json: [...MY_MEALS, CHICKEN_COPY] })
+  )
+  await page.route("**/users/me", (route) =>
+    route.fulfill({ json: { ...demo.me, meals_count: MY_MEALS.length + 1 } })
+  )
+  await page.getByRole("button", { name: "Créer le repas" }).click()
+  await page.getByRole("button", { name: "Voir" }).waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+/** « Créer » under a search that found nothing. */
+async function fillFood(page: Page) {
+  await page.getByRole("link", { name: "Créer un repas" }).click()
+  await waitForOpening(page)
+  await page.getByLabel("Aliments").fill("kéfir")
+  await page.getByRole("option", { name: "Créer « kéfir »" }).click()
+  await page.getByRole("radio", { name: "100 ml" }).click()
+  await page.getByLabel("Calories").fill("51")
+  await page.getByLabel("Glucides").fill("4,5")
+  await page.getByLabel("Protéines").fill("3,3")
+  await page.getByLabel("Lipides").fill("2")
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function openFoods(page: Page) {
+  await page.getByRole("link", { name: "Mes aliments" }).click()
+  await page.getByRole("cell", { name: "62 kcal" }).waitFor()
+  await page.mouse.move(0, 0)
+}
+
+async function deleteSkyr(page: Page) {
+  await openFoods(page)
+  await page.getByRole("button", { name: "Supprimer Skyr nature" }).click()
+  await page.getByRole("alertdialog").waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function sendEmptyDay(page: Page) {
+  await page.getByRole("link", { name: "Créer une journée" }).click()
+  await page.getByRole("button", { name: "Créer la journée" }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function openOrder(page: Page) {
+  await page.getByRole("link", { name: "Ranger" }).click()
+  await page.getByRole("dialog").waitFor()
+  await page.mouse.move(0, 0)
+}
+
+async function askToDelete(page: Page, name: string) {
+  await openCard(page, name)
   await page.getByRole("button", { name: "Supprimer" }).click()
   await page.getByRole("alertdialog").waitFor()
   await hideFocus(page)

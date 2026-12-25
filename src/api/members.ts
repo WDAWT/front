@@ -6,6 +6,8 @@ import { api, ApiError, dataOf } from "./client"
 import type { components } from "./schema"
 
 export type Supplement = components["schemas"]["SupplementResponse"]
+export type Meal = components["schemas"]["MealResponse"]
+export type DietDay = components["schemas"]["DietDayResponse"]
 
 const PAGE_SIZE = 48
 
@@ -36,11 +38,39 @@ export function useMembers() {
   })
 }
 
-/** To call when the name or the photo of a member changes. Never fails, and nobody waits for it. */
+/** To call when the name, the photo or the numbers of a member change. Never fails, and nobody waits for it. */
 export function refreshMembers(): void {
   void queryClient.invalidateQueries({
     queryKey: ["members"],
     // Even when their page is closed: it must not open with the old ones.
+    refetchType: "all",
+  })
+}
+
+const LATEST = 3
+
+/** The latest days of the members, except those of the one who looks. */
+export function useLatestDietDays(
+  exceptUserId?: string,
+  { enabled = true } = {}
+) {
+  return useQuery({
+    enabled,
+    queryKey: ["latest-diet-days", exceptUserId],
+    queryFn: ({ signal }) =>
+      dataOf(
+        api.GET("/api/v1/diet-days", {
+          params: { query: { limit: LATEST, exclude_owner_id: exceptUserId } },
+          signal,
+        })
+      ),
+  })
+}
+
+/** Never fails, and nobody waits for it. */
+export function refreshLatestDietDays(): void {
+  void queryClient.invalidateQueries({
+    queryKey: ["latest-diet-days"],
     refetchType: "all",
   })
 }
@@ -71,6 +101,45 @@ export function useSupplements(userId: string) {
   })
 }
 
+export function useMeals(userId: string, { enabled = true } = {}) {
+  return useQuery({
+    enabled,
+    queryKey: ["meals", userId],
+    queryFn: ({ signal }) =>
+      dataOf(
+        api.GET("/api/v1/users/{user_id}/meals", {
+          params: { path: { user_id: userId } },
+          signal,
+        })
+      ),
+  })
+}
+
+export function useDietDays(userId: string, { enabled = true } = {}) {
+  return useQuery({
+    enabled,
+    queryKey: ["diet-days", userId],
+    queryFn: ({ signal }) =>
+      dataOf(
+        api.GET("/api/v1/users/{user_id}/diet-days", {
+          params: { path: { user_id: userId } },
+          signal,
+        })
+      ),
+  })
+}
+
+/** After an admin deleted something there: a profile, its three lists and their numbers. */
+export async function refreshProfile(userId: string): Promise<void> {
+  refreshMembers()
+  refreshLatestDietDays()
+  await Promise.all(
+    ["profile", "supplements", "meals", "diet-days"].map((name) =>
+      queryClient.invalidateQueries({ queryKey: [name, userId] })
+    )
+  )
+}
+
 /** Only an admin can. It also deletes everything that this member added. */
 export async function deleteMember(userId: string) {
   await dataOf(
@@ -80,6 +149,7 @@ export async function deleteMember(userId: string) {
   )
   // The list is asked again when it opens: nobody must see them there before the answer.
   queryClient.removeQueries({ queryKey: ["members"] })
+  queryClient.removeQueries({ queryKey: ["latest-diet-days"] })
 }
 
 /** Nobody has this address. The second code is for an address that no account could have. */

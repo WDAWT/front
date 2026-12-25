@@ -7,5 +7,7 @@
 !tsconfig*.json
 !public
 !src
+# They read `design/`, and CI checks them on their own.
+src/**/*.test.*
 !nginx.conf
 !start.sh

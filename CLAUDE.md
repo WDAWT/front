@@ -1,8 +1,8 @@
 # Working rules
 
-Front end of WDAWT (_What Drugs Are We Taking_), a site to share and track **food supplements**. The name is a joke: in the code, the word is always `supplement`, never `drug`.
+Front end of WDAWT (_What Drugs Are We Taking_), a site to share and track **food supplements**, the meals that go with them and the days that hold them. The name is a joke: in the code, the word is always `supplement`, never `drug`.
 
-The API lives in [WDAWT/back](https://github.com/WDAWT/back). Its `CLAUDE.md` says how we work, and it applies here too: who does what, branches, pull requests, code and documentation in English, answers to the maintainer in French, no secret in the repository. This file only adds what is specific to the front end. The lots are in the issues of this repository (milestone `v0.1`).
+The API lives in [WDAWT/back](https://github.com/WDAWT/back). Its `CLAUDE.md` says how we work, and it applies here too: who does what, branches, pull requests, code and documentation in English, answers to the maintainer in French, no secret in the repository. This file only adds what is specific to the front end. The lots are in the issues of this repository (milestone `v0.2`).
 
 ## Decisions
 
@@ -16,7 +16,8 @@ The maintainer made these choices after the specification was written. They repl
 - **Leaving a form** in which something was typed asks for a confirmation, with the Back button too.
 - **Search engines** must not index the site.
 - **Order of work.** The lots of the issues replace section 9: delivery comes first, and accounts before browsing.
-- **Versions.** One v0.1.0 when all the lots are merged, then one version for each feature.
+- **Versions.** One version for each feature: v0.1.0 for the supplements, v0.2.0, _Full Diet_, for the meals and the diet days.
+- **Pull requests.** v0.2.0 is delivered in a single pull request per repository, with one commit for each issue.
 
 Do not change the repository of the API from here: tell the maintainer what is missing.
 
@@ -32,6 +33,8 @@ Do not change the repository of the API from here: tell the maintainer what is m
 | a colour, a text size, a radius, the shadow                      | `design/theme.css`                                       |
 | a text, in French or in English                                  | `design/locales/fr.json` and `en.json`                   |
 | the data of the mockups, as the API sends it                     | `design/demo.json`, with `design/images`                 |
+| to click through every screen                                    | `design/prototype.html`, in a browser                    |
+| the places kept for training and health, **not to build**        | `design/later/`                                          |
 
 - Read `design/SPEC.md` in full before the first line of code. Before building a screen, open all its `.png` and `.html` files.
 - Never guess a size or a colour from a picture: read it in `mockup.css`.
@@ -43,7 +46,7 @@ Do not change the repository of the API from here: tell the maintainer what is m
 
 A screen is finished only when `npm run screens` finds the same pixels on the site and on each of its pictures: light and dark, computer and phone. CI runs it too.
 
-1. Add the picture to `screens/screens.spec.ts`, with the address given in the specification and the way to the same state. Add to `ANSWERS` every call that the page needs, from `design/demo.json`. Only what cannot be the same is left out, with the reason beside it. The date is December 24, 2026.
+1. Add the picture to `screens/screens.spec.ts`, with the address given in the specification and the way to the same state. Add to `ANSWERS` every call that the page needs, from `design/demo.json`. Only what cannot be the same is left out, with the reason beside it. It is December 24, 2026, 14:30 in Paris.
 2. Run the command. It saves the site in `.screens/`, which Git ignores, with every pixel that differs in red or orange.
 3. Open the images and write down every difference: position, size, spacing, colour, weight, icon, text.
 4. Fix them and compare again, until nothing is left on the list. Never make the comparison more tolerant to get there: only `faint` may accept a few pixels, with the reason beside it. The edges of photos are the only exception, because Chromium draws them in two ways. When a mockup draws an icon in one stroke and Lucide in several, add the icon to `joinStrokes`, and to `ROUNDED` when the mockup only rounds its numbers. When Lucide has another drawing, put the one of the mockup in `src/components/icons.tsx`.
@@ -59,8 +62,10 @@ Vite, React, TypeScript in strict mode, Tailwind CSS 4 and shadcn/ui are the mai
 - **Colours.** Only the tokens of `theme.css`, such as `bg-card` or `text-muted-foreground`. No hexadecimal value, no Tailwind palette such as `bg-emerald-600`, and no `dark:` colour: the tokens already change with the theme.
 - **Texts.** None in the components: they all come from `src/locales`, where both files always have the same keys.
 - **API.** Its types are generated, never written by hand. Data from the server only lives in TanStack Query.
+- **Dialogs.** What is open is in the address, and `src/lib/opened.ts` reads and writes it. A step of a form has no address: it says with `useOpened` what the Back button does.
+- **Nutrition.** Totals come from the API. The browser only computes the lines of a table and the total of a form, with `src/lib/nutrition.ts`. Round once, to show a figure.
 - **Session.** `src/api/session.ts` is the only file that knows the tokens. A page that needs an account gets the handle `MEMBERS_ONLY` in `src/router.tsx`, and nothing else.
-- **Rules.** Doses in words, stock levels, dates and numbers are pure functions in `src/lib`, with unit tests that cover the tables of the specification.
+- **Rules.** Doses in words, stock levels, nutrition, dates and numbers are pure functions in `src/lib`, with unit tests that cover the tables of the specification.
 - **Accessibility.** Everything works with the keyboard, the focus stays visible, every field has a label and every icon button a name.
 
 `npm run format:check`, `lint`, `typecheck`, `test`, `build`, `test:e2e` and `screens` stay green.

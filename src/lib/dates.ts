@@ -1,6 +1,9 @@
 // The API gives days, such as "2026-12-24", without a time: nothing here depends on the time zone
 // of the browser.
 
+import { localeOf } from "./numbers"
+import { upperFirst } from "./text"
+
 const DAY = 24 * 60 * 60 * 1000
 
 /** The day of the API, which counts the stock in Paris. */
@@ -15,8 +18,6 @@ export function dayOf(moment: Date): string {
 export function daysBetween(start: string, end: string): number {
   return (Date.parse(end) - Date.parse(start)) / DAY
 }
-
-const localeOf = (language: string) => (language === "fr" ? "fr-FR" : "en-US")
 
 /** « 18 janv. », with the year when it is more than 11 months away, before or after. */
 export function shortDate(day: string, language: string, now: string): string {
@@ -41,4 +42,14 @@ export function longDate(day: string, language: string, now?: string): string {
     year: day.slice(0, 4) === now?.slice(0, 4) ? undefined : "numeric",
     timeZone: "UTC",
   })
+}
+
+/** « Jeudi 24 décembre », where the browser is: the clock beside it is its own. */
+export function dayTitle(moment: Date, language: string): string {
+  const text = moment.toLocaleDateString(localeOf(language), {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  })
+  return upperFirst(text)
 }

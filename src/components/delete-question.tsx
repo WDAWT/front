@@ -17,6 +17,8 @@ type DeleteQuestionProps = {
   onConfirm: () => Promise<void>
   /** It is not there any more, or not yours to delete: the page must be refreshed. */
   onOutdated?: () => Promise<unknown>
+  /** Where the focus goes. Without it: to what opened the question. */
+  finalFocus?: () => HTMLElement | null
 }
 
 /** Asks before something is deleted. When it fails, a toast says why and the question stays. */
@@ -27,6 +29,7 @@ export function DeleteQuestion({
   text,
   onConfirm,
   onOutdated,
+  finalFocus,
 }: DeleteQuestionProps) {
   const { t } = useTranslation()
   const [isPending, setIsPending] = useState(false)
@@ -48,7 +51,7 @@ export function DeleteQuestion({
 
   return (
     <AlertDialog open={isOpen} onOpenChange={onClose}>
-      <AlertDialogContent title={title} text={text}>
+      <AlertDialogContent title={title} text={text} finalFocus={finalFocus}>
         <Button variant="outline" onClick={onClose}>
           {t("common.cancel")}
         </Button>

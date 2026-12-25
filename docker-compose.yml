@@ -13,7 +13,7 @@ x-healthcheck: &healthcheck
   start_interval: 1s
 
 x-api: &api
-  image: ghcr.io/wdawt/back:0.1.0
+  image: ghcr.io/wdawt/back:dev-20261225181410-5d49468
   read_only: true
   environment:
     APP_ENV: dev

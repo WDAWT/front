@@ -1,6 +1,11 @@
 import { expect, test } from "@playwright/test"
 
+import { members } from "./helpers.ts"
+
 test.use({ locale: "fr-FR" })
+
+/** From a thousand, there is a space between the figures. */
+const COUNTED = /^Membres[\d\s]+$/
 
 test("an unknown address shows the page not found, which leads to the members", async ({
   page,
@@ -11,7 +16,7 @@ test("an unknown address shows the page not found, which leads to the members", 
   await page.getByRole("link", { name: "Revenir à l'accueil" }).click()
 
   await expect(page).toHaveURL("/")
-  await expect(page.getByRole("heading")).toContainText("Membres")
+  await expect(members(page)).toBeVisible()
 })
 
 test("when the API does not answer, the page says it and can try again", async ({
@@ -25,7 +30,7 @@ test("when the API does not answer, the page says it and can try again", async (
   await page.unroute("**/api/v1/users?*")
   await alert.getByRole("button", { name: "Réessayer" }).click()
 
-  await expect(page.getByRole("heading")).toHaveText(/^Membres\d+$/)
+  await expect(members(page)).toHaveText(COUNTED)
   await expect(alert).toBeHidden()
 })
 
@@ -34,26 +39,30 @@ test("when the network comes back, the message goes away by itself", async ({
   context,
 }) => {
   await page.goto("/")
-  await expect(page.getByRole("heading")).toHaveText(/^Membres\d+$/)
+  await expect(members(page)).toHaveText(COUNTED)
   await page.getByRole("link", { name: "Se connecter" }).click()
   // The address changes a little before the page.
-  await expect(page.getByRole("heading")).toHaveText("Connexion")
+  await expect(page.getByRole("heading", { name: "Connexion" })).toBeVisible()
 
   await context.setOffline(true)
   await page.goBack()
-  const alert = page.getByRole("alert")
-  await expect(alert).toContainText("Impossible de joindre le serveur.")
+  // The latest days and the members each say it.
+  const alerts = page.getByRole("alert")
+  await expect(alerts).toContainText([
+    "Impossible de joindre le serveur.",
+    "Impossible de joindre le serveur.",
+  ])
   await context.setOffline(false)
 
-  await expect(alert).toBeHidden()
+  await expect(alerts).toHaveCount(0)
 })
 
 test("a page with a bug keeps the bar, and can be loaded again", async ({
   page,
 }) => {
-  // React cannot display an object.
+  // The page cannot display a member who is not one.
   await page.route("**/api/v1/users?*", (route) =>
-    route.fulfill({ json: { items: [], total: {} } })
+    route.fulfill({ json: { items: [null], total: 1 } })
   )
   await page.goto("/")
   const alert = page.getByRole("alert")
@@ -63,5 +72,5 @@ test("a page with a bug keeps the bar, and can be loaded again", async ({
   await page.unroute("**/api/v1/users?*")
   await alert.getByRole("button", { name: "Réessayer" }).click()
 
-  await expect(page.getByRole("heading")).toHaveText(/^Membres\d+$/)
+  await expect(members(page)).toHaveText(COUNTED)
 })

@@ -54,6 +54,10 @@ The container stops at once when it is missing. The image already contains its v
 
 The API must accept the address of the site: add it to its `CORS_ORIGINS`.
 
+## Version of the API
+
+Deploy the API first, then the site: a version of the site needs an API of the same version or later. The site 0.2.0 asks for the meals and the diet days, which the API 0.1.0 does not know: its home page would show errors. The other way round is fine, the site 0.1.0 works with the API 0.2.0.
+
 ## Ingress
 
 One host for the site, with everything sent to port `8080`. Nothing goes through the site to reach the API or the pictures: browsers call them directly.

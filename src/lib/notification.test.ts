@@ -10,7 +10,7 @@ const AGES: Record<Language, [createdAt: string, text: string][]> = {
     ["2026-12-24T07:00:00Z", "aujourd'hui"],
     // Already the 24th in Paris.
     ["2026-12-23T23:30:00Z", "aujourd'hui"],
-    ["2026-12-23T22:30:00Z", "il y a 1 j"],
+    ["2026-12-23T22:30:00Z", "hier"],
     ["2026-12-22T07:00:00Z", "il y a 2 j"],
     ["2026-12-11T07:00:00Z", "il y a 13 j"],
     ["2026-12-10T07:00:00Z", "10 déc."],
@@ -18,7 +18,7 @@ const AGES: Record<Language, [createdAt: string, text: string][]> = {
   ],
   en: [
     ["2026-12-24T07:00:00Z", "today"],
-    ["2026-12-23T07:00:00Z", "1 day ago"],
+    ["2026-12-23T07:00:00Z", "yesterday"],
     ["2026-12-22T07:00:00Z", "2 days ago"],
     ["2026-12-10T07:00:00Z", "Dec 10"],
   ],
