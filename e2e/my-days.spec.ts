@@ -117,6 +117,37 @@ test("a day is created, and its total follows its meals", async ({ page }) => {
   await expect(page.getByRole("main")).toContainText("Petit déjeuner")
 })
 
+test("four meals bring the same total in the form, in the sheet and on the home page", async ({
+  page,
+}) => {
+  const [breakfast, snack] = await openMyDays(page)
+  await card(page, "Créer une journée").click()
+  await page.getByLabel("Nom").fill("Journée ON")
+  // 124 + 62 + 124 + 62 kcal, 8 h, 12 h, 16 h and 20 h.
+  for (const [index, { id }] of [
+    breakfast,
+    snack,
+    breakfast,
+    snack,
+  ].entries()) {
+    await button(page, "Ajouter un repas").click()
+    await page
+      .getByLabel(/^Repas de/)
+      .nth(index)
+      .selectOption(id)
+  }
+  await expect(form(page)).toContainText("372 kcal")
+  await button(page, "Créer la journée").click()
+
+  await card(page, "Journée ON").click()
+  await expect(sheet(page, "Journée ON")).toContainText("372 kcal")
+  await expect(sheet(page, "Journée ON")).toContainText("4 repas")
+  await page.goto("/")
+  await expect(page.getByRole("main")).toContainText("Total de la journée")
+  await expect(page.getByRole("main")).toContainText("372 kcal")
+  await expect(page.getByRole("main")).toContainText("20:00")
+})
+
 test("each mistake has its message", async ({ page }) => {
   await openMyDays(page)
   await card(page, "Créer une journée").click()

@@ -10,6 +10,7 @@ import {
   openMyProfile,
   question,
   sheet,
+  tab,
   toast,
 } from "./my-page.ts"
 
@@ -246,6 +247,8 @@ test("what is deleted on your profile has left your day", async ({ page }) => {
   // Without loading the site again: the page must not open with the old day.
   await menu(page).click()
   await menuItem(page, "Voir mon profil").click()
+  // The home page also has links that name it.
+  await expect(tab(page, "Compléments")).toBeVisible()
   await card(page, "Zinc").click()
   const days = page.waitForResponse(`${API}/users/me/diet-days`)
   await sheet(page).getByRole("button", { name: "Supprimer" }).click()

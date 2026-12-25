@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { API, callApi, waitForOpening } from "./helpers.ts"
 import {
@@ -102,6 +102,37 @@ test("a meal is created with foods and a supplement, and its total follows", asy
   await expect(sheet(page, "Riz et whey")).toContainText("200 g d'aliments")
   await page.goBack()
   await expect(page).toHaveURL("/me/meals")
+})
+
+test("the meal of the specification brings 629 kcal, before and after it is saved", async ({
+  page,
+}) => {
+  await openMyMeals(page)
+  await card(page, "Créer un repas").click()
+  await page.getByLabel("Nom").fill("Poulet, riz et haricots verts")
+  for (const [typed, name, amount] of [
+    ["riz blanc cuit sans sel", "Riz blanc, cuit, sans sel ajouté", "200"],
+    [
+      "poulet filet grillé bio",
+      "Poulet, filet sans peau grillé/poêlé, bio",
+      "150",
+    ],
+    ["haricots verts cuits", "Haricot vert, cuit", "350"],
+  ]) {
+    await search(page).fill(typed)
+    await results(page)
+      .filter({ has: page.getByText(name, { exact: true }) })
+      .click()
+    await page.getByLabel(`Quantité de ${name}`).fill(amount)
+  }
+  const isRight = async (place: Locator) => {
+    for (const figure of ["629 kcal", "77 g", "60 g", "17 g", "4,7 g"]) {
+      await expect(place).toContainText(figure)
+    }
+  }
+  await isRight(form(page))
+  await button(page, "Créer le repas").click()
+  await isRight(card(page, "Poulet, riz et haricots verts"))
 })
 
 test("the search works with the keyboard", async ({ page }) => {
