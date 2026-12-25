@@ -48,7 +48,7 @@ export function DayMeals({ day, now }: { day: DietDay; now: Date }) {
                   </span>
                   {slot === next && <Badge>{t("home.next")}</Badge>}
                 </span>
-                <span className="block text-sm leading-[1.45] text-muted-foreground">
+                <span className="block text-sm leading-[1.45] wrap-anywhere text-muted-foreground">
                   {mealText(meal, i18n)}
                 </span>
               </span>

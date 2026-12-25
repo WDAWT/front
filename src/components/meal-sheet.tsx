@@ -14,7 +14,7 @@ import { Table, TableBody, TableHead } from "@/components/ui/table"
 import { amountOf } from "@/lib/dose"
 import { foodName } from "@/lib/foods"
 import { foodWeight, mealText } from "@/lib/meal"
-import { foodValues, supplementValues } from "@/lib/nutrition"
+import { foodValues, gramsText, supplementValues } from "@/lib/nutrition"
 
 type MealSheetProps = {
   isOpen: boolean
@@ -36,7 +36,7 @@ export function MealSheet({ isOpen, meal, onClose, buttons }: MealSheetProps) {
       text={
         meal && meal.foods.length > 0
           ? t("meal.foodWeight", {
-              amount: amountOf(foodWeight(meal), "gram", i18n),
+              amount: gramsText(foodWeight(meal), i18n),
             })
           : undefined
       }

@@ -13,6 +13,7 @@ import { mealText } from "@/lib/meal"
 import { hasEnergy } from "@/lib/nutrition"
 import { mealOfDayLink } from "@/lib/opened"
 import { timeText } from "@/lib/times"
+import { cn } from "@/lib/utils"
 
 type DietDaySheetProps = {
   isOpen: boolean
@@ -63,18 +64,32 @@ function Meals({ day }: { day: DietDay }) {
   const { t, i18n } = useTranslation()
 
   return (
-    <Table>
+    // On a phone, the names take what the two other columns leave.
+    <Table className="max-md:table-fixed">
       <thead>
         <tr>
-          <TableHead className="w-[10%]">{t("day.time")}</TableHead>
-          <TableHead className="w-[42%]">{t("day.meal")}</TableHead>
-          <NutritionHeads className="w-[10%]" lastClassName="w-[9%]" />
+          <TableHead
+            className={cn(
+              "w-[10%]",
+              // English times are longer.
+              i18n.language === "en" ? "max-md:w-19" : "max-md:w-[55.65px]"
+            )}
+          >
+            {t("day.time")}
+          </TableHead>
+          <TableHead className="w-[42%] max-md:w-auto">
+            {t("day.meal")}
+          </TableHead>
+          <NutritionHeads
+            className="w-[10%] max-md:w-[78.13px]"
+            lastClassName="w-[9%]"
+          />
         </tr>
       </thead>
       <TableBody className="[&_td,&_th]:py-3.25 [&_td,&_th]:align-top">
         {day.meals.map(({ time, meal }) => (
           <tr key={`${time} ${meal.id}`}>
-            <th scope="row" className="pr-2.5 leading-[1.4] wrap-anywhere">
+            <th scope="row" className="pr-2.5 leading-[1.4] whitespace-nowrap">
               <b className="font-strong">{timeText(time, i18n.language)}</b>
             </th>
             <td>
@@ -86,7 +101,7 @@ function Meals({ day }: { day: DietDay }) {
                   {meal.name}
                 </Link>
                 {meal.foods.length > 0 && (
-                  <p className="text-sm leading-[1.45] text-muted-foreground">
+                  <p className="text-sm leading-[1.45] wrap-anywhere text-muted-foreground">
                     {mealText(meal, i18n)}
                   </p>
                 )}
@@ -95,7 +110,7 @@ function Meals({ day }: { day: DietDay }) {
                     {meal.supplements.map(({ quantity, supplement }) => (
                       <li
                         key={supplement.id}
-                        className="inline-flex items-center gap-2"
+                        className="inline-flex items-center gap-2 wrap-anywhere"
                       >
                         <SupplementMini url={supplement.image_url} size="xs" />
                         {`${supplement.name}, ${amountOf(quantity, supplement.dose_unit, i18n)}`}
