@@ -46,7 +46,7 @@ A screen is finished only when `npm run screens` finds the same pixels on the si
 1. Add the picture to `screens/screens.spec.ts`, with the address given in the specification and the way to the same state. Add to `ANSWERS` every call that the page needs, from `design/demo.json`. Only what the site cannot show yet is left out, such as the bell of the members until lot 7. The date is December 24, 2026.
 2. Run the command. It saves the site in `.screens/`, which Git ignores, with every pixel that differs in red or orange.
 3. Open the images and write down every difference: position, size, spacing, colour, weight, icon, text.
-4. Fix them and compare again, until nothing is left on the list. Never make the comparison more tolerant to get there: only `faint` may accept a few pixels, with the reason beside it. The edges of photos are the only exception, because Chromium draws them in two ways. When a mockup draws an icon in one stroke and Lucide in several, add the icon to `joinStrokes`.
+4. Fix them and compare again, until nothing is left on the list. Never make the comparison more tolerant to get there: only `faint` may accept a few pixels, with the reason beside it. The edges of photos are the only exception, because Chromium draws them in two ways. When a mockup draws an icon in one stroke and Lucide in several, add the icon to `joinStrokes`. When Lucide has another drawing, put the one of the mockup in `src/components/icons.tsx`.
 5. In the pull request, say what still differs and why.
 
 ## Stack

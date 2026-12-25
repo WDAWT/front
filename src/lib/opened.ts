@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react"
+import { useCallback, useEffect, useRef } from "react"
 import {
   useBlocker,
   useLocation,
@@ -22,28 +22,36 @@ function linkTo(search: string) {
   }
 }
 
-export const sheetLink = (id: string) => linkTo(`?supplement=${id}`)
+export const sheetLink = (id: string, tab: SheetTab = "details") =>
+  linkTo(`?supplement=${id}${tab === "stock" ? "&tab=stock" : ""}`)
 export const editLink = (id: string) => linkTo(`?edit=${id}`)
 export const ADD_LINK = linkTo("?add")
 
-function isForm(search: string): boolean {
+/** What an address opens, whatever its tab. */
+function placeOf({ pathname, search }: { pathname: string; search: string }) {
   const parameters = new URLSearchParams(search)
-  return parameters.has("add") || parameters.has("edit")
+  parameters.delete("tab")
+  return `${pathname}?${parameters}`
 }
 
 /**
  * What is open, and how to close it.
  *
- * `mustAsk` says if something typed would be lost. Then nothing leaves the page, not even the Back
- * button, before `question` has its answer.
+ * A form says with `setHasChanges` that something typed would be lost. Then nothing leaves it, not
+ * even the Back button, before `question` has its answer.
  */
-export function useOpened(mustAsk: () => boolean = () => false) {
+export function useOpened() {
   const location = useLocation()
   const navigate = useNavigate()
   const [parameters, setParameters] = useSearchParams()
+
+  const hasChanges = useRef(false)
+  const setHasChanges = useCallback((value: boolean) => {
+    hasChanges.current = value
+  }, [])
   const blocker = useBlocker(
-    // A form that is closing still holds what was typed.
-    ({ currentLocation }) => isForm(currentLocation.search) && mustAsk()
+    ({ currentLocation, nextLocation }) =>
+      hasChanges.current && placeOf(currentLocation) !== placeOf(nextLocation)
   )
 
   // Going back takes a moment: closing twice would leave the page.
@@ -52,7 +60,9 @@ export function useOpened(mustAsk: () => boolean = () => false) {
     isClosing.current = false
   }, [location, blocker.state])
 
-  function close() {
+  function close(reason?: string) {
+    // A click beside what was typed is often a mistake.
+    if (reason === "outside-press" && hasChanges.current) return
     if (isClosing.current) return
     isClosing.current = true
     if (location.state?.isFromPage) {
@@ -83,9 +93,19 @@ export function useOpened(mustAsk: () => boolean = () => false) {
     tab,
     showTab,
     close,
+    setHasChanges,
     question:
       blocker.state === "blocked"
-        ? { stay: blocker.reset, leave: blocker.proceed }
+        ? {
+            stay: blocker.reset,
+            leave: () => {
+              // A form that is closing still holds what was typed.
+              setHasChanges(false)
+              blocker.proceed()
+            },
+          }
         : undefined,
   }
 }
+
+export type LeaveQuestion = ReturnType<typeof useOpened>["question"]

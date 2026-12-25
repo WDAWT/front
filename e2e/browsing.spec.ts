@@ -1,6 +1,14 @@
 import { expect, test, type Page } from "@playwright/test"
 
-import { API, callApi, logOut, menu, signUp, SUPPLEMENT } from "./helpers.ts"
+import {
+  API,
+  callApi,
+  logOut,
+  menu,
+  pullDown,
+  signUp,
+  SUPPLEMENT,
+} from "./helpers.ts"
 
 test.use({ locale: "fr-FR" })
 
@@ -308,23 +316,7 @@ test.describe("on a phone", () => {
     const { id } = await visitProfile(page, { name: "Zinc" })
     await page.getByRole("link", { name: "Zinc" }).tap()
     await expect(sheet(page)).toBeVisible()
-    await page.evaluate(() =>
-      Promise.all(document.getAnimations().map((move) => move.finished))
-    )
-    const { x, y, width } = (await sheet(page).boundingBox())!
-
-    const finger = await page.context().newCDPSession(page)
-    const touch = (type: "touchStart" | "touchMove", top: number) =>
-      finger.send("Input.dispatchTouchEvent", {
-        type,
-        touchPoints: [{ x: x + width / 2, y: y + top }],
-      })
-    await touch("touchStart", 40)
-    for (let top = 60; top <= 300; top += 20) await touch("touchMove", top)
-    await finger.send("Input.dispatchTouchEvent", {
-      type: "touchEnd",
-      touchPoints: [],
-    })
+    await pullDown(sheet(page))
 
     await expect(sheet(page)).toBeHidden()
     await expect(page).toHaveURL(`/users/${id}`)

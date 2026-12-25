@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
+import { useNavigate } from "react-router"
 
 import { ApiError } from "@/api/client"
 import {
@@ -21,6 +22,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { showErrorToast, showToast } from "@/components/ui/toast"
 import { errorKey, textOf, type ErrorKey } from "@/lib/errors"
+import { sheetLink } from "@/lib/opened"
 import {
   changesOf,
   fieldsOf,
@@ -29,6 +31,7 @@ import {
   supplementOf,
   type SupplementFields,
 } from "@/lib/supplement-form"
+import { useUnsaved } from "@/lib/use-unsaved"
 
 /** The field that each refusal of the API is about. */
 const FIELDS: Record<string, keyof SupplementFields> = {
@@ -52,6 +55,7 @@ export function SupplementForm({
   onClose,
 }: SupplementFormProps) {
   const { t, i18n } = useTranslation()
+  const navigate = useNavigate()
   // As it was when the form opened: only what is typed counts as a change.
   const [supplement] = useState(current)
   const form = useForm({
@@ -68,14 +72,7 @@ export function SupplementForm({
     if (photoUrl) return () => URL.revokeObjectURL(photoUrl)
   }, [photoUrl])
 
-  const hasChanges = isDirty || photo !== undefined
-  useEffect(() => {
-    onChange(hasChanges)
-    if (!hasChanges) return
-    const ask = (event: BeforeUnloadEvent) => event.preventDefault()
-    window.addEventListener("beforeunload", ask)
-    return () => window.removeEventListener("beforeunload", ask)
-  }, [hasChanges, onChange])
+  useUnsaved(isDirty || photo !== undefined, onChange)
 
   // Someone may leave while it is being saved: the page they went to must stay.
   const isShown = useRef(false)
@@ -83,9 +80,8 @@ export function SupplementForm({
     isShown.current = true
     return () => {
       isShown.current = false
-      onChange(false)
     }
-  }, [onChange])
+  }, [])
 
   async function save(fields: SupplementFields) {
     try {
@@ -106,7 +102,8 @@ export function SupplementForm({
       await refreshMySupplements()
 
       if (isPhotoLost) showErrorToast(t("supplement.photoFailed"))
-      else showToast(t(supplement ? "common.saved" : "supplement.added"))
+      else if (supplement) showToast(t("common.saved"))
+      else offerPurchase(id)
       if (isShown.current) {
         onChange(false)
         onClose()
@@ -121,6 +118,18 @@ export function SupplementForm({
         if (isOutdated(error)) await refreshMySupplements()
       }
     }
+  }
+
+  /** From any page: the toast stays when the member goes on. */
+  function offerPurchase(id: string) {
+    showToast(t("supplement.added"), {
+      label: t("stock.addPurchase"),
+      onClick: () => {
+        const { to, state, ...link } = sheetLink(id, "stock")
+        const isOnPage = window.location.pathname === "/me"
+        void navigate(`/me${to}`, { ...link, state: isOnPage ? state : null })
+      },
+    })
   }
 
   // There is a stock from the first purchase on.

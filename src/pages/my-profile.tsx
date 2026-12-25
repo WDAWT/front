@@ -1,32 +1,32 @@
 import { PencilIcon, Trash2Icon } from "lucide-react"
-import { useCallback, useRef, useState } from "react"
+import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router"
 
 import { useMe } from "@/api/me"
 import { useMySupplements, type MySupplement } from "@/api/my-supplements"
 import { DeleteSupplement } from "@/components/delete-supplement"
+import { LeaveQuestion } from "@/components/leave-question"
 import { LoadError } from "@/components/load-error"
 import { ProfileGrid, ProfileSkeleton } from "@/components/profile-grid"
 import { ProfileHead } from "@/components/profile-head"
 import { StockLine } from "@/components/stock-line"
+import { StockTab } from "@/components/stock-tab"
 import { AddCard, SupplementCard } from "@/components/supplement-card"
 import { SupplementForm } from "@/components/supplement-form"
 import { SupplementSheet } from "@/components/supplement-sheet"
 import { Button, buttonVariants } from "@/components/ui/button"
-import {
-  AlertDialog,
-  AlertDialogContent,
-  Dialog,
-  DialogContent,
-} from "@/components/ui/dialog"
+import { Dialog, DialogContent } from "@/components/ui/dialog"
+import { today } from "@/lib/dates"
 import { editLink, useOpened } from "@/lib/opened"
+import { stockLevel } from "@/lib/stock"
 import { useLatest } from "@/lib/use-latest"
 
 export function MyProfilePage() {
   const { t } = useTranslation()
   const me = useMe()
   const supplements = useMySupplements()
+  const now = today()
 
   const error = me.error ?? supplements.error
   const alert = error && (
@@ -59,6 +59,8 @@ export function MyProfilePage() {
             <SupplementCard
               supplement={supplement}
               stock={<StockLine supplement={supplement} />}
+              // What is missing first.
+              tab={stockLevel(supplement, now) === "ok" ? "details" : "stock"}
             />
           </li>
         ))}
@@ -71,13 +73,8 @@ export function MyProfilePage() {
 /** What the address opens above the page: a sheet, a form, and what they ask. */
 function Opened({ supplements }: { supplements: MySupplement[] }) {
   const { t } = useTranslation()
-  const hasChanges = useRef(false)
-  const setHasChanges = useCallback((value: boolean) => {
-    hasChanges.current = value
-  }, [])
-  const { parameters, tab, showTab, close, question } = useOpened(
-    () => hasChanges.current
-  )
+  const { parameters, tab, showTab, close, setHasChanges, question } =
+    useOpened()
   const find = (id: string | null | undefined) =>
     supplements.find((supplement) => supplement.id === id)
 
@@ -101,15 +98,19 @@ function Opened({ supplements }: { supplements: MySupplement[] }) {
             tab,
             onTabChange: showTab,
             stock: (
-              <p className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                <StockLine supplement={shownSheet} />
-              </p>
+              <StockTab
+                key={shownSheet.id}
+                supplement={shownSheet}
+                onChange={setHasChanges}
+              />
             ),
             buttons: (
               <>
                 <Button
                   variant="outline-destructive"
                   onClick={() => {
+                    // A purchase that was typed goes with it.
+                    setHasChanges(false)
                     close()
                     setDeleting(shownSheet)
                   }}
@@ -129,14 +130,12 @@ function Opened({ supplements }: { supplements: MySupplement[] }) {
             ),
           }
         }
-      />
+      >
+        <LeaveQuestion question={question} />
+      </SupplementSheet>
       <Dialog
         open={formKey !== undefined}
-        onOpenChange={(_, { reason }) => {
-          // A click beside the form is often a mistake.
-          if (reason === "outside-press" && hasChanges.current) return
-          close()
-        }}
+        onOpenChange={(_, { reason }) => close(reason)}
       >
         <DialogContent isFull className="md:max-w-180">
           <SupplementForm
@@ -145,22 +144,7 @@ function Opened({ supplements }: { supplements: MySupplement[] }) {
             onChange={setHasChanges}
             onClose={close}
           />
-          <AlertDialog
-            open={question !== undefined}
-            onOpenChange={() => question?.stay()}
-          >
-            <AlertDialogContent
-              title={t("form.leaveTitle")}
-              text={t("form.leaveText")}
-            >
-              <Button variant="outline" onClick={question?.stay}>
-                {t("form.stay")}
-              </Button>
-              <Button variant="destructive" onClick={question?.leave}>
-                {t("form.leave")}
-              </Button>
-            </AlertDialogContent>
-          </AlertDialog>
+          <LeaveQuestion question={question} />
         </DialogContent>
       </Dialog>
       <DeleteSupplement

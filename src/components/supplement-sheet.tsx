@@ -25,9 +25,11 @@ type SupplementSheetProps = {
   isOpen: boolean
   /** Still there while the sheet closes. */
   supplement?: Supplement
-  onClose: () => void
+  onClose: (reason: string) => void
   /** For its owner. */
   owner?: OwnerProps
+  /** What opens above it. */
+  children?: ReactNode
 }
 
 type OwnerProps = {
@@ -44,21 +46,25 @@ export function SupplementSheet({
   supplement,
   onClose,
   owner,
+  children,
 }: SupplementSheetProps) {
   const isPhone = useIsPhone()
+  const onOpenChange = (_: boolean, { reason }: { reason: string }) =>
+    onClose(reason)
   const content = supplement && (
     <>
       <Details supplement={supplement} owner={owner} />
       {owner && <DialogFooter>{owner.buttons}</DialogFooter>}
+      {children}
     </>
   )
 
   return isPhone ? (
-    <Drawer open={isOpen} onOpenChange={onClose}>
+    <Drawer open={isOpen} onOpenChange={onOpenChange}>
       <DrawerContent>{content}</DrawerContent>
     </Drawer>
   ) : (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+    <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-220">{content}</DialogContent>
     </Dialog>
   )
@@ -79,6 +85,8 @@ function Details({
 }) {
   const { t, i18n } = useTranslation()
   const { strength } = supplement
+  // On a phone, the second tab leaves more room to what is left.
+  const isStock = owner?.tab === "stock"
   const title = (
     <div className="order-1 mx-4.5 shrink-0 wrap-anywhere md:mx-0 md:pr-11">
       <DialogTitle className="text-2xl font-bold max-md:text-[22px]">
@@ -93,10 +101,18 @@ function Details({
       <div className="contents md:flex md:flex-col md:gap-3 md:overflow-y-auto md:py-5 md:pl-5">
         <SupplementPhoto
           url={supplement.image_url}
-          className="h-52.5 shrink-0 md:aspect-4/3 md:h-auto md:rounded-tile"
+          className={cn(
+            "h-52.5 shrink-0 md:aspect-4/3 md:h-auto md:rounded-tile",
+            isStock && "h-33 max-md:[&_img]:object-[50%_66%]"
+          )}
           iconClassName="size-18 stroke-[1.1]"
         />
-        <div className="order-3 mx-4.5 grid shrink-0 grid-cols-[auto_1fr] items-center gap-3.5 rounded-tile bg-muted px-4 py-3.5 md:mx-0 md:grid-cols-1 md:p-4.5">
+        <div
+          className={cn(
+            "order-3 mx-4.5 grid shrink-0 grid-cols-[auto_1fr] items-center gap-3.5 rounded-tile bg-muted px-4 py-3.5 md:mx-0 md:grid-cols-1 md:p-4.5",
+            isStock && "max-md:hidden"
+          )}
+        >
           <WeekRack
             daysPerWeek={supplement.days_per_week}
             intakesPerDay={supplement.intakes_per_day}
@@ -133,6 +149,8 @@ function Details({
           </TabsPanel>
           <TabsPanel
             value={"stock" satisfies SheetTab}
+            // What is typed there stays when the other tab is open.
+            keepMounted
             className={panelClassName}
           >
             {owner.stock}

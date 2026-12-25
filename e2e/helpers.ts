@@ -1,4 +1,9 @@
-import { expect, type BrowserContext, type Page } from "@playwright/test"
+import {
+  expect,
+  type BrowserContext,
+  type Locator,
+  type Page,
+} from "@playwright/test"
 
 import type { Config } from "../src/lib/config.ts"
 
@@ -88,4 +93,54 @@ export async function callApi<Answer>(
     },
     { method, path, body }
   )
+}
+
+/** The day in Paris, or some days before it, as the API writes it. */
+export function dayInParis(daysAgo = 0): string {
+  const day = new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000)
+  return day.toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" })
+}
+
+export async function buy(
+  page: Page,
+  supplementId: string,
+  quantity: number,
+  purchased_on = dayInParis()
+) {
+  const purchase = { purchased_on, quantity }
+  await callApi(page, "POST", `/supplements/${supplementId}/restocks`, purchase)
+}
+
+/**
+ * Until the dialog stays in place. Before that, Playwright may scroll what is inside to reach a
+ * button that is still moving.
+ */
+export async function waitForOpening(page: Page) {
+  await page.getByRole("dialog").waitFor()
+  await page.waitForFunction(
+    () =>
+      !document.querySelector("[data-starting-style]") &&
+      document.getAnimations().every(({ playState }) => playState !== "running")
+  )
+}
+
+/** Pulls down with a finger what comes from the bottom of a phone. */
+export async function pullDown(drawer: Locator) {
+  const page = drawer.page()
+  await waitForOpening(page)
+  const { x, y, width, height } = (await drawer.boundingBox())!
+  const finger = await page.context().newCDPSession(page)
+  const touch = (type: "touchStart" | "touchMove", top: number) =>
+    finger.send("Input.dispatchTouchEvent", {
+      type,
+      touchPoints: [{ x: x + width / 2, y: y + top }],
+    })
+  await touch("touchStart", 40)
+  // Far enough to count even when the finger is slow.
+  for (let top = 60; top < height * 0.9; top += 40)
+    await touch("touchMove", top)
+  await finger.send("Input.dispatchTouchEvent", {
+    type: "touchEnd",
+    touchPoints: [],
+  })
 }

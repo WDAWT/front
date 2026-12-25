@@ -4,9 +4,24 @@ import type { ReactNode } from "react"
 
 const toasts = ToastPrimitive.createToastManager()
 
-/** Says that something is done. */
-export function showToast(message: string): void {
-  toasts.add({ title: message })
+type Action = { label: string; onClick: () => void }
+
+/** Says that something is done. It can offer what to do next. */
+export function showToast(message: string, action?: Action): void {
+  const id = toasts.add({
+    title: message,
+    ...(action && {
+      // The time to choose.
+      timeout: 6_000,
+      actionProps: {
+        children: action.label,
+        onClick: () => {
+          toasts.close(id)
+          action.onClick()
+        },
+      },
+    }),
+  })
 }
 
 /** Says that something failed, when no field is to blame. Screen readers read it at once. */
@@ -44,6 +59,8 @@ function Toasts() {
           <CheckIcon className="shrink-0" />
         )}
         <ToastPrimitive.Title />
+        {/* Only there when the toast has one. */}
+        <ToastPrimitive.Action className="min-h-9 rounded-[9px] bg-background/18 px-3" />
       </ToastPrimitive.Content>
     </ToastPrimitive.Root>
   ))

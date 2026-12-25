@@ -4,6 +4,7 @@ import { basename } from "node:path"
 import { expect, test, type Page } from "@playwright/test"
 
 import demo from "../design/demo.json" with { type: "json" }
+import { waitForOpening } from "../e2e/helpers.ts"
 import { compare, type Area } from "./compare.ts"
 
 type Screen = {
@@ -36,6 +37,9 @@ const PHONE_LOGO = 7
 // Chromium smooths one or two pixels of a round corner in several ways.
 const CORNERS = 16
 
+// The icons under these sheets fall between two pixels, at the same place as in the mockups.
+const FOOTER = 40
+
 const THEO = "/users/7fde8b5c-5cda-4901-b643-1a251a5c20b9"
 
 /** The bell of the members comes with lot 7: its place is left out. */
@@ -45,6 +49,27 @@ const PHONE_BELL: Area = [82, 8, 126, 52]
 const BELL_PANEL: Area = [70, 50, 562, 310]
 /** This picture writes « C’est » with a curved apostrophe, and the texts of the site a straight one. */
 const APOSTROPHE: Area = [854, 414, 882, 432]
+
+/** The browser draws the parts of a date one by one: its second stroke falls one pixel aside. */
+const slashOf = (top: number): Area => [704, top, 712, top + 16]
+
+const stockOf = (index: number) =>
+  `/me?supplement=${demo.mySupplements[index].id}&tab=stock`
+
+/** What the API answers when it is added. */
+const PROBIOTICS = {
+  ...demo.mySupplements[0],
+  id: "0d7f4f0e-6a0d-4a3e-9d3b-0a4c7c1f7a11",
+  name: "Probiotiques",
+  strength: null,
+  dose_amount: 1,
+  dose_unit: "capsule",
+  intakes_per_day: 2,
+  days_per_week: 5,
+  image_url: null,
+  estimated_stock: null,
+  runs_out_on: null,
+}
 
 const SCREENS: Screen[] = [
   {
@@ -213,6 +238,48 @@ const SCREENS: Screen[] = [
     faint: CORNERS,
     leftOut: APOSTROPHE,
   },
+  {
+    name: "supplement-added-toast-light",
+    path: "/me",
+    isMember: true,
+    prepare: addSupplement,
+    faint: MOON + CORNERS,
+    answers: {
+      "/supplements": { status: 201, json: PROBIOTICS },
+      "/users/me/supplements": { json: [...demo.mySupplements, PROBIOTICS] },
+    },
+  },
+  {
+    name: "supplement-stock-light",
+    path: stockOf(0),
+    isMember: true,
+    prepare: waitForStock,
+    faint: CORNERS + FOOTER,
+    leftOut: slashOf(459),
+  },
+  {
+    name: "supplement-stock-low-dark",
+    path: stockOf(1),
+    isMember: true,
+    prepare: waitForStock,
+    faint: CORNERS + FOOTER,
+    leftOut: slashOf(483),
+  },
+  {
+    name: "supplement-stock-first-light",
+    path: stockOf(5),
+    isMember: true,
+    prepare: waitForStock,
+    faint: CORNERS + FOOTER,
+    leftOut: slashOf(429),
+  },
+  {
+    name: "mobile-supplement-stock-low-light",
+    path: stockOf(1),
+    isMember: true,
+    prepare: waitForStock,
+    faint: CORNERS + FOOTER,
+  },
 ]
 
 /** What the API answers. */
@@ -229,6 +296,12 @@ const ANSWERS: Answers = {
   ...Object.fromEntries(
     Object.entries(demo.supplements).map(([id, json]) => [
       `/users/${id}/supplements`,
+      { json },
+    ])
+  ),
+  ...Object.fromEntries(
+    Object.entries(demo.restocks).map(([id, json]) => [
+      `/supplements/${id}/restocks`,
       { json },
     ])
   ),
@@ -363,11 +436,24 @@ async function openMagnesium(page: Page) {
 
 async function fillSupplement(page: Page) {
   await page.getByRole("link", { name: "Ajouter un complément" }).click()
+  await waitForOpening(page)
   await page.getByLabel("Nom").fill("Probiotiques")
   await page.getByRole("button", { name: "Une fois de plus" }).click()
   await page.getByRole("button", { name: "5", exact: true }).click()
   await hideFocus(page)
   await page.mouse.move(0, 0)
+}
+
+async function addSupplement(page: Page) {
+  await fillSupplement(page)
+  await page.getByRole("button", { name: "Ajouter le complément" }).click()
+  await page.getByRole("button", { name: "Noter un achat" }).waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function waitForStock(page: Page) {
+  await page.getByRole("dialog").getByLabel("Quantité").waitFor()
 }
 
 async function editMagnesium(page: Page) {
