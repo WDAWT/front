@@ -1,45 +1,92 @@
 import { ExternalLinkIcon } from "lucide-react"
+import type { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 
 import type { Supplement } from "@/api/members"
 import { AffiliateCode } from "@/components/affiliate-code"
 import { SupplementPhoto } from "@/components/supplement-photo"
 import { buttonVariants } from "@/components/ui/button"
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogTitle,
+} from "@/components/ui/dialog"
 import { Drawer, DrawerContent } from "@/components/ui/drawer"
+import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs"
 import { WeekRack } from "@/components/week-rack"
 import { doseAmount, doseFrequency } from "@/lib/dose"
-import { useOpenSupplement } from "@/lib/open-supplement"
+import type { SheetTab } from "@/lib/opened"
 import { shopOf } from "@/lib/shop"
 import { useIsPhone } from "@/lib/use-is-phone"
 import { cn } from "@/lib/utils"
 
-/** Opens above a profile when its address asks for one of its supplements. */
+type SupplementSheetProps = {
+  isOpen: boolean
+  /** Still there while the sheet closes. */
+  supplement?: Supplement
+  onClose: () => void
+  /** For its owner. */
+  owner?: OwnerProps
+}
+
+type OwnerProps = {
+  tab: SheetTab
+  onTabChange: (tab: SheetTab) => void
+  /** What the second tab holds. */
+  stock: ReactNode
+  buttons: ReactNode
+}
+
+/** Opens above a profile: a window on a computer, from the bottom on a phone. */
 export function SupplementSheet({
-  supplements,
-}: {
-  supplements: Supplement[]
-}) {
+  isOpen,
+  supplement,
+  onClose,
+  owner,
+}: SupplementSheetProps) {
   const isPhone = useIsPhone()
-  const { isOpen, supplement, close } = useOpenSupplement(supplements)
-  const content = supplement && <Details supplement={supplement} />
+  const content = supplement && (
+    <>
+      <Details supplement={supplement} owner={owner} />
+      {owner && <DialogFooter>{owner.buttons}</DialogFooter>}
+    </>
+  )
 
   return isPhone ? (
-    <Drawer open={isOpen} onOpenChange={close}>
+    <Drawer open={isOpen} onOpenChange={onClose}>
       <DrawerContent>{content}</DrawerContent>
     </Drawer>
   ) : (
-    <Dialog open={isOpen} onOpenChange={close}>
+    <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-220">{content}</DialogContent>
     </Dialog>
   )
 }
 
 /** Two columns on a computer. On a phone they become one, in another order: hence the `order`. */
-function Details({ supplement }: { supplement: Supplement }) {
+const mainClassName =
+  "contents md:flex md:min-w-0 md:flex-col md:gap-5.5 md:overflow-y-auto md:px-8 md:pt-7.5 md:pb-7"
+const panelClassName =
+  "order-4 mx-4.5 flex shrink-0 grow flex-col gap-4.5 empty:hidden md:mx-0 md:gap-5.5"
+
+function Details({
+  supplement,
+  owner,
+}: {
+  supplement: Supplement
+  owner?: OwnerProps
+}) {
   const { t, i18n } = useTranslation()
-  const { strength, timing, description, affiliate_code: code } = supplement
-  const shop = shopOf(supplement.purchase_url)
+  const { strength } = supplement
+  const title = (
+    <div className="order-1 mx-4.5 shrink-0 wrap-anywhere md:mx-0 md:pr-11">
+      <DialogTitle className="text-2xl font-bold max-md:text-[22px]">
+        {supplement.name}
+      </DialogTitle>
+      {strength && <p className="text-muted-foreground">{strength}</p>}
+    </div>
+  )
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4.5 overflow-y-auto pb-5.5 md:grid md:grid-cols-[340px_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)] md:gap-0 md:overflow-visible md:pb-0">
@@ -63,49 +110,88 @@ function Details({ supplement }: { supplement: Supplement }) {
           </p>
         </div>
       </div>
-      <div className="contents md:flex md:min-w-0 md:flex-col md:gap-5.5 md:overflow-y-auto md:px-8 md:pt-7.5 md:pb-7">
-        <div className="order-1 mx-4.5 shrink-0 wrap-anywhere md:mx-0 md:pr-11">
-          <DialogTitle className="text-2xl font-bold max-md:text-[22px]">
-            {supplement.name}
-          </DialogTitle>
-          {strength && <p className="text-muted-foreground">{strength}</p>}
-        </div>
-        {(timing || description) && (
-          <dl className="order-4 mx-4.5 grid shrink-0 grid-cols-[84px_minmax(0,1fr)] gap-x-4 gap-y-2.5 md:mx-0 md:grid-cols-[112px_minmax(0,1fr)]">
-            {timing && <Fact term={t("supplement.when")}>{timing}</Fact>}
-            {description && (
-              <Fact term={t("supplement.description")}>{description}</Fact>
-            )}
-          </dl>
-        )}
-        {(shop || code) && (
-          <div className="order-4 mx-4.5 flex shrink-0 flex-wrap gap-2.5 md:mx-0 md:mt-auto">
-            {shop && (
-              <a
-                href={supplement.purchase_url!}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(
-                  buttonVariants(),
-                  "max-w-full shrink max-md:flex-auto"
-                )}
-              >
-                <span className="truncate">
-                  {t("supplement.buyAt", { shop })}
-                </span>
-                <ExternalLinkIcon />
-              </a>
-            )}
-            {code && (
-              <AffiliateCode
-                code={code}
-                className="max-md:flex-auto max-md:justify-center"
-              />
-            )}
+      {owner ? (
+        <Tabs
+          value={owner.tab}
+          onValueChange={owner.onTabChange}
+          className={mainClassName}
+        >
+          {title}
+          <TabsList className="order-2 mx-4.5 shrink-0 md:mx-0">
+            <TabsTab value={"details" satisfies SheetTab}>
+              {t("supplement.tabDetails")}
+            </TabsTab>
+            <TabsTab value={"stock" satisfies SheetTab}>
+              {t("supplement.tabStock")}
+            </TabsTab>
+          </TabsList>
+          <TabsPanel
+            value={"details" satisfies SheetTab}
+            className={panelClassName}
+          >
+            <Facts supplement={supplement} />
+          </TabsPanel>
+          <TabsPanel
+            value={"stock" satisfies SheetTab}
+            className={panelClassName}
+          >
+            {owner.stock}
+          </TabsPanel>
+        </Tabs>
+      ) : (
+        <div className={mainClassName}>
+          {title}
+          <div className={panelClassName}>
+            <Facts supplement={supplement} />
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
+  )
+}
+
+function Facts({ supplement }: { supplement: Supplement }) {
+  const { t } = useTranslation()
+  const { timing, description, affiliate_code: code } = supplement
+  const shop = shopOf(supplement.purchase_url)
+
+  return (
+    <>
+      {(timing || description) && (
+        <dl className="grid grid-cols-[84px_minmax(0,1fr)] gap-x-4 gap-y-2.5 md:grid-cols-[112px_minmax(0,1fr)]">
+          {timing && <Fact term={t("supplement.when")}>{timing}</Fact>}
+          {description && (
+            <Fact term={t("supplement.description")}>{description}</Fact>
+          )}
+        </dl>
+      )}
+      {(shop || code) && (
+        <div className="flex flex-wrap gap-2.5 md:mt-auto">
+          {shop && (
+            <a
+              href={supplement.purchase_url!}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                buttonVariants(),
+                "max-w-full shrink max-md:flex-auto"
+              )}
+            >
+              <span className="truncate">
+                {t("supplement.buyAt", { shop })}
+              </span>
+              <ExternalLinkIcon />
+            </a>
+          )}
+          {code && (
+            <AffiliateCode
+              code={code}
+              className="max-md:flex-auto max-md:justify-center"
+            />
+          )}
+        </div>
+      )}
+    </>
   )
 }
 

@@ -1,15 +1,20 @@
 import { Toast as ToastPrimitive } from "@base-ui/react/toast"
-import { CircleAlertIcon } from "lucide-react"
+import { CheckIcon, CircleAlertIcon } from "lucide-react"
 import type { ReactNode } from "react"
 
 const toasts = ToastPrimitive.createToastManager()
+
+/** Says that something is done. */
+export function showToast(message: string): void {
+  toasts.add({ title: message })
+}
 
 /** Says that something failed, when no field is to blame. Screen readers read it at once. */
 export function showErrorToast(message: string): void {
   toasts.add({ title: message, type: "error", priority: "high" })
 }
 
-/** Goes around the site: `showErrorToast` works from anywhere. */
+/** Goes around the site: the functions above work from anywhere. */
 export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastPrimitive.Provider toastManager={toasts} timeout={4_000}>
@@ -33,7 +38,11 @@ function Toasts() {
       className="rounded-[14px] bg-foreground py-3 pr-3.5 pl-4.5 font-semibold text-background shadow-lift transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0"
     >
       <ToastPrimitive.Content className="flex items-center gap-3">
-        <CircleAlertIcon className="shrink-0" />
+        {toast.type === "error" ? (
+          <CircleAlertIcon className="shrink-0" />
+        ) : (
+          <CheckIcon className="shrink-0" />
+        )}
         <ToastPrimitive.Title />
       </ToastPrimitive.Content>
     </ToastPrimitive.Root>

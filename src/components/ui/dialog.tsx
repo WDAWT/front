@@ -1,42 +1,124 @@
+import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { XIcon } from "lucide-react"
-import { useRef } from "react"
+import { useRef, type ComponentProps } from "react"
 import { useTranslation } from "react-i18next"
 
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 export const Dialog = DialogPrimitive.Root
+/** Asks before something that cannot be undone. A click outside does not close it. */
+export const AlertDialog = AlertDialogPrimitive.Root
 /** Works in a `Drawer` too. */
 export const DialogTitle = DialogPrimitive.Title
 
+type DialogContentProps = DialogPrimitive.Popup.Props & {
+  /** On a phone, it takes the whole screen instead of coming from the bottom. */
+  isFull?: boolean
+}
+
 export function DialogContent({
-  className,
+  isFull,
   children,
   ...props
-}: DialogPrimitive.Popup.Props) {
+}: DialogContentProps) {
   const popup = useRef<HTMLDivElement>(null)
 
   return (
+    <Popup
+      ref={popup}
+      // Its beginning, not the button that closes it.
+      initialFocus={popup}
+      isFull={isFull}
+      {...props}
+    >
+      <CloseButton className="top-2.5 right-2.5 text-muted-foreground md:top-3.5 md:right-3.5" />
+      {children}
+    </Popup>
+  )
+}
+
+/** The question comes first, and the focus goes to the first button: the one that changes nothing. */
+export function AlertDialogContent({
+  title,
+  text,
+  children,
+}: {
+  title: string
+  text: string
+  children: ComponentProps<"div">["children"]
+}) {
+  return (
+    <Popup className="md:max-w-115">
+      <DialogHeader>{title}</DialogHeader>
+      <DialogBody>
+        <DialogPrimitive.Description className="text-muted-foreground">
+          {text}
+        </DialogPrimitive.Description>
+      </DialogBody>
+      <DialogFooter>{children}</DialogFooter>
+    </Popup>
+  )
+}
+
+function Popup({ isFull, className, ...props }: DialogContentProps) {
+  return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-overlay duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
-      <DialogPrimitive.Viewport className="fixed inset-0 z-50 flex items-center justify-center p-6">
+      <DialogPrimitive.Backdrop
+        // Above another dialog too.
+        forceRender
+        className="fixed inset-0 z-50 bg-overlay duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0"
+      />
+      <DialogPrimitive.Viewport className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6">
         <DialogPrimitive.Popup
-          ref={popup}
           data-slot="dialog-content"
-          // Its beginning, not the button that closes it.
-          initialFocus={popup}
           className={cn(
-            "relative flex max-h-full w-full flex-col overflow-hidden rounded-dialog border bg-popover text-popover-foreground shadow-lift duration-100 outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+            "relative flex max-h-[94%] w-full flex-col overflow-hidden rounded-t-dialog border-t bg-popover text-popover-foreground shadow-lift duration-100 outline-none [--card:var(--popover)] md:max-h-full md:rounded-dialog md:border data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+            isFull &&
+              "max-md:h-full max-md:max-h-full max-md:rounded-none max-md:border-0",
             className
           )}
           {...props}
-        >
-          <CloseButton className="top-3.5 right-3.5 text-muted-foreground" />
-          {children}
-        </DialogPrimitive.Popup>
+        />
       </DialogPrimitive.Viewport>
     </DialogPrimitive.Portal>
+  )
+}
+
+export function DialogHeader({ children }: { children: string }) {
+  return (
+    <div className="shrink-0 pt-4.5 pr-16 pb-1.5 pl-4.5 md:pt-6 md:pr-18 md:pl-7">
+      <DialogTitle className="text-xl font-strong wrap-anywhere">
+        {children}
+      </DialogTitle>
+    </div>
+  )
+}
+
+/** What scrolls between the title and the buttons. */
+export function DialogBody({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={cn(
+        "grid min-h-0 grow content-start gap-4.5 overflow-y-auto px-4.5 pt-3 pb-5 md:gap-5.5 md:px-7 md:pt-4 md:pb-6.5",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+/** Its buttons share the width of a phone. */
+export function DialogFooter({ className, ...props }: ComponentProps<"div">) {
+  return (
+    <div
+      className={cn(
+        "flex shrink-0 justify-end gap-2.5 border-t px-4.5 pt-3 pb-4 max-md:*:flex-1 md:px-7 md:py-4",
+        className
+      )}
+      {...props}
+    />
   )
 }
 

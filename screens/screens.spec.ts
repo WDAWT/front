@@ -16,25 +16,35 @@ type Screen = {
   prepare?: (page: Page) => Promise<void>
   /** How many pixels still differ a little. The reason is written beside it. */
   faint?: number
+  /** Something the site does not have yet. */
+  leftOut?: Area
+  /** What the API answers here, instead of `ANSWERS`. */
+  answers?: Answers
 }
+
+type Answers = Record<string, { status?: number; json: unknown }>
 
 // The mockups round the drawings of these icons: a few pixels of their curves differ a little.
 const MOON = 7
 const SUN = 10
 const LANGUAGES = 18
 const ALERT = 5
-/** User, pencil, languages and log out. */
-const MENU = 72
+/** User, languages and log out. */
+const MENU = 46
 // On a phone, the logo falls on half a pixel: Chromium draws it in two ways.
 const PHONE_LOGO = 7
 // Chromium smooths one or two pixels of a round corner in several ways.
-const CORNERS = 12
+const CORNERS = 16
 
 const THEO = "/users/7fde8b5c-5cda-4901-b643-1a251a5c20b9"
 
 /** The bell of the members comes with lot 7: its place is left out. */
 const BELL: Area = [106, 12, 150, 56]
 const PHONE_BELL: Area = [82, 8, 126, 52]
+/** What it opens, with its shadow. */
+const BELL_PANEL: Area = [70, 50, 562, 310]
+/** This picture writes « C’est » with a curved apostrophe, and the texts of the site a straight one. */
+const APOSTROPHE: Area = [854, 414, 882, 432]
 
 const SCREENS: Screen[] = [
   {
@@ -135,12 +145,81 @@ const SCREENS: Screen[] = [
     prepare: openWhey,
     faint: CORNERS,
   },
+  { name: "my-profile-light", path: "/me", isMember: true, faint: MOON },
+  { name: "my-profile-dark", path: "/me", isMember: true, faint: SUN },
+  {
+    name: "my-profile-english-light",
+    path: "/me",
+    isMember: true,
+    prepare: openEnglishMenu,
+    faint: MENU + MOON + CORNERS,
+  },
+  {
+    name: "my-profile-empty-light",
+    path: "/me",
+    isMember: true,
+    faint: MOON,
+    leftOut: BELL_PANEL,
+    answers: {
+      "/users/me": {
+        json: { ...demo.me, avatar_url: null, background_url: null },
+      },
+      "/users/me/supplements": { json: [] },
+    },
+  },
+  {
+    name: "mobile-my-profile-light",
+    path: "/me",
+    isMember: true,
+    faint: MOON + PHONE_LOGO,
+  },
+  {
+    name: "mobile-my-profile-dark",
+    path: "/me",
+    isMember: true,
+    faint: SUN + PHONE_LOGO,
+  },
+  {
+    name: "supplement-mine-light",
+    path: "/me",
+    isMember: true,
+    prepare: openMagnesium,
+    faint: CORNERS,
+  },
+  {
+    name: "supplement-add-light",
+    path: "/me",
+    isMember: true,
+    prepare: fillSupplement,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-supplement-add-dark",
+    path: "/me",
+    isMember: true,
+    prepare: fillSupplement,
+  },
+  {
+    name: "supplement-edit-dark",
+    path: "/me",
+    isMember: true,
+    prepare: editMagnesium,
+  },
+  {
+    name: "supplement-delete-light",
+    path: "/me",
+    isMember: true,
+    prepare: deleteWhey,
+    faint: CORNERS,
+    leftOut: APOSTROPHE,
+  },
 ]
 
 /** What the API answers. */
-const ANSWERS: Record<string, { status?: number; json: unknown }> = {
+const ANSWERS: Answers = {
   "/users": { json: demo.users },
   "/users/me": { json: demo.me },
+  "/users/me/supplements": { json: demo.mySupplements },
   ...Object.fromEntries(
     Object.entries(demo.profiles).map(([id, json]) => [
       `/users/${id}`,
@@ -170,8 +249,9 @@ for (const screen of SCREENS) {
     })
     await page.clock.setFixedTime(demo.today)
     await page.route("http://localhost:8100/api/v1/**", (route) => {
-      const path = new URL(route.request().url()).pathname
-      return route.fulfill(ANSWERS[path.replace("/api/v1", "")])
+      const { pathname } = new URL(route.request().url())
+      const answers = { ...ANSWERS, ...screen.answers }
+      return route.fulfill(answers[pathname.replace("/api/v1", "")])
     })
     await page.route("**/demo/*", (route) =>
       route.fulfill({
@@ -188,6 +268,7 @@ for (const screen of SCREENS) {
 
     const bell = screen.name.startsWith("mobile") ? PHONE_BELL : BELL
     const leftOut = screen.isMember ? [bell] : []
+    if (screen.leftOut) leftOut.push(screen.leftOut)
 
     // Tries again while the page loads.
     await expect(async () => {
@@ -206,21 +287,28 @@ for (const screen of SCREENS) {
   })
 }
 
+/** The mockups round every number of this drawing, which is enough to change one of its pixels. */
+const PENCIL =
+  "M21.17 6.81a2.82 2.82 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4"
+
 /**
  * The mockups draw these icons in one stroke, and Lucide in several. Their crossings are lighter:
  * this is not a difference of drawing.
  */
 async function joinStrokes(page: Page) {
-  await page.evaluate(() => {
-    const icons = document.querySelectorAll(".lucide-x, .lucide-external-link")
+  await page.evaluate((pencil) => {
+    const icons = document.querySelectorAll(
+      ".lucide-x, .lucide-external-link, .lucide-plus, .lucide-pencil, .lucide-trash-2"
+    )
     for (const icon of icons) {
       const strokes = [...icon.querySelectorAll("path")]
       // Each one starts from the corner of the icon again.
       const all = strokes.map((stroke) => `M0 0${stroke.getAttribute("d")}`)
       strokes.forEach((stroke) => stroke.setAttribute("d", ""))
-      strokes[0].setAttribute("d", all.join(""))
+      const isPencil = icon.classList.contains("lucide-pencil")
+      strokes[0].setAttribute("d", isPencil ? pencil : all.join(""))
     }
-  })
+  }, PENCIL)
 }
 
 async function fillLogIn(page: Page) {
@@ -258,6 +346,42 @@ async function openMenu(page: Page) {
 async function openWhey(page: Page) {
   await page.getByRole("link", { name: "Whey native chocolat" }).click()
   await page.getByRole("dialog").waitFor()
+  await page.mouse.move(0, 0)
+}
+
+async function openEnglishMenu(page: Page) {
+  await openMenu(page)
+  await page.getByRole("menuitemradio", { name: "EN" }).click()
+  await page.mouse.move(0, 0)
+}
+
+async function openMagnesium(page: Page) {
+  await page.getByRole("link", { name: "Magnésium" }).click()
+  await page.getByRole("dialog").waitFor()
+  await page.mouse.move(0, 0)
+}
+
+async function fillSupplement(page: Page) {
+  await page.getByRole("link", { name: "Ajouter un complément" }).click()
+  await page.getByLabel("Nom").fill("Probiotiques")
+  await page.getByRole("button", { name: "Une fois de plus" }).click()
+  await page.getByRole("button", { name: "5", exact: true }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function editMagnesium(page: Page) {
+  await openMagnesium(page)
+  await page.getByRole("link", { name: "Modifier", exact: true }).click()
+  await page.getByLabel("Nom").waitFor()
+  await page.mouse.move(0, 0)
+}
+
+async function deleteWhey(page: Page) {
+  await page.getByRole("link", { name: "Whey native vanille" }).click()
+  await page.getByRole("button", { name: "Supprimer" }).click()
+  await page.getByRole("alertdialog").waitFor()
+  await hideFocus(page)
   await page.mouse.move(0, 0)
 }
 

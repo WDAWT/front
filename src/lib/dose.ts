@@ -9,18 +9,28 @@ type Dose = Pick<
   "dose_amount" | "dose_unit" | "intakes_per_day" | "days_per_week"
 >
 
+type Frequency = Pick<Dose, "intakes_per_day" | "days_per_week">
+
 const EVERY_DAY = 7
 
 /** « 2 gélules » */
-export function doseAmount(dose: Dose, { t, language }: I18n): string {
-  return t(`dose.${dose.dose_unit}`, {
-    count: dose.dose_amount,
-    value: formatNumber(dose.dose_amount, language),
+export function doseAmount(dose: Dose, i18n: I18n): string {
+  return amountOf(dose.dose_amount, dose.dose_unit, i18n)
+}
+
+export function amountOf(
+  value: number,
+  unit: Dose["dose_unit"],
+  { t, language }: I18n
+): string {
+  return t(`dose.${unit}`, {
+    count: value,
+    value: formatNumber(value, language),
   })
 }
 
 /** « 2 fois par jour, 5 jours par semaine », in the sheet and in the form. */
-export function doseFrequency(dose: Dose, { t }: I18n): string {
+export function doseFrequency(dose: Frequency, { t }: I18n): string {
   return t("dose.both", {
     times: timesADay(dose, t),
     days:
@@ -31,7 +41,7 @@ export function doseFrequency(dose: Dose, { t }: I18n): string {
 }
 
 /** « 2 fois par jour, 5 j/7 », on a card. What goes without saying is left out. */
-export function shortDoseFrequency(dose: Dose, { t }: I18n): string {
+export function shortDoseFrequency(dose: Frequency, { t }: I18n): string {
   const count = dose.days_per_week
   if (count === EVERY_DAY) return timesADay(dose, t)
   if (dose.intakes_per_day === 1) return t("dose.daysAWeek", { count })
@@ -41,7 +51,7 @@ export function shortDoseFrequency(dose: Dose, { t }: I18n): string {
   })
 }
 
-function timesADay(dose: Dose, t: I18n["t"]): string {
+function timesADay(dose: Frequency, t: I18n["t"]): string {
   return dose.intakes_per_day === 2
     ? t("dose.twiceADay")
     : t("dose.timesADay", { count: dose.intakes_per_day })

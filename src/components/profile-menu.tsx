@@ -7,7 +7,7 @@ import {
   UserIcon,
 } from "lucide-react"
 import { useTranslation } from "react-i18next"
-import { Link } from "react-router"
+import { Link, useLocation } from "react-router"
 
 import { useMe } from "@/api/me"
 import { logOut } from "@/api/session"
@@ -25,11 +25,13 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { setLanguage } from "@/lib/i18n"
+import { ADD_LINK } from "@/lib/opened"
 
 /** The avatar of the bar. Without an answer about the member, the menu still works. */
 export function ProfileMenu() {
   const { t, i18n } = useTranslation()
   const { data: me } = useMe()
+  const { pathname } = useLocation()
 
   return (
     <DropdownMenu>
@@ -65,7 +67,15 @@ export function ProfileMenu() {
             <PencilIcon />
             {t("nav.editProfile")}
           </DropdownMenuLink>
-          <DropdownMenuLink render={<Link to="/me?add" />}>
+          <DropdownMenuLink
+            render={
+              <Link
+                {...ADD_LINK}
+                to="/me?add"
+                state={pathname === "/me" ? ADD_LINK.state : undefined}
+              />
+            }
+          >
             <PlusIcon />
             {t("nav.addSupplement")}
           </DropdownMenuLink>
