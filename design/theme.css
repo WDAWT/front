@@ -67,6 +67,10 @@
   --color-pill-empty: var(--pill-empty);
   --color-pill-empty-deep: var(--pill-empty-deep);
   --color-pill-soft: var(--pill-soft);
+  /* What brings the calories of a meal or of a day. */
+  --color-carbs: var(--carbs);
+  --color-protein: var(--protein);
+  --color-fat: var(--fat);
   --color-segment: var(--segment);
   --color-knob: var(--knob);
   --color-knob-on: var(--knob-on);
@@ -126,6 +130,9 @@
   --pill-empty: #d5e0db;
   --pill-empty-deep: #bfd0c8;
   --pill-soft: #93dcc0;
+  --carbs: #93dcc0;
+  --protein: #10a877;
+  --fat: #0b3b2e;
   --segment: #ffffff;
   --knob: #ffffff;
   --knob-on: #ffffff;
@@ -168,6 +175,9 @@
   --pill-empty: #2d3432;
   --pill-empty-deep: #3a4542;
   --pill-soft: #1f6b51;
+  --carbs: #1f6b51;
+  --protein: #34d399;
+  --fat: #d7f7ea;
   --segment: #3a3a42;
   --knob-on: #0c1210;
   --warning: #2f2512;

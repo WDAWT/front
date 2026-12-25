@@ -36,13 +36,15 @@
         <img class="cover" src="../images/couverture-collines.webp" alt="">
         <div class="profile-id">
           <img class="avatar" src="../images/avatar-camille.webp" alt="">
-          <div class="profile-name">
-            <h1>Camille</h1>
-            <p class="muted">7 compléments</p>
-          </div>
+          <div class="profile-name alone"><h1>Camille</h1></div>
           <div class="profile-actions"><button class="btn btn-outline"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="pencil"><path d="M21.17 6.81a2.82 2.82 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4"></path></svg>Modifier mon profil</button></div>
         </div>
       </header>
+      <div class="profile-tabs">
+        <div class="tabs" role="tablist" aria-label="Rubriques du profil">
+          <button role="tab" aria-selected="" class="on"><span class="long">Compléments alimentaires</span><span class="short">Compléments</span><span class="n">&nbsp;7</span></button><button role="tab" class=""><span class="long">Repas</span><span class="short">Repas</span><span class="n">&nbsp;7</span></button><button role="tab" class=""><span class="long">Journées alimentaires</span><span class="short">Journées</span><span class="n">&nbsp;3</span></button>
+        </div>
+      </div>
       <section class="supps">
         <button class="supp supp-add"><span class="plus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="plus"><path d="M5 12h14M12 5v14"></path></svg></span><span>Ajouter un complément</span></button>
         <button class="supp">
@@ -61,7 +63,6 @@
               <span class="dose-text"><b>2&nbsp;gélules</b>1 fois par jour</span>
             </span>
             <span class="stock ok">
-              <span class="stock-days">25 j</span>
               <span class="stock-left">Reste 50&nbsp;gélules</span>
               <span class="stock-when">Fin le 18 janv.</span>
             </span>
@@ -83,7 +84,6 @@
               <span class="dose-text"><b>2&nbsp;gouttes</b>1 fois par jour</span>
             </span>
             <span class="stock low">
-              <span class="stock-days">5 j</span>
               <span class="stock-left">Reste 10&nbsp;gouttes</span>
               <span class="stock-when">Fin dans 5 jours</span>
             </span>
@@ -105,7 +105,6 @@
               <span class="dose-text"><b>5&nbsp;g</b>1 fois par jour</span>
             </span>
             <span class="stock ok">
-              <span class="stock-days">61 j</span>
               <span class="stock-left">Reste 305&nbsp;g</span>
               <span class="stock-when">Fin le 23 févr.</span>
             </span>
@@ -127,7 +126,6 @@
               <span class="dose-text"><b>1&nbsp;gélule</b>2 fois par jour</span>
             </span>
             <span class="stock out">
-              <span class="stock-days">0 j</span>
               <span class="stock-left">Reste 0&nbsp;gélule</span>
               <span class="stock-when">Épuisé</span>
             </span>
@@ -149,7 +147,6 @@
               <span class="dose-text"><b>1&nbsp;dose</b>4 jours par semaine</span>
             </span>
             <span class="stock ok">
-              <span class="stock-days">35 j</span>
               <span class="stock-left">Reste 20&nbsp;doses</span>
               <span class="stock-when">Fin le 28 janv.</span>
             </span>
@@ -170,7 +167,6 @@
               <span class="dose-text"><b>1&nbsp;sachet</b>3 jours par semaine</span>
             </span>
             <span class="stock none">
-              <span class="stock-days">0 j</span>
               <span class="stock-left">Aucun achat noté</span>
               <span class="stock-when">Noter un achat</span>
             </span>
@@ -192,7 +188,6 @@
               <span class="dose-text"><b>1&nbsp;comprimé</b>1 fois par jour</span>
             </span>
             <span class="stock ok">
-              <span class="stock-days">66 j</span>
               <span class="stock-left">Reste 66&nbsp;comprimés</span>
               <span class="stock-when">Fin le 28 févr.</span>
             </span>
@@ -231,6 +226,7 @@
             <div><b>1 gélule</b><span class="muted">2 fois par jour, 5 jours par semaine</span></div>
           </div>
         </div>
+        <div class="add-nut"><button class="link-btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="plus"><path d="M5 12h14M12 5v14"></path></svg>Ajouter les valeurs nutritionnelles</button><p class="hint">Pour une whey ou un gainer : elles comptent dans tes repas.</p></div>
         <div class="field"><label class="label" for="f-timing">Moment de la prise <span class="muted">(facultatif)</span></label><input class="input" id="f-timing" maxlength="200" value="" placeholder="Ex. : au réveil et au coucher" style=""></div>
         <div class="two">
           <div class="field"><label class="label" for="f-url">Lien d'achat <span class="muted">(facultatif)</span></label><input class="input" id="f-url" type="url" value="" placeholder="https://" style=""></div>
