@@ -1,3 +1,5 @@
+import { execFileSync } from "node:child_process"
+
 import {
   expect,
   type BrowserContext,
@@ -109,6 +111,42 @@ export async function buy(
 ) {
   const purchase = { purchased_on, quantity }
   await callApi(page, "POST", `/supplements/${supplementId}/restocks`, purchase)
+}
+
+let adminEmail: string | undefined
+
+/** An admin, for all the tests of this process. Only the command line of the API creates one. */
+function createAdmin(): string {
+  const id = crypto.randomUUID()
+  const email = `${id}@example.com`
+  const command =
+    "compose exec -T api python -m src.entrypoints.cli create-admin"
+  const username = `Test ${id.slice(0, 13)}`
+  execFileSync(
+    "docker",
+    [...command.split(" "), "--email", email, "--username", username],
+    // It asks for the password twice.
+    { input: `${PASSWORD}\n${PASSWORD}\n`, stdio: "pipe" }
+  )
+  return email
+}
+
+/** Creates the reminders of everyone at once, as the API does every day at 8:00. */
+export async function sendReminders(page: Page) {
+  adminEmail ??= createAdmin()
+  const apiUrl = await page.evaluate(
+    () => (window as unknown as { wdawt: Config }).wdawt.apiUrl
+  )
+  const { request } = page
+  const session = await request.post(`${apiUrl}/api/v1/auth/login`, {
+    data: { email: adminEmail, password: PASSWORD },
+  })
+  const { access_token } = await session.json()
+  const answer = await request.post(
+    `${apiUrl}/api/v1/admin/jobs/restock-reminders`,
+    { headers: { Authorization: `Bearer ${access_token}` } }
+  )
+  expect(answer.ok()).toBe(true)
 }
 
 /**

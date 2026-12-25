@@ -29,6 +29,8 @@ test.each([
   ["2027-01-18", "18 janv.", "Jan 18"],
   ["2027-11-24", "24 nov.", "Nov 24"],
   ["2027-11-25", "25 nov. 2027", "Nov 25, 2027"],
+  ["2026-01-24", "24 janv.", "Jan 24"],
+  ["2026-01-23", "23 janv. 2026", "Jan 23, 2026"],
 ])("on December 24, 2026, %s is « %s » or “%s”", (day, french, english) => {
   expect(shortDate(day, "fr", "2026-12-24")).toBe(french)
   expect(shortDate(day, "en", "2026-12-24")).toBe(english)

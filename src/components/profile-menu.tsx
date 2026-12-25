@@ -25,7 +25,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { setLanguage } from "@/lib/i18n"
-import { ADD_LINK } from "@/lib/opened"
+import { ADD_LINK, onMyPage } from "@/lib/opened"
 
 /** The avatar of the bar. Without an answer about the member, the menu still works. */
 export function ProfileMenu() {
@@ -67,15 +67,7 @@ export function ProfileMenu() {
             <PencilIcon />
             {t("nav.editProfile")}
           </DropdownMenuLink>
-          <DropdownMenuLink
-            render={
-              <Link
-                {...ADD_LINK}
-                to="/me?add"
-                state={pathname === "/me" ? ADD_LINK.state : undefined}
-              />
-            }
-          >
+          <DropdownMenuLink render={<Link {...onMyPage(ADD_LINK, pathname)} />}>
             <PlusIcon />
             {t("nav.addSupplement")}
           </DropdownMenuLink>

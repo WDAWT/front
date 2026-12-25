@@ -57,7 +57,7 @@ Two other commands need a real browser. Install it once, which asks for the admi
 npx playwright install --with-deps chromium
 ```
 
-- `npm run test:e2e` uses the site and the API of `docker compose up`. It leaves a few accounts there, whose names start with `Test`.
+- `npm run test:e2e` uses the site and the API of `docker compose up`. It leaves a few accounts there, whose names start with `Test`. One of them is an admin, which starts the reminders.
 - `npm run screens` compares the site with the pictures of `design/screens`, pixel by pixel. It needs nothing else. `.screens` then holds the pages of the site, with what differs in red.
 
 Every pull request goes through the same checks, then builds, starts and scans the image on both architectures.

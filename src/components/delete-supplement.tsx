@@ -2,12 +2,13 @@ import { Trash2Icon } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 
+import { isOutdated } from "@/api/client"
 import {
   deleteSupplement,
-  isOutdated,
   refreshMySupplements,
   type MySupplement,
 } from "@/api/my-supplements"
+import { refreshNotifications } from "@/api/notifications"
 import { Button } from "@/components/ui/button"
 import { AlertDialog, AlertDialogContent } from "@/components/ui/dialog"
 import { showErrorToast, showToast } from "@/components/ui/toast"
@@ -32,7 +33,8 @@ export function DeleteSupplement({
     setIsPending(true)
     try {
       await deleteSupplement(id)
-      await refreshMySupplements()
+      // Its reminders go away with it.
+      await Promise.all([refreshMySupplements(), refreshNotifications()])
       showToast(t("supplement.deleted"))
       onClose()
     } catch (error) {
