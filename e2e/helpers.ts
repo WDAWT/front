@@ -97,6 +97,28 @@ export async function callApi<Answer>(
   )
 }
 
+/** A new member with some supplements, seen by a visitor. */
+export async function visitProfile(page: Page, ...supplements: object[]) {
+  await page.goto("/register")
+  const { name } = await signUp(page)
+  const { id } = await callApi<{ id: string }>(page, "GET", "/users/me")
+  const added: { id: string }[] = []
+  for (const supplement of supplements) {
+    added.push(
+      await callApi(page, "POST", "/supplements", {
+        ...SUPPLEMENT,
+        ...supplement,
+      })
+    )
+  }
+  await logOut(page)
+  await page.goto("/")
+  await expect(page.getByRole("heading")).toContainText("Membres")
+  await page.goto(`/users/${id}`)
+  await expect(page.getByRole("heading")).toHaveText(name)
+  return { id, name, supplements: added }
+}
+
 /** The day in Paris, or some days before it, as the API writes it. */
 export function dayInParis(daysAgo = 0): string {
   const day = new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000)
@@ -114,6 +136,14 @@ export async function buy(
 }
 
 let adminEmail: string | undefined
+
+/** Goes to a page as an admin. */
+export async function visitAsAdmin(page: Page, path: string) {
+  adminEmail ??= createAdmin()
+  await page.goto(`/login?${new URLSearchParams({ next: path })}`)
+  await logIn(page, adminEmail)
+  await expect(page).toHaveURL(path)
+}
 
 /** An admin, for all the tests of this process. Only the command line of the API creates one. */
 function createAdmin(): string {

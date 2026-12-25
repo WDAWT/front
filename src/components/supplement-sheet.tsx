@@ -28,6 +28,8 @@ type SupplementSheetProps = {
   onClose: (reason: string) => void
   /** For its owner. */
   owner?: OwnerProps
+  /** At the bottom, for its owner or an admin. */
+  buttons?: ReactNode
   /** What opens above it. */
   children?: ReactNode
 }
@@ -37,7 +39,6 @@ type OwnerProps = {
   onTabChange: (tab: SheetTab) => void
   /** What the second tab holds. */
   stock: ReactNode
-  buttons: ReactNode
 }
 
 /** Opens above a profile: a window on a computer, from the bottom on a phone. */
@@ -46,6 +47,7 @@ export function SupplementSheet({
   supplement,
   onClose,
   owner,
+  buttons,
   children,
 }: SupplementSheetProps) {
   const isPhone = useIsPhone()
@@ -54,7 +56,7 @@ export function SupplementSheet({
   const content = supplement && (
     <>
       <Details supplement={supplement} owner={owner} />
-      {owner && <DialogFooter>{owner.buttons}</DialogFooter>}
+      {buttons && <DialogFooter>{buttons}</DialogFooter>}
       {children}
     </>
   )

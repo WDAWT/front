@@ -4,7 +4,12 @@ import { useTranslation } from "react-i18next"
 import { Link } from "react-router"
 
 import { useMe } from "@/api/me"
-import { useMySupplements, type MySupplement } from "@/api/my-supplements"
+import {
+  refreshMySupplements,
+  useMySupplements,
+  type MySupplement,
+} from "@/api/my-supplements"
+import { refreshNotifications } from "@/api/notifications"
 import { DeleteSupplement } from "@/components/delete-supplement"
 import { LeaveQuestion } from "@/components/leave-question"
 import { LoadError } from "@/components/load-error"
@@ -104,31 +109,33 @@ function Opened({ supplements }: { supplements: MySupplement[] }) {
                 onChange={setHasChanges}
               />
             ),
-            buttons: (
-              <>
-                <Button
-                  variant="outline-destructive"
-                  onClick={() => {
-                    // A purchase that was typed goes with it.
-                    setHasChanges(false)
-                    close()
-                    setDeleting(shownSheet)
-                  }}
-                  className="md:mr-auto"
-                >
-                  <Trash2Icon />
-                  {t("common.delete")}
-                </Button>
-                <Link
-                  {...editLink(shownSheet.id)}
-                  className={buttonVariants({ variant: "outline" })}
-                >
-                  <PencilIcon />
-                  {t("common.edit")}
-                </Link>
-              </>
-            ),
           }
+        }
+        buttons={
+          shownSheet && (
+            <>
+              <Button
+                variant="outline-destructive"
+                onClick={() => {
+                  // A purchase that was typed goes with it.
+                  setHasChanges(false)
+                  close()
+                  setDeleting(shownSheet)
+                }}
+                className="md:mr-auto"
+              >
+                <Trash2Icon />
+                {t("common.delete")}
+              </Button>
+              <Link
+                {...editLink(shownSheet.id)}
+                className={buttonVariants({ variant: "outline" })}
+              >
+                <PencilIcon />
+                {t("common.edit")}
+              </Link>
+            </>
+          )
         }
       >
         <LeaveQuestion question={question} />
@@ -149,6 +156,10 @@ function Opened({ supplements }: { supplements: MySupplement[] }) {
       </Dialog>
       <DeleteSupplement
         supplement={deleting}
+        // Its reminders go away with it.
+        refresh={() =>
+          Promise.all([refreshMySupplements(), refreshNotifications()])
+        }
         onClose={() => setDeleting(undefined)}
       />
     </>
