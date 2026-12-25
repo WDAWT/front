@@ -45,9 +45,17 @@ const CORNERS = 16
 /** This page scrolls in a frame in its mockup: one pixel on a corner of each card and of the button. */
 const FRAME = 8
 
-// The icons under these sheets, or in a table, fall between two pixels, at the same place as in the
+// The icons under these sheets, in a table or in a line fall between two pixels, at the same place as in the
 // mockups.
 const FOOTER = 40
+
+/**
+ * Chromium draws a page by tiles of 256 pixels. Two dialogs that are not in the same frame do not
+ * have the same ones: the edges of what crosses two tiles differ a little, at the same place.
+ */
+const TILES = 61
+/** The bottom of the capsules crosses two of them. */
+const RACK: Area = [409, 252, 1031, 262]
 
 const THEO = "/users/7fde8b5c-5cda-4901-b643-1a251a5c20b9"
 
@@ -127,6 +135,7 @@ const NEW_MEMBER = {
 /** Three days hold this meal. */
 const CHICKEN = "Poulet, riz et haricots verts"
 const MY_MEALS = demo.meals[demo.me.id as keyof typeof demo.meals]
+const MY_DAYS = demo.dietDays[demo.me.id as keyof typeof demo.dietDays]
 const CHICKEN_COPY = {
   ...MY_MEALS.find(({ name }) => name === CHICKEN)!,
   id: "4f0c1c52-6e2e-4a0b-9d1d-3f6b2c1f7a90",
@@ -552,6 +561,81 @@ const SCREENS: Screen[] = [
     faint: CORNERS,
   },
   {
+    name: "my-days-light",
+    path: "/me/days",
+    isMember: true,
+  },
+  {
+    name: "my-days-dark",
+    path: "/me/days",
+    isMember: true,
+  },
+  {
+    name: "my-days-empty-light",
+    path: "/me/days",
+    isMember: true,
+    answers: NEW_MEMBER,
+  },
+  {
+    name: "my-days-english-light",
+    path: "/me/days",
+    isMember: true,
+    prepare: speakEnglish,
+  },
+  {
+    name: "mobile-my-days-dark",
+    path: "/me/days",
+    isMember: true,
+  },
+  {
+    name: "day-mine-dark",
+    path: "/me/days",
+    isMember: true,
+    prepare: (page) => openCard(page, "Journée ON"),
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-day-mine-dark",
+    path: `/me/days?day=${MY_DAYS[0].id}`,
+    isMember: true,
+  },
+  {
+    name: "day-errors-light",
+    path: "/me/days",
+    isMember: true,
+    prepare: sendEmptyDay,
+    faint: CORNERS + TILES,
+  },
+  {
+    name: "day-edit-light",
+    path: "/me/days",
+    isMember: true,
+    prepare: (page) => openEdit(page, "Journée ON"),
+    faint: CORNERS + TILES,
+    leftOut: [RACK],
+  },
+  {
+    name: "mobile-day-edit-light",
+    path: "/me/days",
+    isMember: true,
+    prepare: (page) => openEdit(page, "Journée ON"),
+    faint: FOOTER,
+  },
+  {
+    name: "day-delete-light",
+    path: "/me/days",
+    isMember: true,
+    prepare: (page) => askToDelete(page, "Journée ON"),
+    faint: CORNERS,
+  },
+  {
+    name: "days-reorder-light",
+    path: "/me/days",
+    isMember: true,
+    prepare: openOrder,
+    faint: CORNERS,
+  },
+  {
     name: "settings-light",
     path: "/settings",
     isMember: true,
@@ -589,9 +673,7 @@ const ANSWERS: Answers = {
   "/users/me": { json: demo.me },
   "/users/me/supplements": { json: demo.mySupplements },
   "/users/me/meals": { json: MY_MEALS },
-  "/users/me/diet-days": {
-    json: demo.dietDays[demo.me.id as keyof typeof demo.dietDays],
-  },
+  "/users/me/diet-days": { json: MY_DAYS },
   "/users/me/foods": { json: demo.myFoods },
   "/diet-days": { json: demo.latestDietDays },
   "/notifications": { json: demo.notifications },
@@ -764,6 +846,11 @@ async function openEnglishMenu(page: Page) {
   await page.mouse.move(0, 0)
 }
 
+async function speakEnglish(page: Page) {
+  await page.evaluate(() => localStorage.setItem("wdawt-language", "en"))
+  await page.reload()
+}
+
 async function fillSupplement(page: Page) {
   await page.getByRole("link", { name: "Ajouter un complément" }).click()
   await waitForOpening(page)
@@ -856,6 +943,19 @@ async function deleteSkyr(page: Page) {
   await page.getByRole("button", { name: "Supprimer Skyr nature" }).click()
   await page.getByRole("alertdialog").waitFor()
   await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function sendEmptyDay(page: Page) {
+  await page.getByRole("link", { name: "Créer une journée" }).click()
+  await page.getByRole("button", { name: "Créer la journée" }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function openOrder(page: Page) {
+  await page.getByRole("link", { name: "Ranger" }).click()
+  await page.getByRole("dialog").waitFor()
   await page.mouse.move(0, 0)
 }
 

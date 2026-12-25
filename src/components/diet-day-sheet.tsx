@@ -74,7 +74,7 @@ function Meals({ day }: { day: DietDay }) {
       <TableBody className="[&_td,&_th]:py-3.25 [&_td,&_th]:align-top">
         {day.meals.map(({ time, meal }) => (
           <tr key={`${time} ${meal.id}`}>
-            <th scope="row" className="pr-2.5 leading-[1.4]">
+            <th scope="row" className="pr-2.5 leading-[1.4] wrap-anywhere">
               <b className="font-strong">{timeText(time, i18n.language)}</b>
             </th>
             <td>

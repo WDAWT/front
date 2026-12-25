@@ -113,9 +113,9 @@ export async function visitProfile(page: Page, ...supplements: object[]) {
   }
   await logOut(page)
   await page.goto("/")
-  await expect(page.getByRole("heading")).toContainText("Membres")
+  await expect(page.getByRole("heading", { name: "Membres" })).toBeVisible()
   await page.goto(`/users/${id}`)
-  await expect(page.getByRole("heading")).toHaveText(name)
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(name)
   return { id, name, supplements: added }
 }
 

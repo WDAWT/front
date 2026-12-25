@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 
 /** What a meal or a day holds, in its form. */
 export function Lines(props: Omit<ComponentProps<"ul">, "className">) {
-  return <ul className="rounded-dialog border" {...props} />
+  return <ul className="w-full rounded-dialog border" {...props} />
 }
 
 /** Its columns are the ones of the page. On a phone, it takes two rows. */
