@@ -1,0 +1,17 @@
+# Secrets
+.env
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Tests
+coverage/
+playwright-report/
+test-results/
+.screens/
+
+# Editors
+.idea/
+.vscode/

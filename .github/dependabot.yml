@@ -1,0 +1,44 @@
+version: 2
+
+# Every entry waits a week before proposing a new version, because a hijacked release is usually
+# found within days. Security updates do not wait.
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: chore, include: scope }
+    groups:
+      actions: { patterns: ["*"] }
+
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: chore, include: scope }
+    groups:
+      npm: { update-types: [minor, patch] }
+
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: chore, include: scope }
+    ignore:
+      # The major version of Node changes by hand, together with .nvmrc.
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
+      # Only its even minor versions are stable: go to the next one by hand.
+      - dependency-name: nginx
+        update-types:
+          ["version-update:semver-major", "version-update:semver-minor"]
+
+  - package-ecosystem: docker-compose
+    directories: [/, /.github/tools]
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: chore, include: scope }
+    ignore:
+      # A new major version of PostgreSQL needs a data migration.
+      - dependency-name: postgres
+        update-types: ["version-update:semver-major"]

@@ -1,0 +1,112 @@
+# `docker compose up` builds the site from the current branch and starts it with the published API
+# and its services. Nothing else is needed, not even the repository of the API.
+# The ports and the data are not those of the repository of the API, so both can run together.
+# Every value is local: never reuse them on a server.
+name: wdawt-front
+
+x-healthcheck: &healthcheck
+  interval: 30s
+  timeout: 3s
+  retries: 5
+  # Checks every second while starting, then every 30 seconds to keep the logs readable.
+  start_period: 60s
+  start_interval: 1s
+
+x-api: &api
+  image: ghcr.io/wdawt/back:0.1.0
+  read_only: true
+  environment:
+    APP_ENV: dev
+    # The site in Docker, at both of its local addresses, and `npm run dev`.
+    CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173
+    JWT_SECRET: local-only-secret-do-not-use-on-a-server
+    DATABASE_URL: postgresql+asyncpg://wdawt:wdawt-local@postgres:5432/wdawt
+    S3_ENDPOINT_URL: http://storage:9000
+    # The address browsers use to load the pictures.
+    S3_PUBLIC_URL: http://localhost:9100
+    S3_BUCKET: wdawt
+    S3_ACCESS_KEY_ID: wdawt-local
+    S3_SECRET_ACCESS_KEY: wdawt-local-secret
+
+services:
+  front:
+    image: wdawt-front
+    build: .
+    # Rebuilds on every `up`, so that the site always runs the code of the current branch.
+    pull_policy: build
+    environment:
+      API_URL: http://localhost:8100
+    ports:
+      - "127.0.0.1:3000:8080"
+    # Same constraints as on the cluster.
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health/live"]
+
+  api:
+    <<: *api
+    ports:
+      - "127.0.0.1:8100:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      create-bucket:
+        condition: service_completed_successfully
+    healthcheck:
+      <<: *healthcheck
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/health/live")
+
+  # Creates or updates the tables, then stops.
+  migrate:
+    <<: *api
+    command: [alembic, upgrade, head]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Creates the bucket of the pictures, then stops.
+  create-bucket:
+    <<: *api
+    command: [python, -m, src.entrypoints.cli, create-bucket]
+    depends_on:
+      storage:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: wdawt
+      POSTGRES_PASSWORD: wdawt-local
+      POSTGRES_DB: wdawt
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U wdawt -d wdawt"]
+
+  storage:
+    image: rustfs/rustfs:1.1.0
+    environment:
+      RUSTFS_ACCESS_KEY: wdawt-local
+      RUSTFS_SECRET_KEY: wdawt-local-secret
+    ports:
+      - "127.0.0.1:9100:9000"
+    volumes:
+      - storage-data:/data
+    healthcheck:
+      <<: *healthcheck
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/health"]
+
+volumes:
+  postgres-data:
+  storage-data:

@@ -1,0 +1,9 @@
+design/
+dist/
+.claude/
+.github/rulesets/
+package-lock.json
+skills-lock.json
+src/api/schema.d.ts
+playwright-report/
+test-results/

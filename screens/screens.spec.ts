@@ -1,0 +1,559 @@
+import { readFileSync, writeFileSync } from "node:fs"
+import { basename } from "node:path"
+
+import { expect, test, type Page } from "@playwright/test"
+
+import demo from "../design/demo.json" with { type: "json" }
+import { waitForOpening } from "../e2e/helpers.ts"
+import { compare, type Area } from "./compare.ts"
+
+type Screen = {
+  /** The name of its picture, which also tells its theme. */
+  name: string
+  path: string
+  /** Shows the site to Camille instead of a visitor. */
+  isMember?: boolean
+  /** The way to the state of the picture. */
+  prepare?: (page: Page) => Promise<void>
+  /** How many pixels still differ a little. The reason is written beside it. */
+  faint?: number
+  /** Something that cannot be the same. The reason is written beside it. */
+  leftOut?: Area
+  /** What the API answers here, instead of `ANSWERS`. */
+  answers?: Answers
+}
+
+type Answers = Record<string, { status?: number; json: unknown }>
+
+// The mockups round the drawings of these icons: a few pixels of their curves differ a little.
+const LANGUAGES = 18
+const ALERT = 5
+/** Its foot is one stroke in the mockups, and two in Lucide. */
+const MONITOR = 2
+/** User, languages and log out. */
+const MENU = 46
+// On a phone, the logo and the number of the bell fall on half a pixel: Chromium draws them in two ways.
+const PHONE_LOGO = 7
+const PHONE_NUMBER = 11
+// Chromium smooths one or two pixels of a round corner in several ways.
+const CORNERS = 16
+/** This page scrolls in a frame in its mockup: one pixel on a corner of each card and of the button. */
+const FRAME = 8
+
+// The icons under these sheets fall between two pixels, at the same place as in the mockups.
+const FOOTER = 40
+
+const THEO = "/users/7fde8b5c-5cda-4901-b643-1a251a5c20b9"
+
+/** This picture writes « C’est » with a curved apostrophe, and the texts of the site a straight one. */
+const APOSTROPHE: Area = [854, 414, 882, 432]
+
+/** The browser draws the parts of a date one by one: its second stroke falls one pixel aside. */
+const slashOf = (top: number): Area => [704, top, 712, top + 16]
+
+const stockOf = (index: number) =>
+  `/me?supplement=${demo.mySupplements[index].id}&tab=stock`
+
+/** What the API answers when it is added. */
+const PROBIOTICS = {
+  ...demo.mySupplements[0],
+  id: "0d7f4f0e-6a0d-4a3e-9d3b-0a4c7c1f7a11",
+  name: "Probiotiques",
+  strength: null,
+  dose_amount: 1,
+  dose_unit: "capsule",
+  intakes_per_day: 2,
+  days_per_week: 5,
+  image_url: null,
+  estimated_stock: null,
+  runs_out_on: null,
+}
+
+const SCREENS: Screen[] = [
+  {
+    name: "login-light",
+    path: "/login",
+    prepare: fillLogIn,
+    faint: LANGUAGES,
+  },
+  {
+    name: "login-dark",
+    path: "/login",
+    prepare: fillLogIn,
+    faint: LANGUAGES,
+  },
+  {
+    name: "mobile-login-light",
+    path: "/login",
+    prepare: fillLogIn,
+    faint: LANGUAGES,
+  },
+  {
+    name: "login-error-light",
+    path: "/login",
+    prepare: failToLogIn,
+    faint: LANGUAGES,
+  },
+  {
+    name: "register-dark",
+    path: "/register",
+    prepare: fillSignUp,
+    faint: LANGUAGES,
+  },
+  {
+    name: "register-errors-light",
+    path: "/register",
+    prepare: failToSignUp,
+    faint: LANGUAGES + ALERT,
+  },
+  { name: "home-light", path: "/", isMember: true },
+  { name: "home-dark", path: "/", isMember: true },
+  { name: "home-visitor-light", path: "/", faint: LANGUAGES },
+  {
+    name: "mobile-home-dark",
+    path: "/",
+    isMember: true,
+    faint: PHONE_LOGO + PHONE_NUMBER,
+  },
+  {
+    name: "profile-menu-light",
+    path: "/",
+    isMember: true,
+    prepare: openMenu,
+    faint: MENU + CORNERS,
+  },
+  {
+    name: "mobile-profile-menu-light",
+    path: "/",
+    isMember: true,
+    prepare: openMenu,
+    faint: MENU + CORNERS + PHONE_LOGO + PHONE_NUMBER,
+  },
+  {
+    name: "public-profile-light",
+    path: THEO,
+    isMember: true,
+    faint: CORNERS,
+  },
+  {
+    name: "public-profile-dark",
+    path: THEO,
+    isMember: true,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-public-profile-light",
+    path: THEO,
+    isMember: true,
+    faint: CORNERS + PHONE_LOGO + PHONE_NUMBER,
+  },
+  {
+    name: "public-profile-admin-light",
+    path: THEO,
+    isMember: true,
+    faint: CORNERS + FRAME,
+    answers: {
+      "/users/me": { json: { ...demo.me, roles: ["user", "admin"] } },
+    },
+  },
+  {
+    name: "supplement-public-light",
+    path: THEO,
+    isMember: true,
+    prepare: openWhey,
+    faint: CORNERS,
+  },
+  {
+    name: "supplement-public-dark",
+    path: THEO,
+    isMember: true,
+    prepare: openWhey,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-supplement-public-dark",
+    path: THEO,
+    isMember: true,
+    prepare: openWhey,
+    faint: CORNERS,
+  },
+  { name: "my-profile-light", path: "/me", isMember: true },
+  { name: "my-profile-dark", path: "/me", isMember: true },
+  {
+    name: "my-profile-english-light",
+    path: "/me",
+    isMember: true,
+    prepare: openEnglishMenu,
+    faint: MENU + CORNERS,
+  },
+  {
+    name: "my-profile-empty-light",
+    path: "/me",
+    isMember: true,
+    prepare: openNotifications,
+    answers: {
+      "/users/me": {
+        json: {
+          ...demo.me,
+          avatar_url: null,
+          background_url: null,
+          restock_reminders_enabled: false,
+        },
+      },
+      "/users/me/supplements": { json: [] },
+      "/notifications": { json: { items: [], total: 0, unread: 0 } },
+    },
+  },
+  {
+    name: "mobile-my-profile-light",
+    path: "/me",
+    isMember: true,
+    faint: PHONE_LOGO + PHONE_NUMBER,
+  },
+  {
+    name: "mobile-my-profile-dark",
+    path: "/me",
+    isMember: true,
+    faint: PHONE_LOGO + PHONE_NUMBER,
+  },
+  {
+    name: "supplement-mine-light",
+    path: "/me",
+    isMember: true,
+    prepare: openMagnesium,
+    faint: CORNERS,
+  },
+  {
+    name: "supplement-add-light",
+    path: "/me",
+    isMember: true,
+    prepare: fillSupplement,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-supplement-add-dark",
+    path: "/me",
+    isMember: true,
+    prepare: fillSupplement,
+  },
+  {
+    name: "supplement-edit-dark",
+    path: "/me",
+    isMember: true,
+    prepare: editMagnesium,
+  },
+  {
+    name: "supplement-delete-light",
+    path: "/me",
+    isMember: true,
+    prepare: deleteWhey,
+    faint: CORNERS,
+    leftOut: APOSTROPHE,
+  },
+  {
+    name: "supplement-added-toast-light",
+    path: "/me",
+    isMember: true,
+    prepare: addSupplement,
+    faint: CORNERS,
+    answers: {
+      "/supplements": { status: 201, json: PROBIOTICS },
+      "/users/me/supplements": { json: [...demo.mySupplements, PROBIOTICS] },
+    },
+  },
+  {
+    name: "supplement-stock-light",
+    path: stockOf(0),
+    isMember: true,
+    prepare: waitForStock,
+    faint: CORNERS + FOOTER,
+    leftOut: slashOf(459),
+  },
+  {
+    name: "supplement-stock-low-dark",
+    path: stockOf(1),
+    isMember: true,
+    prepare: waitForStock,
+    faint: CORNERS + FOOTER,
+    leftOut: slashOf(483),
+  },
+  {
+    name: "supplement-stock-first-light",
+    path: stockOf(5),
+    isMember: true,
+    prepare: waitForStock,
+    faint: CORNERS + FOOTER,
+    leftOut: slashOf(429),
+  },
+  {
+    name: "mobile-supplement-stock-low-light",
+    path: stockOf(1),
+    isMember: true,
+    prepare: waitForStock,
+    faint: CORNERS + FOOTER,
+  },
+  {
+    name: "notifications-dark",
+    path: "/",
+    isMember: true,
+    prepare: openNotifications,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-notifications-light",
+    path: "/",
+    isMember: true,
+    prepare: openNotifications,
+    faint: PHONE_LOGO + PHONE_NUMBER,
+  },
+  {
+    name: "settings-light",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Clair"),
+    faint: MONITOR,
+  },
+  {
+    name: "settings-dark",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Sombre"),
+    faint: MONITOR,
+  },
+  {
+    name: "account-delete-light",
+    path: "/settings",
+    isMember: true,
+    prepare: deleteAccount,
+  },
+  {
+    name: "mobile-settings-light",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Clair"),
+    faint: MONITOR + PHONE_LOGO + PHONE_NUMBER,
+  },
+]
+
+/** What the API answers. */
+const ANSWERS: Answers = {
+  "/users": { json: demo.users },
+  "/users/me": { json: demo.me },
+  "/users/me/supplements": { json: demo.mySupplements },
+  "/notifications": { json: demo.notifications },
+  ...Object.fromEntries(
+    Object.entries(demo.profiles).map(([id, json]) => [
+      `/users/${id}`,
+      { json },
+    ])
+  ),
+  ...Object.fromEntries(
+    Object.entries(demo.supplements).map(([id, json]) => [
+      `/users/${id}/supplements`,
+      { json },
+    ])
+  ),
+  ...Object.fromEntries(
+    Object.entries(demo.restocks).map(([id, json]) => [
+      `/supplements/${id}/restocks`,
+      { json },
+    ])
+  ),
+  "/auth/login": { status: 401, json: { code: "wrong_credentials" } },
+  "/auth/register": { status: 409, json: { code: "username_taken" } },
+}
+
+for (const screen of SCREENS) {
+  test(screen.name, async ({ page }) => {
+    const mockup = readFileSync(`design/screens/${screen.name}.png`)
+    // A PNG file starts with its size.
+    const width = mockup.readUInt32BE(16)
+    const height = mockup.readUInt32BE(20)
+
+    await page.setViewportSize({ width, height })
+    await page.emulateMedia({
+      colorScheme: screen.name.endsWith("dark") ? "dark" : "light",
+    })
+    await page.clock.setFixedTime(demo.today)
+    await page.route("http://localhost:8100/api/v1/**", (route) => {
+      const { pathname } = new URL(route.request().url())
+      const answers = { ...ANSWERS, ...screen.answers }
+      return route.fulfill(answers[pathname.replace("/api/v1", "")])
+    })
+    await page.route("**/demo/*", (route) =>
+      route.fulfill({
+        path: `design/images/${basename(route.request().url())}`,
+      })
+    )
+    if (screen.isMember) {
+      await page.addInitScript(() =>
+        localStorage.setItem("wdawt-session", '{"access_token":"demo"}')
+      )
+    }
+    await page.goto(screen.path)
+    await screen.prepare?.(page)
+
+    const leftOut = screen.leftOut ? [screen.leftOut] : []
+
+    // Tries again while the page loads.
+    await expect(async () => {
+      await joinStrokes(page)
+      const site = await page.screenshot({
+        path: `.screens/${screen.name}.png`,
+        animations: "disabled",
+      })
+      const result = await compare(page, mockup, site, leftOut)
+      writeFileSync(`.screens/${screen.name}-differences.png`, result.picture)
+      expect(result.visible, "pixels that differ").toBe(0)
+      expect(result.faint, "pixels that differ a little").toBeLessThanOrEqual(
+        screen.faint ?? 0
+      )
+    }).toPass({ timeout: 5_000 })
+  })
+}
+
+/** The mockups round every number of these drawings, which is enough to change some of their pixels. */
+const ROUNDED = {
+  "lucide-moon":
+    "M20.99 12.49a9 9 0 1 1-9.48-9.48c.41-.02.62.46.4.8a6 6 0 0 0 8.27 8.27c.35-.21.83 0 .81.41",
+  "lucide-pencil":
+    "M21.17 6.81a2.82 2.82 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4",
+}
+
+/**
+ * The mockups draw these icons in one stroke, and Lucide in several. Their crossings are lighter:
+ * this is not a difference of drawing.
+ */
+async function joinStrokes(page: Page) {
+  await page.evaluate((rounded) => {
+    const icons = document.querySelectorAll(
+      ".lucide-x, .lucide-external-link, .lucide-plus, .lucide-trash-2, .lucide-sun"
+    )
+    for (const icon of icons) {
+      const strokes = [...icon.querySelectorAll("path")]
+      // Each one starts from the corner of the icon again.
+      const all = strokes.map((stroke) => `M0 0${stroke.getAttribute("d")}`)
+      strokes.forEach((stroke) => stroke.setAttribute("d", ""))
+      strokes[0].setAttribute("d", all.join(""))
+    }
+    for (const [name, drawing] of Object.entries(rounded)) {
+      for (const icon of document.getElementsByClassName(name)) {
+        const [first, ...others] = icon.querySelectorAll("path")
+        first.setAttribute("d", drawing)
+        others.forEach((stroke) => stroke.setAttribute("d", ""))
+      }
+    }
+  }, ROUNDED)
+}
+
+async function fillLogIn(page: Page) {
+  await page.getByLabel("E-mail").fill("camille@example.com")
+  await page.getByLabel("Mot de passe", { exact: true }).fill("motdepasse")
+  await hideFocus(page)
+}
+
+async function failToLogIn(page: Page) {
+  await fillLogIn(page)
+  await page.getByRole("button", { name: "Se connecter" }).click()
+  await page.getByRole("alert").waitFor()
+}
+
+async function fillSignUp(page: Page) {
+  await page.getByLabel("Nom d'utilisateur").fill("Camille")
+  await fillLogIn(page)
+}
+
+async function failToSignUp(page: Page) {
+  await fillSignUp(page)
+  await page.getByRole("button", { name: "Créer mon compte" }).click()
+  await page.getByText("Ce nom est déjà pris.").waitFor()
+  await page.getByLabel("Mot de passe", { exact: true }).fill("magnes")
+  await hideFocus(page)
+}
+
+async function openMenu(page: Page) {
+  await page.getByRole("button", { name: "Ouvrir le menu du profil" }).click()
+  await page.getByText("camille@example.com").waitFor()
+  // The mockups never show what is under the mouse.
+  await page.mouse.move(0, 0)
+}
+
+async function openWhey(page: Page) {
+  await page.getByRole("link", { name: "Whey native chocolat" }).click()
+  await page.getByRole("dialog").waitFor()
+  await page.mouse.move(0, 0)
+}
+
+async function openEnglishMenu(page: Page) {
+  await openMenu(page)
+  await page.getByRole("menuitemradio", { name: "EN" }).click()
+  await page.mouse.move(0, 0)
+}
+
+async function openMagnesium(page: Page) {
+  await page.getByRole("link", { name: "Magnésium" }).click()
+  await page.getByRole("dialog").waitFor()
+  await page.mouse.move(0, 0)
+}
+
+async function fillSupplement(page: Page) {
+  await page.getByRole("link", { name: "Ajouter un complément" }).click()
+  await waitForOpening(page)
+  await page.getByLabel("Nom").fill("Probiotiques")
+  await page.getByRole("button", { name: "Une fois de plus" }).click()
+  await page.getByRole("button", { name: "5", exact: true }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function addSupplement(page: Page) {
+  await fillSupplement(page)
+  await page.getByRole("button", { name: "Ajouter le complément" }).click()
+  await page.getByRole("button", { name: "Noter un achat" }).waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function openNotifications(page: Page) {
+  await page.getByRole("button", { name: /^Notifications, / }).click()
+  await page.getByRole("dialog").waitFor()
+  await page.mouse.move(0, 0)
+}
+
+async function waitForStock(page: Page) {
+  await page.getByRole("dialog").getByLabel("Quantité").waitFor()
+}
+
+async function editMagnesium(page: Page) {
+  await openMagnesium(page)
+  await page.getByRole("link", { name: "Modifier", exact: true }).click()
+  await page.getByLabel("Nom").waitFor()
+  await page.mouse.move(0, 0)
+}
+
+async function deleteWhey(page: Page) {
+  await page.getByRole("link", { name: "Whey native vanille" }).click()
+  await page.getByRole("button", { name: "Supprimer" }).click()
+  await page.getByRole("alertdialog").waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function chooseTheme(page: Page, theme: string) {
+  await page.getByRole("radio", { name: theme }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function deleteAccount(page: Page) {
+  await page.getByRole("button", { name: "Supprimer mon compte" }).click()
+  await page.getByRole("alertdialog").waitFor()
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+/** The mockups never show which field has the focus. */
+async function hideFocus(page: Page) {
+  await page.locator(":focus").blur()
+}

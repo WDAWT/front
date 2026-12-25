@@ -1,0 +1,127 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+
+# A new push makes the previous run useless.
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  quality:
+    name: Quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+
+  unit-tests:
+    name: Unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  integration-tests:
+    name: Integration tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Build the site and start it with the API
+        run: docker compose up --detach --wait
+      - name: Check that the types are still those of the API
+        run: |
+          npm run api:types
+          git diff --exit-code src/api/schema.d.ts
+      - run: npm run test:e2e
+      - run: npm run screens
+      - name: Keep the pictures that differ from the mockups
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screens
+          path: .screens
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Show the logs of the containers
+        if: failure()
+        run: docker compose logs
+
+  image:
+    name: Image (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Start rootless BuildKit
+        run: .github/tools/start-buildkit.sh
+      - name: Build the image and start it alone
+        run: docker compose up --detach --wait --no-deps front
+      - name: Call the site
+        run: curl --fail --silent --show-error http://localhost:3000/health/live
+      - name: Check that it refuses to start without the address of the API
+        run: |
+          if output=$(docker run --rm wdawt-front 2>&1); then
+            echo "::error::It started without API_URL."
+            exit 1
+          fi
+          grep --fixed-strings "API_URL: set it to the address of the API" <<<"$output"
+      - name: Show the logs of the container
+        if: failure()
+        run: docker compose logs
+      - name: Scan the image
+        run: docker compose --file .github/tools/docker-compose.yml run --rm trivy wdawt-front
