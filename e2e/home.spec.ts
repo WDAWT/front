@@ -184,6 +184,8 @@ test("the latest days are those of the others", async ({ page }) => {
   await latest.last().click()
   await expect(page).toHaveURL(`/users/${id}/days?day=${training.id}`)
   await expect(sheet(page, "Journée ON")).toContainText("558 kcal")
+  // A request may still be on its way: it must not outlive the test.
+  await page.unrouteAll({ behavior: "wait" })
 })
 
 test("« Créer » opens each form, with the keyboard too", async ({ page }) => {

@@ -221,6 +221,8 @@ test("a purchase link that is not a web page is not shown", async ({
 
   await expect(sheet(page).getByRole("heading")).toHaveText("Zinc")
   await expect(sheet(page).getByRole("link")).toHaveCount(0)
+  // A request may still be on its way: it must not outlive the test.
+  await page.unrouteAll({ behavior: "wait" })
 })
 
 test("a profile can be empty, or not exist at all", async ({ page }) => {
