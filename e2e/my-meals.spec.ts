@@ -7,6 +7,7 @@ import {
   addMeal,
   button,
   card,
+  comeBack,
   findFood,
   link,
   openMyProfile,
@@ -137,6 +138,100 @@ test("the search works with the keyboard", async ({ page }) => {
   await search(page).fill("pomme")
   await search(page).press("Enter")
   await expect(page.getByText("Il faut un nom.")).toBeHidden()
+})
+
+test("the search only answers what is typed", async ({ page }) => {
+  await openMyMeals(page)
+  await addFood(page, {})
+  await card(page, "Créer un repas").click()
+  await search(page).fill("zzkéfir")
+  await expect(page.getByText("Aucun aliment pour « zzkéfir ».")).toBeVisible()
+
+  // A slow phone: nothing says yet that there is no such food.
+  let answer = () => {}
+  const isReady = new Promise<void>((resolve) => (answer = resolve))
+  await page.route(`${API}/foods?search=sky*`, async (route) => {
+    await isReady
+    await route.continue()
+  })
+  await search(page).fill("")
+  const isAsked = page.waitForRequest(`${API}/foods?search=sky*`)
+  await search(page).fill("sky")
+  await isAsked
+  await expect(page.getByText("Aucun aliment")).toHaveCount(0)
+  await expect(results(page)).toHaveCount(0)
+  answer()
+  await expect(results(page).first()).toContainText("Skyr nature")
+  await page.unroute(`${API}/foods?search=sky*`)
+
+  // The arrows wait too: the answer would put another food under them.
+  await page.route(`${API}/foods?search=skyx*`, () => undefined)
+  await search(page).press("End")
+  await page.keyboard.type("x")
+  await page.keyboard.press("ArrowDown")
+  await expect(results(page).first()).toContainText("Skyr nature")
+  await page.keyboard.press("Enter")
+  await expect(page.getByLabel("Quantité de Skyr nature")).toHaveCount(0)
+  await expect(search(page)).toHaveValue("skyx")
+})
+
+test("the focus never leaves the form when a line goes away", async ({
+  page,
+}) => {
+  await openMyProfile(page, { name: "Zinc" })
+  const { id } = await addFood(page, {})
+  const meal = await addMeal(page, {
+    name: "Shaker",
+    foods: [{ food_id: id, quantity: 100 }],
+    supplements: [
+      {
+        supplement_id: (
+          await callApi<{ id: string }[]>(page, "GET", "/users/me/supplements")
+        )[0].id,
+        quantity: 1,
+      },
+    ],
+  })
+  await page.goto(`/me/meals?edit=${meal.id}`)
+  await button(page, "Retirer Zinc").press("Enter")
+  await expect(button(page, "Ajouter un complément")).toBeFocused()
+  await button(page, "Retirer Skyr nature").press("Enter")
+  await expect(search(page)).toBeFocused()
+})
+
+test("what is deleted elsewhere leaves the meal being typed", async ({
+  page,
+}) => {
+  await openMyMeals(page)
+  const skyr = await addFood(page, {})
+  const pancake = await addFood(page, { name: "Pancake" })
+  const meal = await addMeal(page, {
+    name: "Collation",
+    foods: [skyr, pancake].map(({ id }) => ({ food_id: id, quantity: 100 })),
+  })
+  await page.goto(`/me/meals?edit=${meal.id}`)
+  await expect(page.getByLabel("Quantité de Pancake")).toBeVisible()
+  await page.getByLabel("Nom").fill("Collation du soir")
+
+  // Refused by the API, which does not know it any more: the form shows what is left.
+  await callApi(page, "DELETE", `/foods/${pancake.id}`).catch(() => undefined)
+  await button(page, "Enregistrer").click()
+  await expect(toast(page, "Un champ n'est pas valide.")).toBeVisible()
+  await expect(page.getByLabel("Quantité de Pancake")).toHaveCount(0)
+  await expect(page.getByLabel("Quantité de Skyr nature")).toHaveValue("100")
+  await expect(page.getByLabel("Nom")).toHaveValue("Collation du soir")
+  await page.getByLabel("Nom").press("Enter")
+  await expect(card(page, "Collation du soir")).toContainText("62 kcal")
+
+  // A copy does not need its model.
+  await page.goto(`/me/meals?copy=${meal.id}`)
+  await page.getByLabel("Nom").fill("Copie")
+  await callApi(page, "DELETE", `/meals/${meal.id}`).catch(() => undefined)
+  await comeBack(page)
+  await expect(card(page, "Collation du soir")).toHaveCount(0)
+  await expect(page.getByLabel("Nom")).toHaveValue("Copie")
+  await button(page, "Créer le repas").click()
+  await expect(card(page, "Copie")).toContainText("62 kcal")
 })
 
 test("a food that nothing has is created without losing the meal", async ({
@@ -284,6 +379,32 @@ test("a meal is edited, copied, then deleted after a question", async ({
   expect(await listMine(page)).toMatchObject([{ name: "Poulet seul (copie)" }])
 })
 
+test("deleting a meal waits until its days are known", async ({ page }) => {
+  await openMyMeals(page)
+  const { id } = await addFood(page, {})
+  const meal = await addMeal(page, {
+    name: "Skyr",
+    foods: [{ food_id: id, quantity: 100 }],
+  })
+  await addDay(page, {
+    name: "Journée ON",
+    meals: [{ time: "12:30", meal_id: meal.id }],
+  })
+  await page.route(`${API}/users/me/diet-days`, (route) => route.abort())
+  await page.reload()
+
+  // Not « dans aucune journée »: nobody knows.
+  await card(page, "Skyr").click()
+  await sheet(page, "Skyr").getByRole("button", { name: "Supprimer" }).click()
+  await expect(toast(page, "Impossible de joindre le serveur.")).toBeVisible()
+  await expect(question(page)).toBeHidden()
+
+  await page.unroute(`${API}/users/me/diet-days`)
+  await card(page, "Skyr").click()
+  await sheet(page, "Skyr").getByRole("button", { name: "Supprimer" }).click()
+  await expect(question(page)).toContainText("Ce repas est dans 1 journée")
+})
+
 test("leaving a meal that was typed asks first, with Back too", async ({
   page,
 }) => {
@@ -341,6 +462,8 @@ test("correcting a food corrects its meals, and deleting it says which", async (
   await expect(question(page)).toContainText("Aucun repas ne l'utilise.")
   await question(page).getByRole("button", { name: "Supprimer" }).click()
   await expect(page.getByRole("rowheader", { name: "Pancake" })).toHaveCount(0)
+  // Its button has gone with it.
+  await expect(button(page, "Créer un aliment")).toBeFocused()
 
   await button(page, "Supprimer Skyr nature").click()
   await expect(question(page)).toContainText(

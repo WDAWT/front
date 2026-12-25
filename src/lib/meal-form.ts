@@ -65,6 +65,33 @@ export function mealOf(fields: MealFields): NewMeal {
   }
 }
 
+/** The lines of my foods that are not in the list any more. Nobody deletes the others. */
+export function deletedFoods(
+  lines: FoodLine[],
+  mine: Pick<Food, "id">[] | undefined
+): number[] {
+  return indexesOf(
+    lines,
+    ({ food }) => food.owner_id !== null && isGone(food, mine)
+  )
+}
+
+export function deletedSupplements(
+  lines: SupplementLine[],
+  mine: Pick<Supplement, "id">[] | undefined
+): number[] {
+  return indexesOf(lines, ({ supplement }) => isGone(supplement, mine))
+}
+
+/** Unknown while the list has not come. */
+function isGone({ id }: { id: string }, mine: { id: string }[] | undefined) {
+  return mine !== undefined && !mine.some((item) => item.id === id)
+}
+
+function indexesOf<Item>(items: Item[], isKept: (item: Item) => boolean) {
+  return items.flatMap((item, index) => (isKept(item) ? [index] : []))
+}
+
 /** The rules of the API (src/domain/model/meal.py) about what a meal holds. */
 export function mealProblem({
   foods,

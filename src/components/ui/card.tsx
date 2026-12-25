@@ -16,9 +16,9 @@ export function Card({ className, ...props }: ComponentProps<"section">) {
   )
 }
 
-export function CardTitle(props: Omit<ComponentProps<"h3">, "className">) {
+export function CardTitle(props: Omit<ComponentProps<"h2">, "className">) {
   return (
-    <h3
+    <h2
       data-slot="card-title"
       className="mb-2.5 text-heading font-strong"
       {...props}

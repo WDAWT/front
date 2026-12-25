@@ -144,7 +144,7 @@ export function SupplementForm({
   // Most supplements bring nothing: the five fields wait behind a button.
   const [hasNutrition, setHasNutrition] = useState(!!supplement?.nutrition)
 
-  const meals = useMyMeals({ enabled: supplement !== undefined })
+  const meals = useMyMeals({ subscribed: supplement !== undefined })
   const unitLock = supplement && unitLockOf(supplement, meals.data ?? [])
 
   return (

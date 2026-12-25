@@ -43,6 +43,16 @@ export function dietDayOf(fields: DietDayFields): NewDietDay {
   }
 }
 
+/** The lines of the meals that are not in the list any more. */
+export function deletedMeals(
+  lines: MealLine[],
+  meals: Pick<Meal, "id">[]
+): number[] {
+  return lines.flatMap(({ mealId }, index) =>
+    meals.some(({ id }) => id === mealId) ? [] : [index]
+  )
+}
+
 /** What « Ajouter un repas » proposes: later than the last one, and not there yet if possible. */
 export function nextLine(
   lines: MealLine[],

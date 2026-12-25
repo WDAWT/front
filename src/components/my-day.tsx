@@ -3,6 +3,7 @@ import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router"
 
+import type { useMe } from "@/api/me"
 import type { DietDay } from "@/api/members"
 import { useMyDietDays } from "@/api/my-diet-days"
 import { useMySupplements } from "@/api/my-supplements"
@@ -25,7 +26,13 @@ import { toBuyAgain } from "@/lib/stock"
 import { cn } from "@/lib/utils"
 
 /** What to eat and to take today, then what to buy again. */
-export function MyDay({ now, hasMeals }: { now: Date; hasMeals: boolean }) {
+export function MyDay({
+  now,
+  me,
+}: {
+  now: Date
+  me: ReturnType<typeof useMe>
+}) {
   const { t } = useTranslation()
   const days = useMyDietDays()
   const supplements = useMySupplements()
@@ -34,6 +41,8 @@ export function MyDay({ now, hasMeals }: { now: Date; hasMeals: boolean }) {
   // The next visit starts with the first one again.
   const [chosenId, setChosenId] = useState<string>()
   const day = days.data?.find(({ id }) => id === chosenId) ?? days.data?.[0]
+  // Without a day, the first step depends on your meals.
+  const isPending = days.isPending || (days.data?.length === 0 && me.isPending)
   const hasTotal = day !== undefined && hasEnergy(day.totals)
 
   const hasSide =
@@ -42,10 +51,10 @@ export function MyDay({ now, hasMeals }: { now: Date; hasMeals: boolean }) {
     supplements.isPending ||
     supplements.isError
   return (
-    <div className="grid items-start gap-3 md:grid-cols-3 md:gap-3.5">
+    <div className="grid items-start gap-3 md:gap-3.5 lg:grid-cols-3">
       <Card
         aria-label={t("home.title")}
-        className={hasSide ? "md:col-span-2" : "md:col-span-full"}
+        className={hasSide ? "lg:col-span-2" : "lg:col-span-full"}
       >
         {days.error && (
           <LoadError
@@ -54,8 +63,9 @@ export function MyDay({ now, hasMeals }: { now: Date; hasMeals: boolean }) {
             className={cn(days.data && "mb-5")}
           />
         )}
-        {days.isPending && <DaySkeleton />}
+        {isPending && <DaySkeleton />}
         {days.data &&
+          !isPending &&
           (day ? (
             <>
               {days.data.length > 1 && (
@@ -65,7 +75,7 @@ export function MyDay({ now, hasMeals }: { now: Date; hasMeals: boolean }) {
               <DayMeals day={day} now={now} />
             </>
           ) : (
-            <FirstDay hasMeals={hasMeals} />
+            <FirstDay hasMeals={Boolean(me.data?.meals_count)} />
           ))}
       </Card>
       {hasSide && (

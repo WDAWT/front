@@ -20,7 +20,7 @@ export function PublicDietDaysPage() {
   const { t } = useTranslation()
   const { userId, username, canDelete, refresh } = usePublicTab()
   const days = useDietDays(userId)
-  const { parameters, close } = useOpened()
+  const { parameters, close, closeMealOfDay } = useOpened()
   const opened = days.data?.find(({ id }) => id === parameters.get("day"))
   const shown = useLatest(opened)
   const meal = mealOfDay(opened, parameters.get("meal"))
@@ -64,7 +64,7 @@ export function PublicDietDaysPage() {
         <MealSheet
           isOpen={meal !== undefined}
           meal={shownMeal}
-          onClose={close}
+          onClose={closeMealOfDay}
         />
       </DietDaySheet>
       <DeleteDietDay

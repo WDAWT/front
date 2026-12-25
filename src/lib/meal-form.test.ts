@@ -4,6 +4,8 @@ import demo from "../../design/demo.json"
 import type { components } from "@/api/schema"
 
 import {
+  deletedFoods,
+  deletedSupplements,
   mealFieldsOf,
   mealOf,
   mealProblem,
@@ -99,4 +101,23 @@ test("a meal needs a food or a supplement, with an amount", () => {
       supplements: [{ ...supplements[0], quantity: "deux" }],
     })
   ).toBe("errors.invalid_amount")
+})
+
+test("what was deleted elsewhere is found, once the list is known", () => {
+  const { foods, supplements } = mealFieldsOf(CHICKEN, "fr")
+  const mine = {
+    food: { ...foods[0].food, owner_id: demo.me.id },
+    quantity: "1",
+  }
+  const lines = [...foods, mine]
+  expect(deletedFoods(lines, undefined)).toEqual([])
+  expect(deletedFoods(lines, [mine.food])).toEqual([])
+  // Those of the catalogue are never in the list.
+  expect(deletedFoods(lines, [])).toEqual([foods.length])
+
+  expect(supplements.length).toBeGreaterThan(0)
+  const all = supplements.map(({ supplement }) => supplement)
+  expect(deletedSupplements(supplements, undefined)).toEqual([])
+  expect(deletedSupplements(supplements, all)).toEqual([])
+  expect(deletedSupplements(supplements, all.slice(1))).toEqual([0])
 })

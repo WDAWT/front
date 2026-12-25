@@ -1,6 +1,6 @@
 import { AppleIcon, ArrowUpDownIcon, PencilIcon } from "lucide-react"
 import { useTranslation } from "react-i18next"
-import { Link, Outlet, useLocation } from "react-router"
+import { Link, Outlet, useMatch } from "react-router"
 
 import { useMyFoods } from "@/api/foods"
 import { useMe } from "@/api/me"
@@ -40,13 +40,12 @@ export function MyProfilePage() {
 /** What goes with the tab that is open. */
 function useTool() {
   const { t } = useTranslation()
-  const { pathname } = useLocation()
-  const isOnMeals = pathname === "/me/meals"
-  const isOnDays = pathname === "/me/days"
+  const isOnMeals = useMatch("/me/meals") !== null
+  const isOnDays = useMatch("/me/days") !== null
 
-  const { data: meals = [] } = useMyMeals({ enabled: isOnMeals })
-  const { data: foods = [] } = useMyFoods({ enabled: isOnMeals })
-  const { data: days = [] } = useMyDietDays({ enabled: isOnDays })
+  const { data: meals = [] } = useMyMeals({ subscribed: isOnMeals })
+  const { data: foods = [] } = useMyFoods({ subscribed: isOnMeals })
+  const { data: days = [] } = useMyDietDays({ subscribed: isOnDays })
 
   if (isOnMeals && meals.length + foods.length > 0) {
     const name = t("food.listTitle")

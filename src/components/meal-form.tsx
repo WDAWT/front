@@ -1,18 +1,23 @@
-import { useId, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { flushSync } from "react-dom"
 import { useFieldArray, useForm, useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
 import { ApiError, isOutdated } from "@/api/client"
-import type { Food } from "@/api/foods"
+import { refreshMyFoods, useMyFoods, type Food } from "@/api/foods"
 import { refreshMyCard } from "@/api/me"
 import type { Meal } from "@/api/members"
 import { addMeal, editMeal, refreshMyMeals } from "@/api/my-meals"
-import { useMySupplements, type MySupplement } from "@/api/my-supplements"
+import {
+  refreshMySupplements,
+  useMySupplements,
+  type MySupplement,
+} from "@/api/my-supplements"
 import { FoodForm } from "@/components/food-form"
 import { FoodSearch } from "@/components/food-search"
 import { Line, LineName, Lines, RemoveButton } from "@/components/form-lines"
 import { FormTotal } from "@/components/form-total"
+import { LoadError } from "@/components/load-error"
 import { SupplementMini } from "@/components/supplement-mini"
 import { SupplementPicker } from "@/components/supplement-picker"
 import { Button } from "@/components/ui/button"
@@ -25,6 +30,8 @@ import { unitOf } from "@/lib/dose"
 import { errorKey, textOf } from "@/lib/errors"
 import { foodName } from "@/lib/foods"
 import {
+  deletedFoods,
+  deletedSupplements,
   FIRST_QUANTITY,
   foodLineValues,
   mealFieldsOf,
@@ -38,6 +45,7 @@ import { numberField } from "@/lib/numbers"
 import { energyText, gramsText, isWeighed, valuesAmount } from "@/lib/nutrition"
 import { mealLink, useOpenOnMyPage, type SetBack } from "@/lib/opened"
 import { amountError, nameError, parseAmount } from "@/lib/supplement-form"
+import { copyName } from "@/lib/text"
 import { useIsShown } from "@/lib/use-is-shown"
 import { useUnsaved } from "@/lib/use-unsaved"
 
@@ -73,6 +81,7 @@ export function MealForm({
   const {
     register,
     control,
+    getValues,
     handleSubmit,
     setError,
     setFocus,
@@ -80,7 +89,7 @@ export function MealForm({
   } = useForm<MealFields>({
     defaultValues: {
       ...mealFieldsOf(meal, language),
-      ...(meal && isCopy && { name: t("meal.copyName", { name: meal.name }) }),
+      ...(meal && isCopy && { name: copyName(meal.name, t) }),
     },
   })
   const foods = useFieldArray({ control, name: "foods" })
@@ -94,11 +103,27 @@ export function MealForm({
   const search = useRef<HTMLInputElement>(null)
   const [query, setQuery] = useState("")
   const [isPicking, setIsPicking] = useState(false)
+  const myFoods = useMyFoods()
   const mySupplements = useMySupplements()
   const others = (mySupplements.data ?? []).filter(
     ({ id }) =>
-      !content.supplements.some(({ supplement }) => supplement.id === id)
+      !supplements.fields.some(({ supplement }) => supplement.id === id)
   )
+
+  // What is deleted elsewhere has left its meals: this one too.
+  const { remove: removeFoods } = foods
+  const { remove: removeSupplements } = supplements
+  useEffect(() => {
+    const deleted = deletedFoods(getValues("foods"), myFoods.data)
+    if (deleted.length > 0) removeFoods(deleted)
+  }, [myFoods.data, getValues, removeFoods])
+  useEffect(() => {
+    const deleted = deletedSupplements(
+      getValues("supplements"),
+      mySupplements.data
+    )
+    if (deleted.length > 0) removeSupplements(deleted)
+  }, [mySupplements.data, getValues, removeSupplements])
 
   /** The name of the food to create, while its form takes the place of this one. */
   const [newFood, setNewFood] = useState<string>()
@@ -171,7 +196,14 @@ export function MealForm({
         })
       } else {
         showErrorToast(t(errorKey(error)))
-        if (isOutdated(error)) await refreshMyMeals()
+        // The meal, or something that it holds.
+        if (isOutdated(error) || code === "invalid_input") {
+          await Promise.all([
+            refreshMyMeals(),
+            refreshMyFoods(),
+            refreshMySupplements(),
+          ])
+        }
       }
     }
   }
@@ -221,7 +253,7 @@ export function MealForm({
               setQuery(query)
               setIsPicking(false)
             }}
-            chosenIds={content.foods.map(({ food }) => food.id)}
+            chosenIds={foods.fields.map(({ food }) => food.id)}
             onChoose={addFood}
             onCreate={setNewFood}
           />
@@ -335,6 +367,12 @@ export function MealForm({
                 )
               })}
             </Lines>
+          )}
+          {mySupplements.error && (
+            <LoadError
+              error={mySupplements.error}
+              onRetry={() => void mySupplements.refetch()}
+            />
           )}
           {others.length > 0 && (
             <SupplementPicker

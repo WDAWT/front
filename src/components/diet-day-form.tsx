@@ -1,5 +1,5 @@
 import { PlusIcon } from "lucide-react"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useFieldArray, useForm, useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
@@ -19,6 +19,7 @@ import { Select } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { showErrorToast, showToast } from "@/components/ui/toast"
 import {
+  deletedMeals,
   dietDayFieldsOf,
   dietDayOf,
   dietDayProblem,
@@ -32,6 +33,7 @@ import { errorKey, textOf } from "@/lib/errors"
 import { energyText, hasEnergy } from "@/lib/nutrition"
 import { dayLink, useOpenOnMyPage } from "@/lib/opened"
 import { nameError } from "@/lib/supplement-form"
+import { copyName } from "@/lib/text"
 import { timeText } from "@/lib/times"
 import { useIsShown } from "@/lib/use-is-shown"
 import { useUnsaved } from "@/lib/use-unsaved"
@@ -67,13 +69,14 @@ export function DietDayForm({
   const {
     register,
     control,
+    getValues,
     handleSubmit,
     setError,
     formState: { errors, isDirty, isSubmitting, isSubmitted },
   } = useForm<DietDayFields>({
     defaultValues: {
       ...dietDayFieldsOf(day),
-      ...(day && isCopy && { name: t("meal.copyName", { name: day.name }) }),
+      ...(day && isCopy && { name: copyName(day.name, t) }),
     },
   })
   const { fields, append, remove } = useFieldArray({ control, name: "meals" })
@@ -82,6 +85,12 @@ export function DietDayForm({
   const lines = fields.map((field, index) => typed[index] ?? field)
   useUnsaved(isDirty, onChange)
   const isShown = useIsShown()
+
+  // A meal deleted elsewhere has left its days: this one too.
+  useEffect(() => {
+    const deleted = deletedMeals(getValues("meals"), meals)
+    if (deleted.length > 0) remove(deleted)
+  }, [meals, getValues, remove])
 
   async function save(fields: DietDayFields) {
     if (dietDayProblem(fields.meals)) return
@@ -111,7 +120,9 @@ export function DietDayForm({
       } else {
         showErrorToast(t(message))
         // The day, or one of the meals.
-        if (isOutdated(error)) await refreshMyMeals()
+        if (isOutdated(error) || code === "invalid_input") {
+          await refreshMyMeals()
+        }
       }
     }
   }
@@ -194,6 +205,7 @@ export function DietDayForm({
             </Lines>
           )}
           <Button
+            data-add=""
             variant="outline"
             onClick={() =>
               append(nextLine(lines, meals), {

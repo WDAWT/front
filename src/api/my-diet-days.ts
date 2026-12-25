@@ -7,10 +7,15 @@ import type { components } from "./schema"
 
 const QUERY_KEY = ["my-diet-days"]
 
-/** In the order that the member chose. The first one opens on the home page. */
-export function useMyDietDays({ enabled = true } = {}) {
+/**
+ * In the order that the member chose. The first one opens on the home page.
+ *
+ * Without `subscribed`, a component that has no use for it yet does not load it. With `enabled`, it
+ * would also stop its refresh.
+ */
+export function useMyDietDays({ subscribed = true } = {}) {
   return useQuery({
-    enabled,
+    subscribed,
     queryKey: QUERY_KEY,
     queryFn: ({ signal }) =>
       dataOf(api.GET("/api/v1/users/me/diet-days", { signal })),

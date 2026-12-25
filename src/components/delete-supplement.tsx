@@ -5,41 +5,40 @@ import { deleteSupplement } from "@/api/my-supplements"
 import { DeleteQuestion } from "@/components/delete-question"
 import { showToast } from "@/components/ui/toast"
 import { mealsWithSupplement } from "@/lib/meal"
+import type { Deleting } from "@/lib/use-deleting"
 import { useLatest } from "@/lib/use-latest"
 
 type DeleteSupplementProps = {
-  /** Asks before it deletes this one. Nothing to ask without it. */
-  supplement?: Supplement
-  /** Those of the same member: some may lose it. */
-  meals?: Meal[]
+  /** Asks before it deletes this supplement, that some meals lose. Nothing to ask without it. */
+  deleting?: Deleting<Supplement, Meal>
   /** Shows the page without it. */
   refresh: () => Promise<unknown>
   onClose: () => void
 }
 
 export function DeleteSupplement({
-  supplement,
-  meals = [],
+  deleting,
   refresh,
   onClose,
 }: DeleteSupplementProps) {
   const { t } = useTranslation()
-  const shown = useLatest(supplement)
+  const shown = useLatest(deleting)
   if (!shown) return null
-  const count = mealsWithSupplement(meals, shown.id).length
+  const { item: supplement, holders } = shown
+  const count = mealsWithSupplement(holders, supplement.id).length
 
   return (
     <DeleteQuestion
-      isOpen={supplement !== undefined}
+      isOpen={deleting !== undefined}
       onClose={onClose}
-      title={t("supplement.deleteTitle", { name: shown.name })}
+      title={t("supplement.deleteTitle", { name: supplement.name })}
       text={
         count > 0
           ? t("supplement.deleteTextInMeals", { count })
           : t("supplement.deleteText")
       }
       onConfirm={async () => {
-        await deleteSupplement(shown.id)
+        await deleteSupplement(supplement.id)
         await refresh()
         showToast(t("supplement.deleted"))
         onClose()

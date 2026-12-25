@@ -4,6 +4,7 @@ import demo from "../../design/demo.json"
 import type { components } from "@/api/schema"
 
 import {
+  deletedMeals,
   dietDayFieldsOf,
   dietDayOf,
   dietDayProblem,
@@ -91,4 +92,10 @@ test("a day needs a meal, and a meal needs a time", () => {
   // It is only said when the form is sent.
   expect(repeatedProblem([])).toBeUndefined()
   expect(repeatedProblem([line(""), line("")])).toBeUndefined()
+})
+
+test("the lines of the meals deleted elsewhere are found", () => {
+  const lines = [line("08:00"), line("12:00", second), line("16:00")]
+  expect(deletedMeals(lines, MEALS)).toEqual([])
+  expect(deletedMeals(lines, [second])).toEqual([0, 2])
 })

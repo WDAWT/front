@@ -29,9 +29,10 @@ export function useFoodSearch(search: string, { enabled = true } = {}) {
   })
 }
 
-export function useMyFoods({ enabled = true } = {}) {
+/** `subscribed`: as for the meals. */
+export function useMyFoods({ subscribed = true } = {}) {
   return useQuery({
-    enabled,
+    subscribed,
     queryKey: MINE,
     queryFn: ({ signal }) =>
       dataOf(api.GET("/api/v1/users/me/foods", { signal })),
@@ -42,7 +43,8 @@ export function useMyFoods({ enabled = true } = {}) {
 export async function refreshMyFoods(): Promise<void> {
   await Promise.all([
     queryClient.invalidateQueries({ queryKey: MINE }),
-    queryClient.invalidateQueries({ queryKey: SEARCHES }),
+    // What was found may be gone, or have other values.
+    queryClient.resetQueries({ queryKey: SEARCHES }),
   ])
 }
 

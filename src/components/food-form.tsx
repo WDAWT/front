@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import { Controller, useForm, useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
-import { ApiError } from "@/api/client"
+import { ApiError, isOutdated } from "@/api/client"
 import { addFood, editFood, refreshMyFoods, type Food } from "@/api/foods"
 import { refreshMyMeals, useMyMeals } from "@/api/my-meals"
 import { LeaveQuestion } from "@/components/leave-question"
@@ -87,7 +87,7 @@ export function FoodForm({
   })
 
   const unit = useWatch({ control, name: "unit" })
-  const meals = useMyMeals({ enabled: food !== undefined })
+  const meals = useMyMeals({ subscribed: food !== undefined })
   const isUnitLocked =
     food !== undefined && mealsWithFood(meals.data ?? [], food.id).length > 0
 
@@ -113,6 +113,9 @@ export function FoodForm({
         setError("nutrition", { message }, { shouldFocus: true })
       } else {
         showErrorToast(t(message))
+        if (isOutdated(error)) {
+          await Promise.all([refreshMyFoods(), refreshMyMeals()])
+        }
       }
     }
   }

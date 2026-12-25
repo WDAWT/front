@@ -1,14 +1,13 @@
 import { CopyIcon, PencilIcon, Trash2Icon } from "lucide-react"
-import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Link, useLocation } from "react-router"
 
 import { refreshMyCard } from "@/api/me"
-import type { Meal } from "@/api/members"
+import type { DietDay, Meal } from "@/api/members"
 import { useMyDietDays } from "@/api/my-diet-days"
 import { refreshMyMeals, useMyMeals } from "@/api/my-meals"
 import { AddCard } from "@/components/add-card"
-import { DeleteMeal, type MealToDelete } from "@/components/delete-meal"
+import { DeleteMeal } from "@/components/delete-meal"
 import { DietCardSkeleton } from "@/components/diet-card"
 import { LeaveQuestion } from "@/components/leave-question"
 import { MealCard } from "@/components/meal-card"
@@ -18,8 +17,8 @@ import { MyFoods } from "@/components/my-foods"
 import { ProfileGrid } from "@/components/profile-grid"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
-import { daysWithMeal } from "@/lib/diet-day"
 import { copyLink, editLink, useOpened, useOpenedForm } from "@/lib/opened"
+import { useDeleting } from "@/lib/use-deleting"
 import { useLatest } from "@/lib/use-latest"
 
 /** The second tab of your own profile. */
@@ -52,8 +51,9 @@ function Opened({ meals }: { meals: Meal[] }) {
 
   const form = useOpenedForm(parameters, meals)
 
-  const [deleting, setDeleting] = useState<MealToDelete>()
-  const { data: days } = useMyDietDays()
+  const { deleting, ask, cancel, isWaiting } = useDeleting<Meal, DietDay>(
+    useMyDietDays()
+  )
 
   return (
     <>
@@ -66,14 +66,10 @@ function Opened({ meals }: { meals: Meal[] }) {
             <>
               <Button
                 variant="outline-destructive"
+                isPending={isWaiting}
                 onClick={() => {
                   close()
-                  setDeleting({
-                    ...shownSheet,
-                    days: daysWithMeal(days ?? [], shownSheet.id).map(
-                      ({ name }) => name
-                    ),
-                  })
+                  void ask(shownSheet)
                 }}
                 className="md:mr-auto"
               >
@@ -126,10 +122,10 @@ function Opened({ meals }: { meals: Meal[] }) {
         <LeaveQuestion question={question} />
       </MyFoods>
       <DeleteMeal
-        meal={deleting}
+        deleting={deleting}
         // Its days lose it.
         refresh={() => Promise.all([refreshMyMeals(), refreshMyCard()])}
-        onClose={() => setDeleting(undefined)}
+        onClose={cancel}
       />
     </>
   )

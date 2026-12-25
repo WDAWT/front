@@ -90,6 +90,11 @@ export function hasEnergy({ energy_kcal }: Pick<Totals, "energy_kcal">) {
 
 // Values are rounded here, once, and never before.
 
+/** « kcal », beside a field. */
+export function energyUnit({ t }: I18n): string {
+  return t("nutrition.kcal", { value: "" }).trim()
+}
+
 /** « 2 067 kcal » */
 export function energyText(value: number, i18n: I18n): string {
   return i18n.t("nutrition.kcal", { value: energyFigure(value, i18n) })

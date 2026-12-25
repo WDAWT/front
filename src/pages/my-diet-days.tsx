@@ -76,7 +76,8 @@ export function MyDietDaysPage() {
 /** What the address opens above the page: a sheet, a form, and what they ask. */
 function Opened({ days, meals }: { days: DietDay[]; meals: Meal[] }) {
   const { t } = useTranslation()
-  const { parameters, close, setHasChanges, question } = useOpened()
+  const { parameters, close, closeMealOfDay, setHasChanges, question } =
+    useOpened()
   const { state } = useLocation()
 
   const sheet = days.find(({ id }) => id === parameters.get("day"))
@@ -131,7 +132,7 @@ function Opened({ days, meals }: { days: DietDay[]; meals: Meal[] }) {
         <MealSheet
           isOpen={meal !== undefined}
           meal={shownMeal}
-          onClose={close}
+          onClose={closeMealOfDay}
         />
       </DietDaySheet>
       <Dialog

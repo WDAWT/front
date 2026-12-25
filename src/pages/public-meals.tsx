@@ -1,17 +1,16 @@
 import { Trash2Icon } from "lucide-react"
-import { useState } from "react"
 import { useTranslation } from "react-i18next"
 
-import { useDietDays, useMeals } from "@/api/members"
-import { DeleteMeal, type MealToDelete } from "@/components/delete-meal"
+import { useDietDays, useMeals, type DietDay, type Meal } from "@/api/members"
+import { DeleteMeal } from "@/components/delete-meal"
 import { DietCardSkeleton } from "@/components/diet-card"
 import { MealCard } from "@/components/meal-card"
 import { MealSheet } from "@/components/meal-sheet"
 import { ProfileGrid } from "@/components/profile-grid"
 import { Button } from "@/components/ui/button"
-import { daysWithMeal } from "@/lib/diet-day"
 import { useOpened } from "@/lib/opened"
 import { usePublicTab } from "@/lib/public-tab"
+import { useDeleting } from "@/lib/use-deleting"
 import { useLatest } from "@/lib/use-latest"
 
 /** The meals of someone else. */
@@ -19,12 +18,13 @@ export function PublicMealsPage() {
   const { t } = useTranslation()
   const { userId, username, canDelete, refresh } = usePublicTab()
   const meals = useMeals(userId)
-  // Only the question of an admin names them.
-  const days = useDietDays(userId, { enabled: canDelete })
   const { parameters, close } = useOpened()
   const opened = meals.data?.find(({ id }) => id === parameters.get("meal"))
   const shown = useLatest(opened)
-  const [deleting, setDeleting] = useState<MealToDelete>()
+  const { deleting, ask, cancel, isWaiting } = useDeleting<Meal, DietDay>(
+    // Only the question of an admin names them.
+    useDietDays(userId, { enabled: canDelete })
+  )
 
   return (
     <>
@@ -49,14 +49,10 @@ export function PublicMealsPage() {
           shown && (
             <Button
               variant="outline-destructive"
+              isPending={isWaiting}
               onClick={() => {
                 close()
-                setDeleting({
-                  ...shown,
-                  days: daysWithMeal(days.data ?? [], shown.id).map(
-                    ({ name }) => name
-                  ),
-                })
+                void ask(shown)
               }}
               className="md:mr-auto"
             >
@@ -66,11 +62,7 @@ export function PublicMealsPage() {
           )
         }
       />
-      <DeleteMeal
-        meal={deleting}
-        refresh={refresh}
-        onClose={() => setDeleting(undefined)}
-      />
+      <DeleteMeal deleting={deleting} refresh={refresh} onClose={cancel} />
     </>
   )
 }

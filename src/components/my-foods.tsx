@@ -81,7 +81,8 @@ export function MyFoods({
 }
 
 const ADD_ID = "add-food"
-const editId = ({ id }: Food) => `edit-food-${id}`
+const editId = ({ id }: Pick<Food, "id">) => `edit-food-${id}`
+const deleteId = ({ id }: Pick<Food, "id">) => `delete-food-${id}`
 
 type ListProps = { onAdd: () => void; onEdit: (food: Food) => void }
 
@@ -129,7 +130,15 @@ function List({ onAdd, onEdit }: ListProps) {
           {t("food.addTitle")}
         </Button>
       </DialogFooter>
-      <DeleteFood food={deleting} onClose={() => setDeleting(undefined)} />
+      <DeleteFood
+        food={deleting}
+        onClose={() => setDeleting(undefined)}
+        // The button goes away with its food.
+        finalFocus={(id) =>
+          document.getElementById(deleteId({ id })) ??
+          document.getElementById(ADD_ID)
+        }
+      />
     </>
   )
 }
@@ -192,6 +201,7 @@ function FoodTable({ foods, onEdit, onDelete }: FoodTableProps) {
                 <PencilIcon />
               </Button>
               <Button
+                id={deleteId(food)}
                 variant="ghost"
                 size="icon"
                 className={iconClassName}

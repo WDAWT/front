@@ -48,8 +48,8 @@ export function LatestDays({ query, now }: LatestDaysProps) {
                 owner={
                   <p className="flex items-center gap-2.5 text-sm text-muted-foreground">
                     <Avatar user={day.owner} className="size-7 text-[13px]" />
-                    <span className="min-w-0 wrap-anywhere">
-                      <b className="font-semibold text-foreground">
+                    <span className="flex min-w-0 whitespace-pre">
+                      <b className="truncate font-semibold text-foreground">
                         {day.owner.username}
                       </b>
                       {`, ${ageOf(day.created_at, dayOf(now), i18n)}`}

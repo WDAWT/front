@@ -4,8 +4,9 @@ import { useTranslation } from "react-i18next"
 import type { components } from "@/api/schema"
 import { ErrorText, Field } from "@/components/ui/field"
 import { UnitInput } from "@/components/ui/input"
+import { unitOf } from "@/lib/dose"
 import type { ErrorKey } from "@/lib/errors"
-import { isWeighed, valuesAmount } from "@/lib/nutrition"
+import { energyUnit, isWeighed, valuesAmount } from "@/lib/nutrition"
 import {
   energyProblem,
   NUTRITION_FIELDS,
@@ -24,7 +25,7 @@ type NutritionFieldsProps = {
   isRequired?: boolean
   /** After the button that shows them. */
   isFocused?: boolean
-  /** The first field. */
+  /** The first field that is wrong, or the first one. */
   ref?: Ref<HTMLInputElement>
 }
 
@@ -47,6 +48,9 @@ export function NutritionFields({
   const problem = error
     ? nutritionProblem(values, { isFor100, isRequired })
     : energyProblem(values, isFor100)
+  // The one to correct first has the focus when the form is sent.
+  const [first = "energy_kcal"] =
+    nutritionProblem(values, { isFor100, isRequired })?.fields ?? []
   // The API can still refuse what the browser accepts.
   const message = problem?.message ?? (error as ErrorKey | undefined)
 
@@ -63,9 +67,11 @@ export function NutritionFields({
               isInvalid={isInvalid}
             >
               <UnitInput
-                ref={index === 0 ? ref : undefined}
+                ref={name === first ? ref : undefined}
                 autoFocus={index === 0 && isFocused}
-                unit={isEnergy ? "kcal" : "g"}
+                unit={
+                  isEnergy ? energyUnit(i18n) : unitOf(undefined, "gram", i18n)
+                }
                 aria-describedby={isInvalid ? textId : undefined}
                 inputMode="decimal"
                 autoComplete="off"

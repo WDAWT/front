@@ -1,45 +1,44 @@
 import { useTranslation } from "react-i18next"
 
-import type { Meal } from "@/api/members"
+import type { DietDay, Meal } from "@/api/members"
 import { deleteMeal } from "@/api/my-meals"
 import { DeleteQuestion } from "@/components/delete-question"
 import { showToast } from "@/components/ui/toast"
+import { daysWithMeal } from "@/lib/diet-day"
 import { listText } from "@/lib/text"
+import type { Deleting } from "@/lib/use-deleting"
 import { useLatest } from "@/lib/use-latest"
 
-export type MealToDelete = Pick<Meal, "id" | "name"> & {
-  /** The names of the days that lose it. */
-  days: string[]
-}
-
 type DeleteMealProps = {
-  /** Asks before it deletes this one. Nothing to ask without it. */
-  meal?: MealToDelete
+  /** Asks before it deletes this meal, that some days lose. Nothing to ask without it. */
+  deleting?: Deleting<Meal, DietDay>
   /** Shows the page without it. */
   refresh: () => Promise<unknown>
   onClose: () => void
 }
 
-export function DeleteMeal({ meal, refresh, onClose }: DeleteMealProps) {
+export function DeleteMeal({ deleting, refresh, onClose }: DeleteMealProps) {
   const { t, i18n } = useTranslation()
-  const shown = useLatest(meal)
+  const shown = useLatest(deleting)
   if (!shown) return null
+  const { item: meal, holders } = shown
+  const days = daysWithMeal(holders, meal.id).map(({ name }) => name)
 
   return (
     <DeleteQuestion
-      isOpen={meal !== undefined}
+      isOpen={deleting !== undefined}
       onClose={onClose}
-      title={t("supplement.deleteTitle", { name: shown.name })}
+      title={t("supplement.deleteTitle", { name: meal.name })}
       text={
-        shown.days.length === 0
+        days.length === 0
           ? t("meal.deleteUnused")
           : t("meal.deleteUsed", {
-              count: shown.days.length,
-              days: listText(shown.days, i18n.language),
+              count: days.length,
+              days: listText(days, i18n.language),
             })
       }
       onConfirm={async () => {
-        await deleteMeal(shown.id)
+        await deleteMeal(meal.id)
         await refresh()
         showToast(t("meal.deleted"))
         onClose()

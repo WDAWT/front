@@ -15,9 +15,11 @@ type DeleteFoodProps = {
   /** Asks before it deletes this one. Nothing to ask without it. */
   food?: FoodToDelete
   onClose: () => void
+  /** Once this one is deleted, or kept. */
+  finalFocus: (id: string) => HTMLElement | null
 }
 
-export function DeleteFood({ food, onClose }: DeleteFoodProps) {
+export function DeleteFood({ food, onClose, finalFocus }: DeleteFoodProps) {
   const { t, i18n } = useTranslation()
   const shown = useLatest(food)
   if (!shown) return null
@@ -42,6 +44,7 @@ export function DeleteFood({ food, onClose }: DeleteFoodProps) {
         onClose()
       }}
       onOutdated={refresh}
+      finalFocus={() => finalFocus(shown.id)}
     />
   )
 }

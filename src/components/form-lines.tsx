@@ -1,5 +1,6 @@
 import { XIcon } from "lucide-react"
 import type { ComponentProps, ReactNode } from "react"
+import { flushSync } from "react-dom"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -50,7 +51,10 @@ type RemoveButtonProps = {
   className?: string
 }
 
-/** Goes away with its line: the focus goes to the button of the next one. */
+/**
+ * Goes away with its line: the focus goes to the button of the next one, or to what adds another one
+ * beside the lines (`data-add`).
+ */
 export function RemoveButton({
   onRemove,
   className,
@@ -62,10 +66,17 @@ export function RemoveButton({
       size="icon"
       data-remove=""
       onClick={(event) => {
-        const line = event.currentTarget.closest("li")
-        const other = line?.nextElementSibling ?? line?.previousElementSibling
-        other?.querySelector<HTMLElement>("[data-remove]")?.focus()
-        onRemove()
+        const list = event.currentTarget.closest("ul")!
+        const index = [...list.children].findIndex((line) =>
+          line.contains(event.currentTarget)
+        )
+        const group = list.parentElement!
+        flushSync(onRemove)
+        const others = group.querySelectorAll<HTMLElement>("[data-remove]")
+        const next =
+          others[Math.min(index, others.length - 1)] ??
+          group.querySelector<HTMLElement>("[data-add]")
+        next?.focus()
       }}
       className={cn("text-muted-foreground [&_svg]:size-4.5", className)}
       {...props}

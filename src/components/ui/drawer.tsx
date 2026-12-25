@@ -16,7 +16,11 @@ export function DrawerContent({
 
   return (
     <DrawerPrimitive.Portal>
-      <DrawerPrimitive.Backdrop className="fixed inset-0 z-50 bg-overlay opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0" />
+      <DrawerPrimitive.Backdrop
+        // Above another drawer too: a meal above its day.
+        forceRender
+        className="fixed inset-0 z-50 bg-overlay opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0"
+      />
       <DrawerPrimitive.Viewport className="fixed inset-0 z-50 flex items-end">
         <DrawerPrimitive.Popup
           ref={popup}

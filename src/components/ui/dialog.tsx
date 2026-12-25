@@ -43,14 +43,17 @@ export function DialogContent({
 export function AlertDialogContent({
   title,
   text,
+  finalFocus,
   children,
 }: {
   title: string
   text: string
+  /** Where the focus goes once it is closed. */
+  finalFocus?: DialogPrimitive.Popup.Props["finalFocus"]
   children: ComponentProps<"div">["children"]
 }) {
   return (
-    <Popup className="md:max-w-115">
+    <Popup finalFocus={finalFocus} className="md:max-w-115">
       <DialogHeader>{title}</DialogHeader>
       <DialogBody>
         <DialogPrimitive.Description className="text-muted-foreground">

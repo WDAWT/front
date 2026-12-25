@@ -73,7 +73,7 @@ export function DietCardSupplements({
         className
       )}
     >
-      <span className="flex shrink-0 gap-1">
+      <span className="flex max-w-full shrink-0 flex-wrap gap-1">
         {supplements.slice(0, MOST_PICTURES).map(({ id, image_url }) => (
           <SupplementMini key={id} url={image_url} size="sm" />
         ))}

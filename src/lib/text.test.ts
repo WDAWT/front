@@ -1,6 +1,7 @@
 import { expect, test } from "vitest"
 
-import { listText, lowerFirst, upperFirst } from "./text"
+import i18n from "./i18n"
+import { copyName, listText, lowerFirst, upperFirst } from "./text"
 
 test.each([
   ["kéfir", "Kéfir"],
@@ -18,4 +19,18 @@ test.each([
   ["en", ["ON", "Sunday"], "ON and Sunday"],
 ])("in %s, %j is « %s »", (language, names, text) => {
   expect(listText(names, language)).toBe(text)
+})
+
+test("the name of a copy says so, and is never too long", () => {
+  const fr = i18n.getFixedT("fr")
+  expect(copyName("Poulet et riz", fr)).toBe("Poulet et riz (copie)")
+  expect(copyName("a".repeat(92), fr)).toBe(`${"a".repeat(92)} (copie)`)
+  expect(copyName("a".repeat(93), fr)).toBe(`${"a".repeat(92)} (copie)`)
+  expect(copyName(`${"a".repeat(91)} bcd`, fr)).toBe(
+    `${"a".repeat(91)} (copie)`
+  )
+  // The API counts letters: one is not cut in two.
+  expect([...copyName("🥑".repeat(100), fr)]).toHaveLength(100)
+  const en = i18n.getFixedT("en")
+  expect(copyName("a".repeat(100), en)).toHaveLength(100)
 })

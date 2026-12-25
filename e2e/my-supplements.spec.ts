@@ -422,6 +422,25 @@ test("the nutrition of a supplement counts in the meals, which lock its unit", a
   // The meal already counts it.
   await tab(page, "Repas").click()
   await expect(card(page, "Shaker")).toContainText(/226.kcal/)
+
+  // Then it is corrected, and at last removed.
+  await page.goto(`/me?edit=${whey.id}`)
+  await page.getByLabel("Calories").fill("100")
+  await button(page, "Enregistrer").click()
+  await expect(form(page)).toBeHidden()
+  await tab(page, "Repas").click()
+  await expect(card(page, "Shaker")).toContainText(/200.kcal/)
+
+  await page.goto(`/me?edit=${whey.id}`)
+  for (const name of ["Calories", "Glucides", "Protéines", "Lipides"]) {
+    await page.getByLabel(name).fill("")
+  }
+  await button(page, "Enregistrer").click()
+  await expect(form(page)).toBeHidden()
+  expect(changes.at(-1)).toEqual({ nutrition: null })
+  await tab(page, "Repas").click()
+  await expect(card(page, "Shaker")).toBeVisible()
+  await expect(card(page, "Shaker")).not.toContainText("kcal")
 })
 
 test("the second tab has its address, and Back closes the sheet", async ({
@@ -552,4 +571,24 @@ test.describe("on a phone, in English", () => {
     await expect(toast(page, "Supplement deleted")).toBeVisible()
     await expect(card(page, "Iron")).toHaveCount(0)
   })
+})
+
+test("changing the unit checks the nutrition again", async ({ page }) => {
+  const [whey] = await openMyProfile(page, {
+    name: "Whey",
+    dose_unit: "gram",
+    nutrition: { energy_kcal: 400, carbs: 8, protein: 80, fiber: 0, fat: 6 },
+  })
+  await page.goto(`/me?edit=${whey.id}`)
+  await page.getByLabel("Lipides").fill("120")
+  await button(page, "Enregistrer").click()
+  await expect(form(page)).toContainText("Entre 0 et 100 g pour 100 g.")
+  // The one that is wrong, not the first one.
+  await expect(page.getByLabel("Lipides")).toBeFocused()
+
+  await page.getByLabel("Lipides").fill("6")
+  await page.getByLabel("Calories").fill("1200")
+  await expect(form(page)).toContainText("Au plus 900 kcal pour 100 g.")
+  await page.getByLabel("Unité").selectOption("scoop")
+  await expect(form(page)).not.toContainText("Au plus 900 kcal")
 })

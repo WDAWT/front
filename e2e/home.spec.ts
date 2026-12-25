@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
-import { API, buy, callApi, logOut, members, signUp } from "./helpers.ts"
+import { API, buy, callApi, logOut, members, menu, signUp } from "./helpers.ts"
 import {
   addDay,
   addFood,
@@ -8,6 +8,7 @@ import {
   button,
   card,
   openMyProfile,
+  question,
   sheet,
   toast,
 } from "./my-page.ts"
@@ -164,7 +165,8 @@ test("the latest days are those of the others", async ({ page }) => {
   })
   const latest = page
     .getByRole("main")
-    .getByRole("link", { name: `${username}, aujourd'hui` })
+    .getByRole("link")
+    .filter({ hasText: `${username}, aujourd'hui` })
   await page.goto("/")
   await expect(members(page)).toBeVisible()
   await expect(myDay(page)).toContainText("Journée ON")
@@ -211,6 +213,53 @@ test("« Créer » opens each form, with the keyboard too", async ({ page }) => 
 
 const isFocused = (element: Element) => element === document.activeElement
 
+test("the first step waits to know whether you have meals", async ({
+  page,
+}) => {
+  await openMyProfile(page)
+  const { id } = await addFood(page, {})
+  await addMeal(page, { name: "Skyr", foods: [{ food_id: id, quantity: 100 }] })
+  let answer = () => {}
+  const isReady = new Promise<void>((resolve) => (answer = resolve))
+  await page.route(`${API}/users/me`, async (route) => {
+    await isReady
+    await route.continue()
+  })
+  const days = page.waitForResponse(`${API}/users/me/diet-days`)
+  await page.goto("/")
+  await days
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Ma journée")
+  await expect(myDay(page).getByRole("link")).toHaveCount(0)
+
+  answer()
+  await expect(
+    myDay(page).getByRole("link", { name: "Créer une journée" })
+  ).toBeVisible()
+})
+
+test("what is deleted on your profile has left your day", async ({ page }) => {
+  await openMyHome(page)
+  await page.goto("/")
+  await myDay(page).getByRole("radio", { name: "Repos" }).click()
+  await expect(myDay(page)).toContainText("Zinc")
+
+  // Without loading the site again: the page must not open with the old day.
+  await menu(page).click()
+  await menuItem(page, "Voir mon profil").click()
+  await card(page, "Zinc").click()
+  const days = page.waitForResponse(`${API}/users/me/diet-days`)
+  await sheet(page).getByRole("button", { name: "Supprimer" }).click()
+  await question(page).getByRole("button", { name: "Supprimer" }).click()
+  await days
+  await expect(toast(page, "Complément supprimé")).toBeVisible()
+
+  await page.route(`${API}/users/me/diet-days`, (route) => route.abort())
+  await page.getByRole("link", { name: "Accueil" }).click()
+  await myDay(page).getByRole("radio", { name: "Repos" }).click()
+  await expect(myDay(page)).toContainText("Déjeuner")
+  await expect(myDay(page)).not.toContainText("Zinc")
+})
+
 test("a part that fails leaves the others", async ({ page }) => {
   await openMyHome(page)
   await page.route(`${API}/users/me/diet-days`, (route) => route.abort())
@@ -229,6 +278,16 @@ test("a part that fails leaves the others", async ({ page }) => {
 
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+
+  test("what opens on your profile shows it from its top", async ({ page }) => {
+    await openMyHome(page)
+    await page.goto("/")
+    await myDay(page).getByRole("link", { name: "Petit déjeuner" }).last().tap()
+    await expect(sheet(page, "Petit déjeuner")).toBeVisible()
+    await page.keyboard.press("Escape")
+    await expect(page).toHaveURL("/me/meals")
+    expect(await page.evaluate(() => window.scrollY)).toBe(0)
+  })
 
   test("nothing sticks out of the home page, in both languages", async ({
     page,

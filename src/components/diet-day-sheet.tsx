@@ -100,7 +100,7 @@ function Meals({ day }: { day: DietDay }) {
                 >
                   {meal.name}
                 </Link>
-                {meal.foods.length > 0 && (
+                {(meal.foods.length > 0 || meal.supplements.length === 0) && (
                   <p className="text-sm leading-[1.45] wrap-anywhere text-muted-foreground">
                     {mealText(meal, i18n)}
                   </p>

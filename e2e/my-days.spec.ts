@@ -7,6 +7,7 @@ import {
   addMeal,
   button,
   card,
+  comeBack,
   link,
   openMyProfile,
   question,
@@ -287,6 +288,55 @@ test("a visitor reads the meals and the days, in their order", async ({
   )
   await expect(visitor.getByRole("link", { name: "Modifier" })).toHaveCount(0)
   await visitor.context().close()
+})
+
+test("a link to a meal that left its day opens the day, which closes at once", async ({
+  page,
+}) => {
+  const [breakfast, snack] = await openMyDays(page)
+  const day = await addDay(page, {
+    name: "Journée ON",
+    meals: [{ time: "08:00", meal_id: breakfast.id }],
+  })
+  await page.goto(`/me/days?day=${day.id}&meal=${snack.id}`)
+  await expect(sheet(page, "Journée ON")).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(page).toHaveURL("/me/days")
+  await expect(sheet(page, "Journée ON")).toBeHidden()
+
+  // With a meal that is there, only the meal closes.
+  await page.goto(`/me/days?day=${day.id}&meal=${breakfast.id}`)
+  await expect(sheet(page, breakfast.name)).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(page).toHaveURL(`/me/days?day=${day.id}`)
+  await expect(sheet(page, "Journée ON")).toBeVisible()
+})
+
+test("a meal deleted elsewhere leaves the day being typed", async ({
+  page,
+}) => {
+  const [breakfast, snack] = await openMyDays(page)
+  const day = await addDay(page, {
+    name: "Journée ON",
+    meals: [
+      { time: "08:00", meal_id: breakfast.id },
+      { time: "16:00", meal_id: snack.id },
+    ],
+  })
+  await page.goto(`/me/days?edit=${day.id}`)
+  await page.getByLabel("Nom").fill("Journée OFF")
+  await callApi(page, "DELETE", `/meals/${breakfast.id}`).catch(() => undefined)
+  await comeBack(page)
+  await expect(button(page, "Retirer Petit déjeuner")).toHaveCount(0)
+  await expect(page.getByLabel("Heure de Collation")).toHaveValue("16:00")
+  await expect(form(page)).toContainText("62 kcal")
+  await button(page, "Enregistrer").click()
+  await expect(card(page, "Journée OFF")).toContainText("62 kcal")
+
+  // Without any line left, the next thing to do is to add one.
+  await page.goto(`/me/days?edit=${day.id}`)
+  await button(page, "Retirer Collation").press("Enter")
+  await expect(button(page, "Ajouter un repas")).toBeFocused()
 })
 
 test("the tabs of an empty profile say so", async ({ page }) => {

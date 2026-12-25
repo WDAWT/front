@@ -1,8 +1,12 @@
 import { Trash2Icon } from "lucide-react"
-import { useState } from "react"
 import { useTranslation } from "react-i18next"
 
-import { useMeals, useSupplements, type Supplement } from "@/api/members"
+import {
+  useMeals,
+  useSupplements,
+  type Meal,
+  type Supplement,
+} from "@/api/members"
 import { DeleteSupplement } from "@/components/delete-supplement"
 import { ProfileGrid } from "@/components/profile-grid"
 import {
@@ -13,6 +17,7 @@ import { SupplementSheet } from "@/components/supplement-sheet"
 import { Button } from "@/components/ui/button"
 import { useOpened } from "@/lib/opened"
 import { usePublicTab } from "@/lib/public-tab"
+import { useDeleting } from "@/lib/use-deleting"
 import { useLatest } from "@/lib/use-latest"
 
 /** The first tab of the profile of someone else. */
@@ -25,8 +30,10 @@ export function PublicSupplementsPage() {
     ({ id }) => id === parameters.get("supplement")
   )
   const shown = useLatest(opened)
-  const { data: meals } = useMeals(userId, { enabled: shown !== undefined })
-  const [deleting, setDeleting] = useState<Supplement>()
+  const meals = useMeals(userId, { enabled: shown !== undefined })
+  const { deleting, ask, cancel, isWaiting } = useDeleting<Supplement, Meal>(
+    meals
+  )
 
   return (
     <>
@@ -45,15 +52,17 @@ export function PublicSupplementsPage() {
       <SupplementSheet
         isOpen={opened !== undefined}
         supplement={shown}
-        meals={meals}
+        meals={meals.data}
         onClose={close}
         buttons={
-          canDelete && (
+          canDelete &&
+          shown && (
             <Button
               variant="outline-destructive"
+              isPending={isWaiting}
               onClick={() => {
                 close()
-                setDeleting(shown)
+                void ask(shown)
               }}
               className="md:mr-auto"
             >
@@ -64,10 +73,9 @@ export function PublicSupplementsPage() {
         }
       />
       <DeleteSupplement
-        supplement={deleting}
-        meals={meals}
+        deleting={deleting}
         refresh={refresh}
-        onClose={() => setDeleting(undefined)}
+        onClose={cancel}
       />
     </>
   )

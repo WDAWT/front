@@ -1,6 +1,6 @@
 import { Autocomplete } from "@base-ui/react/autocomplete"
 import { PlusIcon, SearchIcon } from "lucide-react"
-import type { Ref } from "react"
+import { useState, type Ref } from "react"
 import { useTranslation } from "react-i18next"
 
 import { useFoodSearch, type Food } from "@/api/foods"
@@ -48,23 +48,35 @@ export function FoodSearch({
   const typed = query.trim()
   const isSearching = typed.length >= FEWEST_LETTERS
   const search = useDebounced(typed, PAUSE)
-  const { data, isError } = useFoodSearch(search, {
+  const { data, isError, isPlaceholderData } = useFoodSearch(search, {
     enabled: isSearching && search.length >= FEWEST_LETTERS,
   })
+  // The answer to what is typed. Before it comes, the one of the last search stays.
+  const isAnswered =
+    isSearching &&
+    search === typed &&
+    !isPlaceholderData &&
+    (isError || data !== undefined)
+  // An empty field starts another search, that nothing answered yet.
+  const [hasAnswer, setHasAnswer] = useState(false)
+  if (isAnswered && !hasAnswer) setHasAnswer(true)
+  if (!isSearching && hasAnswer) setHasAnswer(false)
 
   const foods = isError
     ? []
     : (data ?? [])
         .filter((food) => !chosenIds.includes(food.id))
         .slice(0, MOST_RESULTS)
-  const isShown = isSearching && (isError || data !== undefined)
+  const isShown = isSearching && (isAnswered || hasAnswer)
+  const isMissing = isAnswered && foods.length === 0
 
   return (
     <Autocomplete.Root<Result>
       inline
       open
       mode="none"
-      items={isShown ? [...foods, CREATE] : []}
+      // The arrows wait for the answer: it would put another food under what they chose.
+      items={isAnswered ? [...foods, CREATE] : []}
       itemToStringValue={(result) =>
         result === CREATE ? CREATE : foodName(result, i18n.language)
       }
@@ -81,6 +93,7 @@ export function FoodSearch({
             ref={ref}
             id={id}
             aria-expanded={isShown}
+            data-add=""
             maxLength={100}
             autoComplete="off"
             placeholder={t("meal.search")}
@@ -99,7 +112,7 @@ export function FoodSearch({
         </div>
         {isShown && (
           <Results>
-            {foods.length === 0 && (
+            {isMissing && (
               <p role="status" className={sourceClassName}>
                 {isError
                   ? t("errors.network")
@@ -133,16 +146,14 @@ export function FoodSearch({
               <hr role="presentation" className="mx-1 my-1.5" />
               <Autocomplete.Item
                 value={CREATE}
-                onClick={() =>
-                  onCreate(foods.length === 0 ? upperFirst(typed) : "")
-                }
+                onClick={() => onCreate(isMissing ? upperFirst(typed) : "")}
                 className={cn(
                   buttonVariants({ variant: "link", size: "sm" }),
                   "flex w-full cursor-pointer justify-start whitespace-normal data-highlighted:bg-accent"
                 )}
               >
                 <PlusIcon className="size-3.75" />
-                {foods.length === 0
+                {isMissing
                   ? t("meal.createNamed", { query: typed })
                   : t("food.addTitle")}
               </Autocomplete.Item>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { useLocation, useNavigate, useSearchParams } from "react-router"
 
 import { useLatest } from "./use-latest"
@@ -63,8 +63,9 @@ export function onMyPage(
   return {
     ...link,
     to: `${page}${link.to}`,
-    // Elsewhere, closing what it opens must stay on your page.
+    // Elsewhere, closing what it opens must stay on your page, seen from its top.
     state: isThere ? link.state : undefined,
+    preventScrollReset: isThere,
   }
 }
 
@@ -108,6 +109,15 @@ export function useOpened() {
   }, [])
 
   function close(reason?: string) {
+    closeThose(OPENED, reason)
+  }
+
+  /** The day under it stays open. */
+  function closeMealOfDay() {
+    closeThose(["meal"])
+  }
+
+  function closeThose(names: string[], reason?: string) {
     if (back.current) return back.current(reason)
     // A click beside what was typed is often a mistake.
     if (reason === "outside-press" && hasChanges.current) return
@@ -117,8 +127,7 @@ export function useOpened() {
       void navigate(-1)
     } else {
       const others = new URLSearchParams(parameters)
-      if (others.has("day") && others.has("meal")) others.delete("meal")
-      else for (const name of OPENED) others.delete(name)
+      for (const name of names) others.delete(name)
       setParameters(others, { replace: true, preventScrollReset: true })
     }
   }
@@ -142,6 +151,7 @@ export function useOpened() {
     tab,
     showTab,
     close,
+    closeMealOfDay,
     setBack,
     setHasChanges,
     question: question && {
@@ -160,14 +170,26 @@ export function useOpenedForm<Item extends { id: string }>(
   parameters: URLSearchParams,
   items: Item[]
 ) {
-  const find = (id: string | null | undefined) =>
-    items.find((item) => item.id === id)
-
   const action = FORMS.find((name) => parameters.has(name))
-  const id = action && find(parameters.get(action))?.id
-  const isOpen = action === "add" || id !== undefined
+  const id = parameters.get(action ?? "")
+  const item = items.find((item) => item.id === id)
+  const asked = action && `${action} ${id}`
 
-  const key = useLatest(isOpen ? [action, id].join(" ") : undefined)
+  const [openedKey, setOpenedKey] = useState<string>()
+  // Something deleted elsewhere does not take away what is being typed. Its address opens nothing.
+  const isOpen =
+    action === "add" || item !== undefined || (!!asked && asked === openedKey)
+  if (openedKey !== (isOpen ? asked : undefined)) {
+    setOpenedKey(isOpen ? asked : undefined)
+  }
+
+  const key = useLatest(isOpen ? asked : undefined)
+  const shown = useLatest(item)
   const [shownAction, shownId] = key?.split(" ") ?? []
-  return { isOpen, key, item: find(shownId), isCopy: shownAction === "copy" }
+  return {
+    isOpen,
+    key,
+    item: shown?.id === shownId ? shown : undefined,
+    isCopy: shownAction === "copy",
+  }
 }

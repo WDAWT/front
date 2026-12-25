@@ -1,9 +1,9 @@
 import { PencilIcon, Trash2Icon } from "lucide-react"
-import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router"
 
 import { refreshMyCard } from "@/api/me"
+import type { Meal } from "@/api/members"
 import { refreshMyMeals, useMyMeals } from "@/api/my-meals"
 import {
   refreshMySupplements,
@@ -28,6 +28,7 @@ import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { today } from "@/lib/dates"
 import { editLink, useOpened } from "@/lib/opened"
 import { stockLevel } from "@/lib/stock"
+import { useDeleting } from "@/lib/use-deleting"
 import { useLatest } from "@/lib/use-latest"
 
 /** The first tab of your own profile. */
@@ -72,15 +73,17 @@ function Opened({ supplements }: { supplements: MySupplement[] }) {
   const formKey = parameters.has("add") ? "add" : editing?.id
   const shownFormKey = useLatest(formKey)
 
-  const [deleting, setDeleting] = useState<MySupplement>()
-  const { data: meals } = useMyMeals()
+  const meals = useMyMeals()
+  const { deleting, ask, cancel, isWaiting } = useDeleting<MySupplement, Meal>(
+    meals
+  )
 
   return (
     <>
       <SupplementSheet
         isOpen={sheet !== undefined}
         supplement={shownSheet}
-        meals={meals}
+        meals={meals.data}
         onClose={close}
         owner={
           shownSheet && {
@@ -100,11 +103,12 @@ function Opened({ supplements }: { supplements: MySupplement[] }) {
             <>
               <Button
                 variant="outline-destructive"
+                isPending={isWaiting}
                 onClick={() => {
                   // A purchase that was typed goes with it.
                   setHasChanges(false)
                   close()
-                  setDeleting(shownSheet)
+                  void ask(shownSheet)
                 }}
                 className="md:mr-auto"
               >
@@ -139,8 +143,7 @@ function Opened({ supplements }: { supplements: MySupplement[] }) {
         </DialogContent>
       </Dialog>
       <DeleteSupplement
-        supplement={deleting}
-        meals={meals}
+        deleting={deleting}
         // Its reminders go away with it, and its meals lose it.
         refresh={() =>
           Promise.all([
@@ -150,7 +153,7 @@ function Opened({ supplements }: { supplements: MySupplement[] }) {
             refreshMyCard(),
           ])
         }
-        onClose={() => setDeleting(undefined)}
+        onClose={cancel}
       />
     </>
   )

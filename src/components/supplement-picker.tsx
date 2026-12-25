@@ -27,6 +27,7 @@ export function SupplementPicker({
   return (
     <div>
       <Button
+        data-add=""
         variant="outline"
         aria-expanded={isOpen}
         onClick={() => onOpenChange(!isOpen)}

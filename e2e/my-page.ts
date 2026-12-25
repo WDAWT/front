@@ -44,6 +44,12 @@ export async function openMyProfile(page: Page, ...supplements: object[]) {
   return added
 }
 
+/** As when the member comes back to the tab: the page asks for everything again. */
+export const comeBack = (page: Page) =>
+  page.evaluate(() => {
+    document.dispatchEvent(new Event("visibilitychange", { bubbles: true }))
+  })
+
 type Schemas = components["schemas"]
 export type Food = Schemas["FoodResponse"]
 export type Meal = Schemas["MealResponse"]

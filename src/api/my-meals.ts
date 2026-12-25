@@ -8,10 +8,15 @@ import type { components } from "./schema"
 
 const QUERY_KEY = ["my-meals"]
 
-/** From the first created to the last. */
-export function useMyMeals({ enabled = true } = {}) {
+/**
+ * From the first created to the last.
+ *
+ * Without `subscribed`, a component that has no use for it yet does not load it. With `enabled`, it
+ * would also stop its refresh.
+ */
+export function useMyMeals({ subscribed = true } = {}) {
   return useQuery({
-    enabled,
+    subscribed,
     queryKey: QUERY_KEY,
     queryFn: ({ signal }) =>
       dataOf(api.GET("/api/v1/users/me/meals", { signal })),
