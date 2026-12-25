@@ -15,7 +15,7 @@ for (const address of ["http://localhost:3000", "http://127.0.0.1:3000"]) {
 
     const { total } = await (await answer).json()
     await expect(page.getByRole("heading", { name: /^Members/ })).toHaveText(
-      `Members${total}`
+      `Members${new Intl.NumberFormat("en").format(total)}`
     )
     expect(problems).toEqual([])
   })
