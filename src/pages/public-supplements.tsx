@@ -2,7 +2,7 @@ import { Trash2Icon } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 
-import { useSupplements, type Supplement } from "@/api/members"
+import { useMeals, useSupplements, type Supplement } from "@/api/members"
 import { DeleteSupplement } from "@/components/delete-supplement"
 import { ProfileGrid } from "@/components/profile-grid"
 import {
@@ -25,6 +25,7 @@ export function PublicSupplementsPage() {
     ({ id }) => id === parameters.get("supplement")
   )
   const shown = useLatest(opened)
+  const { data: meals } = useMeals(userId, { enabled: shown !== undefined })
   const [deleting, setDeleting] = useState<Supplement>()
 
   return (
@@ -44,6 +45,7 @@ export function PublicSupplementsPage() {
       <SupplementSheet
         isOpen={opened !== undefined}
         supplement={shown}
+        meals={meals}
         onClose={close}
         buttons={
           canDelete && (
@@ -63,6 +65,7 @@ export function PublicSupplementsPage() {
       />
       <DeleteSupplement
         supplement={deleting}
+        meals={meals}
         refresh={refresh}
         onClose={() => setDeleting(undefined)}
       />

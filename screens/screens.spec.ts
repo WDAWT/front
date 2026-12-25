@@ -68,6 +68,21 @@ const slashOf = (top: number, left = 704): Area => [
 const CAPSULE: Area = [252, 244, 262, 277]
 const PHOTO: Area = [249, 2944, 326, 3021]
 
+// These letters fall between two pixels. Opened again, the mockup draws them like the site.
+/** The « q » of « boutique ». */
+const shopLetter = (left: number, top: number): Area => [
+  left,
+  top,
+  left + 8,
+  top + 10,
+]
+/** One of « bloquée », of « car » and of « sont ». */
+const lockedLetters = (top: number): Area[] => [
+  [768, top, 778, top + 11],
+  [827, top, 833, top + 11],
+  [997, top, 1002, top + 11],
+]
+
 const stockOf = (index: number) =>
   `/me?supplement=${demo.mySupplements[index].id}&tab=stock`
 
@@ -253,22 +268,25 @@ const SCREENS: Screen[] = [
     name: "supplement-public-light",
     path: THEO,
     isMember: true,
-    prepare: openWhey,
+    prepare: (page) => openCard(page, "Whey native chocolat"),
     faint: CORNERS,
+    leftOut: [shopLetter(799, 614)],
   },
   {
     name: "supplement-public-dark",
     path: THEO,
     isMember: true,
-    prepare: openWhey,
+    prepare: (page) => openCard(page, "Whey native chocolat"),
     faint: CORNERS,
+    leftOut: [shopLetter(799, 614)],
   },
   {
     name: "mobile-supplement-public-dark",
     path: THEO,
     isMember: true,
-    prepare: openWhey,
+    prepare: (page) => openCard(page, "Whey native chocolat"),
     faint: CORNERS,
+    leftOut: [shopLetter(115, 742)],
   },
   { name: "my-profile-light", path: "/me", isMember: true },
   { name: "my-profile-dark", path: "/me", isMember: true },
@@ -313,8 +331,17 @@ const SCREENS: Screen[] = [
     name: "supplement-mine-light",
     path: "/me",
     isMember: true,
-    prepare: openMagnesium,
+    prepare: (page) => openCard(page, "Magnésium"),
     faint: CORNERS,
+    leftOut: [shopLetter(799, 575)],
+  },
+  {
+    name: "supplement-nutrition-light",
+    path: "/me",
+    isMember: true,
+    prepare: (page) => openCard(page, "Whey native vanille"),
+    faint: CORNERS,
+    leftOut: [shopLetter(799, 575)],
   },
   {
     name: "supplement-add-light",
@@ -333,7 +360,16 @@ const SCREENS: Screen[] = [
     name: "supplement-edit-dark",
     path: "/me",
     isMember: true,
-    prepare: editMagnesium,
+    prepare: (page) => openEdit(page, "Magnésium"),
+    leftOut: lockedLetters(563),
+  },
+  {
+    name: "supplement-edit-nutrition-light",
+    path: "/me",
+    isMember: true,
+    prepare: (page) => openEdit(page, "Whey native vanille"),
+    faint: CORNERS,
+    leftOut: lockedLetters(546),
   },
   {
     name: "supplement-delete-light",
@@ -604,21 +640,9 @@ async function openCard(page: Page, name: string) {
   await page.mouse.move(0, 0)
 }
 
-async function openWhey(page: Page) {
-  await page.getByRole("link", { name: "Whey native chocolat" }).click()
-  await page.getByRole("dialog").waitFor()
-  await page.mouse.move(0, 0)
-}
-
 async function openEnglishMenu(page: Page) {
   await openMenu(page)
   await page.getByRole("menuitemradio", { name: "EN" }).click()
-  await page.mouse.move(0, 0)
-}
-
-async function openMagnesium(page: Page) {
-  await page.getByRole("link", { name: "Magnésium" }).click()
-  await page.getByRole("dialog").waitFor()
   await page.mouse.move(0, 0)
 }
 
@@ -650,8 +674,8 @@ async function waitForStock(page: Page) {
   await page.getByRole("dialog").getByLabel("Quantité").waitFor()
 }
 
-async function editMagnesium(page: Page) {
-  await openMagnesium(page)
+async function openEdit(page: Page, name: string) {
+  await openCard(page, name)
   await page.getByRole("link", { name: "Modifier", exact: true }).click()
   await page.getByLabel("Nom").waitFor()
   await page.mouse.move(0, 0)

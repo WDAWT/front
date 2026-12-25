@@ -36,6 +36,7 @@ test("an empty form starts with 1 capsule, once a day, every day", () => {
     dose_unit: "capsule",
     intakes_per_day: 1,
     days_per_week: 7,
+    nutrition: null,
     strength: null,
     timing: null,
     purchase_url: null,
@@ -68,6 +69,43 @@ describe("what changed", () => {
         timing: "  ",
       })
     ).toEqual({ name: "Magnésium", dose_amount: 2.5, timing: null })
+  })
+
+  const whey = {
+    ...magnesium,
+    dose_unit: "scoop",
+    nutrition: {
+      energy_kcal: 113,
+      carbs: 1.5,
+      protein: 24,
+      fiber: 0,
+      fat: 1.2,
+    },
+  } as const
+
+  test("can be the nutrition, or its end", () => {
+    const fields = fieldsOf(whey, "fr")
+    const { nutrition } = fields
+
+    expect(changesOf(whey, fields)).toEqual({})
+    expect(
+      changesOf(whey, { ...fields, nutrition: { ...nutrition, fiber: "" } })
+    ).toEqual({ nutrition: { ...whey.nutrition, fiber: null } })
+    expect(
+      changesOf(whey, {
+        ...fields,
+        nutrition: fieldsOf(magnesium, "fr").nutrition,
+      })
+    ).toEqual({ nutrition: null })
+  })
+
+  test("with another unit, the values are sent again", () => {
+    const fields = fieldsOf(whey, "fr")
+
+    expect(changesOf(whey, { ...fields, dose_unit: "gram" })).toEqual({
+      dose_unit: "gram",
+      nutrition: whey.nutrition,
+    })
   })
 })
 

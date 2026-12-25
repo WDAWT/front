@@ -101,8 +101,9 @@ export function useSupplements(userId: string) {
   })
 }
 
-export function useMeals(userId: string) {
+export function useMeals(userId: string, { enabled = true } = {}) {
   return useQuery({
+    enabled,
     queryKey: ["meals", userId],
     queryFn: ({ signal }) =>
       dataOf(

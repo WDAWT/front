@@ -24,7 +24,7 @@ export function DrawerContent({
           initialFocus={popup}
           className={cn(
             // It follows the finger down, but never leaves the bottom of the screen.
-            "relative flex max-h-[94%] w-full translate-y-[max(0px,var(--drawer-swipe-movement-y))] flex-col overflow-hidden rounded-t-dialog border-t bg-popover text-popover-foreground shadow-lift transition-transform duration-300 outline-none [--card:var(--popover)] data-ending-style:translate-y-full data-starting-style:translate-y-full data-swiping:duration-0 data-swiping:select-none",
+            "relative flex max-h-[94%] w-full flex-col overflow-hidden rounded-t-dialog border-t bg-popover text-popover-foreground shadow-lift transition-transform duration-300 outline-none [--card:var(--popover)] data-ending-style:translate-y-full data-starting-style:translate-y-full data-swiping:translate-y-[max(0px,var(--drawer-swipe-movement-y))] data-swiping:duration-0 data-swiping:select-none",
             className
           )}
           {...props}

@@ -10,8 +10,10 @@ import {
   gramsFigure,
   gramsText,
   hasEnergy,
+  nutritionText,
   supplementValues,
   totalOf,
+  valuesAmount,
   type Nutrition,
 } from "./nutrition"
 
@@ -155,4 +157,20 @@ test("each part of the capsule grows with the calories that it brings", () => {
 test("a total without calories has nothing to show", () => {
   expect(hasEnergy(totalOf([]))).toBe(false)
   expect(hasEnergy(totalOf(MEAL))).toBe(true)
+})
+
+test("a supplement says what one unit brings", () => {
+  expect(seen(nutritionText(WHEY, "scoop", i18n))).toBe(
+    "113 kcal, 24 g de protéines, 1,5 g de glucides, 1,2 g de lipides par dose"
+  )
+  expect(seen(nutritionText(WHEY, "gram", i18n))).toMatch(/pour 100 g$/)
+})
+
+test.each([
+  ["scoop", "1 dose"],
+  ["capsule", "1 gélule"],
+  ["gram", "100 g"],
+  ["milliliter", "100 ml"],
+] as const)("the values of a %s are for %s", (unit, amount) => {
+  expect(seen(valuesAmount(unit, i18n))).toBe(amount)
 })

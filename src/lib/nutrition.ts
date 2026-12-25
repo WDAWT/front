@@ -2,6 +2,7 @@ import type { i18n as I18n } from "i18next"
 
 import type { components } from "@/api/schema"
 
+import { amountOf } from "./dose"
 import { formatNumber } from "./numbers"
 
 type DoseUnit = components["schemas"]["DoseUnit"]
@@ -92,6 +93,26 @@ export function hasEnergy({ energy_kcal }: Pick<Totals, "energy_kcal">) {
 /** « 2 067 kcal » */
 export function energyText(value: number, i18n: I18n): string {
   return i18n.t("nutrition.kcal", { value: energyFigure(value, i18n) })
+}
+
+/** « 113 kcal, 24 g de protéines, 1,5 g de glucides, 1,2 g de lipides par dose » */
+export function nutritionText(
+  nutrition: Nutrition,
+  unit: DoseUnit,
+  i18n: I18n
+): string {
+  return i18n.t("supplement.nutritionText", {
+    energy: energyText(nutrition.energy_kcal, i18n),
+    protein: gramsText(nutrition.protein, i18n),
+    carbs: gramsText(nutrition.carbs, i18n),
+    fat: gramsText(nutrition.fat, i18n),
+    per: i18n.t(`per.${unit}`),
+  })
+}
+
+/** What the values of a food or of a supplement are for: « 100 g » or « 1 dose ». */
+export function valuesAmount(unit: DoseUnit, i18n: I18n): string {
+  return amountOf(isWeighed(unit) ? 100 : 1, unit, i18n)
 }
 
 /** « 310 », in a table. */

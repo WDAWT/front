@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next"
 import { Link } from "react-router"
 
 import { refreshMyCard } from "@/api/me"
-import { refreshMyMeals } from "@/api/my-meals"
+import { refreshMyMeals, useMyMeals } from "@/api/my-meals"
 import {
   refreshMySupplements,
   useMySupplements,
@@ -73,12 +73,14 @@ function Opened({ supplements }: { supplements: MySupplement[] }) {
   const shownFormKey = useLatest(formKey)
 
   const [deleting, setDeleting] = useState<MySupplement>()
+  const { data: meals } = useMyMeals()
 
   return (
     <>
       <SupplementSheet
         isOpen={sheet !== undefined}
         supplement={shownSheet}
+        meals={meals}
         onClose={close}
         owner={
           shownSheet && {
@@ -138,6 +140,7 @@ function Opened({ supplements }: { supplements: MySupplement[] }) {
       </Dialog>
       <DeleteSupplement
         supplement={deleting}
+        meals={meals}
         // Its reminders go away with it, and its meals lose it.
         refresh={() =>
           Promise.all([
