@@ -4,6 +4,7 @@ import { basename } from "node:path"
 import { expect, test, type Page } from "@playwright/test"
 
 import demo from "../design/demo.json" with { type: "json" }
+import { waitForOpening } from "../e2e/helpers.ts"
 import { compare, type Area } from "./compare.ts"
 
 type Screen = {
@@ -435,6 +436,7 @@ async function openMagnesium(page: Page) {
 
 async function fillSupplement(page: Page) {
   await page.getByRole("link", { name: "Ajouter un complément" }).click()
+  await waitForOpening(page)
   await page.getByLabel("Nom").fill("Probiotiques")
   await page.getByRole("button", { name: "Une fois de plus" }).click()
   await page.getByRole("button", { name: "5", exact: true }).click()

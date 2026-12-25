@@ -111,12 +111,23 @@ export async function buy(
   await callApi(page, "POST", `/supplements/${supplementId}/restocks`, purchase)
 }
 
+/**
+ * Until the dialog stays in place. Before that, Playwright may scroll what is inside to reach a
+ * button that is still moving.
+ */
+export async function waitForOpening(page: Page) {
+  await page.getByRole("dialog").waitFor()
+  await page.waitForFunction(
+    () =>
+      !document.querySelector("[data-starting-style]") &&
+      document.getAnimations().every(({ playState }) => playState !== "running")
+  )
+}
+
 /** Pulls down with a finger what comes from the bottom of a phone. */
 export async function pullDown(drawer: Locator) {
   const page = drawer.page()
-  await page.evaluate(() =>
-    Promise.all(document.getAnimations().map((move) => move.finished))
-  )
+  await waitForOpening(page)
   const { x, y, width, height } = (await drawer.boundingBox())!
   const finger = await page.context().newCDPSession(page)
   const touch = (type: "touchStart" | "touchMove", top: number) =>
