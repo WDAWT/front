@@ -17,11 +17,7 @@ export function MembersPage() {
 
   return (
     <>
-      <PageHead
-        title={t("members.title")}
-        count={members.data?.total}
-        hint={t("members.hint")}
-      />
+      <PageHead title={t("members.title")} count={members.data?.total} />
       {members.isError && !members.isFetchNextPageError && (
         <LoadError
           error={members.error}

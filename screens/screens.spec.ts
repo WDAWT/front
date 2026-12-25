@@ -49,7 +49,12 @@ const THEO = "/users/7fde8b5c-5cda-4901-b643-1a251a5c20b9"
 const APOSTROPHE: Area = [854, 414, 882, 432]
 
 /** The browser draws the parts of a date one by one: its second stroke falls one pixel aside. */
-const slashOf = (top: number): Area => [704, top, 712, top + 16]
+const slashOf = (top: number, left = 704): Area => [
+  left,
+  top,
+  left + 8,
+  top + 16,
+]
 
 const stockOf = (index: number) =>
   `/me?supplement=${demo.mySupplements[index].id}&tab=stock`
@@ -157,6 +162,47 @@ const SCREENS: Screen[] = [
     },
   },
   {
+    name: "public-meals-light",
+    path: `${THEO}/meals`,
+    isMember: true,
+  },
+  {
+    name: "public-meals-dark",
+    path: `${THEO}/meals`,
+    isMember: true,
+  },
+  {
+    name: "public-days-light",
+    path: `${THEO}/days`,
+    isMember: true,
+  },
+  {
+    name: "mobile-public-days-light",
+    path: `${THEO}/days`,
+    isMember: true,
+  },
+  {
+    name: "meal-public-light",
+    path: `${THEO}/meals`,
+    isMember: true,
+    prepare: (page) => openCard(page, "Bol d'avoine au yaourt grec"),
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-meal-public-light",
+    path: `${THEO}/meals`,
+    isMember: true,
+    prepare: (page) => openCard(page, "Bol d'avoine au yaourt grec"),
+    faint: CORNERS,
+  },
+  {
+    name: "day-public-light",
+    path: `${THEO}/days`,
+    isMember: true,
+    prepare: (page) => openCard(page, "Jour de muscu"),
+    faint: CORNERS,
+  },
+  {
     name: "supplement-public-light",
     path: THEO,
     isMember: true,
@@ -258,6 +304,7 @@ const SCREENS: Screen[] = [
     faint: CORNERS,
     answers: {
       "/supplements": { status: 201, json: PROBIOTICS },
+      "/users/me": { json: { ...demo.me, supplements_count: 8 } },
       "/users/me/supplements": { json: [...demo.mySupplements, PROBIOTICS] },
     },
   },
@@ -291,6 +338,7 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: waitForStock,
     faint: CORNERS + FOOTER,
+    leftOut: slashOf(528, 68),
   },
   {
     name: "notifications-dark",
@@ -340,6 +388,14 @@ const ANSWERS: Answers = {
   "/users": { json: demo.users },
   "/users/me": { json: demo.me },
   "/users/me/supplements": { json: demo.mySupplements },
+  "/users/me/meals": {
+    json: demo.meals[demo.me.id as keyof typeof demo.meals],
+  },
+  "/users/me/diet-days": {
+    json: demo.dietDays[demo.me.id as keyof typeof demo.dietDays],
+  },
+  "/users/me/foods": { json: demo.myFoods },
+  "/diet-days": { json: demo.latestDietDays },
   "/notifications": { json: demo.notifications },
   ...Object.fromEntries(
     Object.entries(demo.profiles).map(([id, json]) => [
@@ -350,6 +406,18 @@ const ANSWERS: Answers = {
   ...Object.fromEntries(
     Object.entries(demo.supplements).map(([id, json]) => [
       `/users/${id}/supplements`,
+      { json },
+    ])
+  ),
+  ...Object.fromEntries(
+    Object.entries(demo.meals).map(([id, json]) => [
+      `/users/${id}/meals`,
+      { json },
+    ])
+  ),
+  ...Object.fromEntries(
+    Object.entries(demo.dietDays).map(([id, json]) => [
+      `/users/${id}/diet-days`,
       { json },
     ])
   ),
@@ -374,7 +442,7 @@ for (const screen of SCREENS) {
     await page.emulateMedia({
       colorScheme: screen.name.endsWith("dark") ? "dark" : "light",
     })
-    await page.clock.setFixedTime(demo.today)
+    await page.clock.setFixedTime(`${demo.today}T${demo.now}:00+01:00`)
     await page.route("http://localhost:8100/api/v1/**", (route) => {
       const { pathname } = new URL(route.request().url())
       const answers = { ...ANSWERS, ...screen.answers }
@@ -475,6 +543,12 @@ async function openMenu(page: Page) {
   await page.getByRole("button", { name: "Ouvrir le menu du profil" }).click()
   await page.getByText("camille@example.com").waitFor()
   // The mockups never show what is under the mouse.
+  await page.mouse.move(0, 0)
+}
+
+async function openCard(page: Page, name: string) {
+  await page.getByRole("main").getByRole("link", { name }).click()
+  await page.getByRole("dialog").waitFor()
   await page.mouse.move(0, 0)
 }
 

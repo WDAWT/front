@@ -75,6 +75,10 @@
   --color-danger: var(--danger);
   --color-danger-foreground: var(--danger-foreground);
   --color-overlay: var(--overlay);
+  /* What brings the calories of a meal or of a day. */
+  --color-carbs: var(--carbs);
+  --color-protein: var(--protein);
+  --color-fat: var(--fat);
   --color-art-1: var(--art-1);
   --color-art-2: var(--art-2);
   --color-art-3: var(--art-3);
@@ -136,6 +140,9 @@
   --overlay: rgba(20, 22, 31, 0.46);
   --lift:
     0 24px 60px -18px rgba(20, 22, 60, 0.32), 0 2px 8px rgba(20, 22, 60, 0.06);
+  --carbs: #93dcc0;
+  --protein: #10a877;
+  --fat: #0b3b2e;
   --art-1: #047857;
   --art-2: #7fd3b4;
   --art-3: #ffffff;
@@ -178,6 +185,9 @@
   --overlay: rgba(0, 0, 0, 0.66);
   --lift:
     0 28px 70px -18px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --carbs: #1f6b51;
+  --protein: #34d399;
+  --fat: #d7f7ea;
   --art-1: #34d399;
   --art-2: #17553f;
   --art-3: #d7f7ea;

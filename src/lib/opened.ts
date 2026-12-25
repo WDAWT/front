@@ -4,8 +4,19 @@ import { useLocation, useNavigate, useSearchParams } from "react-router"
 import { useLeaveQuestion } from "./use-leave-question"
 
 // What is open above a profile is in its address, so that links and the Back button work:
-// `?supplement=:id` is a sheet, `?add` an empty form and `?edit=:id` a filled one.
-const OPENED = ["supplement", "tab", "add", "edit"]
+// `?supplement=:id`, `?meal=:id` and `?day=:id` are sheets, `?add` is an empty form, `?edit=:id` a
+// filled one and `?copy=:id` a filled one that creates something else.
+const OPENED = [
+  "supplement",
+  "tab",
+  "meal",
+  "day",
+  "add",
+  "edit",
+  "copy",
+  "foods",
+  "reorder",
+]
 
 export type SheetTab = "details" | "stock"
 
@@ -21,15 +32,30 @@ function linkTo(search: string) {
 
 export const sheetLink = (id: string, tab: SheetTab = "details") =>
   linkTo(`?supplement=${id}${tab === "stock" ? "&tab=stock" : ""}`)
+export const mealLink = (id: string) => linkTo(`?meal=${id}`)
+export const dayLink = (id: string) => linkTo(`?day=${id}`)
+/** Above its day, which is still there once the meal is closed. */
+export const mealOfDayLink = (dayId: string, mealId: string) =>
+  linkTo(`?day=${dayId}&meal=${mealId}`)
 export const editLink = (id: string) => linkTo(`?edit=${id}`)
+export const copyLink = (id: string) => linkTo(`?copy=${id}`)
 export const ADD_LINK = linkTo("?add")
+export const FOODS_LINK = linkTo("?foods")
+export const REORDER_LINK = linkTo("?reorder")
 
-/** The same link for your own page, from any page. */
-export function onMyPage(link: ReturnType<typeof linkTo>, pathname: string) {
-  const isThere = pathname === "/me"
+/** The tabs of your own profile. */
+export type MyPage = "/me" | "/me/meals" | "/me/days"
+
+/** The same link for one of your own pages, from any page. */
+export function onMyPage(
+  link: ReturnType<typeof linkTo>,
+  page: MyPage,
+  pathname: string
+) {
+  const isThere = pathname === page
   return {
     ...link,
-    to: `/me${link.to}`,
+    to: `${page}${link.to}`,
     // Elsewhere, closing what it opens must stay on your page.
     state: isThere ? link.state : undefined,
   }
@@ -68,7 +94,8 @@ export function useOpened() {
       void navigate(-1)
     } else {
       const others = new URLSearchParams(parameters)
-      for (const name of OPENED) others.delete(name)
+      if (others.has("day") && others.has("meal")) others.delete("meal")
+      else for (const name of OPENED) others.delete(name)
       setParameters(others, { replace: true, preventScrollReset: true })
     }
   }

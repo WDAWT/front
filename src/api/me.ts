@@ -49,15 +49,16 @@ export async function sendProfilePhoto(name: ProfilePhoto, file: File) {
     throw new ApiError("invalid_image", cause)
   })
   await dataOf(api.PUT(`/api/v1/users/me/${name}`, bodyOf(photo)))
-  await refreshPhotos()
+  await refreshMyCard()
 }
 
 export async function removeProfilePhoto(name: ProfilePhoto) {
   await dataOf(api.DELETE(`/api/v1/users/me/${name}`))
-  await refreshPhotos()
+  await refreshMyCard()
 }
 
-async function refreshPhotos() {
+/** To call when a photo changes, or how many supplements, meals or days there are. */
+export async function refreshMyCard(): Promise<void> {
   refreshMembers()
   await refreshMe()
 }

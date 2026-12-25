@@ -1,5 +1,4 @@
 import type { ReactNode } from "react"
-import { useTranslation } from "react-i18next"
 
 import type { components } from "@/api/schema"
 import { Cover } from "@/components/cover"
@@ -9,15 +8,11 @@ import { Skeleton } from "@/components/ui/skeleton"
 type ProfileHeadProps = {
   /** Nothing while it loads. */
   user?: components["schemas"]["PublicProfile"]
-  /** How many supplements. */
-  count?: number
   /** Its buttons. */
   children?: ReactNode
 }
 
-export function ProfileHead({ user, count, children }: ProfileHeadProps) {
-  const { t } = useTranslation()
-
+export function ProfileHead({ user, children }: ProfileHeadProps) {
   return (
     <header className="-mx-4 -mt-6.5 mb-6 md:mx-0 md:mt-0 md:mb-7">
       <Cover user={user} className="h-30 md:h-37 md:rounded-cover" />
@@ -27,18 +22,13 @@ export function ProfileHead({ user, count, children }: ProfileHeadProps) {
           className="relative box-content size-22 border-4 border-background text-[30px]"
         />
         {/* As low as the avatar. A long name grows down, never over the cover. */}
-        <div className="flex min-h-24 min-w-0 flex-1 basis-2/5 flex-col justify-end pt-9 pb-1.5">
+        <div className="flex min-h-24 min-w-0 flex-1 basis-2/5 flex-col justify-end pt-9 pb-4 md:pb-4.25">
           {user ? (
             <h1 className="text-2xl leading-[1.2] font-bold tracking-[-0.02em] wrap-anywhere">
               {user.username}
             </h1>
           ) : (
             <Skeleton className="h-6 w-40 max-w-full" />
-          )}
-          {count !== undefined && (
-            <p className="text-muted-foreground">
-              {t("profile.supplements", { count })}
-            </p>
           )}
         </div>
         {children && (

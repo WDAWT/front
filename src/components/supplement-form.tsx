@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next"
 import { useNavigate } from "react-router"
 
 import { ApiError, isOutdated } from "@/api/client"
+import { refreshMyCard } from "@/api/me"
+import { refreshMyMeals } from "@/api/my-meals"
 import {
   addSupplement,
   editSupplement,
@@ -98,7 +100,11 @@ export function SupplementForm({
           () => false,
           () => true
         ))
-      await refreshMySupplements()
+      // Its meals show it, and a profile counts it.
+      await Promise.all([
+        refreshMySupplements(),
+        supplement ? refreshMyMeals() : refreshMyCard(),
+      ])
 
       if (isPhotoLost) showErrorToast(t("supplement.photoFailed"))
       else if (supplement) showToast(t("common.saved"))
@@ -125,7 +131,11 @@ export function SupplementForm({
       label: t("stock.addPurchase"),
       onClick: () => {
         const { pathname } = window.location
-        const { to, ...options } = onMyPage(sheetLink(id, "stock"), pathname)
+        const { to, ...options } = onMyPage(
+          sheetLink(id, "stock"),
+          "/me",
+          pathname
+        )
         void navigate(to, options)
       },
     })

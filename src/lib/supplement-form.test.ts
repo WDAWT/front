@@ -24,6 +24,7 @@ const magnesium: Parameters<typeof changesOf>[0] = {
   purchase_url: "https://boutique.example/",
   affiliate_code: "CAMILLE10",
   image_url: null,
+  nutrition: null,
 }
 
 test("an empty form starts with 1 capsule, once a day, every day", () => {

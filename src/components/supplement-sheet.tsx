@@ -6,19 +6,13 @@ import type { Supplement } from "@/api/members"
 import { AffiliateCode } from "@/components/affiliate-code"
 import { SupplementPhoto } from "@/components/supplement-photo"
 import { buttonVariants } from "@/components/ui/button"
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogTitle,
-} from "@/components/ui/dialog"
-import { Drawer, DrawerContent } from "@/components/ui/drawer"
+import { DialogFooter, DialogTitle } from "@/components/ui/dialog"
+import { Sheet } from "@/components/ui/sheet"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs"
 import { WeekRack } from "@/components/week-rack"
 import { doseAmount, doseFrequency } from "@/lib/dose"
 import type { SheetTab } from "@/lib/opened"
 import { shopOf } from "@/lib/shop"
-import { useIsPhone } from "@/lib/use-is-phone"
 import { cn } from "@/lib/utils"
 
 type SupplementSheetProps = {
@@ -41,7 +35,7 @@ type OwnerProps = {
   stock: ReactNode
 }
 
-/** Opens above a profile: a window on a computer, from the bottom on a phone. */
+/** Opens above a profile. */
 export function SupplementSheet({
   isOpen,
   supplement,
@@ -50,25 +44,16 @@ export function SupplementSheet({
   buttons,
   children,
 }: SupplementSheetProps) {
-  const isPhone = useIsPhone()
-  const onOpenChange = (_: boolean, { reason }: { reason: string }) =>
-    onClose(reason)
-  const content = supplement && (
-    <>
-      <Details supplement={supplement} owner={owner} />
-      {buttons && <DialogFooter>{buttons}</DialogFooter>}
-      {children}
-    </>
-  )
-
-  return isPhone ? (
-    <Drawer open={isOpen} onOpenChange={onOpenChange}>
-      <DrawerContent>{content}</DrawerContent>
-    </Drawer>
-  ) : (
-    <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-220">{content}</DialogContent>
-    </Dialog>
+  return (
+    <Sheet isOpen={isOpen} onClose={onClose}>
+      {supplement && (
+        <>
+          <Details supplement={supplement} owner={owner} />
+          {buttons && <DialogFooter>{buttons}</DialogFooter>}
+          {children}
+        </>
+      )}
+    </Sheet>
   )
 }
 

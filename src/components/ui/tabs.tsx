@@ -15,12 +15,17 @@ export function TabsList({ className, ...props }: TabsPrimitive.List.Props) {
   )
 }
 
+/** A tab, or a link that looks like one. */
+export const tabClassName =
+  "min-h-11 border-b-2 border-transparent font-semibold text-muted-foreground select-none"
+
 export function TabsTab({ className, ...props }: TabsPrimitive.Tab.Props) {
   return (
     <TabsPrimitive.Tab
       data-slot="tabs-tab"
       className={cn(
-        "-mb-px min-h-11 border-b-2 border-transparent font-semibold text-muted-foreground select-none data-active:border-primary data-active:text-foreground",
+        tabClassName,
+        "-mb-px data-active:border-primary data-active:text-foreground",
         className
       )}
       {...props}

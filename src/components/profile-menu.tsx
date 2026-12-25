@@ -67,7 +67,9 @@ export function ProfileMenu() {
             <PencilIcon />
             {t("nav.editProfile")}
           </DropdownMenuLink>
-          <DropdownMenuLink render={<Link {...onMyPage(ADD_LINK, pathname)} />}>
+          <DropdownMenuLink
+            render={<Link {...onMyPage(ADD_LINK, "/me", pathname)} />}
+          >
             <PlusIcon />
             {t("nav.addSupplement")}
           </DropdownMenuLink>
