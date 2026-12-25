@@ -37,7 +37,7 @@ export function HomePage() {
           <PageHead title={t("home.title")} hint={dayTitle(now, i18n.language)}>
             <CreateMenu />
           </PageHead>
-          <MyDay now={now} />
+          <MyDay now={now} hasMeals={Boolean(me.data?.meals_count)} />
         </>
       )}
       {hasLatestDays && (

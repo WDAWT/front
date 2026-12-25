@@ -3,7 +3,6 @@ import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router"
 
-import { useMe } from "@/api/me"
 import type { DietDay } from "@/api/members"
 import { useMyDietDays } from "@/api/my-diet-days"
 import { useMySupplements } from "@/api/my-supplements"
@@ -26,7 +25,7 @@ import { toBuyAgain } from "@/lib/stock"
 import { cn } from "@/lib/utils"
 
 /** What to eat and to take today, then what to buy again. */
-export function MyDay({ now }: { now: Date }) {
+export function MyDay({ now, hasMeals }: { now: Date; hasMeals: boolean }) {
   const { t } = useTranslation()
   const days = useMyDietDays()
   const supplements = useMySupplements()
@@ -66,7 +65,7 @@ export function MyDay({ now }: { now: Date }) {
               <DayMeals day={day} now={now} />
             </>
           ) : (
-            <FirstDay />
+            <FirstDay hasMeals={hasMeals} />
           ))}
       </Card>
       {hasSide && (
@@ -143,10 +142,8 @@ function DayChoice({ days, day, onChoose }: DayChoiceProps) {
 }
 
 /** A day holds meals: without any, they come first. */
-function FirstDay() {
+function FirstDay({ hasMeals }: { hasMeals: boolean }) {
   const { t } = useTranslation()
-  const { data: me } = useMe()
-  const hasMeals = me !== undefined && me.meals_count > 0
 
   return (
     <EmptyDay

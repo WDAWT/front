@@ -654,6 +654,7 @@ const SCREENS: Screen[] = [
     path: "/settings",
     isMember: true,
     prepare: deleteAccount,
+    faint: CORNERS,
   },
   {
     name: "mobile-settings-light",

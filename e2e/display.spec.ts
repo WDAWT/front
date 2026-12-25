@@ -26,8 +26,10 @@ test("changing the language changes everything at once, and is remembered", asyn
           - button "Change language": EN
           - button "Switch to dark mode"
         - main:
-          - heading /Members/
-          - paragraph: Pick a member to see their supplements.
+          - heading "Latest days" [level=1]
+          - paragraph: What members eat, and the supplements they take with it.
+          - list
+          - heading /Members/ [level=2]
       `)
     })
     await page.reload()

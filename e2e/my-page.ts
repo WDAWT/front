@@ -21,6 +21,11 @@ export const button = (page: Page, name: string) =>
 export const card = (page: Page, name: string) =>
   page.getByRole("main").getByRole("link", { name })
 
+export const tab = (page: Page, name: string) =>
+  page
+    .getByRole("navigation", { name: "Rubriques du profil" })
+    .getByRole("link", { name: new RegExp(`^${name}`) })
+
 /** A new member on their own page, with some supplements. */
 export async function openMyProfile(page: Page, ...supplements: object[]) {
   await page.goto("/register")

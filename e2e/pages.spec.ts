@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { members } from "./helpers.ts"
+
 test.use({ locale: "fr-FR" })
 
 test("an unknown address shows the page not found, which leads to the members", async ({
@@ -11,7 +13,7 @@ test("an unknown address shows the page not found, which leads to the members", 
   await page.getByRole("link", { name: "Revenir à l'accueil" }).click()
 
   await expect(page).toHaveURL("/")
-  await expect(page.getByRole("heading")).toContainText("Membres")
+  await expect(members(page)).toBeVisible()
 })
 
 test("when the API does not answer, the page says it and can try again", async ({
@@ -25,7 +27,7 @@ test("when the API does not answer, the page says it and can try again", async (
   await page.unroute("**/api/v1/users?*")
   await alert.getByRole("button", { name: "Réessayer" }).click()
 
-  await expect(page.getByRole("heading")).toHaveText(/^Membres\d+$/)
+  await expect(members(page)).toHaveText(/^Membres\d+$/)
   await expect(alert).toBeHidden()
 })
 
@@ -34,18 +36,22 @@ test("when the network comes back, the message goes away by itself", async ({
   context,
 }) => {
   await page.goto("/")
-  await expect(page.getByRole("heading")).toHaveText(/^Membres\d+$/)
+  await expect(members(page)).toHaveText(/^Membres\d+$/)
   await page.getByRole("link", { name: "Se connecter" }).click()
   // The address changes a little before the page.
-  await expect(page.getByRole("heading")).toHaveText("Connexion")
+  await expect(page.getByRole("heading", { name: "Connexion" })).toBeVisible()
 
   await context.setOffline(true)
   await page.goBack()
-  const alert = page.getByRole("alert")
-  await expect(alert).toContainText("Impossible de joindre le serveur.")
+  // The latest days and the members each say it.
+  const alerts = page.getByRole("alert")
+  await expect(alerts).toContainText([
+    "Impossible de joindre le serveur.",
+    "Impossible de joindre le serveur.",
+  ])
   await context.setOffline(false)
 
-  await expect(alert).toBeHidden()
+  await expect(alerts).toHaveCount(0)
 })
 
 test("a page with a bug keeps the bar, and can be loaded again", async ({
@@ -63,5 +69,5 @@ test("a page with a bug keeps the bar, and can be loaded again", async ({
   await page.unroute("**/api/v1/users?*")
   await alert.getByRole("button", { name: "Réessayer" }).click()
 
-  await expect(page.getByRole("heading")).toHaveText(/^Membres\d+$/)
+  await expect(members(page)).toHaveText(/^Membres\d+$/)
 })

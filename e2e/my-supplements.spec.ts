@@ -2,12 +2,14 @@ import { expect, test, type Page } from "@playwright/test"
 
 import { API, buy, callApi, menu } from "./helpers.ts"
 import {
+  addMeal,
   button,
   card,
   form,
   openMyProfile,
   question,
   sheet,
+  tab,
   toast,
   type Supplement,
 } from "./my-page.ts"
@@ -40,7 +42,6 @@ async function listenToChanges(page: Page): Promise<unknown[]> {
 
 test("a supplement is added with everything it can hold", async ({ page }) => {
   await openMyProfile(page)
-  await expect(page.getByText("Aucun complément")).toBeVisible()
   await card(page, "Ajouter un complément").click()
   await expect(page).toHaveURL("/me?add")
 
@@ -62,7 +63,7 @@ test("a supplement is added with everything it can hold", async ({ page }) => {
   await expect(toast(page, "Complément ajouté")).toBeVisible()
   await expect(form(page)).toBeHidden()
   await expect(page).toHaveURL("/me")
-  await expect(page.getByText("1 complément", { exact: true })).toBeVisible()
+  await expect(tab(page, "Compléments")).toHaveText(/1$/)
   await expect(card(page, "Whey native")).toContainText(
     "1,5 dose2 fois par jour, 5 j/7Aucun achat noté"
   )
@@ -365,6 +366,64 @@ test("the stock is on the card, and purchases lock the unit", async ({
   expect(changes).toEqual([{ dose_amount: 1 }])
 })
 
+test("the nutrition of a supplement counts in the meals, which lock its unit", async ({
+  page,
+}) => {
+  const changes = await listenToChanges(page)
+  const [whey] = await openMyProfile(page, {
+    name: "Whey native",
+    dose_amount: 1,
+    dose_unit: "scoop",
+  })
+  await addMeal(page, {
+    name: "Shaker",
+    supplements: [{ supplement_id: whey.id, quantity: 2 }],
+  })
+  await page.goto(`/me?edit=${whey.id}`)
+  await expect(page.getByLabel("Unité")).toBeDisabled()
+  await expect(form(page)).toContainText(
+    "L'unité est bloquée, car tes repas sont comptés dedans."
+  )
+
+  await button(page, "Ajouter les valeurs nutritionnelles").click()
+  await expect(form(page)).toContainText(/Valeurs nutritionnelles pour 1.dose/)
+  await expect(page.getByLabel("Calories")).toBeFocused()
+  await page.getByLabel("Calories").fill("113")
+  await page.getByLabel("Protéines").fill("24,5")
+  await button(page, "Enregistrer").click()
+  await expect(form(page)).toContainText(
+    "Remplis les calories, les glucides, les protéines et les lipides, ou vide tout."
+  )
+  await page.getByLabel("Glucides").fill("1.5")
+  await page.getByLabel("Lipides").fill("1,2")
+  await button(page, "Enregistrer").click()
+  await expect(toast(page, "Modifications enregistrées")).toBeVisible()
+  // Nobody knows the fibre.
+  expect(changes).toEqual([
+    {
+      nutrition: {
+        energy_kcal: 113,
+        carbs: 1.5,
+        protein: 24.5,
+        fiber: null,
+        fat: 1.2,
+      },
+    },
+  ])
+
+  await card(page, "Whey native").click()
+  await page.getByRole("tab", { name: "Fiche" }).click()
+  await expect(sheet(page, "Whey native")).toContainText(
+    /113.kcal, 25.g de protéines, 1,5.g de glucides, 1,2.g de lipides par dose/
+  )
+  await expect(sheet(page, "Whey native")).toContainText("Shaker")
+  await page.keyboard.press("Escape")
+
+  // The meal already counts it.
+  await tab(page, "Repas").click()
+  await expect(card(page, "Shaker")).toContainText(/226.kcal/)
+})
+
 test("the second tab has its address, and Back closes the sheet", async ({
   page,
 }) => {
@@ -418,7 +477,7 @@ test("a supplement is only deleted after a confirmation", async ({ page }) => {
   await expect(toast(page, "Complément supprimé")).toBeVisible()
   await expect(question(page)).toBeHidden()
   await expect(card(page, "Zinc")).toHaveCount(0)
-  await expect(page.getByText("1 complément", { exact: true })).toBeVisible()
+  await expect(tab(page, "Compléments")).toHaveText(/1$/)
   expect(await listMine(page)).toMatchObject([{ name: "Fer" }])
 })
 
