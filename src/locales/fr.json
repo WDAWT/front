@@ -638,6 +638,8 @@
     "averageNight": "En moyenne, par nuit",
     "hoursField": "Heures",
     "minutesField": "Minutes",
+    "hoursUnit": "h",
+    "minutesUnit": "min",
     "where": "Où ?",
     "whereExample": "Ex. : jambes, bas du dos",
     "areas": "Zones courantes",

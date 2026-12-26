@@ -27,7 +27,15 @@ const TABS = [
     shortName: "profile.tabDaysShort",
     count: "diet_days_count",
   },
+  {
+    path: "/health",
+    name: "profile.tabHealth",
+    shortName: "profile.tabHealth",
+    count: "health_count",
+  },
 ] as const
+
+type CountName = (typeof TABS)[number]["count"]
 
 type ProfileTabsProps = {
   /** The address of the profile. */
@@ -35,14 +43,22 @@ type ProfileTabsProps = {
   /** Nothing while it loads. */
   user?: Pick<
     components["schemas"]["PublicProfile"],
-    (typeof TABS)[number]["count"]
+    Exclude<CountName, "health_count">
   >
+  /** The profile does not have it. Nothing when nobody else can know it. */
+  healthCount?: number
   /** For its owner: on the right, or under the tabs of a phone. */
   tool?: { link: LinkProps; Icon: LucideIcon; name: string; longName: string }
 }
 
-export function ProfileTabs({ path, user, tool }: ProfileTabsProps) {
+export function ProfileTabs({
+  path,
+  user,
+  healthCount,
+  tool,
+}: ProfileTabsProps) {
   const { t } = useTranslation()
+  const counts = user && { ...user, health_count: healthCount }
 
   return (
     <>
@@ -50,7 +66,7 @@ export function ProfileTabs({ path, user, tool }: ProfileTabsProps) {
         label={t("profile.tabs")}
         tabs={TABS.map(({ path: tab, name, shortName, count }) => ({
           path: path + tab,
-          count: user?.[count],
+          count: counts?.[count],
           name: (
             <>
               <span className="md:hidden">{t(shortName)}</span>

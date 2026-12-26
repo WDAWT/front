@@ -10,7 +10,9 @@ export function upperFirst(text: string): string {
   return first.toLocaleUpperCase() + others.join("")
 }
 
+/** « TFL » and « B12 » keep their capital. */
 export function lowerFirst(text: string): string {
+  if (/^.[\p{Lu}\d]/u.test(text)) return text
   const [first = "", ...others] = text
   return first.toLocaleLowerCase() + others.join("")
 }

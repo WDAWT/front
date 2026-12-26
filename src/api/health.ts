@@ -1,4 +1,5 @@
 import { useInfiniteQuery, useQuery } from "@tanstack/react-query"
+import { useEffect, useRef } from "react"
 
 import { queryClient } from "@/lib/query-client"
 
@@ -25,6 +26,12 @@ const PERIODS_KEY = [...MINE_KEY, "periods"]
 const ENTRY_KEY = ["health-entry"]
 const PAGE_SIZE = 12
 
+/**
+ * What someone else shared is not kept once nothing shows it: they may have made it private since,
+ * and it must not show again while the API answers.
+ */
+const NOT_KEPT = { gcTime: 0 }
+
 /** Yours, shared or not. */
 export function useMyHealthEntries() {
   return useEntries([...MINE_KEY, "list"], (query, signal) =>
@@ -34,7 +41,7 @@ export function useMyHealthEntries() {
   )
 }
 
-/** Those of someone else. The API refuses them all when they are private: see `isPrivate`. */
+/** Those of someone else. When they keep them private, that is all we know. */
 export function useHealthEntries(userId: string, { enabled = true } = {}) {
   return useEntries(
     ["health", userId],
@@ -44,8 +51,14 @@ export function useHealthEntries(userId: string, { enabled = true } = {}) {
           params: { path: { user_id: userId }, query },
           signal,
         })
-      ),
-    enabled
+      ).catch((error: unknown) => {
+        // An answer like the others: it takes the place of what could be read before.
+        if (error instanceof ApiError && error.code === "health_private") {
+          return { items: [], total: 0, isPrivate: true }
+        }
+        throw error
+      }),
+    { enabled, ...NOT_KEPT }
   )
 }
 
@@ -55,11 +68,11 @@ function useEntries(
   read: (
     query: { limit: number; offset: number },
     signal: AbortSignal
-  ) => Promise<Page>,
-  enabled = true
+  ) => Promise<Page & { isPrivate?: boolean }>,
+  options?: { enabled: boolean; gcTime: number }
 ) {
   return useInfiniteQuery({
-    enabled,
+    ...options,
     queryKey,
     queryFn: ({ pageParam: offset, signal }) =>
       read({ limit: PAGE_SIZE, offset }, signal),
@@ -74,14 +87,10 @@ function useEntries(
         // A new one between two pages moves the others: one of them can come twice.
         items: [...new Map(entries.map((each) => [each.id, each])).values()],
         total: pages.at(-1)!.total,
+        isPrivate: pages.some(({ isPrivate }) => isPrivate),
       }
     },
   })
-}
-
-/** Their owner keeps them private. What was read before must not stay on the page. */
-export function isPrivate(error: unknown): boolean {
-  return error instanceof ApiError && error.code === "health_private"
 }
 
 /**
@@ -94,6 +103,7 @@ export function useHealthEntry(
 ) {
   const listed = list?.find((entry) => entry.id === id)
   const { data, error } = useQuery({
+    ...NOT_KEPT,
     enabled: id !== null && list !== undefined && !listed,
     queryKey: [...ENTRY_KEY, id],
     queryFn: ({ signal }) =>
@@ -110,13 +120,22 @@ export function useHealthEntry(
     : { entry: data, error }
 }
 
-/** What you can fill in. */
-export function useHealthPeriods() {
-  return useQuery({
+/** What you can fill in. It changes at midnight, on a page that stays open: `today` says when. */
+export function useHealthPeriods(today: string) {
+  const query = useQuery({
     queryKey: PERIODS_KEY,
     queryFn: ({ signal }) =>
       dataOf(api.GET("/api/v1/users/me/health-periods", { signal })),
   })
+
+  const { refetch } = query
+  const lastDay = useRef(today)
+  useEffect(() => {
+    if (lastDay.current === today) return
+    lastDay.current = today
+    void refetch()
+  }, [today, refetch])
+  return query
 }
 
 /** How many you wrote, whoever can read them. */

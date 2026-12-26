@@ -58,16 +58,6 @@ const FRAME = 8
 // mockups.
 const FOOTER = 40
 
-/**
- * Chromium draws a page by tiles of 256 pixels. Two dialogs that are not in the same frame do not
- * have the same ones: the edges of what crosses two tiles differ a little, at the same place.
- */
-const TILES = 61
-/** The bottom of the capsules crosses two of them. */
-const RACK: Area = [409, 252, 1031, 262]
-/** So does this eye: when its dialog has its own frame, the mockup draws this pixel like the site. */
-const EYE: Area = [254, 810, 255, 811]
-
 const THEO = "/users/7fde8b5c-5cda-4901-b643-1a251a5c20b9"
 
 /** This picture writes « C’est » with a curved apostrophe, and the texts of the site a straight one. */
@@ -141,6 +131,7 @@ const NEW_MEMBER = {
   "/users/me/meals": { json: [] },
   "/users/me/foods": { json: [] },
   "/users/me/diet-days": { json: [] },
+  "/users/me/health-entries": { json: { items: [], total: 0 } },
 }
 
 /** Someone who has not opened the link of the first e-mail yet. */
@@ -182,6 +173,9 @@ type Entry = NonNullable<(typeof ENTRIES)[keyof typeof ENTRIES]>[number]
 const entriesOf = (id: string) =>
   ENTRIES[id as keyof typeof ENTRIES] as Entry[] | null
 const MY_ENTRIES = entriesOf(demo.me.id)!
+const THEO_ENTRIES = entriesOf(THEO.split("/")[2])!
+/** She keeps hers private. */
+const SARAH = demo.users.items.find(({ username }) => username === "Sarah")!.id
 
 /** Today and the six days before, or this week and the one before, for someone who wrote these. */
 function periodsWith(entries: Entry[], period: "day" | "week" = "day") {
@@ -197,6 +191,21 @@ function periodsWith(entries: Entry[], period: "day" | "week" = "day") {
       ) ?? null,
   }))
   return { json: { period, items } }
+}
+
+/** In the address of the page of its owner. */
+function entryAt(entries: Entry[], starts_on: string, action = "entry") {
+  const { id, owner_id } = entries.find(
+    (entry) => entry.starts_on === starts_on
+  )!
+  const profile = owner_id === demo.me.id ? "/me" : `/users/${owner_id}`
+  return `${profile}/health?${action}=${id}`
+}
+
+/** An entry a week. */
+const WEEKLY = {
+  "/users/me": { json: { ...demo.me, health_frequency: "weekly" } },
+  "/users/me/health-periods": periodsWith(MY_ENTRIES, "week"),
 }
 
 const PRIVATE = {
@@ -701,6 +710,7 @@ const SCREENS: Screen[] = [
     path: "/me/meals",
     isMember: true,
     prepare: duplicateChicken,
+    faint: CORNERS,
   },
   {
     name: "food-add-light",
@@ -773,15 +783,14 @@ const SCREENS: Screen[] = [
     path: "/me/days",
     isMember: true,
     prepare: sendEmptyDay,
-    faint: CORNERS + TILES,
+    faint: CORNERS,
   },
   {
     name: "day-edit-light",
     path: "/me/days",
     isMember: true,
     prepare: (page) => openEdit(page, "Journée ON"),
-    faint: CORNERS + TILES,
-    leftOut: [RACK],
+    faint: CORNERS,
   },
   {
     name: "mobile-day-edit-light",
@@ -803,6 +812,145 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: openOrder,
     faint: CORNERS,
+  },
+  { name: "my-health-light", path: "/me/health", isMember: true },
+  {
+    name: "my-health-english-light",
+    path: "/me/health",
+    isMember: true,
+    faint: CORNERS,
+    prepare: speakEnglish,
+  },
+  {
+    name: "my-health-private-light",
+    path: "/me/health",
+    isMember: true,
+    faint: CORNERS,
+    answers: PRIVATE,
+  },
+  {
+    name: "my-health-empty-light",
+    path: "/me/health",
+    isMember: true,
+    answers: {
+      "/users/me/health-entries": { json: { items: [], total: 0 } },
+      "/users/me/health-periods": periodsWith([]),
+    },
+  },
+  {
+    name: "mobile-my-health-light",
+    path: "/me/health",
+    isMember: true,
+    faint: CORNERS,
+  },
+  {
+    name: "health-mine-light",
+    path: entryAt(MY_ENTRIES, "2026-12-23"),
+    isMember: true,
+    prepare: waitForOpening,
+  },
+  {
+    name: "health-mine-dark",
+    path: entryAt(MY_ENTRIES, "2026-12-18"),
+    isMember: true,
+    prepare: waitForOpening,
+  },
+  {
+    name: "health-delete-light",
+    path: entryAt(MY_ENTRIES, "2026-12-23"),
+    isMember: true,
+    prepare: deletePost,
+  },
+  {
+    name: "health-add-light",
+    path: "/me/health?add",
+    isMember: true,
+    prepare: waitForOpening,
+  },
+  {
+    name: "mobile-health-add-light",
+    path: "/me/health?add",
+    isMember: true,
+    prepare: waitForOpening,
+  },
+  {
+    name: "health-errors-light",
+    path: "/me/health?add",
+    isMember: true,
+    prepare: sendEmptyEntry,
+  },
+  {
+    name: "health-add-week-light",
+    path: "/me/health?add",
+    isMember: true,
+    prepare: waitForOpening,
+    answers: WEEKLY,
+  },
+  {
+    name: "mobile-health-add-week-light",
+    path: "/me/health?add",
+    isMember: true,
+    prepare: waitForOpening,
+    answers: WEEKLY,
+  },
+  {
+    name: "health-edit-light",
+    path: entryAt(MY_ENTRIES, "2026-12-23", "edit"),
+    isMember: true,
+    prepare: waitForOpening,
+  },
+  {
+    name: "health-edit-dark",
+    path: entryAt(MY_ENTRIES, "2026-12-23", "edit"),
+    isMember: true,
+    prepare: waitForOpening,
+  },
+  {
+    name: "health-edit-english-light",
+    path: entryAt(MY_ENTRIES, "2026-12-23", "edit"),
+    isMember: true,
+    prepare: async (page) => {
+      await speakEnglish(page)
+      await waitForOpening(page)
+    },
+  },
+  {
+    name: "mobile-health-edit-dark",
+    path: entryAt(MY_ENTRIES, "2026-12-23", "edit"),
+    isMember: true,
+    prepare: waitForOpening,
+  },
+  {
+    name: "public-health-light",
+    path: `${THEO}/health`,
+    isMember: true,
+  },
+  {
+    name: "public-health-private-light",
+    path: `/users/${SARAH}/health`,
+    isMember: true,
+  },
+  {
+    name: "mobile-public-health-private-light",
+    path: `/users/${SARAH}/health`,
+    isMember: true,
+  },
+  {
+    name: "public-health-visitor-light",
+    path: `${THEO}/health`,
+    faint: LANGUAGES,
+  },
+  {
+    name: "health-public-light",
+    path: entryAt(THEO_ENTRIES, "2026-11-30"),
+    isMember: true,
+    prepare: waitForOpening,
+  },
+  {
+    name: "mobile-health-public-light",
+    path: entryAt(THEO_ENTRIES, "2026-11-30"),
+    isMember: true,
+    prepare: waitForOpening,
   },
   {
     name: "settings-light",
@@ -864,8 +1012,6 @@ const SCREENS: Screen[] = [
     path: "/settings",
     isMember: true,
     prepare: shareAgain,
-    faint: TILES,
-    leftOut: [EYE],
     answers: PRIVATE,
   },
   {
@@ -1188,6 +1334,9 @@ for (const screen of SCREENS) {
     }
     await page.goto(screen.path)
     await screen.prepare?.(page)
+    // The whole page is in the picture, so this moves nothing. Chromium draws a dialog apart when it
+    // is fixed, by other tiles than the mockup: what crosses two of them came out in two ways.
+    await page.addStyleTag({ content: ".fixed { position: absolute }" })
 
     // Tries again while the page loads.
     await expect(async () => {
@@ -1345,6 +1494,14 @@ async function deletePost(page: Page) {
 async function sendEmptyPost(page: Page) {
   await page.getByRole("button", { name: "Envoyer" }).click()
   await page.getByText("Il faut un titre.").waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function sendEmptyEntry(page: Page) {
+  await waitForOpening(page)
+  await page.getByRole("button", { name: "Enregistrer" }).click()
+  await page.getByText("Réponds à au moins une question.").waitFor()
   await hideFocus(page)
   await page.mouse.move(0, 0)
 }

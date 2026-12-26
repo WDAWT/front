@@ -5,13 +5,14 @@ import { useLatest } from "./use-latest"
 import { useLeaveQuestion } from "./use-leave-question"
 
 // What is open above a page is in its address, so that links and the Back button work:
-// `?supplement=:id`, `?meal=:id`, `?day=:id` and `?post=:id` are sheets, `?add` is an empty form,
-// `?edit=:id` a filled one and `?copy=:id` a filled one that creates something else.
+// `?supplement=:id`, `?meal=:id`, `?day=:id`, `?entry=:id` and `?post=:id` are sheets, `?add` is an
+// empty form, `?edit=:id` a filled one and `?copy=:id` a filled one that creates something else.
 const OPENED = [
   "supplement",
   "tab",
   "meal",
   "day",
+  "entry",
   "post",
   "add",
   "edit",
@@ -43,6 +44,7 @@ export const sheetLink = (id: string, tab: SheetTab = "details") =>
   linkTo(`?supplement=${id}${tab === "stock" ? "&tab=stock" : ""}`)
 export const mealLink = (id: string) => linkTo(`?meal=${id}`)
 export const dayLink = (id: string) => linkTo(`?day=${id}`)
+export const entryLink = (id: string) => linkTo(`?entry=${id}`)
 export const postLink = (id: string) => linkTo(`?post=${id}`)
 /** Above its day, which is still there once the meal is closed. */
 export const mealOfDayLink = (dayId: string, mealId: string) =>
@@ -59,6 +61,7 @@ export type OpeningPage =
   | "/me"
   | "/me/meals"
   | "/me/days"
+  | "/me/health"
   | "/settings"
   | "/feedback"
   | "/feedback/bugs"

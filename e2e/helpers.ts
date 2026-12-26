@@ -129,6 +129,16 @@ export function dayInParis(daysAgo = 0): string {
   return day.toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" })
 }
 
+/** « 1er janvier 2027 »: French does not say « 1 ». */
+export function inFrench(
+  day: string,
+  options: Intl.DateTimeFormatOptions
+): string {
+  return new Date(day)
+    .toLocaleDateString("fr-FR", { timeZone: "UTC", ...options })
+    .replace(/(?<!\d)1(?!\d)/, "1er")
+}
+
 export async function buy(
   page: Page,
   supplementId: string,

@@ -1,6 +1,15 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest"
 
-import { daysBetween, dayTitle, longDate, shortDate, today } from "./dates"
+import {
+  dayName,
+  daysBetween,
+  dayTitle,
+  longDate,
+  shortDate,
+  shortWeekday,
+  today,
+  weekEnds,
+} from "./dates"
 
 beforeEach(() => void vi.useFakeTimers())
 afterEach(() => void vi.useRealTimers())
@@ -31,6 +40,7 @@ test.each([
   ["2027-11-25", "25 nov. 2027", "Nov 25, 2027"],
   ["2026-01-24", "24 janv.", "Jan 24"],
   ["2026-01-23", "23 janv. 2026", "Jan 23, 2026"],
+  ["2027-01-01", "1er janv.", "Jan 1"],
 ])("on December 24, 2026, %s is « %s » or “%s”", (day, french, english) => {
   expect(shortDate(day, "fr", "2026-12-24")).toBe(french)
   expect(shortDate(day, "en", "2026-12-24")).toBe(english)
@@ -40,6 +50,8 @@ test.each([
   ["2027-01-18", "18 janvier 2027", "January 18, 2027"],
   ["2026-12-29", "29 décembre", "December 29"],
   ["2025-12-29", "29 décembre 2025", "December 29, 2025"],
+  ["2027-01-01", "1er janvier 2027", "January 1, 2027"],
+  ["2026-12-11", "11 décembre", "December 11"],
 ])("in 2026, %s is « %s » or “%s” in the sheet", (day, french, english) => {
   expect(longDate(day, "fr", "2026-12-24")).toBe(french)
   expect(longDate(day, "en", "2026-12-24")).toBe(english)
@@ -55,4 +67,57 @@ test("the home page says which day it is", () => {
 
   expect(dayTitle(moment, "fr")).toBe("Jeudi 24 décembre")
   expect(dayTitle(moment, "en")).toBe("Thursday, December 24")
+  const newYear = new Date(2027, 0, 1, 9)
+  expect(dayTitle(newYear, "fr")).toBe("Vendredi 1er janvier")
+  expect(dayTitle(newYear, "en")).toBe("Friday, January 1")
 })
+
+test.each([
+  ["2026-12-23", "Mercredi 23 décembre", "Wednesday, December 23"],
+  ["2025-12-31", "Mercredi 31 décembre 2025", "Wednesday, December 31, 2025"],
+  ["2026-06-01", "Lundi 1er juin", "Monday, June 1"],
+])("in 2026, the day %s is « %s » or “%s”", (day, french, english) => {
+  expect(withoutHardSpaces(dayName(day, "fr", "2026-12-24"))).toBe(french)
+  expect(withoutHardSpaces(dayName(day, "en", "2026-12-24"))).toBe(english)
+})
+
+test("a line ends after the comma of a date, and nowhere else in it", () => {
+  expect(dayName("2026-12-23", "fr", "2026-12-24")).not.toContain(" ")
+  expect(dayName("2026-12-23", "en", "2026-12-24")).toBe(
+    "Wednesday, December\u00a023"
+  )
+})
+
+test("a short weekday has a capital and no dot", () => {
+  expect(shortWeekday("2026-12-18", "fr")).toBe("Ven")
+  expect(shortWeekday("2026-12-18", "en")).toBe("Fri")
+})
+
+test.each([
+  ["2026-12-07", ["7", "13 décembre"], ["December 7", "13"]],
+  // The month changes.
+  ["2026-11-30", ["30 novembre", "6 décembre"], ["November 30", "December 6"]],
+  // The year changes: the one of the Monday counts.
+  ["2026-12-28", ["28 décembre", "3 janvier"], ["December 28", "January 3"]],
+  ["2025-12-08", ["8", "14 décembre 2025"], ["December 8", "14, 2025"]],
+  ["2026-06-01", ["1er", "7 juin"], ["June 1", "7"]],
+  ["2026-10-26", ["26 octobre", "1er novembre"], ["October 26", "November 1"]],
+])("in 2026, the week of %s goes from %j or %j", (monday, french, english) => {
+  const ends = (language: string) =>
+    Object.values(weekEnds(monday, language, "2026-12-24")).map(
+      withoutHardSpaces
+    )
+  expect(ends("fr")).toEqual(french)
+  expect(ends("en")).toEqual(english)
+})
+
+test("the months of a week can be short", () => {
+  const ends = (language: string) =>
+    Object.values(weekEnds("2026-11-30", language, "2026-12-24", "short")).map(
+      withoutHardSpaces
+    )
+  expect(ends("fr")).toEqual(["30 nov.", "6 déc."])
+  expect(ends("en")).toEqual(["Nov 30", "Dec 6"])
+})
+
+const withoutHardSpaces = (text: string) => text.replace(/\u00a0/g, " ")

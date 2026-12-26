@@ -1,6 +1,6 @@
-import type { ReactNode } from "react"
+import { useEffect, useRef, type ReactNode } from "react"
 import { useTranslation } from "react-i18next"
-import { NavLink } from "react-router"
+import { NavLink, useLocation } from "react-router"
 
 import { tabClassName } from "@/components/ui/tabs"
 import { formatNumber } from "@/lib/numbers"
@@ -17,11 +17,32 @@ type PageTabsProps = {
 /** Tabs that are pages: each one has its address. Its number is only written when there is one. */
 export function PageTabs({ label, tabs, children }: PageTabsProps) {
   const { i18n } = useTranslation()
+  // On a phone, four of them only fit when they are closer.
+  const areMany = tabs.length > 3
+
+  // On the smallest ones, they scroll: the current one must be whole. The page itself stays there.
+  const list = useRef<HTMLUListElement>(null)
+  const { pathname } = useLocation()
+  const numbers = tabs.map(({ count }) => count).join()
+  useEffect(() => {
+    const current = list.current?.querySelector('[aria-current="page"]')
+    if (!list.current || !current) return
+    const place = list.current.getBoundingClientRect()
+    const { left, right } = current.getBoundingClientRect()
+    if (right > place.right) list.current.scrollLeft += right - place.right
+    if (left < place.left) list.current.scrollLeft -= place.left - left
+  }, [pathname, numbers])
 
   return (
     <div className="-mx-4 mb-4 flex items-end justify-between gap-2 border-b px-4 md:mx-0 md:mb-5 md:gap-6 md:px-0">
       <nav aria-label={label} className="min-w-0">
-        <ul className="-mb-px flex [scrollbar-width:none] gap-5.5 overflow-x-auto md:gap-7">
+        <ul
+          ref={list}
+          className={cn(
+            "-mb-px flex [scrollbar-width:none] overflow-x-auto md:gap-7",
+            areMany ? "gap-3.75" : "gap-5.5"
+          )}
+        >
           {tabs.map(({ path, name, count = 0 }) => (
             <li key={path} className="shrink-0">
               <NavLink
@@ -37,7 +58,12 @@ export function PageTabs({ label, tabs, children }: PageTabsProps) {
                 <span>
                   {name}
                   {count > 0 && (
-                    <span className="ml-0.75 font-medium text-muted-foreground tabular-nums">
+                    <span
+                      className={cn(
+                        "font-medium text-muted-foreground tabular-nums md:ml-0.75",
+                        !areMany && "ml-0.75"
+                      )}
+                    >
                       {`\u00a0${formatNumber(count, i18n.language)}`}
                     </span>
                   )}
