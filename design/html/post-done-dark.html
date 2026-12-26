@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Post done dark</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<div class="app dark shell">
+  <div class="scroll">
+    <header class="nav">
+      <div class="nav-side">
+        <div class="nav-pop">
+          <button class="nav-user" aria-haspopup="menu" aria-label="Ouvrir le menu du profil">
+            <img class="avatar" src="../images/avatar-camille.webp" alt="">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </div>
+        <div class="nav-pop">
+          <button class="icon-btn" aria-haspopup="dialog" aria-label="Notifications, 2 non lues">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="bell"><path d="M10.27 21a2 2 0 0 0 3.46 0"></path><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"></path></svg>
+            <span class="badge-count">2</span>
+          </button>
+        </div>
+      </div>
+      <button class="wordmark" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M6.6 11.3V7a5.4 5.4 0 0 1 10.8 0v4.3z" style="fill: var(--primary)"></path><path d="M6.6 12.7V17a5.4 5.4 0 0 0 10.8 0v-4.3z" style="fill: var(--pill-soft)"></path></g></svg><span class="long">What Drugs Are We Taking</span><span class="short">WDAWT</span></button>
+      <div class="nav-side end">
+        <button class="icon-btn" aria-label="Passer en mode clair">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        </button>
+      </div>
+    </header>
+    <main class="wrap posts-page">
+      <div class="page-head">
+        <div><h1>Idées et bugs</h1><p class="muted">Propose une idée ou signale un bug, et vote pour ce qui compte le plus pour toi.</p></div>
+        <button class="btn btn-primary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="plus"><path d="M5 12h14M12 5v14"></path></svg>Proposer une idée</button>
+      </div>
+      <div class="profile-tabs">
+        <div class="tabs" role="tablist" aria-label="Idées ou bugs"><button role="tab" aria-selected="" class="on">Idées<span class="n">&nbsp;9</span></button><button role="tab" class="">Bugs<span class="n">&nbsp;5</span></button></div>
+        <span class="tab-sort"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="arrow-up-down"><path d="m21 16-4 4-4-4"></path><path d="M17 20V4"></path><path d="m3 8 4-4 4 4"></path><path d="M7 4v16"></path></svg><select aria-label="Trier" value="votes"><option value="votes" selected="">Les plus votés</option><option value="date">Les plus récents</option></select><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-down"><path d="m6 9 6 6 6-6"></path></svg></span>
+      </div>
+      <div class="posts-tools">
+        <div class="segmented" role="group" aria-label="Filtrer par statut"><button class="on" aria-pressed="">Tout</button><button class="">En attente</button><button class="">En cours</button><button class="">Appliqué</button><button class="">Abandonné</button><button class="">À moi</button></div>
+      </div>
+      <section class="posts">
+        <article class="post">
+          <button class="vote on" aria-pressed="" aria-label="Retirer mon vote pour «&nbsp;Copier le repas d'un autre membre&nbsp;», 31 votes"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="arrow-up"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></span><b>31</b></button>
+          <button class="post-open">
+            <span class="post-top"><span class="post-title">Copier le repas d'un autre membre</span><span class="status in_progress"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="hammer"><path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9"></path><path d="m18 15 4-4"></path><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"></path></svg>En cours</span></span>
+            <span class="post-text">Quand un repas me plaît sur un profil, je voudrais l'ajouter à mes repas en un clic, puis changer les quantités.
+              Aujourd'hui je recopie tout à la main, aliment par aliment.</span>
+            <span class="by"><img class="avatar" src="../images/avatar-theo.webp" alt=""><span><b>Théo</b>, il y a 3&nbsp;j</span></span>
+          </button>
+        </article>
+        <article class="post">
+          <button class="vote" aria-label="Voter pour «&nbsp;Scanner le code-barres d'un aliment&nbsp;», 27 votes"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="arrow-up"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></span><b>27</b></button>
+          <button class="post-open">
+            <span class="post-top"><span class="post-title">Scanner le code-barres d'un aliment</span><span class="status pending"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="clock"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>En attente</span></span>
+            <span class="post-text">Prendre le code-barres en photo au lieu de recopier l'étiquette, et vérifier les valeurs avant d'enregistrer.</span>
+            <span class="by"><img class="avatar" src="../images/avatar-ines.webp" alt=""><span><b>Inès</b>, il y a 6&nbsp;j</span></span>
+          </button>
+        </article>
+        <article class="post">
+          <button class="vote" aria-label="Voter pour «&nbsp;Me rappeler de prendre mes compléments&nbsp;», 24 votes"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="arrow-up"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></span><b>24</b></button>
+          <button class="post-open">
+            <span class="post-top"><span class="post-title">Me rappeler de prendre mes compléments</span><span class="status pending"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="clock"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>En attente</span></span>
+            <span class="post-text">Une notification à l'heure de chaque prise. Je pense au matin, mais j'oublie souvent celui du soir.</span>
+            <span class="by"><img class="avatar" src="../images/avatar-maxime.webp" alt=""><span><b>Maxime</b>, il y a 2&nbsp;j</span></span>
+          </button>
+        </article>
+        <article class="post">
+          <span class="vote off"><b>22</b><span>votes</span></span>
+          <button class="post-open">
+            <span class="post-top"><span class="post-title">Choisir l'ordre de mes journées</span><span class="status done"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"></path></svg>Appliqué</span></span>
+            <span class="post-text">Je voudrais voir ma journée d'entraînement avant ma journée de repos.</span>
+            <span class="by"><img class="avatar" src="../images/avatar-hugo.webp" alt=""><span><b>Hugo</b>, 8 nov.</span></span>
+          </button>
+        </article>
+        <article class="post">
+          <span class="vote off"><b>19</b><span>votes</span></span>
+          <button class="post-open">
+            <span class="post-top"><span class="post-title">Planifier ma semaine</span><span class="status pending"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="clock"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>En attente</span></span>
+            <span class="post-text">Choisir une journée pour chaque jour de la semaine.
+              Le dimanche, je saurais ce que je mange le mercredi, et je pourrais tout cuisiner d'avance.</span>
+            <span class="by"><img class="avatar" src="../images/avatar-camille.webp" alt=""><span><b>Toi</b>, il y a 5&nbsp;j</span></span>
+          </button>
+        </article>
+        <article class="post">
+          <button class="vote" aria-label="Voter pour «&nbsp;Une liste de courses&nbsp;», 17 votes"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="arrow-up"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></span><b>17</b></button>
+          <button class="post-open">
+            <span class="post-top"><span class="post-title">Une liste de courses</span><span class="status pending"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="clock"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>En attente</span></span>
+            <span class="post-text">À partir de mes journées, avec les quantités à acheter pour la semaine.</span>
+            <span class="by"><img class="avatar" src="../images/avatar-sarah.webp" alt=""><span><b>Sarah</b>, il y a 8&nbsp;j</span></span>
+          </button>
+        </article>
+        <article class="post">
+          <span class="vote off"><b>12</b><span>votes</span></span>
+          <button class="post-open">
+            <span class="post-top"><span class="post-title">Afficher les fibres dans les totaux</span><span class="status done"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"></path></svg>Appliqué</span></span>
+            <span class="post-text">Les glucides, les protéines et les lipides sont là, il ne manque que les fibres.</span>
+            <span class="by"><span><b>Compte supprimé</b>, 3 nov.</span></span>
+          </button>
+        </article>
+        <article class="post">
+          <span class="vote off"><b>9</b><span>votes</span></span>
+          <button class="post-open">
+            <span class="post-top"><span class="post-title">Commenter les repas des autres</span><span class="status declined"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="ban"><circle cx="12" cy="12" r="10"></circle><path d="M4.929 4.929 19.07 19.071"></path></svg>Abandonné</span></span>
+            <span class="post-text">Pour demander une recette ou un temps de cuisson.</span>
+            <span class="by"><img class="avatar" src="../images/avatar-nadia.webp" alt=""><span><b>Nadia</b>, 9 déc.</span></span>
+          </button>
+        </article>
+        <article class="post">
+          <span class="vote off"><b>2</b><span>votes</span></span>
+          <button class="post-open">
+            <span class="post-top"><span class="post-title">Un classement des membres</span><span class="status declined"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="ban"><circle cx="12" cy="12" r="10"></circle><path d="M4.929 4.929 19.07 19.071"></path></svg>Abandonné</span></span>
+            <span class="post-text">Voir qui suit le mieux ses journées, mois par mois.</span>
+            <span class="by"><img class="avatar" src="../images/avatar-camille.webp" alt=""><span><b>Toi</b>, 27 nov.</span></span>
+          </button>
+        </article>
+      </section>
+    </main>
+  </div>
+  <div class="overlay">
+    <button class="scrim" aria-label="Fermer"></button>
+    <div class="dialog" role="dialog" aria-modal="true" aria-label="Choisir l'ordre de mes journées" style="max-width: 640px">
+      <button class="icon-btn dialog-close" aria-label="Fermer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="x"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+      <div class="view post-view">
+        <div class="view-head">
+          <span class="status done"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"></path></svg>Appliqué</span>
+          <h2>Choisir l'ordre de mes journées</h2>
+          <span class="by"><img class="avatar" src="../images/avatar-hugo.webp" alt=""><span><b>Hugo</b>, 8 nov.</span></span>
+        </div>
+        <p class="post-full">Je voudrais voir ma journée d'entraînement avant ma journée de repos.</p>
+        <div class="votes-line">
+          <div><b>22 votes</b><span class="muted">Les votes sont fermés.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
