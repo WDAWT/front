@@ -7,11 +7,15 @@ function after(next: string): string {
 }
 
 test("comes back to the page that was asked for, with what was open on it", () => {
-  const address = logInAddress({ pathname: "/me", search: "?edit=1&tab=stock" })
+  const address = logInAddress({
+    pathname: "/me",
+    search: "?edit=1&tab=stock",
+    hash: "#health",
+  })
 
-  expect(address).toBe("/login?next=%2Fme%3Fedit%3D1%26tab%3Dstock")
+  expect(address).toBe("/login?next=%2Fme%3Fedit%3D1%26tab%3Dstock%23health")
   expect(addressAfterLogIn(new URL(address, location.href).searchParams)).toBe(
-    "/me?edit=1&tab=stock"
+    "/me?edit=1&tab=stock#health"
   )
 })
 

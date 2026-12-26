@@ -5,6 +5,7 @@ import { Link } from "react-router"
 import { useMe } from "@/api/me"
 import { DeleteAccount } from "@/components/delete-account"
 import { EmailForm } from "@/components/email-form"
+import { HealthSettings } from "@/components/health-settings"
 import { IdentityForm } from "@/components/identity-form"
 import { LeaveQuestion } from "@/components/leave-question"
 import { LoadError } from "@/components/load-error"
@@ -17,10 +18,12 @@ import { buttonVariants } from "@/components/ui/button"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useOpened } from "@/lib/opened"
+import { useSectionOnceReady } from "@/lib/use-section-once-ready"
 
 export function SettingsPage() {
   const { t } = useTranslation()
   const { data: me, error, refetch } = useMe()
+  useSectionOnceReady(me !== undefined)
   const [hasNewName, setHasNewName] = useState(false)
   const [hasNewPassword, setHasNewPassword] = useState(false)
   const { parameters, close, setHasChanges, question } = useOpened(
@@ -73,6 +76,13 @@ export function SettingsPage() {
       </SettingsSection>
       <SettingsSection title={t("settings.preferences")}>
         <Preferences me={me} />
+      </SettingsSection>
+      <SettingsSection
+        id="health"
+        title={t("settings.health")}
+        hint={t("settings.healthHint")}
+      >
+        {me ? <HealthSettings me={me} /> : <Skeleton className="h-36" />}
       </SettingsSection>
       <SettingsSection title={t("settings.deleteAccount")}>
         <DeleteAccount />

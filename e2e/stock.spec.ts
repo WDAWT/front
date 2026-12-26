@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
-import { API, buy, callApi, dayInParis, pullDown } from "./helpers.ts"
+import { API, buy, callApi, dayInParis, inFrench, pullDown } from "./helpers.ts"
 import {
   button,
   card,
@@ -15,11 +15,10 @@ test.use({ locale: "fr-FR" })
 
 const purchases = (page: Page) => sheet(page).getByRole("rowheader")
 
+const LONG = { day: "numeric", month: "long", year: "numeric" } as const
+
 /** « 3 décembre 2026 » */
-function inWords(day: string, language = "fr-FR"): string {
-  const options = { day: "numeric", month: "long", year: "numeric" } as const
-  return new Date(`${day}T12:00:00Z`).toLocaleDateString(language, options)
-}
+const inWords = (day: string) => inFrench(day, LONG)
 
 test("the first purchase gives a stock and a date", async ({ page }) => {
   await openMyProfile(page, { name: "Zinc" })
@@ -277,7 +276,7 @@ for (const timezoneId of ["America/Los_Angeles", "Pacific/Kiritimati"]) {
       await buy(page, id, 60, "2026-07-01")
       await page.goto(`/me?supplement=${id}&tab=stock`)
 
-      await expect(purchases(page)).toHaveText(["1 juillet 2026"])
+      await expect(purchases(page)).toHaveText(["1er juillet 2026"])
       await expect(page.getByLabel("Date d'achat")).toHaveValue(dayInParis())
     })
   })
@@ -322,7 +321,12 @@ test.describe("on a phone, in English", () => {
     await button(page, "Add").tap()
     await expect(sheet(page)).toContainText("You have left4.5 scoops")
     await expect(sheet(page)).toContainText("in 3 days")
-    await expect(purchases(page)).toHaveText([inWords(dayInParis(), "en-US")])
+    await expect(purchases(page)).toHaveText([
+      new Date(dayInParis()).toLocaleDateString("en-US", {
+        ...LONG,
+        timeZone: "UTC",
+      }),
+    ])
 
     await button(page, "Delete this purchase").tap()
     await expect(purchases(page)).toHaveCount(0)

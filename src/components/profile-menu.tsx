@@ -1,6 +1,7 @@
 import {
   CalendarDaysIcon,
   ChevronDownIcon,
+  HeartPulseIcon,
   LanguagesIcon,
   LightbulbIcon,
   LogOutIcon,
@@ -89,6 +90,12 @@ export function ProfileMenu() {
         >
           <CalendarDaysIcon />
           {t("nav.createDay")}
+        </DropdownMenuLink>
+        <DropdownMenuLink
+          render={<Link {...onPage(ADD_LINK, "/me/health", pathname)} />}
+        >
+          <HeartPulseIcon />
+          {t("nav.fillHealth")}
         </DropdownMenuLink>
         <DropdownMenuSeparator />
         <DropdownMenuLink render={<Link to="/feedback" />}>

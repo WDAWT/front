@@ -16,11 +16,11 @@ export function Card({ className, ...props }: ComponentProps<"section">) {
   )
 }
 
-export function CardTitle(props: Omit<ComponentProps<"h2">, "className">) {
+export function CardTitle({ className, ...props }: ComponentProps<"h2">) {
   return (
     <h2
       data-slot="card-title"
-      className="mb-2.5 text-heading font-strong"
+      className={cn("mb-2.5 text-heading font-strong", className)}
       {...props}
     />
   )

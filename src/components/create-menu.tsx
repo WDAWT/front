@@ -1,5 +1,6 @@
 import {
   CalendarDaysIcon,
+  HeartPulseIcon,
   PillIcon,
   PlusIcon,
   UtensilsIcon,
@@ -50,6 +51,12 @@ export function CreateMenu() {
         >
           <PillIcon />
           {t("home.createSupplement")}
+        </DropdownMenuLink>
+        <DropdownMenuLink
+          render={<Link {...onPage(ADD_LINK, "/me/health", pathname)} />}
+        >
+          <HeartPulseIcon />
+          {t("home.fillHealth")}
         </DropdownMenuLink>
       </DropdownMenuContent>
     </DropdownMenu>
