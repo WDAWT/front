@@ -8,6 +8,8 @@ type DietDay = components["schemas"]["DietDayResponse"]
 type DayMeal = DietDay["meals"][number]
 type SupplementOfMeal = components["schemas"]["SupplementOfMeal"]
 
+export type DayKind = DietDay["kind"]
+
 /** « 5 repas, de 08:00 à 22:30 ». The API gives the meals in the order of their times. */
 export function daySummary(meals: DayMeal[], { t, language }: I18n): string {
   const [first, last] = [meals[0], meals.at(-1)]

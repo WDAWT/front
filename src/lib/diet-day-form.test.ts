@@ -28,17 +28,19 @@ const line = (time: string, { id } = first) => ({ time, mealId: id })
 
 test("a day goes to the form and back to the API", () => {
   expect(dietDayFieldsOf(undefined)).toEqual({
+    kind: "diet",
     name: "",
     description: "",
     meals: [],
   })
   expect(dietDayOf(dietDayFieldsOf(TRAINING))).toEqual({
+    kind: "diet_and_training",
     name: TRAINING.name,
     description: TRAINING.description,
     meals: TRAINING.meals.map(({ time, meal }) => ({ time, meal_id: meal.id })),
   })
   expect(
-    dietDayOf({ name: " Repos ", description: " ", meals: [] })
+    dietDayOf({ kind: "diet", name: " Repos ", description: " ", meals: [] })
   ).toMatchObject({ name: "Repos", description: null })
 })
 

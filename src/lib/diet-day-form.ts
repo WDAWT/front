@@ -1,5 +1,6 @@
 import type { components } from "@/api/schema"
 
+import type { DayKind } from "./diet-day"
 import type { ErrorKey } from "./errors"
 import { totalOf, type Totals } from "./nutrition"
 import { hourOf, startOfHour } from "./times"
@@ -13,6 +14,7 @@ export type MealLine = { time: string; mealId: string }
 
 /** What the form holds. The meals keep the order in which they were added. */
 export type DietDayFields = {
+  kind: DayKind
   name: string
   description: string
   meals: MealLine[]
@@ -25,6 +27,7 @@ const LAST_HOUR = 23
 /** The fields of a day, or those of a new one. */
 export function dietDayFieldsOf(day: DietDay | undefined): DietDayFields {
   return {
+    kind: day?.kind ?? "diet",
     name: day?.name ?? "",
     description: day?.description ?? "",
     meals: (day?.meals ?? []).map(({ time, meal }) => ({
@@ -37,6 +40,7 @@ export function dietDayFieldsOf(day: DietDay | undefined): DietDayFields {
 /** What the API receives. The fields are valid. */
 export function dietDayOf(fields: DietDayFields): NewDietDay {
   return {
+    kind: fields.kind,
     name: fields.name.trim(),
     description: fields.description.trim() || null,
     meals: fields.meals.map(({ time, mealId }) => ({ time, meal_id: mealId })),
