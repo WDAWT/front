@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react"
-import { useEffect, useRef, type ReactNode } from "react"
+import { useEffect, useRef, type MouseEvent, type ReactNode } from "react"
 
 import { cn } from "@/lib/utils"
 
@@ -34,6 +34,24 @@ export function AccountText({ children }: { children: ReactNode }) {
     <p className="-mt-2 text-pretty text-muted-foreground [&_b]:font-semibold [&_b]:wrap-anywhere [&_b]:text-foreground">
       {children}
     </p>
+  )
+}
+
+/**
+ * What takes the place of a form once it has an answer. A double click on the button of the form
+ * ends here: its second click was not for this.
+ */
+export function AccountStep({ children }: { children: ReactNode }) {
+  function ignoreSecondClick(event: MouseEvent) {
+    if (event.detail < 2) return
+    event.preventDefault()
+    event.stopPropagation()
+  }
+
+  return (
+    <div onClickCapture={ignoreSecondClick} className="grid gap-5">
+      {children}
+    </div>
   )
 }
 

@@ -8,6 +8,7 @@ import { ApiError } from "@/api/client"
 import { askForNewPassword } from "@/api/emails"
 import {
   AccountMark,
+  AccountStep,
   AccountText,
   AccountTitle,
 } from "@/components/account-text"
@@ -106,7 +107,7 @@ function LinkSent({ email, onChangeEmail }: LinkSentProps) {
   }
 
   return (
-    <div className="grid gap-5">
+    <AccountStep>
       <AccountMark icon={MailIcon} />
       <AccountTitle isNext>{t("auth.sentTitle")}</AccountTitle>
       <AccountText>
@@ -131,6 +132,6 @@ function LinkSent({ email, onChangeEmail }: LinkSentProps) {
         </Button>
         <BackToLogIn />
       </div>
-    </div>
+    </AccountStep>
   )
 }

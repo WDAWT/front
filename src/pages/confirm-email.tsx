@@ -1,12 +1,13 @@
 import { CheckIcon, ClockIcon, MailIcon } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-import { Link, useLocation } from "react-router"
+import { Link, useLocation, useNavigate } from "react-router"
 
 import { ApiError } from "@/api/client"
 import { confirmEmail } from "@/api/emails"
 import {
   AccountMark,
+  AccountStep,
   AccountText,
   AccountTitle,
 } from "@/components/account-text"
@@ -15,13 +16,14 @@ import { showErrorToast } from "@/components/ui/toast"
 import { errorKey } from "@/lib/errors"
 import { tokenOf } from "@/lib/link-token"
 
-type Answer = { token: string; isConfirmed: boolean }
-
 /** What the link of the first e-mail opens. Works on any device, without logging in. */
 export function ConfirmEmailPage() {
   const { t } = useTranslation()
-  const token = tokenOf(useLocation().hash)
-  const [answer, setAnswer] = useState<Answer>()
+  const { pathname, hash, state } = useLocation()
+  const navigate = useNavigate()
+  const token = tokenOf(hash)
+  const [refused, setRefused] = useState<string>()
+  const [hasAnswer, setHasAnswer] = useState(false)
   const [isPending, setIsPending] = useState(false)
 
   // Some mailboxes open the links by themselves: only a click confirms.
@@ -29,10 +31,13 @@ export function ConfirmEmailPage() {
     setIsPending(true)
     try {
       await confirmEmail(token)
-      setAnswer({ token, isConfirmed: true })
+      setHasAnswer(true)
+      // In its place: the link has served.
+      await navigate(pathname, { replace: true, state: { isConfirmed: true } })
     } catch (error) {
       if (error instanceof ApiError && error.code === "invalid_link") {
-        setAnswer({ token, isConfirmed: false })
+        setHasAnswer(true)
+        setRefused(token)
       } else {
         showErrorToast(t(errorKey(error)))
       }
@@ -41,7 +46,7 @@ export function ConfirmEmailPage() {
     }
   }
 
-  if (token && token !== answer?.token) {
+  if (token && token !== refused) {
     return (
       <div className="grid gap-5">
         <AccountMark icon={MailIcon} />
@@ -58,29 +63,29 @@ export function ConfirmEmailPage() {
     )
   }
 
-  if (token && answer?.isConfirmed) {
+  if (!token && state?.isConfirmed) {
     return (
-      <div className="grid gap-5">
+      <AccountStep>
         <AccountMark icon={CheckIcon} />
-        <AccountTitle isNext>{t("auth.confirmedTitle")}</AccountTitle>
+        <AccountTitle isNext={hasAnswer}>
+          {t("auth.confirmedTitle")}
+        </AccountTitle>
         <AccountText>{t("auth.confirmedText")}</AccountText>
         <Link to="/" className={buttonVariants({ size: "lg" })}>
           {t("auth.goHome")}
         </Link>
-      </div>
+      </AccountStep>
     )
   }
 
   return (
-    <div className="grid gap-5">
+    <AccountStep>
       <AccountMark icon={ClockIcon} isOff />
-      <AccountTitle isNext={answer !== undefined}>
-        {t("auth.linkOver")}
-      </AccountTitle>
+      <AccountTitle isNext={hasAnswer}>{t("auth.linkOver")}</AccountTitle>
       <AccountText>{t("auth.confirmLinkOver")}</AccountText>
       <Link to="/login" className={buttonVariants({ size: "lg" })}>
         {t("auth.logIn")}
       </Link>
-    </div>
+    </AccountStep>
   )
 }

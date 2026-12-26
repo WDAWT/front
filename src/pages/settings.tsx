@@ -26,9 +26,14 @@ export function SettingsPage() {
   const { parameters, close, setHasChanges, question } = useOpened(
     () => hasNewName || hasNewPassword
   )
-  // Once it is confirmed, the address stays.
+  // Once it is confirmed, the address stays. When this happens elsewhere, saving says so: what is
+  // being typed does not go away without a word.
+  const [wasFixingEmail, setWasFixingEmail] = useState(false)
   const isFixingEmail =
-    parameters.has("fix-email") && !!me && !me.email_verified
+    parameters.has("fix-email") &&
+    !!me &&
+    (wasFixingEmail || !me.email_verified)
+  if (wasFixingEmail !== isFixingEmail) setWasFixingEmail(isFixingEmail)
 
   return (
     <div className="mx-auto max-w-233">

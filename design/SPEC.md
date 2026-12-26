@@ -513,7 +513,7 @@ When an admin takes the post while its author edits it, the API refuses the chan
 - Toasts stay at the bottom right for 4 seconds, or 6 when they have a button, with a tick on `bg-foreground`.
 - After an action on a meal or a day: `meal.added` and `day.added`, with « Voir » which opens it, `meal.deleted`, `day.deleted` and `day.reordered`. An edit says `common.saved`.
 - After an idea: `feedback.ideaSent`, with « Voir » which opens it, `feedback.ideaDeleted`. After a bug: `feedback.bugSent` and `feedback.bugDeleted`. An admin gets `feedback.statusSaved`.
-- After a link sent from the settings: `email.linkSent`, with its address.
+- After a link to confirm the address, sent from the settings: `email.linkSent`, with that address. « Mot de passe actuel oublié ? » says `auth.sentAgain`: the API never says if a link left.
 
 ## 5. Pages
 

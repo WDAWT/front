@@ -8,6 +8,7 @@ import { ApiError } from "@/api/client"
 import { resetPassword } from "@/api/emails"
 import {
   AccountMark,
+  AccountStep,
   AccountText,
   AccountTitle,
 } from "@/components/account-text"
@@ -91,7 +92,7 @@ function LinkOver({ isNext }: { isNext: boolean }) {
   const { t } = useTranslation()
 
   return (
-    <div className="grid gap-5">
+    <AccountStep>
       <AccountMark icon={ClockIcon} isOff />
       <AccountTitle isNext={isNext}>{t("auth.linkOver")}</AccountTitle>
       <AccountText>{t("auth.resetLinkOver")}</AccountText>
@@ -101,6 +102,6 @@ function LinkOver({ isNext }: { isNext: boolean }) {
       <div className="grid justify-items-center pt-1">
         <BackToLogIn />
       </div>
-    </div>
+    </AccountStep>
   )
 }

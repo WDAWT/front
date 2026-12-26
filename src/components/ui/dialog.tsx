@@ -16,7 +16,7 @@ export const DialogTitle = DialogPrimitive.Title
 type DialogContentProps = DialogPrimitive.Popup.Props & {
   /** On a phone, it takes the whole screen instead of coming from the bottom. */
   isFull?: boolean
-  /** It is narrow, and only its own buttons close it. */
+  /** It is narrow, and has no cross: its own buttons close it. */
   isSmall?: boolean
 }
 

@@ -1,5 +1,5 @@
 import { CheckIcon, MailIcon } from "lucide-react"
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Trans, useTranslation } from "react-i18next"
 import { Link, useLocation } from "react-router"
 
@@ -15,16 +15,31 @@ export function EmailReminder() {
   const { pathname } = useLocation()
   const { data: me } = useMe()
   const [sentTo, setSentTo] = useState<string>()
-  const link = useConfirmationLink(() => setSentTo(me?.email))
+  const sentence = useRef<HTMLParagraphElement>(null)
+  const buttons = useRef<HTMLDivElement>(null)
+  const link = useConfirmationLink(() => {
+    // The buttons go away, and the focus with them.
+    if (buttons.current?.contains(document.activeElement)) {
+      sentence.current?.focus()
+    }
+    setSentTo(me?.email)
+  })
+
+  // The links of an address stop working when another one takes its place, even for a while.
+  if (me && sentTo !== undefined && sentTo !== me.email) setSentTo(undefined)
 
   if (!me || me.email_verified) return null
   const { email } = me
-  // Another address may have taken its place.
-  const isSent = sentTo === email
+  const isSent = sentTo !== undefined
   const Icon = isSent ? CheckIcon : MailIcon
   return (
     <div className="grid min-h-13 justify-items-start gap-x-4.5 bg-accent px-4 pt-3 pb-1.5 text-sm leading-[1.45] text-accent-foreground md:flex md:items-center md:justify-center md:px-7 md:py-1.25">
-      <p role="status" className="flex min-w-0 gap-2.5 md:items-center">
+      <p
+        ref={sentence}
+        role="status"
+        tabIndex={-1}
+        className="flex min-w-0 gap-2.5 outline-none md:items-center"
+      >
         <Icon className="shrink-0" />
         <span className="min-w-0 wrap-anywhere">
           <Trans
@@ -35,7 +50,7 @@ export function EmailReminder() {
         </span>
       </p>
       {!isSent && (
-        <div className="flex shrink-0 gap-0.5 max-md:ml-4.5">
+        <div ref={buttons} className="flex shrink-0 gap-0.5 max-md:ml-4.5">
           <Button
             variant="link"
             size="sm"

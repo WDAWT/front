@@ -43,7 +43,9 @@ export function LogInPage() {
       onSubmit={(event) => void handleSubmit(logIn)(event)}
       className="grid gap-5"
     >
-      <AccountTitle>{t("auth.logInTitle")}</AccountTitle>
+      <AccountTitle isNext={!!state?.hasNewPassword}>
+        {t("auth.logInTitle")}
+      </AccountTitle>
       {state?.hasExpired && (
         <p role="status" className="text-muted-foreground">
           {t("auth.sessionExpired")}

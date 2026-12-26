@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, type MouseEvent } from "react"
 import { useTranslation } from "react-i18next"
 
 import { ApiError } from "@/api/client"
@@ -28,5 +28,11 @@ export function useConfirmationLink(onSent: () => void) {
     }
   }
 
-  return { isPending, onClick: () => void send() }
+  return {
+    isPending,
+    // A double click asks for one link: there are only a few an hour.
+    onClick: ({ detail }: MouseEvent) => {
+      if (detail < 2) void send()
+    },
+  }
 }

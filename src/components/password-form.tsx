@@ -111,7 +111,8 @@ function ForgottenPassword({ email }: { email: string }) {
     setIsPending(true)
     try {
       await askForNewPassword(email)
-      showToast(t("email.linkSent", { email }))
+      // The API does not say if a link left: there are only a few an hour.
+      showToast(t("auth.sentAgain"))
     } catch (error) {
       showErrorToast(t(errorKey(error)))
     } finally {

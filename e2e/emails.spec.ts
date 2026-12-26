@@ -63,6 +63,7 @@ test("someone who forgot their password chooses another one with the link they r
   await expect(phone.getByRole("status")).toHaveText(
     "Mot de passe changé. Connecte-toi avec le nouveau."
   )
+  await expect(phone.getByRole("heading", { level: 1 })).toBeFocused()
 
   // The other device is logged out too, as soon as its access must be renewed.
   await page.evaluate(() => {
@@ -114,7 +115,8 @@ test("changing the password logs out the member who opens the link", async ({
   await page
     .getByRole("button", { name: "Mot de passe actuel oublié ?" })
     .click()
-  await expect(toast(page, `Lien envoyé à ${email}`)).toBeVisible()
+  // The API does not say if a link left.
+  await expect(toast(page, "Demande envoyée")).toBeVisible()
 
   const [{ link }] = await emailsOf(page, email, 2)
   await page.goto(link)
@@ -181,7 +183,21 @@ test("a new member confirms their address from another device", async ({
   await expect(phone.getByRole("heading", { level: 1 })).toHaveText(
     "Adresse confirmée"
   )
-  await phone.getByRole("link", { name: "Aller à l'accueil" }).click()
+  await expect(phone.getByRole("heading", { level: 1 })).toBeFocused()
+  // The link has served: it is not in the address any more.
+  await expect(phone).toHaveURL("/confirm-email")
+  await phone.reload()
+  await expect(phone.getByRole("heading", { level: 1 })).toHaveText(
+    "Adresse confirmée"
+  )
+
+  // What takes the place of the button is not for the second click of a double click.
+  const goHome = phone.getByRole("link", { name: "Aller à l'accueil" })
+  await goHome.hover()
+  await phone.mouse.down({ clickCount: 2 })
+  await phone.mouse.up({ clickCount: 2 })
+  await expect(phone).toHaveURL("/confirm-email")
+  await goHome.click()
   await expect(phone).toHaveURL("/")
 
   // The page did not know: asking for another link tells it.
@@ -202,8 +218,12 @@ test("the band sends another link, until there are too many", async ({
   await page.goto("/register")
   const { email } = await signUp(page)
 
-  await page.getByRole("button", { name: "Recevoir un lien" }).click()
+  await page.getByRole("button", { name: "Recevoir un lien" }).focus()
+  await page.keyboard.press("Enter")
   await expect(page.getByText(`Lien envoyé à ${email}.`)).toBeVisible()
+  await expect(
+    page.getByRole("status").filter({ hasText: "Lien envoyé" })
+  ).toBeFocused()
   // On the other pages too.
   await menu(page).click()
   await page.getByRole("menuitem", { name: "Modifier mon profil" }).click()
@@ -288,6 +308,63 @@ test("the address of someone else is refused, and one without a link is still sa
   await dialog.getByRole("button", { name: "Enregistrer" }).click()
   await expect(toast(page, "Modifications enregistrées")).toBeVisible()
   await expect(toast(page, "Lien envoyé")).toBeHidden()
+})
+
+test("an address that comes back does not keep the links it had", async ({
+  page,
+}) => {
+  await page.goto("/register")
+  const { email } = await signUp(page)
+  await page.getByRole("button", { name: "Recevoir un lien" }).click()
+  await expect(page.getByText(`Lien envoyé à ${email}.`)).toBeVisible()
+
+  // Without loading the page again, which would forget it.
+  await menu(page).click()
+  await page.getByRole("menuitem", { name: "Modifier mon profil" }).click()
+  for (const address of [`other-${email}`, email]) {
+    await page
+      .getByRole("main")
+      .getByRole("link", { name: "Corriger l'adresse" })
+      .click()
+    const dialog = page.getByRole("dialog", { name: "Corriger mon adresse" })
+    await dialog.getByLabel("Nouvelle adresse e-mail").fill(address)
+    await dialog.getByLabel("Mot de passe actuel").fill(PASSWORD)
+    await dialog.getByRole("button", { name: "Enregistrer" }).click()
+    await expect(dialog).toBeHidden()
+    await expect(page.getByLabel("E-mail")).toHaveValue(address)
+    await expect(reminder(page)).toContainText(
+      `Confirme ton adresse ${address}`
+    )
+  }
+})
+
+test("an address confirmed elsewhere does not close the form without a word", async ({
+  browser,
+  page,
+}) => {
+  await page.goto("/register")
+  const { email } = await signUp(page)
+  await page.goto("/settings?fix-email")
+  const dialog = page.getByRole("dialog", { name: "Corriger mon adresse" })
+  await dialog.getByLabel("Nouvelle adresse e-mail").fill(`right-${email}`)
+  await dialog.getByLabel("Mot de passe actuel").fill(PASSWORD)
+
+  const [{ link }] = await emailsOf(page, email, 1)
+  const phone = await (await browser.newContext()).newPage()
+  await phone.goto(link)
+  await phone.getByRole("button", { name: "Confirmer mon adresse" }).click()
+  await expect(phone).toHaveURL("/confirm-email")
+
+  // Back to this tab, which asks the API again.
+  await page.evaluate(() => window.dispatchEvent(new Event("visibilitychange")))
+  await expect(reminder(page)).toHaveCount(0)
+  await expect(dialog.getByLabel("Nouvelle adresse e-mail")).toHaveValue(
+    `right-${email}`
+  )
+  await dialog.getByRole("button", { name: "Enregistrer" }).click()
+  await expect(toast(page, "Ton adresse est déjà confirmée.")).toBeVisible()
+  await expect(dialog).toBeHidden()
+  await expect(page).toHaveURL("/settings")
 })
 
 test("only what would be lost asks before it goes", async ({ page }) => {
