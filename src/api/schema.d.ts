@@ -47,7 +47,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Create an account and log in */
+        /**
+         * Create an account and log in
+         * @description Also sends a link to confirm the address. The account works without waiting for it.
+         */
         post: operations["register_api_v1_auth_register_post"];
         delete?: never;
         options?: never;
@@ -103,6 +106,68 @@ export interface paths {
         put?: never;
         /** End the session of a refresh token */
         post: operations["logout_api_v1_auth_logout_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/forgotten-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Receive a link to choose a new password
+         * @description The answer is the same whether the address has an account or not.
+         *
+         *     The link works once, for one hour. An account receives 3 links an hour and 5 a day at most.
+         */
+        post: operations["request_password_link_api_v1_auth_forgotten_password_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/reset-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Choose a new password with the link
+         * @description Logs out every device: log in again with the new password.
+         */
+        post: operations["reset_password_api_v1_auth_reset_password_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/verify-email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Confirm your e-mail address with the link
+         * @description Works without logging in, because the link can be opened on another device.
+         */
+        post: operations["verify_email_api_v1_auth_verify_email_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -170,6 +235,47 @@ export interface paths {
          * @description Logs out your other devices, and returns new tokens for this one.
          */
         put: operations["change_password_api_v1_users_me_password_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/me/email-verification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Receive a link to confirm your e-mail address
+         * @description The link works once, for 24 hours. You receive 3 links an hour and 5 a day at most.
+         */
+        post: operations["request_verification_api_v1_users_me_email_verification_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/me/email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Correct your e-mail address
+         * @description Only until it is confirmed. Sends a link to the new address, and cancels those that the
+         *     previous one received.
+         */
+        put: operations["correct_email_api_v1_users_me_email_put"];
         post?: never;
         delete?: never;
         options?: never;
@@ -662,6 +768,96 @@ export interface paths {
         patch: operations["edit_diet_day_api_v1_diet_days__diet_day_id__patch"];
         trace?: never;
     };
+    "/api/v1/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Browse the ideas and the bugs
+         * @description With the same number of votes, the newest comes first.
+         */
+        get: operations["browse_feedback_api_v1_feedback_get"];
+        put?: never;
+        /** Suggest an idea or report a bug */
+        post: operations["create_feedback_api_v1_feedback_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/feedback/{post_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read an idea or a bug */
+        get: operations["read_feedback_api_v1_feedback__post_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete a post
+         * @description Yours while it is `pending` or `declined`. An admin can delete any post.
+         */
+        delete: operations["delete_feedback_api_v1_feedback__post_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Edit one of your posts
+         * @description Only while it is `pending`. Send only what changes.
+         */
+        patch: operations["edit_feedback_api_v1_feedback__post_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/feedback/{post_id}/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Change the status of a post, as an admin
+         * @description Replaces the status and the reason: without a new one, the former reason disappears.
+         */
+        put: operations["change_feedback_status_api_v1_feedback__post_id__status_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/feedback/{post_id}/vote": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Vote for a post
+         * @description Only while it is `pending` or `in_progress`, and never for your own. Twice counts once.
+         */
+        put: operations["vote_for_feedback_api_v1_feedback__post_id__vote_put"];
+        post?: never;
+        /**
+         * Take your vote back
+         * @description Only while the votes are open. Changes nothing if you have not voted.
+         */
+        delete: operations["take_feedback_vote_back_api_v1_feedback__post_id__vote_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/notifications": {
         parameters: {
             query?: never;
@@ -762,6 +958,36 @@ export interface components {
              */
             new_password: string;
         };
+        /** CorrectEmailRequest */
+        CorrectEmailRequest: {
+            /**
+             * Email
+             * @description The right address
+             * @example alice@example.com
+             */
+            email: string;
+            /**
+             * Current Password
+             * Format: password
+             * @example a long password
+             */
+            current_password: string;
+            /**
+             * @description Language of the e-mail
+             * @default fr
+             */
+            language: components["schemas"]["Language"];
+        };
+        /** CorrectedEmailResponse */
+        CorrectedEmailResponse: {
+            /** Email */
+            email: string;
+            /**
+             * Link Sent
+             * @description `false` when the limits allow no more links for now: the address has changed, and another link can be requested later
+             */
+            link_sent: boolean;
+        };
         /**
          * CreateDietDayRequest
          * @example {
@@ -791,6 +1017,27 @@ export interface components {
              * @default []
              */
             meals: components["schemas"]["MealTimeRequest"][];
+        };
+        /**
+         * CreateFeedbackRequest
+         * @example {
+         *       "category": "idea",
+         *       "description": "Pour les montrer à quelqu'un qui n'a pas de compte.",
+         *       "title": "Exporter mes repas"
+         *     }
+         */
+        CreateFeedbackRequest: {
+            category: components["schemas"]["FeedbackCategory"];
+            /**
+             * Title
+             * @description 1 to 100 characters
+             */
+            title: string;
+            /**
+             * Description
+             * @description 1 to 2000 characters
+             */
+            description: string;
         };
         /**
          * CreateFoodRequest
@@ -1019,6 +1266,25 @@ export interface components {
             meals?: components["schemas"]["MealTimeRequest"][];
         };
         /**
+         * EditFeedbackRequest
+         * @example {
+         *       "title": "Exporter mes repas en PDF"
+         *     }
+         */
+        EditFeedbackRequest: {
+            category?: components["schemas"]["FeedbackCategory"];
+            /**
+             * Title
+             * @description 1 to 100 characters
+             */
+            title?: string;
+            /**
+             * Description
+             * @description 1 to 2000 characters
+             */
+            description?: string;
+        };
+        /**
          * EditFoodRequest
          * @example {
          *       "name": "Skyr vanille"
@@ -1135,12 +1401,115 @@ export interface components {
             /** @description What it brings to a meal: for one `dose_unit`, or for 100 g or 100 ml when it is counted in grams or in milliliters. `null` when it does not matter. */
             nutrition?: components["schemas"]["NutritionRequest"] | null;
         };
+        /** EmailVerificationRequest */
+        EmailVerificationRequest: {
+            /**
+             * @description Language of the e-mail
+             * @default fr
+             */
+            language: components["schemas"]["Language"];
+        };
         /** ErrorResponse */
         ErrorResponse: {
             /** Code */
             code: string;
             /** Message */
             message: string;
+        };
+        /**
+         * FeedbackAuthor
+         * @description Public: never add anything private here.
+         */
+        FeedbackAuthor: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Username */
+            username: string;
+            /** Avatar Url */
+            avatar_url: string | null;
+        };
+        /**
+         * FeedbackCategory
+         * @enum {string}
+         */
+        FeedbackCategory: "idea" | "bug";
+        /** FeedbackPage */
+        FeedbackPage: {
+            /** Items */
+            items: components["schemas"]["FeedbackResponse"][];
+            /**
+             * Total
+             * @description Number of posts that match the filters
+             */
+            total: number;
+            /**
+             * Ideas Count
+             * @description Number of ideas, whatever the filters
+             */
+            ideas_count: number;
+            /**
+             * Bugs Count
+             * @description Number of bugs, whatever the filters
+             */
+            bugs_count: number;
+        };
+        /** FeedbackResponse */
+        FeedbackResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** @description `null` once the account is deleted */
+            author: components["schemas"]["FeedbackAuthor"] | null;
+            category: components["schemas"]["FeedbackCategory"];
+            /** Title */
+            title: string;
+            /** Description */
+            description: string;
+            status: components["schemas"]["FeedbackStatus"];
+            /** Decline Reason */
+            decline_reason: string | null;
+            /** Votes Count */
+            votes_count: number;
+            /**
+             * Voted
+             * @description Whether you voted for it
+             */
+            voted: boolean;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
+        /**
+         * FeedbackSort
+         * @enum {string}
+         */
+        FeedbackSort: "votes" | "date";
+        /**
+         * FeedbackStatus
+         * @enum {string}
+         */
+        FeedbackStatus: "pending" | "in_progress" | "done" | "declined";
+        /**
+         * FeedbackStatusRequest
+         * @example {
+         *       "decline_reason": "Une autre idée le permet déjà.",
+         *       "status": "declined"
+         *     }
+         */
+        FeedbackStatusRequest: {
+            status: components["schemas"]["FeedbackStatus"];
+            /**
+             * Decline Reason
+             * @description Why it is declined, for everyone to read. At most 500 characters. Only with the status `declined`.
+             */
+            decline_reason?: string | null;
         };
         /** FoodAmountRequest */
         FoodAmountRequest: {
@@ -1184,6 +1553,19 @@ export interface components {
          * @enum {string}
          */
         FoodUnit: "gram" | "milliliter";
+        /** ForgottenPasswordRequest */
+        ForgottenPasswordRequest: {
+            /**
+             * Email
+             * @example alice@example.com
+             */
+            email: string;
+            /**
+             * @description Language of the e-mail
+             * @default fr
+             */
+            language: components["schemas"]["Language"];
+        };
         /** ImageResponse */
         ImageResponse: {
             /**
@@ -1192,6 +1574,11 @@ export interface components {
              */
             url: string;
         };
+        /**
+         * Language
+         * @enum {string}
+         */
+        Language: "fr" | "en";
         /** LatestDietDay */
         LatestDietDay: {
             /**
@@ -1315,6 +1702,11 @@ export interface components {
             background_url: string | null;
             /** Email */
             email: string;
+            /**
+             * Email Verified
+             * @description Whether you used a link received at this address
+             */
+            email_verified: boolean;
             /** Roles */
             roles: components["schemas"]["Role"][];
             /** Restock Reminders Enabled */
@@ -1563,6 +1955,11 @@ export interface components {
              * @example a long password
              */
             password: string;
+            /**
+             * @description Language of the e-mail
+             * @default fr
+             */
+            language: components["schemas"]["Language"];
         };
         /** RemindersResponse */
         RemindersResponse: {
@@ -1579,6 +1976,27 @@ export interface components {
              * @description All your days, each one once
              */
             diet_day_ids: string[];
+        };
+        /** ResetPasswordRequest */
+        ResetPasswordRequest: {
+            /**
+             * Token
+             * Format: password
+             * @description What follows `#token=` in the link
+             */
+            token: string;
+            /**
+             * New Password
+             * Format: password
+             * @description At least 8 characters
+             * @example a longer password
+             */
+            new_password: string;
+            /**
+             * @description Language of the e-mail
+             * @default fr
+             */
+            language: components["schemas"]["Language"];
         };
         /** RestockResponse */
         RestockResponse: {
@@ -1763,6 +2181,15 @@ export interface components {
              * @description Number of users, all pages included
              */
             total: number;
+        };
+        /** VerifyEmailRequest */
+        VerifyEmailRequest: {
+            /**
+             * Token
+             * Format: password
+             * @description What follows `#token=` in the link
+             */
+            token: string;
         };
     };
     responses: never;
@@ -1988,6 +2415,108 @@ export interface operations {
             };
         };
     };
+    request_password_link_api_v1_auth_forgotten_password_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ForgottenPasswordRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description `invalid_email`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `email_quota_reached` */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    reset_password_api_v1_auth_reset_password_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResetPasswordRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description `invalid_link`, `invalid_password`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    verify_email_api_v1_auth_verify_email_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VerifyEmailRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description `invalid_link`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     browse_users_api_v1_users_get: {
         parameters: {
             query?: {
@@ -2179,6 +2708,115 @@ export interface operations {
                 };
             };
             /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    request_verification_api_v1_users_me_email_verification_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmailVerificationRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `email_verified` */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `too_many_links`, `email_quota_reached` */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    correct_email_api_v1_users_me_email_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CorrectEmailRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CorrectedEmailResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `email_verified`, `email_taken` */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `invalid_email`, `wrong_password`, `validation_error` */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -3892,6 +4530,480 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    browse_feedback_api_v1_feedback_get: {
+        parameters: {
+            query?: {
+                /** @description Only the ideas or the bugs */
+                category?: components["schemas"]["FeedbackCategory"] | null;
+                /** @description Only this status */
+                status?: components["schemas"]["FeedbackStatus"] | null;
+                /** @description Only your own posts */
+                mine?: boolean;
+                /** @description The most votes first, or the newest first */
+                sort?: components["schemas"]["FeedbackSort"];
+                /** @description Number of items to return */
+                limit?: number;
+                /** @description Number of items to skip */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedbackPage"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_feedback_api_v1_feedback_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateFeedbackRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedbackResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_feedback_api_v1_feedback__post_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                post_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedbackResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    delete_feedback_api_v1_feedback__post_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                post_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `forbidden` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `feedback_locked` */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    edit_feedback_api_v1_feedback__post_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                post_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditFeedbackRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedbackResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `forbidden` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `feedback_locked` */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    change_feedback_status_api_v1_feedback__post_id__status_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                post_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FeedbackStatusRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedbackResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `forbidden` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    vote_for_feedback_api_v1_feedback__post_id__vote_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                post_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedbackResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `forbidden` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `votes_closed` */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    take_feedback_vote_back_api_v1_feedback__post_id__vote_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                post_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FeedbackResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `forbidden` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `votes_closed` */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

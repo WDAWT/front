@@ -8,6 +8,7 @@
   "avatar_url": "/demo/avatar-camille.webp",
   "background_url": "/demo/couverture-collines.webp",
   "email": "camille@example.com",
+  "email_verified": true,
   "roles": ["user"],
   "restock_reminders_enabled": true,
   "created_at": "2026-06-01T07:00:00Z",
@@ -4792,5 +4793,179 @@
    "totals": {"energy_kcal": 1993.7, "carbs": 262.9935, "protein": 107.21, "fiber": 21.384, "fat": 52.48, "has_unknown_fiber": false},
    "owner": {"id": "1b7b4950-946c-4668-a815-bf5b39c912c2", "username": "Sarah", "avatar_url": "/demo/avatar-sarah.webp"}
   }
- ]
+ ],
+ "feedback": {
+  "idea": [
+   {
+    "id": "2a9d870d-459a-47e7-88c9-05342deeebdd",
+    "author": {"id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9", "username": "Théo", "avatar_url": "/demo/avatar-theo.webp"},
+    "category": "idea",
+    "title": "Copier le repas d'un autre membre",
+    "description": "Quand un repas me plaît sur un profil, je voudrais l'ajouter à mes repas en un clic, puis changer les quantités.\n\nAujourd'hui je recopie tout à la main, aliment par aliment.",
+    "status": "in_progress",
+    "decline_reason": null,
+    "votes_count": 31,
+    "voted": true,
+    "created_at": "2026-12-21T09:00:00Z"
+   },
+   {
+    "id": "6d559ae2-e76c-40db-809e-943e46cab2af",
+    "author": {"id": "913180bc-c108-4526-a2a8-b5541bb8053c", "username": "Inès", "avatar_url": "/demo/avatar-ines.webp"},
+    "category": "idea",
+    "title": "Scanner le code-barres d'un aliment",
+    "description": "Prendre le code-barres en photo au lieu de recopier l'étiquette, et vérifier les valeurs avant d'enregistrer.",
+    "status": "pending",
+    "decline_reason": null,
+    "votes_count": 27,
+    "voted": false,
+    "created_at": "2026-12-18T09:00:00Z"
+   },
+   {
+    "id": "d737c9be-e97f-4b3c-8fcb-c589afe640a3",
+    "author": {"id": "f7488719-e428-4a9f-ad92-a27266d2bbd6", "username": "Maxime", "avatar_url": "/demo/avatar-maxime.webp"},
+    "category": "idea",
+    "title": "Me rappeler de prendre mes compléments",
+    "description": "Une notification à l'heure de chaque prise. Je pense au matin, mais j'oublie souvent celui du soir.",
+    "status": "pending",
+    "decline_reason": null,
+    "votes_count": 24,
+    "voted": false,
+    "created_at": "2026-12-22T09:00:00Z"
+   },
+   {
+    "id": "4e4ae9b8-d781-47d1-9acd-e27f668aa589",
+    "author": {"id": "e74ebb9a-abad-496b-bdc9-b82a4c7b883c", "username": "Hugo", "avatar_url": "/demo/avatar-hugo.webp"},
+    "category": "idea",
+    "title": "Choisir l'ordre de mes journées",
+    "description": "Je voudrais voir ma journée d'entraînement avant ma journée de repos.",
+    "status": "done",
+    "decline_reason": null,
+    "votes_count": 22,
+    "voted": true,
+    "created_at": "2026-11-08T09:00:00Z"
+   },
+   {
+    "id": "026f8078-44aa-411e-9602-0054f5aecda2",
+    "author": {"id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d", "username": "Camille", "avatar_url": "/demo/avatar-camille.webp"},
+    "category": "idea",
+    "title": "Planifier ma semaine",
+    "description": "Choisir une journée pour chaque jour de la semaine.\n\nLe dimanche, je saurais ce que je mange le mercredi, et je pourrais tout cuisiner d'avance.",
+    "status": "pending",
+    "decline_reason": null,
+    "votes_count": 19,
+    "voted": false,
+    "created_at": "2026-12-19T09:00:00Z"
+   },
+   {
+    "id": "cbfc7a4f-6c30-4c32-91ee-45f50211c3c6",
+    "author": {"id": "1b7b4950-946c-4668-a815-bf5b39c912c2", "username": "Sarah", "avatar_url": "/demo/avatar-sarah.webp"},
+    "category": "idea",
+    "title": "Une liste de courses",
+    "description": "À partir de mes journées, avec les quantités à acheter pour la semaine.",
+    "status": "pending",
+    "decline_reason": null,
+    "votes_count": 17,
+    "voted": false,
+    "created_at": "2026-12-16T09:00:00Z"
+   },
+   {
+    "id": "37a7a3f4-ea06-4429-8f3d-128cf905714d",
+    "author": null,
+    "category": "idea",
+    "title": "Afficher les fibres dans les totaux",
+    "description": "Les glucides, les protéines et les lipides sont là, il ne manque que les fibres.",
+    "status": "done",
+    "decline_reason": null,
+    "votes_count": 12,
+    "voted": false,
+    "created_at": "2026-11-03T09:00:00Z"
+   },
+   {
+    "id": "c5169ab3-b171-466f-8f12-d721eaac7c1f",
+    "author": {"id": "434538ba-b8c2-45e3-8d96-beffb775069d", "username": "Nadia", "avatar_url": "/demo/avatar-nadia.webp"},
+    "category": "idea",
+    "title": "Commenter les repas des autres",
+    "description": "Pour demander une recette ou un temps de cuisson.",
+    "status": "declined",
+    "decline_reason": "On garde le site simple : on partage ce qu'on mange, sans discussion entre membres.",
+    "votes_count": 9,
+    "voted": false,
+    "created_at": "2026-12-09T09:00:00Z"
+   },
+   {
+    "id": "f8d67690-3548-48ae-bb92-64b5d373be9f",
+    "author": {"id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d", "username": "Camille", "avatar_url": "/demo/avatar-camille.webp"},
+    "category": "idea",
+    "title": "Un classement des membres",
+    "description": "Voir qui suit le mieux ses journées, mois par mois.",
+    "status": "declined",
+    "decline_reason": "Comparer les membres entre eux n'est pas le but du site.",
+    "votes_count": 2,
+    "voted": false,
+    "created_at": "2026-11-27T09:00:00Z"
+   }
+  ],
+  "bug": [
+   {
+    "id": "569aab8e-018c-47b1-850a-ad8f963f9ed7",
+    "author": {"id": "df782d19-2c31-4e1b-af67-b36ff8ccc25c", "username": "Paul", "avatar_url": null},
+    "category": "bug",
+    "title": "La virgule est refusée dans les quantités",
+    "description": "Sur mon iPhone, quand je tape 2,5 dans un repas, le champ devient rouge.",
+    "status": "done",
+    "decline_reason": null,
+    "votes_count": 11,
+    "voted": true,
+    "created_at": "2026-12-02T09:00:00Z"
+   },
+   {
+    "id": "7f2612fd-751b-467c-8e02-548fd11ac35b",
+    "author": {"id": "bfabcd4d-5d94-4bb3-968a-f706685d2d97", "username": "Yanis", "avatar_url": null},
+    "category": "bug",
+    "title": "Ma photo de profil est couchée",
+    "description": "Je l'ai prise debout avec mon téléphone. Elle est droite dans ma galerie, et tournée d'un quart de tour sur le site.",
+    "status": "in_progress",
+    "decline_reason": null,
+    "votes_count": 8,
+    "voted": false,
+    "created_at": "2026-12-20T09:00:00Z"
+   },
+   {
+    "id": "0bcffec4-b4b6-4e01-be37-64c178cf9c96",
+    "author": {"id": "a94b2ce1-5ce2-4401-947f-09f085495258", "username": "Emma", "avatar_url": null},
+    "category": "bug",
+    "title": "Un rappel reçu deux fois",
+    "description": "J'ai eu deux notifications identiques pour la vitamine D3, à une minute d'écart.",
+    "status": "pending",
+    "decline_reason": null,
+    "votes_count": 6,
+    "voted": false,
+    "created_at": "2026-12-23T09:00:00Z"
+   },
+   {
+    "id": "bc2ce53d-0cc4-436a-917a-d21eb1a36953",
+    "author": {"id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d", "username": "Camille", "avatar_url": "/demo/avatar-camille.webp"},
+    "category": "bug",
+    "title": "Le menu reste ouvert quand je reviens en arrière",
+    "description": "Sur téléphone : j'ouvre le menu du profil, je touche Retour, et le menu est encore là.",
+    "status": "in_progress",
+    "decline_reason": null,
+    "votes_count": 3,
+    "voted": false,
+    "created_at": "2026-12-17T09:00:00Z"
+   },
+   {
+    "id": "e177eb49-9b48-4077-9169-64e56dc99b11",
+    "author": {"id": "fb7537e8-61d1-4889-bfad-831b398f3409", "username": "Jules", "avatar_url": null},
+    "category": "bug",
+    "title": "Le site reste en anglais après la déconnexion",
+    "description": "Je passe le site en anglais, je me déconnecte, et la page de connexion est en anglais.",
+    "status": "declined",
+    "decline_reason": "C'est voulu : la langue est gardée sur ton appareil.",
+    "votes_count": 1,
+    "voted": false,
+    "created_at": "2026-12-11T09:00:00Z"
+   }
+  ]
+ }
 }

@@ -6,12 +6,18 @@ import { cn } from "@/lib/utils"
 
 export const Drawer = DrawerPrimitive.Root
 
+type DrawerContentProps = DrawerPrimitive.Popup.Props & {
+  /** The button that closes it is quieter than above a picture. */
+  isText?: boolean
+}
+
 /** Comes from the bottom of a phone, and goes away with the finger. */
 export function DrawerContent({
+  isText = false,
   className,
   children,
   ...props
-}: DrawerPrimitive.Popup.Props) {
+}: DrawerContentProps) {
   const popup = useRef<HTMLDivElement>(null)
 
   return (
@@ -33,8 +39,16 @@ export function DrawerContent({
           )}
           {...props}
         >
-          <CloseButton className="top-2.5 right-2.5 rounded-full bg-popover" />
-          {children}
+          <CloseButton
+            className={cn(
+              "top-2.5 right-2.5 rounded-full bg-popover",
+              isText && "text-muted-foreground"
+            )}
+          />
+          {/* Only a finger moves it: a mouse clicks, and selects a text. */}
+          <DrawerPrimitive.Content className="contents">
+            {children}
+          </DrawerPrimitive.Content>
         </DrawerPrimitive.Popup>
       </DrawerPrimitive.Viewport>
     </DrawerPrimitive.Portal>

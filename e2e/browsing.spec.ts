@@ -28,7 +28,10 @@ test("a visitor goes from the members to a profile", async ({ page }) => {
   await page.getByRole("link", { name: first.username }).last().click()
 
   await expect(page).toHaveURL(`/users/${first.id}`)
-  await expect(page.getByRole("heading")).toHaveText(first.username)
+  // The address changes just before the page, and the home page has several titles.
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    first.username
+  )
 })
 
 test("a sheet says everything, in the language of the page", async ({

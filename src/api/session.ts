@@ -53,7 +53,7 @@ export function forgetSession(): Promise<void> {
   return navigator.locks.request(LOCK, () => endSession("deleted"))
 }
 
-/** The login page is open: why the session ended does not matter any more. */
+/** Someone is about to log in: why the session ended does not matter any more. */
 export function settleSession(): void {
   if (session !== "member") change("visitor")
 }

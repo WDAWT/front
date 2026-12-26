@@ -2,7 +2,7 @@
 
 What each screen does, what it asks the API and how it behaves. The sizes that are not here are in `html/mockup.css`. The look mixes two directions of the first mockups: the compact layout of B and the emerald colours of C.
 
-It describes v0.2.0, Full Diet: v0.1, then the meals, the diet days, the tabs of a profile and the home page, whose screens the maintainer approved on December 25, 2026. It was written for the API at commit [`5d49468`](https://github.com/WDAWT/back/commit/5d49468) of `develop`. When the API has changed since, the API is right: say so to the maintainer before building the screen.
+It describes v0.3.0: v0.1, then v0.2.0, Full Diet, with the meals, the diet days, the tabs of a profile and the home page, then the ideas and the bugs of the members, the forgotten password and the confirmation of an e-mail address, whose screens the maintainer approved on December 26, 2026. It was written for the API at commit [`97b697c`](https://github.com/WDAWT/back/commit/97b697c) of `develop`. When the API has changed since, the API is right: say so to the maintainer before building the screen.
 
 1. [Screens](#1-screens)
 2. [Addresses](#2-addresses)
@@ -76,9 +76,43 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `day-edit-light` | `/me/days?edit=:id` | « Modifier » in the day, or on the home page | light | 1440 × 1040 |
 | `day-delete-light` | `/me/days` | « Supprimer » in the day | light | 1440 × 900 |
 | `days-reorder-light` | `/me/days?reorder` | « Ranger » | light | 1440 × 900 |
-| `settings-light` | `/settings` | Whole page | light | 1440 × 1850 |
-| `settings-dark` | `/settings` | Whole page | dark | 1440 × 1850 |
+| `settings-light` | `/settings` | Whole page | light | 1440 × 1882 |
+| `settings-dark` | `/settings` | Whole page | dark | 1440 × 1882 |
 | `account-delete-light` | `/settings` | Last button of the page | light | 1440 × 900 |
+| `forgotten-password-light` | `/forgotten-password` | « Mot de passe oublié ? » on the login page | light | 1440 × 900 |
+| `forgotten-password-dark` | `/forgotten-password` | The same | dark | 1440 × 900 |
+| `forgotten-password-english-light` | `/forgotten-password` | In English | light | 1440 × 900 |
+| `forgotten-password-limit-light` | `/forgotten-password` | After a refused request (`email_quota_reached`) | light | 1440 × 900 |
+| `forgotten-password-sent-light` | `/forgotten-password` | After « Envoyer le lien », with or without an account | light | 1440 × 900 |
+| `reset-password-light` | `/reset-password#token=…` | The link of the e-mail | light | 1440 × 900 |
+| `reset-password-expired-light` | `/reset-password#token=…` | After « Changer le mot de passe » with a link that no longer works (`invalid_link`) | light | 1440 × 900 |
+| `login-password-changed-light` | `/login` | Just after choosing the new password | light | 1440 × 900 |
+| `confirm-email-light` | `/confirm-email#token=…` | The link of the e-mail | light | 1440 × 900 |
+| `confirm-email-done-light` | `/confirm-email#token=…` | After « Confirmer mon adresse » | light | 1440 × 900 |
+| `confirm-email-expired-light` | `/confirm-email#token=…` | The same, with a link that no longer works (`invalid_link`) | light | 1440 × 900 |
+| `home-unconfirmed-light` | `/` | A member whose address is not confirmed yet | light | 1440 × 900 |
+| `settings-unconfirmed-light` | `/settings` | The same member. Whole page | light | 1440 × 1970 |
+| `email-fix-light` | `/settings?fix-email` | « Corriger l'adresse » | light | 1440 × 900 |
+| `feedback-light` | `/feedback` | The ideas, the most voted first. Whole page | light | 1440 × 1530 |
+| `feedback-dark` | `/feedback` | Whole page | dark | 1440 × 1530 |
+| `feedback-english-light` | `/feedback` | In English. Whole page | light | 1440 × 1530 |
+| `feedback-bugs-light` | `/feedback/bugs` | Whole page | light | 1440 × 1022 |
+| `feedback-mine-light` | `/feedback` | « À moi » | light | 1440 × 700 |
+| `feedback-empty-light` | `/feedback` | Nobody has written anything yet | light | 1440 × 700 |
+| `post-voted-light` | `/feedback?post=:id` | The idea of someone else, with my vote | light | 1440 × 900 |
+| `post-mine-light` | `/feedback?post=:id` | My idea, still pending: I can edit it and delete it | light | 1440 × 900 |
+| `post-frozen-light` | `/feedback/bugs?post=:id` | My bug, in progress: it no longer changes | light | 1440 × 900 |
+| `post-declined-light` | `/feedback?post=:id` | My declined idea: I can only delete it | light | 1440 × 900 |
+| `post-done-dark` | `/feedback?post=:id` | An idea that is done: the votes are closed | dark | 1440 × 900 |
+| `post-add-light` | `/feedback?add` | « Proposer une idée » | light | 1440 × 900 |
+| `post-errors-light` | `/feedback/bugs?add` | « Signaler un bug », then « Envoyer » on an empty form | light | 1440 × 900 |
+| `post-edit-light` | `/feedback?edit=:id` | « Modifier » in my idea | light | 1440 × 900 |
+| `post-locked-light` | `/feedback?edit=:id` | After « Enregistrer », when an admin has just taken it (`feedback_locked`) | light | 1440 × 900 |
+| `post-delete-light` | `/feedback?post=:id` | « Supprimer » in my idea | light | 1440 × 900 |
+| `post-admin-light` | `/feedback?post=:id` | The same sheet, for an admin | light | 1440 × 900 |
+| `post-decline-light` | `/feedback?post=:id` | An admin, after « Abandonné ». Shown while typing | light | 1440 × 900 |
+| `post-decline-dark` | `/feedback?post=:id` | The same | dark | 1440 × 900 |
+| `post-decline-english-light` | `/feedback?post=:id` | The same, in English | light | 1440 × 900 |
 | `mobile-login-light` | `/login` | Visitor | light | 390 × 844 |
 | `mobile-home-light` | `/` | Whole page | light | 390 × 3340 |
 | `mobile-home-dark` | `/` | Logged in | dark | 390 × 844 |
@@ -99,7 +133,18 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `mobile-food-add-light` | `/me/meals?add` | « Créer » under a search that found nothing. Shown while typing | light | 390 × 844 |
 | `mobile-day-mine-dark` | `/me/days?day=:id` | Tap one of your days: the sheet comes from the bottom | dark | 390 × 844 |
 | `mobile-day-edit-light` | `/me/days?edit=:id` | The whole form | light | 390 × 1240 |
-| `mobile-settings-light` | `/settings` | Whole page | light | 390 × 2264 |
+| `mobile-settings-light` | `/settings` | Whole page | light | 390 × 2331 |
+| `mobile-forgotten-password-light` | `/forgotten-password` | « Mot de passe oublié ? » on the login page | light | 390 × 844 |
+| `mobile-forgotten-password-sent-light` | `/forgotten-password` | After « Envoyer le lien » | light | 390 × 844 |
+| `mobile-reset-password-dark` | `/reset-password#token=…` | The link of the e-mail | dark | 390 × 844 |
+| `mobile-home-unconfirmed-light` | `/` | A member whose address is not confirmed yet | light | 390 × 844 |
+| `mobile-email-fix-light` | `/settings?fix-email` | « Corriger l'adresse » | light | 390 × 844 |
+| `mobile-feedback-light` | `/feedback` | Whole page | light | 390 × 2034 |
+| `mobile-feedback-bugs-dark` | `/feedback/bugs` | The bugs | dark | 390 × 844 |
+| `mobile-post-mine-light` | `/feedback?post=:id` | Tap one of my ideas: the sheet comes from the bottom | light | 390 × 844 |
+| `mobile-post-add-light` | `/feedback?add` | The form takes the whole screen | light | 390 × 844 |
+| `mobile-post-locked-light` | `/feedback?edit=:id` | After « Enregistrer », when an admin has just taken it | light | 390 × 844 |
+| `mobile-post-decline-light` | `/feedback?post=:id` | An admin, after « Abandonné » | light | 390 × 844 |
 
 In the pictures of dialogs and menus, the page behind stops at the bottom of the window. The site scrolls normally.
 
@@ -111,11 +156,14 @@ In the pictures of dialogs and menus, the page behind stops at the bottom of the
 |---|---|---|
 | `/` | Home: my day, the latest days of the members, then the members | everyone. A visitor has no « Ma journée » |
 | `/login`, `/register` | Log in, sign up | visitors. Someone already logged in goes to `/` |
+| `/forgotten-password` | Ask for a link to choose a new password | everyone |
+| `/reset-password#token=…`, `/confirm-email#token=…` | What the links of the e-mails open | everyone, on any device. What follows `#` never leaves the browser |
 | `/users/:userId` | Public profile, on the supplements | everyone. Your own goes to `/me` |
 | `/users/:userId/meals`, `/users/:userId/days` | The other tabs of a public profile | everyone. Your own lead to `/me/meals` and `/me/days` |
 | `/me` | My profile, on the supplements | logged in |
 | `/me/meals`, `/me/days` | The other tabs of my profile | logged in |
-| `/settings` | Edit my profile | logged in |
+| `/settings` | Edit my profile. `?fix-email` opens the correction of an address that is not confirmed yet | logged in |
+| `/feedback`, `/feedback/bugs` | The ideas and the bugs of the members | logged in |
 | anything else | Page not found | everyone |
 
 What is open on a profile is in the address, so that a link can be shared and the Back button closes it:
@@ -131,6 +179,8 @@ What is open on a profile is in the address, so that a link can be shared and th
 | | `?meal=:id` | a meal of that day. Closing it goes back to the day |
 | | `?add`, `?edit=:id`, `?copy=:id` | the form of a day (`/me/days` only) |
 | | `?reorder` | the order of my days (`/me/days` only) |
+
+An idea or a bug works the same way, on both tabs of its page: `?post=:id` opens it, `?add` the empty form and `?edit=:id` the filled one, for its author and only while it is pending. The order and the filter are not in the address.
 
 The form of a food is a step of the form of a meal, or of my foods. It has no address: opening it must never lose the meal being typed.
 
@@ -168,6 +218,9 @@ Figtree everywhere, except « ≥ », which its package does not have: this sign
 | Section title on the home page | `text-xl font-strong` | |
 | Title of a panel on the home page | `text-heading font-strong` | |
 | Name of a meal or of a day on a card | `text-name font-strong` | |
+| Title of an idea or of a bug in the list | `text-heading leading-[1.45] font-strong` | |
+| Number of votes in the sheet, or without a capsule | `text-lg font-strong` | |
+| Status of an idea or of a bug | 13.5px, `font-semibold` | |
 | Energy on a card, amounts under « Glucides, Protéines, Fibres, Lipides » | `text-base font-strong` | |
 | Foods of a meal, times and meals of a day on a card, numbers of a member | `text-sm leading-[1.45]` | |
 | « Glucides, Protéines, Fibres, Lipides », source of the values | `text-hint` | |
@@ -186,7 +239,7 @@ Figures that line up use `tabular-nums`. The other sizes are in `html/mockup.css
 
 ### Icons
 
-The sizes are above. The ones that always mean the same thing: `utensils` for a meal, `calendar-days` for a day, `pill` for a supplement, `apple` for my foods, `arrow-up-down` to reorder, `arrow-up` and `arrow-down` to move a day, `search`, and `copy` to duplicate.
+The sizes are above. The ones that always mean the same thing: `utensils` for a meal, `calendar-days` for a day, `pill` for a supplement, `apple` for my foods, `arrow-up-down` to reorder, `arrow-up` and `arrow-down` to move a day, `search`, and `copy` to duplicate. For the ideas and the bugs: `lightbulb` for an idea and for their page, `bug` for a bug, `arrow-up` to vote, and for each status `clock`, `hammer`, `check` and `ban`, in the order of section 6. `mail` for what arrives by e-mail and `lock` for what no longer changes.
 
 ### Phone
 
@@ -200,7 +253,9 @@ The phone layout applies below 768px (`md`). What changes, besides the sizes:
 - the latest days scroll sideways, 306px each, and stop on a card;
 - tables only keep three columns: the name, the amount or the time, and the calories;
 - in the forms of a meal and of a day, each line takes two rows;
-- in the login pages, the strip of capsules replaces the left half.
+- in the login pages, the strip of capsules replaces the left half;
+- the filters of the ideas scroll sideways, up to the edges of the screen. The status of a post goes above its title;
+- the four statuses that an admin chooses from are in two rows.
 
 ### Languages and theme
 
@@ -269,7 +324,11 @@ The picture, or the first letter of the username on `bg-accent`. It measures 40p
 - **Right:** a moon in light mode or a sun in dark mode, which changes the theme.
 - **Visitor:** « Se connecter » and « Créer un compte » on the left, the language button and the theme on the right.
 
-The profile menu holds the avatar, the username and the e-mail address, then: view my profile, edit my profile, add a supplement (« Ajouter un complément »), create a meal (« Créer un repas »), create a day (« Créer une journée »), the language, and log out, which leads to `/login`. Choosing a language keeps the menu open.
+The profile menu holds the avatar, the username and the e-mail address, then: view my profile, edit my profile, add a supplement (« Ajouter un complément »), create a meal (« Créer un repas »), create a day (« Créer une journée »), the ideas and the bugs (« Idées et bugs »), the language, and log out, which leads to `/login`. Choosing a language keeps the menu open.
+
+### Address to confirm
+
+A band under the bar, on every page, as long as `email_verified` is `false`. « Recevoir un lien » sends one, and the band then says where: `email.reminded`. « Corriger l'adresse » opens `/settings?fix-email`.
 
 ### Notifications
 
@@ -414,12 +473,47 @@ Same frame as the form of a meal.
 
 `Dialog` of 480px at most: one line for each day, with buttons to move it up and down. « Enregistrer » sends the order. The first day is the one that opens on the home page.
 
+### Status of an idea or of a bug
+
+A chip with an icon: `bg-muted` while it is pending, `bg-warning` in progress, `bg-accent` when it is done, and only an outline when it is declined. An idea is « Appliqué », a bug is « Corrigé ».
+
+### Votes
+
+One capsule of 48 × 72px, cut in two like those of the week: the arrow on top, the number below. The top is `bg-pill-empty`, and `bg-primary` with your vote. The whole capsule is one button, whose name says what it does, for which post, and its number of votes. A click votes, another one takes the vote back. Where you cannot vote (section 6), only the number and « votes » are left. After a vote the post keeps its place, until the list is asked again.
+
+### Post card
+
+The votes on the left. The rest opens the post: its title and its status, one line of its text (two on a phone), then its author with their picture (24px) and its age. Yours says « Toi ». A post whose author deleted their account says « Compte supprimé », without a picture.
+
+### Post sheet
+
+`Dialog` of 640px at most on a computer, `Drawer` from the bottom on a phone.
+
+- Its status, its title, its author and its age, then its text with its line breaks. When it is declined and an admin said why: `feedback.reason` and that text.
+- A `bg-muted` band: the number of votes and, under it, `feedback.askIdea` or `feedback.askBug` before you vote, `feedback.voted` after, `feedback.ownPost` on yours and `feedback.votesClosed` once it is done or declined. On its right, « Voter » or « Retirer mon vote ».
+- **For its author:** delete and edit, as section 6 says. In progress or done, a line says why nothing changes any more.
+- **For an admin,** on any post: the four statuses, « Enregistrer », which stays off until something changes, and delete. « Abandonné » opens a field to say why, 500 characters at most, that everyone reads. It is optional. No other status has one.
+
+### Post form
+
+`Dialog` of 640px at most, the whole screen on a phone.
+
+| Field | Sent as | Rule |
+|---|---|---|
+| Idea or bug | `category` | `idea` or `bug`. It starts with the tab that is open, and the title of the form and the examples follow it |
+| Title | `title` | required, 100 characters at most |
+| Description | `description` | required, 2000 characters at most |
+
+When an admin takes the post while its author edits it, the API refuses the change (`feedback_locked`). What was typed stays on the screen, with `feedback.lockedTitle` and the new status, and only « Fermer » is left.
+
 ### Confirmations and toasts
 
-- `AlertDialog` before deleting a supplement, a meal, a day, one of your foods, an account, or your own account. Leaving a form in which something was typed asks for a confirmation too. Nothing else does.
+- `AlertDialog` before deleting a supplement, a meal, a day, one of your foods, an idea or a bug, an account, or your own account. Leaving a form in which something was typed asks for a confirmation too. Nothing else does.
 - The question names what loses it: « Ce repas est dans 3 journées : Journée ON, Journée OFF et Dimanche en famille. Il en sera retiré. » `Intl.ListFormat` writes the list. The title is always `supplement.deleteTitle`: « Supprimer Journée ON ? ».
 - Toasts stay at the bottom right for 4 seconds, or 6 when they have a button, with a tick on `bg-foreground`.
 - After an action on a meal or a day: `meal.added` and `day.added`, with « Voir » which opens it, `meal.deleted`, `day.deleted` and `day.reordered`. An edit says `common.saved`.
+- After an idea: `feedback.ideaSent`, with « Voir » which opens it, `feedback.ideaDeleted`. After a bug: `feedback.bugSent` and `feedback.bugDeleted`. An admin gets `feedback.statusSaved`.
+- After a link to confirm the address, sent from the settings: `email.linkSent`, with that address. « Mot de passe actuel oublié ? » says `auth.sentAgain`: the API never says if a link left.
 
 ## 5. Pages
 
@@ -429,7 +523,23 @@ Two halves on a computer. The language and the theme can be changed at the top r
 
 - Signing up logs in directly. Both lead to `next`, or to `/`.
 - « Voir les membres sans me connecter » leads to `/`.
-- Errors appear under the field they are about (section 7). There is no « forgotten password » link: the API handles it in a later version.
+- Errors appear under the field they are about (section 7).
+- Signing up sends a link to confirm the address. Nothing waits for it: the account works at once.
+- « Mot de passe oublié ? » leads to the next page, with the address already typed.
+
+### Forgotten password
+
+Same frame as the login page.
+
+1. `/forgotten-password` asks for the address of the account. The answer is the same whether it has one or not: the page always says « Regarde tes e-mails », and never tells who has an account. « Renvoyer le lien » asks again and says `auth.sentAgain`. « Changer d'adresse » goes back to the field.
+2. The link of the e-mail opens `/reset-password#token=…`, which asks for the new password. It works once, for one hour.
+3. Then every device is logged out, this one too. The page leads to `/login`, which says `auth.passwordChanged`.
+
+With a link that no longer works, or without a token, the page says so and offers a new one.
+
+### Address to confirm
+
+The link of the e-mail opens `/confirm-email#token=…`, on any device and without logging in. Only the button confirms the address: some mailboxes open the links by themselves. It works once, for 24 hours. With a link that no longer works, the page leads to `/login`: a member then has the band of section 4.
 
 ### Home
 
@@ -462,17 +572,41 @@ Two halves on a computer. The language and the theme can be changed at the top r
 - On your own supplements, the cards show your stock. After adding one, a toast offers to add a purchase: it opens the stock tab of the new supplement.
 - An admin can delete the account of someone else, and then goes back to `/` with the toast `profile.accountDeleted`.
 
+### Ideas and bugs
+
+980px wide at most.
+
+- The title, a sentence, and one button: « Proposer une idée » or « Signaler un bug », like the open tab.
+- Two tabs, « Idées » and « Bugs », each with its number, whatever the filter. They are links to their addresses, in a `nav`. On their right, the order: the most voted first, or the newest.
+- A segmented control filters by status: all, the four statuses, then « À moi ». The names follow the tab: « Appliqué » or « Corrigé ». Another tab starts again with all of them, and keeps the order.
+- Load 20 posts, then « Voir plus » while `total` is larger. With the same number of votes, the newest comes first.
+- After sending a post, its tab opens with every status, and a toast offers to see it: without a vote, it may be far below.
+- When a tab is empty, a panel invites to write the first post, without the order and the filters. When only the filter finds nothing, one line says so.
+
 ### Edit my profile
 
 | Section | What it does |
 |---|---|
 | Photos | Changes or removes the avatar and the cover, as soon as the file is chosen. « Retirer » is only there when there is a picture |
-| Identity | Changes the username. The e-mail address cannot change |
-| Password | Asks for the current one. The other devices are logged out |
+| Identity | Changes the username. The e-mail address has a chip, confirmed or not. Once confirmed, it cannot change. Before, « Recevoir un lien » sends one, and « Corriger l'adresse » opens a dialog that asks for the right address and the current password |
+| Password | Asks for the current one. The other devices are logged out. « Mot de passe actuel oublié ? » sends a link to the address of the account |
 | Preferences | Reminders, language and theme, applied at once |
-| Delete my account | After a confirmation, forgets the session and leads to `/` |
+| Delete my account | After a confirmation, forgets the session and leads to `/`. The ideas and the bugs stay without a name when they are in progress or done, and go away otherwise |
 
 ## 6. Rules
+
+### Ideas and bugs
+
+| Status | French | English | Votes | Its author | An admin |
+|---|---|---|---|---|---|
+| `pending` | En attente | Pending | open | edits and deletes it | changes its status, deletes it |
+| `in_progress` | En cours | In progress | open | nothing more | the same |
+| `done` | Appliqué, or Corrigé for a bug | Done, or Fixed | closed | nothing more | the same |
+| `declined` | Abandonné | Declined | closed | deletes it | the same, and says why |
+
+- One vote for each member and each post, never for your own.
+- Nobody can comment or answer.
+- These rules only decide what the site shows. The API checks them again.
 
 ### Dose in words
 
@@ -556,7 +690,7 @@ Its routes are described at <http://localhost:8000/docs> once `docker compose up
 
 The site always calls `/api/v1/…` on its own address. In development, the Vite proxy sends it to `http://localhost:8000`. On the cluster, the ingress does the same. The image of the front end therefore has no address inside, and the same one serves `dev` and `prod`.
 
-`demo.json` has examples of each shape:
+`demo.json` has examples of each shape. `email_verified` is new in my profile, and an idea or a bug is a post:
 
 | Shape | Fields |
 |---|---|
@@ -566,6 +700,7 @@ The site always calls `/api/v1/…` on its own address. In development, the Vite
 | Diet day | `id`, `owner_id`, `name`, `description`, `created_at`, `meals` (each with `time` as `"08:00"` and `meal`), `totals` |
 | Totals | the five values, not rounded, and `has_unknown_fiber` |
 | Supplement | the fields of its form, its stock, and `nutrition`, or `null` |
+| Post | `id`, `author` (`id`, `username` and `avatar_url`, or `null` once the account is deleted), `category`, `title`, `description`, `status`, `decline_reason`, `votes_count`, `voted`, `created_at` |
 | User in a list, public profile, my profile | among others, `supplements_count`, `meals_count` and `diet_days_count` |
 
 ### Session
@@ -591,6 +726,12 @@ The body is always `{"code": "…", "message": "…"}`. Show `errors.<code>`, ne
 | `wrong_credentials` | under the password of the login form |
 | `username_taken`, `invalid_username` | under the username |
 | `email_taken`, `invalid_email` | under the e-mail address |
+| `email_quota_reached` | above the button of the forgotten password. Elsewhere, toast |
+| `too_many_links` | toast |
+| `email_verified` | toast, then refresh |
+| `invalid_link` | the page of the link says that it no longer works |
+| `feedback_locked` | in the form of a post (section 4). Elsewhere, toast, then refresh |
+| `votes_closed` | toast, then refresh |
 | `invalid_password` | under the new password |
 | `wrong_password` | under the current password |
 | `invalid_dose`, `invalid_purchase_url` | under the field |
@@ -606,7 +747,7 @@ The body is always `{"code": "…", "message": "…"}`. Show `errors.<code>`, ne
 | any other code | toast with `errors.unknown` |
 | no answer at all | toast with `errors.network` |
 
-Check the same rules in the browser first, when the form is sent, to answer without waiting. Its texts are more precise: `errors.nutrition_incomplete`, `errors.nutrition_all_or_none`, `errors.energy_too_high`, `errors.nutrient_out_of_range`, `errors.invalid_amount` and `errors.time_missing`.
+Check the same rules in the browser first, when the form is sent, to answer without waiting. Its texts are more precise: `errors.nutrition_incomplete`, `errors.nutrition_all_or_none`, `errors.energy_too_high`, `errors.nutrient_out_of_range`, `errors.invalid_amount`, `errors.time_missing`, `errors.title_missing`, `errors.idea_missing` and `errors.bug_missing`.
 
 ### Who calls what
 
@@ -632,11 +773,22 @@ Check the same rules in the browser first, when the form is sent, to answer with
 | Avatar, cover | `PUT` or `DELETE` on `/users/me/avatar` and `/users/me/background` | my profile, members |
 | Password | `PUT /users/me/password` | store the new tokens |
 | Delete my account | `DELETE /users/me` | |
+| Forgotten password | `POST /auth/forgotten-password`, then `POST /auth/reset-password` with the token of the link | forget the session |
+| Confirm my address | `POST /auth/verify-email` with the token of the link | my profile |
+| Receive a link to confirm it | `POST /users/me/email-verification` | |
+| Correct it | `PUT /users/me/email` with `email` and `current_password`. When `link_sent` is `false`, the address has changed but no link left: say `common.saved` | my profile |
+| Ideas and bugs | `GET /feedback?category=…&sort=…&limit=20&offset=…`, with `status` or `mine` for a filter. `ideas_count` and `bugs_count` are the numbers of the tabs | |
+| Open one that is not in the list | `GET /feedback/:id` | |
+| Send, edit or delete one | `POST /feedback`, `PATCH` or `DELETE` on `/feedback/:id` | the ideas and the bugs |
+| Vote, take it back | `PUT` or `DELETE` on `/feedback/:id/vote`, which answers with the post | only this post |
+| Its status, as an admin | `PUT /feedback/:id/status`, with `decline_reason` only when it is `declined` | the ideas and the bugs |
 | Delete a user, as an admin | `DELETE /users/:id` | members |
 
 When the unit of a supplement changes, send its `nutrition` again: the values were for the former unit.
 
 The names in the questions (« Ce repas est dans… ») come from the lists already on the page.
+
+Every request that sends an e-mail (`register`, `forgotten-password`, `reset-password`, `email-verification` and `PUT /users/me/email`) also takes `language`: the one of the site.
 
 An admin is a user whose `roles` contain `admin`. The API checks it again anyway.
 
@@ -659,13 +811,16 @@ An admin is a user whose `roles` contain `admin`. The API checks it again anyway
 - **A food used by a meal:** « 100 g » and « 100 ml » are disabled, with `form.unitLockedByMeals`.
 - **A wrong amount:** the field turns red, and `errors.invalid_amount` appears under the list.
 - **An admin who deletes someone's day:** `day.deleteTextAdmin` instead of `day.deleteText`.
-- **Leaving a form** in which something was typed asks for a confirmation. It counts for the food too.
+- **Leaving a form** in which something was typed asks for a confirmation. It counts for the food too, and for the reason that an admin types.
+- **An address to a post that does not exist any more,** or to the form of one that can no longer change: the list opens alone.
+- **A post of the other tab:** its address opens it anyway.
+- **A link asked too often:** `errors.too_many_links`. The band stays as it is.
 
 ### Demo mode
 
 `npm run demo` starts the site without a backend, to compare it with the pictures. MSW answers with `design/demo.json`, keeps the changes in memory until the page is reloaded, and serves `design/images` as `/demo`. Camille is logged in, and today is always December 24, 2026. None of it goes into the production build.
 
-`demo.json` holds real answers of the API: `me`, `users`, `mySupplements`, `myFoods`, `foodSearch`, `latestDietDays` and `notifications`, then `profiles`, `supplements`, `meals` and `dietDays` for each user, and `restocks` for each supplement of Camille.
+`demo.json` holds real answers of the API: `me`, `users`, `mySupplements`, `myFoods`, `foodSearch`, `latestDietDays` and `notifications`, then `profiles`, `supplements`, `meals` and `dietDays` for each user, `restocks` for each supplement of Camille, and `feedback` for each category.
 
 ## 9. Order of work
 
@@ -695,6 +850,13 @@ v0.2.0, Full Diet, whose lots all come in one pull request:
 | 4. Meals | Form, search, foods, duplicate, delete | `meal-search-*`, `meal-errors-*`, `meal-edit-*`, `meal-delete-*`, `meal-added-toast-*`, `food-*`, `foods-*` |
 | 5. Days | Form, duplicate, delete, reorder | `day-errors-*`, `day-edit-*`, `day-delete-*`, `days-reorder-*` |
 
+v0.3.0, whose lots all come in one pull request:
+
+| Lot | Content | Pictures |
+|---|---|---|
+| 1. Password and address | Forgotten password, links of the e-mails, band, settings | `forgotten-password-*`, `reset-password-*`, `confirm-email-*`, `email-fix-*`, `home-unconfirmed-*`, `settings-*`, `login-*`, `register-*` |
+| 2. Ideas and bugs | Page, votes, sheet, form, statuses, profile menu, texts of the account deletion | `feedback-*`, `post-*`, `profile-menu-*`, `my-profile-english-*`, `account-delete-*` |
+
 The names also stand for their `mobile-` versions.
 
-**Not in this version:** search among the members, a page for `POST /admin/jobs/restock-reminders`, which an admin can call from the documentation of the API, a dated log of what was really eaten, calorie goals, a day planned for each weekday, copying the meal of someone else, a photo of a meal, portions such as « 2 œufs », barcodes and brands, charts, and forgotten passwords.
+**Not in this version:** search among the members, a page for `POST /admin/jobs/restock-reminders`, which an admin can call from the documentation of the API, a dated log of what was really eaten, calorie goals, a day planned for each weekday, copying the meal of someone else, a photo of a meal, portions such as « 2 œufs », barcodes and brands, and charts. Comments under an idea or a bug are left out on purpose.

@@ -4,6 +4,7 @@ import { Link } from "react-router"
 
 import { useMe } from "@/api/me"
 import { DeleteAccount } from "@/components/delete-account"
+import { EmailForm } from "@/components/email-form"
 import { IdentityForm } from "@/components/identity-form"
 import { LeaveQuestion } from "@/components/leave-question"
 import { LoadError } from "@/components/load-error"
@@ -13,15 +14,26 @@ import { Preferences } from "@/components/preferences"
 import { ProfilePhotos } from "@/components/profile-photos"
 import { SettingsSection } from "@/components/settings-section"
 import { buttonVariants } from "@/components/ui/button"
+import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { Skeleton } from "@/components/ui/skeleton"
-import { useLeaveQuestion } from "@/lib/use-leave-question"
+import { useOpened } from "@/lib/opened"
 
 export function SettingsPage() {
   const { t } = useTranslation()
   const { data: me, error, refetch } = useMe()
   const [hasNewName, setHasNewName] = useState(false)
   const [hasNewPassword, setHasNewPassword] = useState(false)
-  const question = useLeaveQuestion(() => hasNewName || hasNewPassword)
+  const { parameters, close, setHasChanges, question } = useOpened(
+    () => hasNewName || hasNewPassword
+  )
+  // Once it is confirmed, the address stays. When this happens elsewhere, saving says so: what is
+  // being typed does not go away without a word.
+  const [wasFixingEmail, setWasFixingEmail] = useState(false)
+  const isFixingEmail =
+    parameters.has("fix-email") &&
+    !!me &&
+    (wasFixingEmail || !me.email_verified)
+  if (wasFixingEmail !== isFixingEmail) setWasFixingEmail(isFixingEmail)
 
   return (
     <div className="mx-auto max-w-233">
@@ -65,7 +77,22 @@ export function SettingsPage() {
       <SettingsSection title={t("settings.deleteAccount")}>
         <DeleteAccount />
       </SettingsSection>
-      <LeaveQuestion question={question} />
+      <Dialog
+        open={isFixingEmail}
+        onOpenChange={(_, { reason }) => close(reason)}
+      >
+        <DialogContent isSmall>
+          {me && (
+            <EmailForm
+              email={me.email}
+              onChange={setHasChanges}
+              onClose={close}
+            />
+          )}
+          <LeaveQuestion question={question} />
+        </DialogContent>
+      </Dialog>
+      {!isFixingEmail && <LeaveQuestion question={question} />}
     </div>
   )
 }

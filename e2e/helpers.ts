@@ -91,7 +91,7 @@ export async function callApi<Answer>(
         body: body && JSON.stringify(body),
       })
       if (!response.ok) throw new Error(await response.text())
-      return response.json()
+      return response.status === 204 ? undefined : response.json()
     },
     { method, path, body }
   )
@@ -138,6 +138,67 @@ export async function buy(
   const purchase = { purchased_on, quantity }
   await callApi(page, "POST", `/supplements/${supplementId}/restocks`, purchase)
 }
+
+/**
+ * The API stops by itself after 60 links a day to confirm an address, and the other tests reach this
+ * limit. Starts the day again, in the database of `docker compose up`.
+ */
+export function renewEmails() {
+  const command = "compose exec -T postgres psql -U wdawt -d wdawt -c"
+  execFileSync("docker", [...command.split(" "), "DELETE FROM daily_emails"], {
+    stdio: "pipe",
+  })
+}
+
+/** Keeps the next answer of the API, as a slow network does. Gives what lets it go. */
+export async function holdAnswer(
+  page: Page,
+  method: string,
+  url: RegExp
+): Promise<() => void> {
+  let letGo = () => {}
+  const isFree = new Promise<void>((resolve) => (letGo = resolve))
+  let isHeld = false
+  await page.route(url, async (route) => {
+    if (isHeld || route.request().method() !== method) return route.fallback()
+    isHeld = true
+    const response = await route.fetch()
+    await isFree
+    await route.fulfill({ response })
+  })
+  return () => letGo()
+}
+
+/** The mailbox of `docker compose up`, which receives every e-mail of the API. */
+const MAILBOX = "http://localhost:8125/api/v1"
+
+type Message = { ID: string; Subject: string }
+
+/** Waits for the e-mails that someone received, and gives them, the last one first. */
+export async function emailsOf(page: Page, email: string, count: number) {
+  const query = new URLSearchParams({ query: `to:"${email}"` })
+  let messages: Message[] = []
+  await expect(async () => {
+    const answer = await page.request.get(`${MAILBOX}/search?${query}`)
+    messages = (await answer.json()).messages
+    expect(messages).toHaveLength(count)
+  }).toPass({ timeout: 10_000 })
+  return Promise.all(
+    messages.map(async ({ ID, Subject }) => {
+      const answer = await page.request.get(`${MAILBOX}/message/${ID}`)
+      const { Text } = (await answer.json()) as { Text: string }
+      return {
+        subject: Subject,
+        // The address in the e-mail is the one of this site.
+        link: Text.match(/http:\/\/localhost:3000\S+/)?.[0] ?? "",
+      }
+    })
+  )
+}
+
+/** The band under the bar of a member whose address is not confirmed yet. */
+export const reminder = (page: Page) =>
+  page.getByRole("status").filter({ hasText: "ton adresse" })
 
 let adminEmail: string | undefined
 
@@ -187,8 +248,11 @@ export async function sendReminders(page: Page) {
  * Until the dialog stays in place. Before that, Playwright may scroll what is inside to reach a
  * button that is still moving.
  */
-export async function waitForOpening(page: Page) {
-  await page.getByRole("dialog").waitFor()
+export async function waitForOpening(
+  page: Page,
+  role: "dialog" | "menu" = "dialog"
+) {
+  await page.getByRole(role).waitFor()
   await page.waitForFunction(
     () =>
       !document.querySelector("[data-starting-style]") &&

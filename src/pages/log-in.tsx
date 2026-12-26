@@ -1,15 +1,18 @@
-import { useForm } from "react-hook-form"
+import { CheckIcon } from "lucide-react"
+import { useForm, useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 import { Link, useLocation } from "react-router"
 
 import { ApiError, api, dataOf } from "@/api/client"
 import { openSession } from "@/api/session"
+import { AccountTitle } from "@/components/account-text"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ErrorText, Field } from "@/components/ui/field"
 import { Input, PasswordInput } from "@/components/ui/input"
 import { showErrorToast } from "@/components/ui/toast"
 import { emailError, passwordError } from "@/lib/account-rules"
 import { errorKey, textOf } from "@/lib/errors"
+import { cn } from "@/lib/utils"
 
 type Form = { email: string; password: string }
 
@@ -17,8 +20,10 @@ type Form = { email: string; password: string }
 export function LogInPage() {
   const { t } = useTranslation()
   const { search, state } = useLocation()
-  const { register, handleSubmit, setError, formState } = useForm<Form>()
+  const { register, control, handleSubmit, setError, formState } =
+    useForm<Form>()
   const { errors, isSubmitting } = formState
+  const email = useWatch({ control, name: "email" })
 
   async function logIn(body: Form) {
     try {
@@ -38,12 +43,21 @@ export function LogInPage() {
       onSubmit={(event) => void handleSubmit(logIn)(event)}
       className="grid gap-5"
     >
-      <h1 className="text-3xl leading-[1.3] font-bold">
+      <AccountTitle isNext={!!state?.hasNewPassword}>
         {t("auth.logInTitle")}
-      </h1>
+      </AccountTitle>
       {state?.hasExpired && (
         <p role="status" className="text-muted-foreground">
           {t("auth.sessionExpired")}
+        </p>
+      )}
+      {state?.hasNewPassword && (
+        <p
+          role="status"
+          className="flex items-center gap-2.5 rounded-card bg-accent px-3.5 py-3 font-medium text-accent-foreground"
+        >
+          <CheckIcon className="shrink-0" />
+          {t("auth.passwordChanged")}
         </p>
       )}
       <Field label={t("auth.email")} error={textOf(errors.email, t)}>
@@ -64,6 +78,16 @@ export function LogInPage() {
       {errors.root && (
         <ErrorText role="alert">{textOf(errors.root, t)}</ErrorText>
       )}
+      <Link
+        to={{ pathname: "/forgotten-password", search }}
+        state={{ email }}
+        className={cn(
+          buttonVariants({ variant: "link", size: "sm" }),
+          "-mt-1 -mb-2.5 -ml-2.5 justify-self-start"
+        )}
+      >
+        {t("auth.forgotPassword")}
+      </Link>
       <Button type="submit" size="lg" isPending={isSubmitting}>
         {t("auth.logIn")}
       </Button>

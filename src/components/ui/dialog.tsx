@@ -16,10 +16,14 @@ export const DialogTitle = DialogPrimitive.Title
 type DialogContentProps = DialogPrimitive.Popup.Props & {
   /** On a phone, it takes the whole screen instead of coming from the bottom. */
   isFull?: boolean
+  /** It is narrow, and has no cross: its own buttons close it. */
+  isSmall?: boolean
 }
 
 export function DialogContent({
   isFull,
+  isSmall,
+  className,
   children,
   ...props
 }: DialogContentProps) {
@@ -31,9 +35,13 @@ export function DialogContent({
       // Its beginning, not the button that closes it.
       initialFocus={popup}
       isFull={isFull}
+      className={cn(isSmall && "md:max-w-115", className)}
       {...props}
     >
-      <CloseButton className="top-2.5 right-2.5 text-muted-foreground md:top-3.5 md:right-3.5" />
+      {!isSmall && (
+        // What scrolls goes under it.
+        <CloseButton className="top-2.5 right-2.5 bg-popover text-muted-foreground md:top-3.5 md:right-3.5" />
+      )}
       {children}
     </Popup>
   )
@@ -65,7 +73,11 @@ export function AlertDialogContent({
   )
 }
 
-function Popup({ isFull, className, ...props }: DialogContentProps) {
+function Popup({
+  isFull,
+  className,
+  ...props
+}: Omit<DialogContentProps, "isSmall">) {
   return (
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop

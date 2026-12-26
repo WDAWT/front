@@ -2,7 +2,8 @@ import { useInfiniteQuery, useQuery } from "@tanstack/react-query"
 
 import { queryClient } from "@/lib/query-client"
 
-import { api, ApiError, dataOf } from "./client"
+import { api, dataOf } from "./client"
+import { FEEDBACK_KEY } from "./feedback"
 import type { components } from "./schema"
 
 export type Supplement = components["schemas"]["SupplementResponse"]
@@ -150,12 +151,6 @@ export async function deleteMember(userId: string) {
   // The list is asked again when it opens: nobody must see them there before the answer.
   queryClient.removeQueries({ queryKey: ["members"] })
   queryClient.removeQueries({ queryKey: ["latest-diet-days"] })
-}
-
-/** Nobody has this address. The second code is for an address that no account could have. */
-export function isNotFound(error: unknown): boolean {
-  return (
-    error instanceof ApiError &&
-    (error.code === "not_found" || error.code === "validation_error")
-  )
+  // Some of their posts are gone, and the others have no name any more.
+  queryClient.removeQueries({ queryKey: FEEDBACK_KEY })
 }

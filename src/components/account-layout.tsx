@@ -1,6 +1,6 @@
 import { useEffect } from "react"
 import { useTranslation } from "react-i18next"
-import { Navigate, Outlet, useSearchParams } from "react-router"
+import { Navigate, Outlet, useMatches, useSearchParams } from "react-router"
 
 import { settleSession, useSession } from "@/api/session"
 import { CapsulePattern } from "@/components/capsule-pattern"
@@ -8,15 +8,23 @@ import { LanguageButton, ThemeButton } from "@/components/display-buttons"
 import { Wordmark } from "@/components/wordmark"
 import { addressAfterLogIn } from "@/lib/log-in-address"
 
-/** Around the pages to log in and to sign up. Nobody stays here once logged in, in any tab. */
+/** The `handle` of the routes that nobody needs once logged in. */
+export const VISITORS_ONLY = "visitors-only"
+
+/** Around the pages to log in and to sign up, and those that the links of the e-mails open. */
 export function AccountLayout() {
   const { t } = useTranslation()
   const session = useSession()
   const [search] = useSearchParams()
+  const isForVisitors = useMatches().some(
+    ({ handle }) => handle === VISITORS_ONLY
+  )
 
-  useEffect(settleSession, [])
+  // A session can also end here, once the password is changed.
+  useEffect(settleSession, [session])
 
-  if (session === "member") {
+  // In any tab.
+  if (session === "member" && isForVisitors) {
     return <Navigate to={addressAfterLogIn(search)} replace />
   }
 

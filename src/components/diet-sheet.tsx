@@ -3,8 +3,8 @@ import { useTranslation } from "react-i18next"
 
 import { EnergySplit } from "@/components/energy-split"
 import { Nutrients } from "@/components/nutrients"
-import { DialogFooter, DialogTitle } from "@/components/ui/dialog"
-import { Sheet } from "@/components/ui/sheet"
+import { DialogTitle } from "@/components/ui/dialog"
+import { Sheet, SheetBody, SheetFooter } from "@/components/ui/sheet"
 import { energyText, hasEnergy, type Totals } from "@/lib/nutrition"
 
 type DietSheetProps = {
@@ -36,7 +36,7 @@ export function DietSheet({
     <Sheet isOpen={isOpen} onClose={onClose}>
       {item && (
         <>
-          <div className="grid min-h-0 content-start gap-5 overflow-y-auto px-4.5 pt-5.5 pb-5 *:min-w-0 md:gap-6 md:px-7 md:pt-7 md:pb-6.5">
+          <SheetBody>
             <div className="pr-12 wrap-anywhere">
               <DialogTitle className="text-2xl font-bold max-md:text-[22px]">
                 {item.name}
@@ -51,13 +51,8 @@ export function DietSheet({
               <Band totals={item.totals} text={text} />
             )}
             {children}
-          </div>
-          {buttons && (
-            // Up to three share the width of a phone.
-            <DialogFooter className="max-md:gap-2 max-md:px-3.5 max-md:*:px-2 max-md:[&>:not(:only-child)_svg]:hidden">
-              {buttons}
-            </DialogFooter>
-          )}
+          </SheetBody>
+          {buttons && <SheetFooter>{buttons}</SheetFooter>}
           {above}
         </>
       )}
