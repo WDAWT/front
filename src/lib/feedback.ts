@@ -35,6 +35,7 @@ export function rightsOn(
     canDelete:
       isAdmin(me) ||
       (isMine && (status === "pending" || status === "declined")),
+    canChangeStatus: isAdmin(me),
   }
 }
 

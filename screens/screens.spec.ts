@@ -160,6 +160,10 @@ const postAt = (category: Category, title: string, action = "post") => {
 }
 const MY_IDEA = "Planifier ma semaine"
 
+const ADMIN = {
+  "/users/me": { json: { ...demo.me, roles: ["user", "admin"] } },
+}
+
 /** Three days hold this meal. */
 const CHICKEN = "Poulet, riz et haricots verts"
 const MY_MEALS = demo.meals[demo.me.id as keyof typeof demo.meals]
@@ -961,6 +965,46 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: saveTooLate,
   },
+  {
+    name: "post-admin-light",
+    path: postAt("idea", "Scanner le code-barres d'un aliment"),
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+    answers: ADMIN,
+  },
+  {
+    name: "post-decline-light",
+    path: postAt("idea", "Une liste de courses"),
+    isMember: true,
+    prepare: declinePost,
+    faint: FOOTER + CORNERS,
+    answers: ADMIN,
+  },
+  {
+    name: "post-decline-dark",
+    path: postAt("idea", "Une liste de courses"),
+    isMember: true,
+    prepare: declinePost,
+    faint: FOOTER + CORNERS,
+    answers: ADMIN,
+  },
+  {
+    name: "post-decline-english-light",
+    path: postAt("idea", "Une liste de courses"),
+    isMember: true,
+    prepare: declinePostInEnglish,
+    faint: FOOTER + CORNERS,
+    answers: ADMIN,
+  },
+  {
+    name: "mobile-post-decline-light",
+    path: postAt("idea", "Une liste de courses"),
+    isMember: true,
+    prepare: declinePost,
+    faint: CORNERS,
+    answers: ADMIN,
+  },
 ]
 
 /** What the search of a food finds. */
@@ -1243,6 +1287,24 @@ async function saveTooLate(page: Page) {
   await page.getByRole("button", { name: "Enregistrer" }).click()
   await page.getByRole("alert").waitFor()
   await page.mouse.move(0, 0)
+}
+
+async function declinePost(page: Page) {
+  const dialog = page.getByRole("dialog")
+  await waitForOpening(page)
+  await dialog.getByRole("radio", { name: /Abandonné|Declined/ }).click()
+  await dialog
+    .getByRole("textbox")
+    .fill(
+      "Le site suit ce que tu manges et ce que tu prends. Pour les courses, il existe déjà de bonnes applis."
+    )
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function declinePostInEnglish(page: Page) {
+  await speakEnglish(page)
+  await declinePost(page)
 }
 
 async function openMenu(page: Page) {

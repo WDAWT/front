@@ -10,6 +10,7 @@ import {
   menu,
   signUp,
   visitAsAdmin,
+  waitForOpening,
 } from "./helpers.ts"
 import { button, card, link, question, toast } from "./my-page.ts"
 
@@ -182,6 +183,82 @@ test("a member votes, from the list and from the sheet, and takes it back", asyn
   await page.reload()
   await page.getByLabel("Trier").selectOption("Les plus récents")
   await expect(capsule).toHaveAccessibleName(/^Retirer mon vote/)
+})
+
+/** A post that is still waiting, whose author has logged out. */
+async function writePost(page: Page) {
+  const { name, email } = await openFeedback(page)
+  const post = await addPost(page, {
+    title: uniqueTitle("Un classement"),
+    category: "bug",
+  })
+  await logOut(page)
+  return { post, name, email, address: `/feedback/bugs?post=${post.id}` }
+}
+
+test("an admin takes a post, which does not change any more", async ({
+  page,
+}) => {
+  const { post, name, email, address } = await writePost(page)
+
+  await visitAsAdmin(page, address)
+  await expect(sheet(page, post.title)).toContainText(name)
+  await expect(link(page, "Modifier")).toBeHidden()
+  await expect(button(page, "Enregistrer")).toBeDisabled()
+  await radio(page, "En cours").click()
+  await button(page, "Enregistrer").click()
+  await toast(page, "Statut enregistré").waitFor()
+  await expect(page).toHaveURL("/feedback/bugs")
+  await logOut(page)
+
+  await page.goto(address)
+  await logIn(page, email)
+  await expect(sheet(page, post.title)).toContainText("En cours")
+  await expect(sheet(page, post.title)).toContainText(
+    "Un admin s'en occupe : ton texte ne change plus."
+  )
+  await expect(link(page, "Modifier")).toBeHidden()
+  await expect(button(page, "Supprimer")).toBeHidden()
+  // The address of the form does not help.
+  await page.goto(`/feedback/bugs?edit=${post.id}`)
+  await expect(cards(page).first()).toBeVisible()
+  await expect(page.getByRole("dialog")).toBeHidden()
+})
+
+test("an admin declines a post and says why", async ({ page }) => {
+  const { post, email, address } = await writePost(page)
+  const why = "Ce n'est pas le but du site.\nMais merci !"
+
+  await visitAsAdmin(page, address)
+  const reason = page.getByLabel("Pourquoi ce refus")
+  await expect(button(page, "Enregistrer")).toBeDisabled()
+  await expect(reason).toBeHidden()
+  await radio(page, "Abandonné").click()
+  await reason.fill(why)
+  // What was typed is not lost by mistake.
+  await page.keyboard.press("Escape")
+  await expect(question(page)).toContainText("Quitter")
+  await button(page, "Rester").click()
+  await expect(reason).toHaveValue(why)
+  await button(page, "Enregistrer").click()
+  await toast(page, "Statut enregistré").waitFor()
+
+  await page.goto(address)
+  await expect(reason).toHaveValue(why)
+  await expect(button(page, "Enregistrer")).toBeDisabled()
+  await page.keyboard.press("Escape")
+  await logOut(page)
+
+  await page.goto(address)
+  await logIn(page, email)
+  await expect(sheet(page, post.title)).toContainText("Abandonné")
+  await expect(sheet(page, post.title)).toContainText("Pourquoi ce refus")
+  await expect(sheet(page, post.title)).toContainText(
+    "Ce n'est pas le but du site."
+  )
+  await expect(sheet(page, post.title)).toContainText("Les votes sont fermés.")
+  await expect(link(page, "Modifier")).toBeHidden()
+  await expect(button(page, "Supprimer")).toBeVisible()
 })
 
 test("an admin takes a post while its author edits it", async ({
@@ -385,4 +462,26 @@ test("nothing typed in the form is lost by mistake", async ({ page }) => {
   await button(page, "Quitter").click()
   await expect(page).toHaveURL("/feedback")
   await expect(page.getByRole("dialog")).toBeHidden()
+})
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
+
+  test("an admin changes a status with a finger, or with a mouse", async ({
+    page,
+  }) => {
+    await openFeedback(page)
+    const post = await addPost(page, { title: uniqueTitle("Une idée") })
+    await logOut(page)
+    await visitAsAdmin(page, `/feedback?post=${post.id}`)
+    await waitForOpening(page)
+    await radio(page, "En cours").tap()
+    await expect(radio(page, "En cours")).toBeChecked()
+    // The sheet also follows the mouse down: it must not take this click.
+    await radio(page, "Appliqué").click()
+    await expect(radio(page, "Appliqué")).toBeChecked()
+    await button(page, "Enregistrer").tap()
+    await toast(page, "Statut enregistré").waitFor()
+    await expect(page).toHaveURL("/feedback")
+  })
 })

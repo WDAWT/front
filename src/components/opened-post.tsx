@@ -52,6 +52,8 @@ export function OpenedPost({ category, me, today, onAdded }: OpenedPostProps) {
         post={shownPost}
         me={me}
         today={today}
+        question={question}
+        onChange={setHasChanges}
         onDelete={() => setIsDeleting(true)}
         onClose={close}
       />

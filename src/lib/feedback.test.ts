@@ -47,17 +47,20 @@ describe("the table of the rights, in the specification", () => {
   })
 
   test.each<[Status, string[]]>([
-    ["pending", ["canVote", "canDelete"]],
-    ["in_progress", ["canVote", "canDelete"]],
-    ["done", ["canDelete"]],
-    ["declined", ["canDelete"]],
+    ["pending", ["canVote", "canDelete", "canChangeStatus"]],
+    ["in_progress", ["canVote", "canDelete", "canChangeStatus"]],
+    ["done", ["canDelete", "canChangeStatus"]],
+    ["declined", ["canDelete", "canChangeStatus"]],
   ])("an admin, on a post that is %s", (status, rights) => {
     expect(allowed(rightsOn(theirs(status), ADMIN))).toEqual(rights)
   })
 
   test("an admin on their own post", () => {
     const post = { author: ADMIN, status: "in_progress" } as const
-    expect(allowed(rightsOn(post, ADMIN))).toEqual(["canDelete"])
+    expect(allowed(rightsOn(post, ADMIN))).toEqual([
+      "canDelete",
+      "canChangeStatus",
+    ])
   })
 
   test("a post without an author belongs to nobody", () => {

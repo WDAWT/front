@@ -5,19 +5,41 @@ import {
   PencilIcon,
   Trash2Icon,
 } from "lucide-react"
+import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Link, useLocation } from "react-router"
 
-import type { Post } from "@/api/feedback"
+import { isOutdated } from "@/api/client"
+import {
+  changeStatus,
+  refreshFeedback,
+  refreshPosts,
+  type Post,
+  type Status,
+} from "@/api/feedback"
 import type { Me } from "@/api/me"
+import { LeaveQuestion } from "@/components/leave-question"
 import { Notice } from "@/components/notice"
 import { PostAuthor } from "@/components/post-author"
 import { PostStatus } from "@/components/post-status"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { DialogTitle } from "@/components/ui/dialog"
+import { Field } from "@/components/ui/field"
+import { Segment, Segments } from "@/components/ui/segments"
 import { Sheet, SheetBody, SheetFooter } from "@/components/ui/sheet"
-import { frozenKey, rightsOn, votesKey } from "@/lib/feedback"
+import { Textarea } from "@/components/ui/textarea"
+import { showErrorToast, showToast } from "@/components/ui/toast"
+import { errorKey } from "@/lib/errors"
+import {
+  frozenKey,
+  rightsOn,
+  STATUSES,
+  statusKey,
+  votesKey,
+} from "@/lib/feedback"
 import { editLink } from "@/lib/opened"
+import type { LeaveQuestion as Question } from "@/lib/use-leave-question"
+import { useUnsaved } from "@/lib/use-unsaved"
 import { useVote } from "@/lib/use-vote"
 
 type PostViewProps = {
@@ -25,6 +47,8 @@ type PostViewProps = {
   me?: Me
   /** The day in Paris. */
   today: string
+  /** Says if something would be lost by leaving. Must stay the same function. */
+  onChange: (hasChanges: boolean) => void
   /** Asks before it deletes the post. */
   onDelete: () => void
   onClose: (reason?: string) => void
@@ -34,24 +58,37 @@ type PostSheetProps = Omit<PostViewProps, "post"> & {
   isOpen: boolean
   /** Still there while the sheet closes. */
   post?: Post
+  question?: Question
 }
 
-/** An idea or a bug, to read. */
-export function PostSheet({ isOpen, ...props }: PostSheetProps) {
+/** An idea or a bug, to read. An admin changes its status there. */
+export function PostSheet({ isOpen, question, ...props }: PostSheetProps) {
   const { post, onClose } = props
 
   return (
     <Sheet isOpen={isOpen} onClose={onClose} isText>
       {post && <PostView key={post.id} {...props} post={post} />}
+      <LeaveQuestion question={question} />
     </Sheet>
   )
 }
 
-function PostView({ post, me, today, onDelete }: PostViewProps) {
+function PostView({
+  post,
+  me,
+  today,
+  onChange,
+  onDelete,
+  onClose,
+}: PostViewProps) {
   const { t } = useTranslation()
   const { state } = useLocation()
-  const { isMine, canVote, canEdit, canDelete } = rightsOn(post, me)
-  const frozen = isMine && !canDelete && frozenKey(post.status)
+  const { isMine, canVote, canEdit, canDelete, canChangeStatus } = rightsOn(
+    post,
+    me
+  )
+  const frozen = isMine && !canChangeStatus && frozenKey(post.status)
+  const form = useStatusForm(post, { onChange, onClose })
 
   return (
     <>
@@ -69,7 +106,8 @@ function PostView({ post, me, today, onDelete }: PostViewProps) {
           />
         </div>
         <p className="wrap-anywhere whitespace-pre-line">{post.description}</p>
-        {post.decline_reason && (
+        {/* An admin reads it in the field. */}
+        {post.decline_reason && !canChangeStatus && (
           <div className="grid gap-0.5 rounded-card border px-4 py-3.5">
             <b className="font-strong">{t("feedback.reason")}</b>
             <p className="wrap-anywhere whitespace-pre-line">
@@ -79,6 +117,7 @@ function PostView({ post, me, today, onDelete }: PostViewProps) {
         )}
         <Votes post={post} isMine={isMine} canVote={canVote} />
         {frozen && <Notice icon={LockIcon}>{t(frozen)}</Notice>}
+        {canChangeStatus && <StatusFields post={post} form={form} />}
       </SheetBody>
       {(canEdit || canDelete) && (
         <SheetFooter>
@@ -103,6 +142,15 @@ function PostView({ post, me, today, onDelete }: PostViewProps) {
               <PencilIcon />
               {t("common.edit")}
             </Link>
+          )}
+          {canChangeStatus && (
+            <Button
+              disabled={!form.hasChanges}
+              isPending={form.isSaving}
+              onClick={() => void form.save()}
+            >
+              {t("common.save")}
+            </Button>
           )}
         </SheetFooter>
       )}
@@ -135,6 +183,96 @@ function Votes({ post, isMine, canVote }: VotesProps) {
           {post.voted ? <CheckIcon /> : <ArrowUpIcon />}
           {t(post.voted ? "feedback.unvote" : "feedback.vote")}
         </Button>
+      )}
+    </div>
+  )
+}
+
+/** Its button is out of what scrolls, at the bottom of the sheet. */
+function useStatusForm(
+  post: Post,
+  { onChange, onClose }: Pick<PostViewProps, "onChange" | "onClose">
+) {
+  const { t } = useTranslation()
+  // Until something is chosen, it follows the post.
+  const [chosen, setStatus] = useState<Status>()
+  const [typed, setReason] = useState<string>()
+  const [isSaving, setIsSaving] = useState(false)
+
+  const status = chosen ?? post.status
+  const reason = typed ?? post.decline_reason ?? ""
+  const hasNewReason =
+    status === "declined" && reason.trim() !== (post.decline_reason ?? "")
+  useUnsaved(hasNewReason, onChange)
+
+  async function save() {
+    setIsSaving(true)
+    try {
+      await changeStatus(post.id, status, reason.trim())
+      await refreshPosts()
+      showToast(t("feedback.statusSaved"))
+      onChange(false)
+      onClose()
+    } catch (error) {
+      showErrorToast(t(errorKey(error)))
+      if (isOutdated(error)) await refreshFeedback()
+    } finally {
+      setIsSaving(false)
+    }
+  }
+
+  return {
+    status,
+    setStatus,
+    reason,
+    setReason,
+    hasChanges: status !== post.status || hasNewReason,
+    isSaving,
+    save,
+  }
+}
+
+type StatusFieldsProps = {
+  post: Post
+  form: ReturnType<typeof useStatusForm>
+}
+
+/** For an admin. */
+function StatusFields({ post, form }: StatusFieldsProps) {
+  const { t } = useTranslation()
+
+  return (
+    <div className="grid gap-2.5 border-t pt-5.5">
+      <span aria-hidden="true" className="text-sm font-semibold">
+        {t("feedback.status")}
+      </span>
+      <Segments
+        aria-label={t("feedback.status")}
+        value={form.status}
+        onValueChange={form.setStatus}
+        className="justify-self-start max-md:grid max-md:grid-cols-2 max-md:justify-self-stretch"
+      >
+        {STATUSES.map((status) => (
+          <Segment key={status} value={status}>
+            {t(statusKey(status, post.category))}
+          </Segment>
+        ))}
+      </Segments>
+      {form.status === "declined" && (
+        <div className="mt-2">
+          <Field
+            label={t("feedback.giveReason")}
+            isOptional
+            hint={t("feedback.giveReasonHint")}
+          >
+            <Textarea
+              rows={3}
+              maxLength={500}
+              value={form.reason}
+              onValueChange={form.setReason}
+            />
+          </Field>
+        </div>
       )}
     </div>
   )

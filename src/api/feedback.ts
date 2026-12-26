@@ -129,6 +129,17 @@ export function deletePost(id: string) {
   return dataOf(api.DELETE("/api/v1/feedback/{post_id}", { params: of(id) }))
 }
 
+/** Only an admin can. The reason is only for a post that is declined. */
+export function changeStatus(id: string, status: Status, reason: string) {
+  const body = {
+    status,
+    ...(status === "declined" && { decline_reason: reason || null }),
+  }
+  return dataOf(
+    api.PUT("/api/v1/feedback/{post_id}/status", { params: of(id), body })
+  )
+}
+
 /** The post keeps its place in the lists: it does not run away from the mouse. */
 export async function vote(id: string, isFor: boolean) {
   const path = "/api/v1/feedback/{post_id}/vote"
