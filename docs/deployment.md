@@ -56,7 +56,7 @@ The API must accept the address of the site: add it to its `CORS_ORIGINS`.
 
 ## Version of the API
 
-Deploy the API first, then the site: a version of the site needs an API of the same version or later. The site 0.4.0 asks for the health entries, which the API 0.3.0 does not know: the home page, the settings and every profile would show errors. The other way round is fine, the site 0.3.0 works with the API 0.4.0.
+Deploy the API first, then the site: a version of the site needs an API of the same version or later. The site 0.5.0 asks for the workouts and for the kind of each day, which the API 0.4.0 does not know: the home page and every profile would show errors. The other way round is fine, the site 0.4.0 works with the API 0.5.0. Until the site follows, it shows a day that only holds a workout as a day without meals.
 
 ## Links of the e-mails
 
