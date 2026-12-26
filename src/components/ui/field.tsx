@@ -8,6 +8,8 @@ import { cn } from "@/lib/utils"
 type FieldProps = {
   label: string
   isOptional?: boolean
+  /** Beside the label: a `Chip`. */
+  chip?: ReactNode
   /** Gives way to the error. */
   hint?: string
   error?: string
@@ -20,12 +22,26 @@ type FieldProps = {
 export function Field({
   label,
   isOptional,
+  chip,
   hint,
   error,
   isInvalid = error !== undefined,
   children,
 }: FieldProps) {
   const { t } = useTranslation()
+  const labelElement = (
+    <FieldPrimitive.Label className="text-sm font-semibold">
+      {label}
+      {isOptional && (
+        <>
+          {" "}
+          <span className="font-normal text-muted-foreground">
+            {t("common.optional")}
+          </span>
+        </>
+      )}
+    </FieldPrimitive.Label>
+  )
 
   return (
     <FieldPrimitive.Root
@@ -33,17 +49,14 @@ export function Field({
       invalid={isInvalid}
       className="grid min-w-0 content-start gap-1.75"
     >
-      <FieldPrimitive.Label className="text-sm font-semibold">
-        {label}
-        {isOptional && (
-          <>
-            {" "}
-            <span className="font-normal text-muted-foreground">
-              {t("common.optional")}
-            </span>
-          </>
-        )}
-      </FieldPrimitive.Label>
+      {chip ? (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          {labelElement}
+          {chip}
+        </div>
+      ) : (
+        labelElement
+      )}
       {children}
       {error !== undefined ? (
         <FieldPrimitive.Description render={<ErrorText />}>

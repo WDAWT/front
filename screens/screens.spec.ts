@@ -133,8 +133,14 @@ const NEW_MEMBER = {
   "/users/me/diet-days": { json: [] },
 }
 
+/** Someone who has not opened the link of the first e-mail yet. */
+const UNCONFIRMED = {
+  "/users/me": { json: { ...demo.me, email_verified: false } },
+}
+
 /** The links of the e-mails. */
 const RESET = "/reset-password#token=demo"
+const CONFIRM = "/confirm-email#token=demo"
 const LINK_OVER = { status: 422, json: { code: "invalid_link" } }
 
 /** Three days hold this meal. */
@@ -260,6 +266,24 @@ const SCREENS: Screen[] = [
     },
     faint: LANGUAGES,
   },
+  {
+    name: "confirm-email-light",
+    path: CONFIRM,
+    faint: LANGUAGES,
+  },
+  {
+    name: "confirm-email-done-light",
+    path: CONFIRM,
+    prepare: confirmEmail,
+    faint: LANGUAGES,
+  },
+  {
+    name: "confirm-email-expired-light",
+    path: CONFIRM,
+    prepare: confirmEmail,
+    faint: LANGUAGES,
+    answers: { "/auth/verify-email": LINK_OVER },
+  },
   { name: "home-light", path: "/", isMember: true },
   { name: "home-dark", path: "/", isMember: true },
   {
@@ -300,6 +324,20 @@ const SCREENS: Screen[] = [
     isMember: true,
     faint: PHONE_LOGO + PHONE_NUMBER,
     leftOut: [CAPSULE, PHOTO],
+  },
+  {
+    name: "home-unconfirmed-light",
+    path: "/",
+    isMember: true,
+    faint: CORNERS,
+    answers: UNCONFIRMED,
+  },
+  {
+    name: "mobile-home-unconfirmed-light",
+    path: "/",
+    isMember: true,
+    faint: PHONE_LOGO + PHONE_NUMBER,
+    answers: UNCONFIRMED,
   },
   {
     name: "profile-menu-light",
@@ -744,6 +782,30 @@ const SCREENS: Screen[] = [
     prepare: (page) => chooseTheme(page, "Clair"),
     faint: MONITOR + PHONE_LOGO + PHONE_NUMBER,
   },
+  {
+    name: "settings-unconfirmed-light",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Clair"),
+    faint: MONITOR,
+    answers: UNCONFIRMED,
+  },
+  {
+    name: "email-fix-light",
+    path: "/settings",
+    isMember: true,
+    prepare: fixEmail,
+    faint: CORNERS,
+    answers: UNCONFIRMED,
+  },
+  {
+    name: "mobile-email-fix-light",
+    path: "/settings",
+    isMember: true,
+    prepare: fixEmail,
+    faint: CORNERS + PHONE_LOGO + PHONE_NUMBER,
+    answers: UNCONFIRMED,
+  },
 ]
 
 /** What the search of a food finds. */
@@ -794,6 +856,7 @@ const ANSWERS: Answers = {
   "/auth/register": { status: 409, json: { code: "username_taken" } },
   "/auth/forgotten-password": { status: 204 },
   "/auth/reset-password": { status: 204 },
+  "/auth/verify-email": { status: 204 },
 }
 
 for (const screen of SCREENS) {
@@ -946,6 +1009,22 @@ async function changePassword(page: Page) {
     .getByRole("link", { name: "Retour à la connexion" })
     .or(page.getByRole("status"))
     .waitFor()
+  await page.mouse.move(0, 0)
+}
+
+async function confirmEmail(page: Page) {
+  await page.getByRole("button", { name: "Confirmer mon adresse" }).click()
+  await page.getByRole("main").getByRole("link").waitFor()
+}
+
+/** From the settings themselves: a click on the band opens the same thing. */
+async function fixEmail(page: Page) {
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: "Corriger l'adresse" })
+    .click()
+  await waitForOpening(page)
+  await page.evaluate(() => window.scrollTo(0, 0))
   await page.mouse.move(0, 0)
 }
 

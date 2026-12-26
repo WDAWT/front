@@ -29,7 +29,7 @@ import { showErrorToast } from "@/components/ui/toast"
 import { today } from "@/lib/dates"
 import { errorKey } from "@/lib/errors"
 import { ageOf, badgeOf, textsOf } from "@/lib/notification"
-import { onMyPage, sheetLink } from "@/lib/opened"
+import { onPage, sheetLink } from "@/lib/opened"
 import { shopOf } from "@/lib/shop"
 import { cn } from "@/lib/utils"
 
@@ -215,7 +215,7 @@ function Item({ notification, supplementName, onLeave }: ItemProps) {
     <Row isUnread={isUnread}>
       {supplementId ? (
         <Link
-          {...onMyPage(sheetLink(supplementId, "stock"), "/me", pathname)}
+          {...onPage(sheetLink(supplementId, "stock"), "/me", pathname)}
           onClick={() => {
             onLeave()
             if (isUnread) void reading.run(() => markRead(id))

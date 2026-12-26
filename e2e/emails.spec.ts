@@ -2,9 +2,13 @@ import { expect, test, type Page } from "@playwright/test"
 
 import {
   API,
+  callApi,
   emailsOf,
   logIn,
+  logOut,
+  menu,
   PASSWORD,
+  reminder,
   renewEmails,
   signUp,
 } from "./helpers.ts"
@@ -155,6 +159,169 @@ test("when the site cannot send any more e-mails, the page says so", async ({
   await expect(page.getByRole("alert")).toHaveText(
     "Le site ne peut plus envoyer d'e-mails aujourd'hui. Réessaie demain."
   )
+})
+
+test("a new member confirms their address from another device", async ({
+  browser,
+  page,
+}) => {
+  await page.goto("/register")
+  const { email } = await signUp(page)
+  await expect(reminder(page)).toContainText(`Confirme ton adresse ${email}`)
+
+  const [{ subject, link }] = await emailsOf(page, email, 1)
+  expect(subject).toMatch(/confirme/i)
+  const phone = await (await browser.newContext()).newPage()
+  await phone.goto(link)
+  // Opening it is not enough: some mailboxes open the links by themselves.
+  expect(
+    await callApi<{ email_verified: boolean }>(page, "GET", "/users/me")
+  ).toMatchObject({ email_verified: false })
+  await phone.getByRole("button", { name: "Confirmer mon adresse" }).click()
+  await expect(phone.getByRole("heading", { level: 1 })).toHaveText(
+    "Adresse confirmée"
+  )
+  await phone.getByRole("link", { name: "Aller à l'accueil" }).click()
+  await expect(phone).toHaveURL("/")
+
+  // The page did not know: asking for another link tells it.
+  await page.getByRole("button", { name: "Recevoir un lien" }).click()
+  await expect(toast(page, "Ton adresse est déjà confirmée.")).toBeVisible()
+  await expect(reminder(page)).toBeHidden()
+  await page.goto("/settings?fix-email")
+  await expect(page.getByLabel("E-mail")).toHaveAccessibleDescription(
+    "Sert à te connecter. Il ne peut plus être changé."
+  )
+  await expect(page.getByText("Confirmé", { exact: true })).toBeVisible()
+  await expect(page.getByRole("dialog")).toBeHidden()
+})
+
+test("the band sends another link, until there are too many", async ({
+  page,
+}) => {
+  await page.goto("/register")
+  const { email } = await signUp(page)
+
+  await page.getByRole("button", { name: "Recevoir un lien" }).click()
+  await expect(page.getByText(`Lien envoyé à ${email}.`)).toBeVisible()
+  // On the other pages too.
+  await menu(page).click()
+  await page.getByRole("menuitem", { name: "Modifier mon profil" }).click()
+  await expect(page.getByText(`Lien envoyé à ${email}.`)).toBeVisible()
+  await emailsOf(page, email, 2)
+
+  const ask = page
+    .getByRole("main")
+    .getByRole("button", { name: "Recevoir un lien" })
+  await ask.click()
+  await emailsOf(page, email, 3)
+  await ask.click()
+  await expect(toast(page, "Tu as déjà reçu plusieurs liens.")).toBeVisible()
+  await emailsOf(page, email, 3)
+})
+
+test("a member who mistyped their address corrects it", async ({ page }) => {
+  await page.goto("/register")
+  const { email } = await signUp(page)
+  const [{ link: oldLink }] = await emailsOf(page, email, 1)
+  const right = `right-${email}`
+
+  await page.getByRole("link", { name: "Corriger l'adresse" }).click()
+  await expect(page).toHaveURL("/settings?fix-email")
+  const dialog = page.getByRole("dialog", { name: "Corriger mon adresse" })
+  await expect(dialog.getByLabel("Nouvelle adresse e-mail")).toHaveValue(email)
+
+  await dialog.getByLabel("Nouvelle adresse e-mail").fill(right)
+  await dialog.getByLabel("Mot de passe actuel").fill("not this one")
+  await dialog.getByRole("button", { name: "Enregistrer" }).click()
+  await expect(
+    dialog.getByLabel("Mot de passe actuel")
+  ).toHaveAccessibleDescription("Ce n'est pas ton mot de passe actuel.")
+  await dialog.getByLabel("Mot de passe actuel").fill(PASSWORD)
+  await dialog.getByRole("button", { name: "Enregistrer" }).click()
+
+  await expect(toast(page, `Lien envoyé à ${right}`)).toBeVisible()
+  await expect(dialog).toBeHidden()
+  await expect(page).toHaveURL("/settings")
+  await expect(page.getByLabel("E-mail")).toHaveValue(right)
+  await expect(reminder(page)).toContainText(right)
+
+  const [{ link }] = await emailsOf(page, right, 1)
+  await page.goto(oldLink)
+  await page.getByRole("button", { name: "Confirmer mon adresse" }).click()
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Ce lien ne marche plus"
+  )
+  await page.goto(link)
+  await page.getByRole("button", { name: "Confirmer mon adresse" }).click()
+  await page.getByRole("link", { name: "Aller à l'accueil" }).click()
+  await expect(menu(page)).toBeVisible()
+  await expect(reminder(page)).toBeHidden()
+  await logOut(page)
+  await logIn(page, right)
+  await expect(page).toHaveURL("/")
+})
+
+test("the address of someone else is refused, and one without a link is still saved", async ({
+  page,
+}) => {
+  await page.goto("/register")
+  const { email: taken } = await signUp(page)
+  await logOut(page)
+  await page.goto("/register")
+  const { email } = await signUp(page)
+
+  await page.goto("/settings?fix-email")
+  const dialog = page.getByRole("dialog", { name: "Corriger mon adresse" })
+  const field = dialog.getByLabel("Nouvelle adresse e-mail")
+  await field.fill(taken)
+  await dialog.getByLabel("Mot de passe actuel").fill(PASSWORD)
+  await dialog.getByRole("button", { name: "Enregistrer" }).click()
+  await expect(field).toHaveAccessibleDescription(
+    "Un compte existe déjà avec cet e-mail."
+  )
+
+  await page.route(`${API}/users/me/email`, (route) =>
+    route.fulfill({ json: { email: `new-${email}`, link_sent: false } })
+  )
+  await field.fill(`new-${email}`)
+  await dialog.getByRole("button", { name: "Enregistrer" }).click()
+  await expect(toast(page, "Modifications enregistrées")).toBeVisible()
+  await expect(toast(page, "Lien envoyé")).toBeHidden()
+})
+
+test("only what would be lost asks before it goes", async ({ page }) => {
+  await page.goto("/register")
+  const { name } = await signUp(page)
+  await page.goto("/settings")
+  await page.getByLabel("Nom d'utilisateur").fill(`${name} bis`)
+
+  // The name typed in the page stays under the dialog.
+  await page
+    .getByRole("main")
+    .getByRole("link", { name: "Corriger l'adresse" })
+    .click()
+  const dialog = page.getByRole("dialog", { name: "Corriger mon adresse" })
+  await dialog.getByRole("button", { name: "Annuler" }).click()
+  await expect(dialog).toBeHidden()
+  await expect(page).toHaveURL("/settings")
+
+  await page.goForward()
+  await dialog.getByLabel("Nouvelle adresse e-mail").fill("other@example.com")
+  await page.goBack()
+  const question = page.getByRole("alertdialog")
+  await question.getByRole("button", { name: "Rester" }).click()
+  await expect(dialog.getByLabel("Nouvelle adresse e-mail")).toHaveValue(
+    "other@example.com"
+  )
+  await dialog.getByRole("button", { name: "Annuler" }).click()
+  await question.getByRole("button", { name: "Quitter" }).click()
+  await expect(dialog).toBeHidden()
+
+  await expect(page.getByLabel("Nom d'utilisateur")).toHaveValue(`${name} bis`)
+  await page.getByRole("link", { name: "Voir mon profil" }).click()
+  await question.getByRole("button", { name: "Quitter" }).click()
+  await expect(page).toHaveURL("/me")
 })
 
 test("the e-mails come in the language of the site", async ({ page }) => {

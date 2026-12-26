@@ -9,6 +9,7 @@ import {
 import { AccountLayout, VISITORS_ONLY } from "@/components/account-layout"
 import { Layout, MEMBERS_ONLY } from "@/components/layout"
 import { LoadError } from "@/components/load-error"
+import { ConfirmEmailPage } from "@/pages/confirm-email"
 import { ForgottenPasswordPage } from "@/pages/forgotten-password"
 import { HomePage } from "@/pages/home"
 import { LogInPage } from "@/pages/log-in"
@@ -38,6 +39,7 @@ export const router = createBrowserRouter([
           { path: "/register", Component: SignUpPage, handle: VISITORS_ONLY },
           { path: "/forgotten-password", Component: ForgottenPasswordPage },
           { path: "/reset-password", Component: ResetPasswordPage },
+          { path: "/confirm-email", Component: ConfirmEmailPage },
         ],
       },
       {

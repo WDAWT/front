@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge"
 import { nextMeal } from "@/lib/diet-day"
 import { mealText } from "@/lib/meal"
 import { energyText, hasEnergy } from "@/lib/nutrition"
-import { mealLink, onMyPage } from "@/lib/opened"
+import { mealLink, onPage } from "@/lib/opened"
 import { clockOf, timeText } from "@/lib/times"
 import { cn } from "@/lib/utils"
 
@@ -30,7 +30,7 @@ export function DayMeals({ day, now }: { day: DietDay; now: Date }) {
         return (
           <li key={`${time} ${meal.id}`} className="border-t last:*:pb-0">
             <Link
-              {...onMyPage(mealLink(meal.id), "/me/meals", "/")}
+              {...onPage(mealLink(meal.id), "/me/meals", "/")}
               className={cn(
                 "group grid gap-x-3 gap-y-2.5 py-3.5 md:gap-x-4.5 md:gap-y-0",
                 i18n.language === "en"

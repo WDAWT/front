@@ -31,7 +31,7 @@ import {
 } from "@/lib/diet-day-form"
 import { errorKey, textOf } from "@/lib/errors"
 import { energyText, hasEnergy } from "@/lib/nutrition"
-import { dayLink, useOpenOnMyPage } from "@/lib/opened"
+import { dayLink, useOpenOnPage } from "@/lib/opened"
 import { nameError } from "@/lib/supplement-form"
 import { copyName } from "@/lib/text"
 import { timeText } from "@/lib/times"
@@ -62,7 +62,7 @@ export function DietDayForm({
   onClose,
 }: DietDayFormProps) {
   const { t, i18n } = useTranslation()
-  const open = useOpenOnMyPage()
+  const open = useOpenOnPage()
   // As it was when the form opened: only what is typed counts as a change.
   const [day] = useState(current)
   const edited = isCopy ? undefined : day

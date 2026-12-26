@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next"
 
 import { ApiError } from "@/api/client"
 import { editMe, type Me } from "@/api/me"
+import { MyEmail } from "@/components/my-email"
 import { Button } from "@/components/ui/button"
 import { Field } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
@@ -61,9 +62,7 @@ export function IdentityForm({ me, onChange }: IdentityFormProps) {
           {...register("username", { validate: usernameError })}
         />
       </Field>
-      <Field label={t("settings.email")} hint={t("settings.emailHint")}>
-        <Input type="email" readOnly value={me.email} />
-      </Field>
+      <MyEmail me={me} />
       <Button
         type="submit"
         isPending={isSubmitting}

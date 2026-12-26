@@ -28,7 +28,7 @@ import { errorKey, textOf, type ErrorKey } from "@/lib/errors"
 import { mealsWithSupplement } from "@/lib/meal"
 import { isWeighed, valuesAmount } from "@/lib/nutrition"
 import { nutritionProblem } from "@/lib/nutrition-form"
-import { sheetLink, useOpenOnMyPage } from "@/lib/opened"
+import { sheetLink, useOpenOnPage } from "@/lib/opened"
 import {
   changesOf,
   fieldsOf,
@@ -73,7 +73,7 @@ export function SupplementForm({
   onClose,
 }: SupplementFormProps) {
   const { t, i18n } = useTranslation()
-  const open = useOpenOnMyPage()
+  const open = useOpenOnPage()
   // As it was when the form opened: only what is typed counts as a change.
   const [supplement] = useState(current)
   const form = useForm({

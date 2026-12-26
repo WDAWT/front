@@ -4,7 +4,7 @@ import { useLocation, useNavigate, useSearchParams } from "react-router"
 import { useLatest } from "./use-latest"
 import { useLeaveQuestion } from "./use-leave-question"
 
-// What is open above a profile is in its address, so that links and the Back button work:
+// What is open above a page is in its address, so that links and the Back button work:
 // `?supplement=:id`, `?meal=:id` and `?day=:id` are sheets, `?add` is an empty form, `?edit=:id` a
 // filled one and `?copy=:id` a filled one that creates something else.
 const OPENED = [
@@ -17,6 +17,7 @@ const OPENED = [
   "copy",
   "foods",
   "reorder",
+  "fix-email",
 ]
 
 /** Those that open a form. */
@@ -49,31 +50,32 @@ export const copyLink = (id: string) => linkTo(`?copy=${id}`)
 export const ADD_LINK = linkTo("?add")
 export const FOODS_LINK = linkTo("?foods")
 export const REORDER_LINK = linkTo("?reorder")
+export const FIX_EMAIL_LINK = linkTo("?fix-email")
 
-/** The tabs of your own profile. */
-export type MyPage = "/me" | "/me/meals" | "/me/days"
+/** The pages above which another one can open something. */
+export type OpeningPage = "/me" | "/me/meals" | "/me/days" | "/settings"
 
-/** The same link for one of your own pages, from any page. */
-export function onMyPage(
+/** The same link for one of these pages, from any page. */
+export function onPage(
   link: ReturnType<typeof linkTo>,
-  page: MyPage,
+  page: OpeningPage,
   pathname: string
 ) {
   const isThere = pathname === page
   return {
     ...link,
     to: `${page}${link.to}`,
-    // Elsewhere, closing what it opens must stay on your page, seen from its top.
+    // Elsewhere, closing what it opens must stay on that page, seen from its top.
     state: isThere ? link.state : undefined,
     preventScrollReset: isThere,
   }
 }
 
 /** From a toast, which stays when the member goes on: the page is the one of the click. */
-export function useOpenOnMyPage() {
+export function useOpenOnPage() {
   const navigate = useNavigate()
-  return (link: ReturnType<typeof linkTo>, page: MyPage) => {
-    const { to, ...options } = onMyPage(link, page, window.location.pathname)
+  return (link: ReturnType<typeof linkTo>, page: OpeningPage) => {
+    const { to, ...options } = onPage(link, page, window.location.pathname)
     void navigate(to, options)
   }
 }
@@ -84,8 +86,10 @@ export function useOpenOnMyPage() {
  * A form says with `setHasChanges` that something typed would be lost. Then nothing leaves it, not
  * even the Back button, before `question` has its answer. While it shows a step, only the Back
  * button leaves it.
+ *
+ * `hasPageChanges` tells the same about the page under it, which stays when something opens above.
  */
-export function useOpened() {
+export function useOpened(hasPageChanges = () => false) {
   const location = useLocation()
   const navigate = useNavigate()
   const [parameters, setParameters] = useSearchParams()
@@ -94,7 +98,10 @@ export function useOpened() {
   const setHasChanges = useCallback((value: boolean) => {
     hasChanges.current = value
   }, [])
-  const question = useLeaveQuestion(() => hasChanges.current)
+  // The router only knows one question at a time.
+  const question = useLeaveQuestion(
+    (isSamePage) => hasChanges.current || (!isSamePage && hasPageChanges())
+  )
   const isAsking = question !== undefined
 
   // Going back takes a moment: closing twice would leave the page.

@@ -5,7 +5,7 @@ import type { MySupplement } from "@/api/my-supplements"
 import { SupplementMini } from "@/components/supplement-mini"
 import { Badge } from "@/components/ui/badge"
 import { dayOf } from "@/lib/dates"
-import { onMyPage, sheetLink } from "@/lib/opened"
+import { onPage, sheetLink } from "@/lib/opened"
 import { stockEnd, stockLevel } from "@/lib/stock"
 
 type BuyAgainProps = {
@@ -25,7 +25,7 @@ export function BuyAgain({ supplements, now }: BuyAgainProps) {
           className="flex min-h-13 border-t first:border-t-0"
         >
           <Link
-            {...onMyPage(sheetLink(supplement.id, "stock"), "/me", "/")}
+            {...onPage(sheetLink(supplement.id, "stock"), "/me", "/")}
             className="flex flex-1 items-center gap-3 font-semibold"
           >
             <SupplementMini url={supplement.image_url} />

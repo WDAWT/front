@@ -21,7 +21,7 @@ import { Segment, Segments } from "@/components/ui/segments"
 import { Skeleton } from "@/components/ui/skeleton"
 import { dayOf } from "@/lib/dates"
 import { hasEnergy } from "@/lib/nutrition"
-import { ADD_LINK, editLink, onMyPage } from "@/lib/opened"
+import { ADD_LINK, editLink, onPage } from "@/lib/opened"
 import { toBuyAgain } from "@/lib/stock"
 import { cn } from "@/lib/utils"
 
@@ -138,7 +138,7 @@ function DayChoice({ days, day, onChoose }: DayChoiceProps) {
         ))}
       </Segments>
       <Link
-        {...onMyPage(editLink(day.id), "/me/days", "/")}
+        {...onPage(editLink(day.id), "/me/days", "/")}
         className={cn(
           buttonVariants({ variant: "link", size: "sm" }),
           "max-md:hidden"
@@ -159,7 +159,7 @@ function FirstDay({ hasMeals }: { hasMeals: boolean }) {
     <EmptyDay
       title={t("home.firstTitle")}
       text={t("home.firstText")}
-      link={onMyPage(ADD_LINK, hasMeals ? "/me/days" : "/me/meals", "/")}
+      link={onPage(ADD_LINK, hasMeals ? "/me/days" : "/me/meals", "/")}
     >
       {t(hasMeals ? "nav.createDay" : "nav.createMeal")}
     </EmptyDay>
