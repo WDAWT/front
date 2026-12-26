@@ -35,9 +35,17 @@ const MONITOR = 2
 const MENU = 52
 /** Utensils, calendar and pill. */
 const CREATE = 10
+/** The two kinds of a post: a bulb and an insect. */
+const KINDS = 15
+/** The sign of its status. */
+const STATUS = 6
+/** The arrows of the order. */
+const ORDER = 7
 // On a phone, the logo and the number of the bell fall on half a pixel: Chromium draws them in two ways.
 const PHONE_LOGO = 7
 const PHONE_NUMBER = 11
+/** So do the votes and the pictures of some posts. */
+const PHONE_POSTS = 58
 /** The round letters of two members, on half a pixel too, and one corner of each card. */
 const LETTERS = 54
 const CARDS = 30
@@ -142,6 +150,15 @@ const UNCONFIRMED = {
 const RESET = "/reset-password#token=demo"
 const CONFIRM = "/confirm-email#token=demo"
 const LINK_OVER = { status: 422, json: { code: "invalid_link" } }
+
+type Category = keyof typeof demo.feedback
+const POSTS = Object.values(demo.feedback).flat()
+/** By its title, in the address of the tab where it is. */
+const postAt = (category: Category, title: string, action = "post") => {
+  const { id } = demo.feedback[category].find((post) => post.title === title)!
+  return `/feedback${category === "bug" ? "/bugs" : ""}?${action}=${id}`
+}
+const MY_IDEA = "Planifier ma semaine"
 
 /** Three days hold this meal. */
 const CHICKEN = "Poulet, riz et haricots verts"
@@ -806,6 +823,144 @@ const SCREENS: Screen[] = [
     faint: CORNERS + PHONE_LOGO + PHONE_NUMBER,
     answers: UNCONFIRMED,
   },
+  {
+    name: "feedback-light",
+    path: "/feedback",
+    isMember: true,
+  },
+  {
+    name: "feedback-dark",
+    path: "/feedback",
+    isMember: true,
+  },
+  {
+    name: "feedback-english-light",
+    path: "/feedback",
+    isMember: true,
+    prepare: speakEnglish,
+  },
+  {
+    name: "feedback-bugs-light",
+    path: "/feedback/bugs",
+    isMember: true,
+  },
+  {
+    name: "feedback-mine-light",
+    path: "/feedback",
+    isMember: true,
+    prepare: showMine,
+  },
+  {
+    name: "feedback-empty-light",
+    path: "/feedback",
+    isMember: true,
+    answers: {
+      "/feedback": {
+        json: { items: [], total: 0, ideas_count: 0, bugs_count: 0 },
+      },
+    },
+  },
+  {
+    name: "mobile-feedback-light",
+    path: "/feedback",
+    isMember: true,
+    faint: PHONE_LOGO + ORDER,
+  },
+  {
+    name: "mobile-feedback-bugs-dark",
+    path: "/feedback/bugs",
+    isMember: true,
+    faint: ORDER + PHONE_POSTS,
+  },
+  {
+    name: "post-voted-light",
+    path: postAt("idea", "Copier le repas d'un autre membre"),
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "post-mine-light",
+    path: postAt("idea", MY_IDEA),
+    isMember: true,
+    prepare: waitForOpening,
+    faint: STATUS + FOOTER + CORNERS,
+  },
+  {
+    name: "mobile-post-mine-light",
+    path: postAt("idea", MY_IDEA),
+    isMember: true,
+    prepare: waitForOpening,
+    faint: ORDER,
+  },
+  {
+    name: "post-frozen-light",
+    path: postAt("bug", "Le menu reste ouvert quand je reviens en arrière"),
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "post-declined-light",
+    path: postAt("idea", "Un classement des membres"),
+    isMember: true,
+    prepare: waitForOpening,
+    faint: STATUS + FOOTER + CORNERS,
+  },
+  {
+    name: "post-done-dark",
+    path: postAt("idea", "Choisir l'ordre de mes journées"),
+    isMember: true,
+    prepare: waitForOpening,
+  },
+  {
+    name: "post-delete-light",
+    path: postAt("idea", MY_IDEA),
+    isMember: true,
+    prepare: deletePost,
+    faint: CORNERS,
+  },
+  {
+    name: "post-add-light",
+    path: "/feedback?add",
+    isMember: true,
+    prepare: waitForOpening,
+    faint: KINDS + CORNERS,
+  },
+  {
+    name: "mobile-post-add-light",
+    path: "/feedback?add",
+    isMember: true,
+    prepare: waitForOpening,
+    faint: KINDS,
+  },
+  {
+    name: "post-errors-light",
+    path: "/feedback/bugs?add",
+    isMember: true,
+    prepare: sendEmptyPost,
+    faint: CORNERS,
+  },
+  {
+    name: "post-edit-light",
+    path: postAt("idea", MY_IDEA, "edit"),
+    isMember: true,
+    prepare: waitForOpening,
+    faint: KINDS + CORNERS,
+  },
+  {
+    name: "post-locked-light",
+    path: postAt("idea", MY_IDEA, "edit"),
+    isMember: true,
+    prepare: saveTooLate,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-post-locked-light",
+    path: postAt("idea", MY_IDEA, "edit"),
+    isMember: true,
+    prepare: saveTooLate,
+  },
 ]
 
 /** What the search of a food finds. */
@@ -851,12 +1006,29 @@ const ANSWERS: Answers = {
       { json },
     ])
   ),
+  ...Object.fromEntries(
+    POSTS.map((json) => [`/feedback/${json.id}`, { json }])
+  ),
   "/meals": { status: 201, json: CHICKEN_COPY },
   "/auth/login": { status: 401, json: { code: "wrong_credentials" } },
   "/auth/register": { status: 409, json: { code: "username_taken" } },
   "/auth/forgotten-password": { status: 204 },
   "/auth/reset-password": { status: 204 },
   "/auth/verify-email": { status: 204 },
+}
+
+/** The ideas or the bugs, for the filter that is asked. They are in the order of the votes. */
+function postsFor(search: URLSearchParams) {
+  const items = demo.feedback[search.get("category") as Category].filter(
+    (post) => !search.has("mine") || post.author?.id === demo.me.id
+  )
+  const { idea, bug } = demo.feedback
+  return {
+    items,
+    total: items.length,
+    ideas_count: idea.length,
+    bugs_count: bug.length,
+  }
 }
 
 for (const screen of SCREENS) {
@@ -873,7 +1045,13 @@ for (const screen of SCREENS) {
     await page.clock.setFixedTime(`${demo.today}T${demo.now}:00+01:00`)
     await page.route("http://localhost:8100/api/v1/**", (route) => {
       const { pathname, searchParams } = new URL(route.request().url())
-      const answers = { ...ANSWERS, ...screen.answers }
+      const answers: Answers = {
+        ...ANSWERS,
+        ...(pathname.endsWith("/feedback") && {
+          "/feedback": { json: postsFor(searchParams) },
+        }),
+        ...screen.answers,
+      }
       const search = searchParams.get("search")
       if (search) return route.fulfill({ json: SEARCHES[search] })
       return route.fulfill(answers[pathname.replace("/api/v1", "")])
@@ -1028,6 +1206,45 @@ async function fixEmail(page: Page) {
   await page.mouse.move(0, 0)
 }
 
+async function showMine(page: Page) {
+  await page.getByRole("radio", { name: "À moi" }).click()
+  await page.getByText("Copier le repas").waitFor({ state: "detached" })
+  await page.mouse.move(0, 0)
+}
+
+async function deletePost(page: Page) {
+  await page.getByRole("button", { name: "Supprimer" }).click()
+  await page.getByRole("alertdialog").waitFor()
+  await page.getByRole("dialog").waitFor({ state: "detached" })
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function sendEmptyPost(page: Page) {
+  await page.getByRole("button", { name: "Envoyer" }).click()
+  await page.getByText("Il faut un titre.").waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+/** An admin takes the post while the form is open. */
+async function saveTooLate(page: Page) {
+  await page.getByRole("button", { name: "Enregistrer" }).waitFor()
+  await page.route("http://localhost:8100/api/v1/feedback/*", (route) =>
+    route.request().method() === "PATCH"
+      ? route.fulfill({ status: 409, json: { code: "feedback_locked" } })
+      : route.fulfill({
+          json: {
+            ...POSTS.find(({ title }) => title === MY_IDEA),
+            status: "in_progress",
+          },
+        })
+  )
+  await page.getByRole("button", { name: "Enregistrer" }).click()
+  await page.getByRole("alert").waitFor()
+  await page.mouse.move(0, 0)
+}
+
 async function openMenu(page: Page) {
   await page.getByRole("button", { name: "Ouvrir le menu du profil" }).click()
   await page.getByText("camille@example.com").waitFor()
@@ -1050,6 +1267,8 @@ async function openCard(page: Page, name: string) {
 
 async function openEnglishMenu(page: Page) {
   await openMenu(page)
+  // While it opens, a click would first scroll the page.
+  await waitForOpening(page, "menu")
   await page.getByRole("menuitemradio", { name: "EN" }).click()
   await page.mouse.move(0, 0)
 }

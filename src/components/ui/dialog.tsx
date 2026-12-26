@@ -39,7 +39,8 @@ export function DialogContent({
       {...props}
     >
       {!isSmall && (
-        <CloseButton className="top-2.5 right-2.5 text-muted-foreground md:top-3.5 md:right-3.5" />
+        // What scrolls goes under it.
+        <CloseButton className="top-2.5 right-2.5 bg-popover text-muted-foreground md:top-3.5 md:right-3.5" />
       )}
       {children}
     </Popup>

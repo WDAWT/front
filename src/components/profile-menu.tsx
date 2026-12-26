@@ -2,6 +2,7 @@ import {
   CalendarDaysIcon,
   ChevronDownIcon,
   LanguagesIcon,
+  LightbulbIcon,
   LogOutIcon,
   PencilIcon,
   PillIcon,
@@ -88,6 +89,11 @@ export function ProfileMenu() {
         >
           <CalendarDaysIcon />
           {t("nav.createDay")}
+        </DropdownMenuLink>
+        <DropdownMenuSeparator />
+        <DropdownMenuLink render={<Link to="/feedback" />}>
+          <LightbulbIcon />
+          {t("nav.feedback")}
         </DropdownMenuLink>
         <DropdownMenuSeparator />
         <div className="flex items-center justify-between gap-3 py-1 pr-1.5 pl-2.5 font-medium">

@@ -229,8 +229,11 @@ export async function sendReminders(page: Page) {
  * Until the dialog stays in place. Before that, Playwright may scroll what is inside to reach a
  * button that is still moving.
  */
-export async function waitForOpening(page: Page) {
-  await page.getByRole("dialog").waitFor()
+export async function waitForOpening(
+  page: Page,
+  role: "dialog" | "menu" = "dialog"
+) {
+  await page.getByRole(role).waitFor()
   await page.waitForFunction(
     () =>
       !document.querySelector("[data-starting-style]") &&

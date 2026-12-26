@@ -5,13 +5,14 @@ import { useLatest } from "./use-latest"
 import { useLeaveQuestion } from "./use-leave-question"
 
 // What is open above a page is in its address, so that links and the Back button work:
-// `?supplement=:id`, `?meal=:id` and `?day=:id` are sheets, `?add` is an empty form, `?edit=:id` a
-// filled one and `?copy=:id` a filled one that creates something else.
+// `?supplement=:id`, `?meal=:id`, `?day=:id` and `?post=:id` are sheets, `?add` is an empty form,
+// `?edit=:id` a filled one and `?copy=:id` a filled one that creates something else.
 const OPENED = [
   "supplement",
   "tab",
   "meal",
   "day",
+  "post",
   "add",
   "edit",
   "copy",
@@ -42,6 +43,7 @@ export const sheetLink = (id: string, tab: SheetTab = "details") =>
   linkTo(`?supplement=${id}${tab === "stock" ? "&tab=stock" : ""}`)
 export const mealLink = (id: string) => linkTo(`?meal=${id}`)
 export const dayLink = (id: string) => linkTo(`?day=${id}`)
+export const postLink = (id: string) => linkTo(`?post=${id}`)
 /** Above its day, which is still there once the meal is closed. */
 export const mealOfDayLink = (dayId: string, mealId: string) =>
   linkTo(`?day=${dayId}&meal=${mealId}`)
@@ -53,7 +55,13 @@ export const REORDER_LINK = linkTo("?reorder")
 export const FIX_EMAIL_LINK = linkTo("?fix-email")
 
 /** The pages above which another one can open something. */
-export type OpeningPage = "/me" | "/me/meals" | "/me/days" | "/settings"
+export type OpeningPage =
+  | "/me"
+  | "/me/meals"
+  | "/me/days"
+  | "/settings"
+  | "/feedback"
+  | "/feedback/bugs"
 
 /** The same link for one of these pages, from any page. */
 export function onPage(

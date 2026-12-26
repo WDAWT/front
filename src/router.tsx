@@ -10,6 +10,7 @@ import { AccountLayout, VISITORS_ONLY } from "@/components/account-layout"
 import { Layout, MEMBERS_ONLY } from "@/components/layout"
 import { LoadError } from "@/components/load-error"
 import { ConfirmEmailPage } from "@/pages/confirm-email"
+import { FeedbackPage } from "@/pages/feedback"
 import { ForgottenPasswordPage } from "@/pages/forgotten-password"
 import { HomePage } from "@/pages/home"
 import { LogInPage } from "@/pages/log-in"
@@ -71,6 +72,12 @@ export const router = createBrowserRouter([
               {
                 path: "/settings",
                 Component: SettingsPage,
+                handle: MEMBERS_ONLY,
+              },
+              {
+                // One route for both tabs: what is chosen there stays from one to the other.
+                path: "/feedback/bugs?",
+                Component: FeedbackPage,
                 handle: MEMBERS_ONLY,
               },
               { path: "*", Component: NotFoundPage },

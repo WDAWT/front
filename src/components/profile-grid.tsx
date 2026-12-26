@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 
-import { isNotFound } from "@/api/members"
+import { isNotFound } from "@/api/client"
 import { LoadError } from "@/components/load-error"
 
 const className =
