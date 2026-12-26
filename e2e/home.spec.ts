@@ -1,6 +1,15 @@
 import { expect, test, type Page } from "@playwright/test"
 
-import { API, buy, callApi, logOut, members, menu, signUp } from "./helpers.ts"
+import {
+  API,
+  buy,
+  callApi,
+  dayInParis,
+  logOut,
+  members,
+  menu,
+  signUp,
+} from "./helpers.ts"
 import {
   addDay,
   addFood,
@@ -18,6 +27,11 @@ test.use({ locale: "fr-FR", timezoneId: "Europe/Paris" })
 
 const myDay = (page: Page) =>
   page.getByRole("main").getByRole("region", { name: "Ma journée" })
+/** The panel « Santé ». */
+const health = (page: Page) =>
+  page
+    .locator("[data-slot=card]")
+    .filter({ has: page.getByRole("heading", { name: "Santé", exact: true }) })
 const menuItem = (page: Page, name: string) =>
   page.getByRole("menuitem", { name })
 
@@ -146,6 +160,64 @@ test("what runs out is on the home page, and leads to its stock", async ({
   await expect(sheet(page)).toBeVisible()
 })
 
+test("the health entry of today is filled in from the home page", async ({
+  page,
+}) => {
+  await page.goto("/register")
+  await signUp(page)
+  await page.goto("/")
+  await expect(health(page)).toContainText("Note ton sommeil")
+  await expect(health(page).getByRole("link")).toHaveText([
+    "Remplir ma première fiche",
+  ])
+
+  await test.step("only the last days leave it to fill in", async () => {
+    await callApi(page, "POST", "/health-entries", {
+      period: "day",
+      starts_on: dayInParis(1),
+      fatigue_level: 9,
+    })
+    await page.reload()
+    await expect(health(page)).toContainText(
+      "Ta fiche d'aujourd'hui n'est pas remplie."
+    )
+    await expect(health(page).getByRole("link")).toHaveText([
+      "Mes fiches",
+      "Remplir ma fiche",
+    ])
+  })
+
+  await test.step("fills it in", async () => {
+    await health(page).getByRole("link", { name: "Remplir ma fiche" }).click()
+    await expect(page).toHaveURL("/me/health?add")
+    await page.getByLabel("Heures").fill("7")
+    await button(page, "Enregistrer").click()
+    await expect(page).toHaveURL("/me/health")
+    await page.getByRole("link", { name: "Accueil" }).click()
+    await expect(health(page)).toContainText(/7\sh de sommeil/)
+    await expect(health(page)).toContainText("Pas de réponse")
+  })
+
+  await test.step("reads it", async () => {
+    await health(page)
+      .getByRole("link", { name: /de sommeil/ })
+      .click()
+    await expect(page).toHaveURL(/\/me\/health\?entry=/)
+    await expect(page.getByText("Fiche quotidienne")).toBeVisible()
+  })
+
+  await test.step("an entry a week starts again", async () => {
+    await callApi(page, "PATCH", "/users/me", { health_frequency: "weekly" })
+    await page.goto("/")
+    await expect(health(page)).toContainText(
+      "Ta fiche de cette semaine n'est pas remplie."
+    )
+    await health(page).getByRole("link", { name: "Mes fiches" }).click()
+    await expect(page).toHaveURL("/me/health")
+    await expect(tab(page, "Santé")).toHaveAccessibleName(/^Santé\s2$/)
+  })
+})
+
 test("the latest days are those of the others", async ({ page }) => {
   const { training } = await openMyHome(page)
   const { id, username } = await callApi<{ id: string; username: string }>(
@@ -194,6 +266,7 @@ test("« Créer » opens each form, with the keyboard too", async ({ page }) => 
     ["Un repas", "/me/meals", "Créer un repas"],
     ["Une journée", "/me/days", "Créer une journée"],
     ["Un complément", "/me", "Ajouter un complément"],
+    ["Ma fiche Santé", "/me/health", "Remplir ma fiche Santé"],
   ]) {
     await page.goto("/")
     await button(page, "Créer").focus()
@@ -279,6 +352,17 @@ test("a part that fails leaves the others", async ({ page }) => {
   await page.unroute(`${API}/users/me/diet-days`)
   await button(page, "Réessayer").click()
   await expect(myDay(page)).toContainText("Journée ON")
+
+  await page.route(`${API}/users/me/health-periods`, (route) => route.abort())
+  await page.reload()
+  await expect(health(page).getByRole("alert")).toContainText(
+    "Impossible de joindre le serveur."
+  )
+  await expect(myDay(page)).toContainText("Journée ON")
+  await expect(page.getByRole("alert")).toHaveCount(1)
+  await page.unroute(`${API}/users/me/health-periods`)
+  await button(page, "Réessayer").click()
+  await expect(health(page)).toContainText("Remplir ma première fiche")
 })
 
 test.describe("on a phone", () => {

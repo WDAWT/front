@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next"
 import { Link, Outlet, useMatch } from "react-router"
 
 import { useMyFoods } from "@/api/foods"
+import { useMyHealthEntries } from "@/api/health"
 import { useMe } from "@/api/me"
 import { useMyDietDays } from "@/api/my-diet-days"
 import { useMyMeals } from "@/api/my-meals"
@@ -16,6 +17,7 @@ import { FOODS_LINK, REORDER_LINK } from "@/lib/opened"
 export function MyProfilePage() {
   const { t } = useTranslation()
   const { data: me, error, refetch } = useMe()
+  const { data: health } = useMyHealthEntries()
   const tool = useTool()
 
   const alert = error && (
@@ -31,7 +33,12 @@ export function MyProfilePage() {
         </Link>
       </ProfileHead>
       {alert}
-      <ProfileTabs path="/me" user={me} tool={tool} />
+      <ProfileTabs
+        path="/me"
+        user={me}
+        healthCount={health?.total}
+        tool={tool}
+      />
       <Outlet />
     </>
   )

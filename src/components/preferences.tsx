@@ -1,16 +1,15 @@
 import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react"
-import { useId, useState, type ReactNode } from "react"
+import { useId } from "react"
 import { useTranslation } from "react-i18next"
 
-import { editMe, type Me } from "@/api/me"
+import type { Me } from "@/api/me"
+import { SettingsLine } from "@/components/settings-section"
 import { Segment, Segments } from "@/components/ui/segments"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Switch } from "@/components/ui/switch"
-import { showErrorToast } from "@/components/ui/toast"
-import { errorKey } from "@/lib/errors"
 import { setLanguage, type Language } from "@/lib/i18n"
 import { setTheme, useTheme } from "@/lib/theme"
-import { cn } from "@/lib/utils"
+import { useMySetting } from "@/lib/use-my-setting"
 
 /** Each one applies at once. The API only keeps the first: the others belong to this browser. */
 export function Preferences({ me }: { me?: Me }) {
@@ -20,7 +19,7 @@ export function Preferences({ me }: { me?: Me }) {
 
   return (
     <>
-      <Line>
+      <SettingsLine>
         <div>
           <b id={`${id}-reminders`}>{t("settings.reminders")}</b>
           <p
@@ -39,8 +38,8 @@ export function Preferences({ me }: { me?: Me }) {
         ) : (
           <Skeleton className="h-7 w-12 shrink-0 rounded-full" />
         )}
-      </Line>
-      <Line className="max-md:flex-wrap">
+      </SettingsLine>
+      <SettingsLine isWide>
         <b id={`${id}-language`}>{t("settings.language")}</b>
         <Segments
           aria-labelledby={`${id}-language`}
@@ -54,8 +53,8 @@ export function Preferences({ me }: { me?: Me }) {
             English
           </Segment>
         </Segments>
-      </Line>
-      <Line className="max-md:flex-wrap">
+      </SettingsLine>
+      <SettingsLine isWide>
         <b id={`${id}-theme`}>{t("settings.theme")}</b>
         <Segments
           aria-labelledby={`${id}-theme`}
@@ -75,27 +74,8 @@ export function Preferences({ me }: { me?: Me }) {
             {t("settings.system")}
           </Segment>
         </Segments>
-      </Line>
+      </SettingsLine>
     </>
-  )
-}
-
-function Line({
-  className,
-  children,
-}: {
-  className?: string
-  children: ReactNode
-}) {
-  return (
-    <div
-      className={cn(
-        "flex items-center justify-between gap-5 not-first:border-t not-first:pt-5",
-        className
-      )}
-    >
-      {children}
-    </div>
   )
 }
 
@@ -106,26 +86,16 @@ type RemindersSwitchProps = {
 }
 
 function RemindersSwitch({ isOn, ...props }: RemindersSwitchProps) {
-  const { t } = useTranslation()
-  /** What was asked, until the API answers. */
-  const [asked, setAsked] = useState<boolean>()
-
-  async function turn(value: boolean) {
-    setAsked(value)
-    try {
-      await editMe({ restock_reminders_enabled: value })
-    } catch (error) {
-      showErrorToast(t(errorKey(error)))
-    } finally {
-      setAsked(undefined)
-    }
-  }
+  const { value, isSaving, save } = useMySetting(
+    "restock_reminders_enabled",
+    isOn
+  )
 
   return (
     <Switch
-      checked={asked ?? isOn}
-      readOnly={asked !== undefined}
-      onCheckedChange={(value) => void turn(value)}
+      checked={value}
+      readOnly={isSaving}
+      onCheckedChange={(value) => void save(value)}
       {...props}
     />
   )

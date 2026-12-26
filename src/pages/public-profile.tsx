@@ -3,7 +3,9 @@ import { Navigate, Outlet, useLocation, useParams } from "react-router"
 
 import { isAdmin, refreshMe, useMe } from "@/api/me"
 import { isNotFound } from "@/api/client"
+import { useHealthEntries } from "@/api/health"
 import { refreshProfile, useProfile } from "@/api/members"
+import { useSession } from "@/api/session"
 import { DeleteMember } from "@/components/delete-member"
 import { LoadError } from "@/components/load-error"
 import { NotFound } from "@/components/not-found"
@@ -19,6 +21,11 @@ export function PublicProfilePage() {
   const path = `/users/${userId}`
   const me = useMe()
   const { data: profile, error, refetch } = useProfile(userId)
+  const { data: health } = useHealthEntries(userId, {
+    // They are for members. Yours are on the other page.
+    enabled:
+      useSession() === "member" && !me.isLoading && me.data?.id !== userId,
+  })
   const canDelete = isAdmin(me.data)
 
   /** Also asks who you are: someone may not be an admin any more. */
@@ -55,7 +62,7 @@ export function PublicProfilePage() {
         )}
       </ProfileHead>
       {alert}
-      <ProfileTabs path={path} user={shown} />
+      <ProfileTabs path={path} user={shown} healthCount={health?.total} />
       <Outlet
         context={
           {

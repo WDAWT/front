@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next"
 import { EnergySplit } from "@/components/energy-split"
 import { Nutrients } from "@/components/nutrients"
 import { DialogTitle } from "@/components/ui/dialog"
+import { Figure } from "@/components/ui/figure"
 import { Sheet, SheetBody, SheetFooter } from "@/components/ui/sheet"
 import { energyText, hasEnergy, type Totals } from "@/lib/nutrition"
 
@@ -75,13 +76,9 @@ function Band({ totals, text }: { totals: Totals; text?: string }) {
   )
 }
 
-/** The largest figure: the energy of a meal, of a day, or of the home page. */
+/** The energy of a meal, of a day, or of the home page. */
 export function EnergyTotal({ totals }: { totals: Totals }) {
   const { i18n } = useTranslation()
 
-  return (
-    <b className="block text-[26px] leading-[1.2] font-bold tracking-[-0.02em] whitespace-nowrap tabular-nums">
-      {energyText(totals.energy_kcal, i18n)}
-    </b>
-  )
+  return <Figure>{energyText(totals.energy_kcal, i18n)}</Figure>
 }

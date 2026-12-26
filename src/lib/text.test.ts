@@ -13,6 +13,16 @@ test.each([
 })
 
 test.each([
+  ["TFL gauche", "TFL gauche"],
+  ["B12", "B12"],
+  ["L'épaule", "l'épaule"],
+  ["À droite", "à droite"],
+  ["É", "é"],
+])("inside a sentence, « %s » is « %s »", (text, inside) => {
+  expect(lowerFirst(text)).toBe(inside)
+})
+
+test.each([
   ["fr", ["Journée ON"], "Journée ON"],
   ["fr", ["Journée ON", "Dimanche"], "Journée ON et Dimanche"],
   ["fr", ["ON", "OFF", "Dimanche"], "ON, OFF et Dimanche"],

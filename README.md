@@ -1,6 +1,6 @@
 # WDAWT – front end
 
-_What Drugs Are We Taking_. The name is a joke: the site is about **food supplements**. Users list the supplements they take, compose their meals and put them in diet days, with their calories, carbs, protein, fibre and fat. Anyone can browse their programs, and the site warns them one week before a supplement runs out. Members also suggest ideas and report bugs, and vote for those of the others.
+_What Drugs Are We Taking_. The name is a joke: the site is about **food supplements**. Users list the supplements they take, compose their meals and put them in diet days, with their calories, carbs, protein, fibre and fat. Anyone can browse their programs, and the site warns them one week before a supplement runs out. Members also note how they feel, every day or every week, and choose whether the other members can read it. They suggest ideas and report bugs, and vote for those of the others.
 
 This repository contains the site. The API lives in [WDAWT/back](https://github.com/WDAWT/back).
 

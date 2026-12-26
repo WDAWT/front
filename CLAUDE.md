@@ -2,7 +2,7 @@
 
 Front end of WDAWT (_What Drugs Are We Taking_), a site to share and track **food supplements**, the meals that go with them and the days that hold them. The name is a joke: in the code, the word is always `supplement`, never `drug`.
 
-The API lives in [WDAWT/back](https://github.com/WDAWT/back). Its `CLAUDE.md` says how we work, and it applies here too: who does what, branches, pull requests, code and documentation in English, answers to the maintainer in French, no secret in the repository. This file only adds what is specific to the front end. The lots are in the issues of this repository (milestone `v0.3`).
+The API lives in [WDAWT/back](https://github.com/WDAWT/back). Its `CLAUDE.md` says how we work, and it applies here too: who does what, branches, pull requests, code and documentation in English, answers to the maintainer in French, no secret in the repository. This file only adds what is specific to the front end. The lots are in the issues of this repository (milestone `v0.4`).
 
 ## Decisions
 
@@ -16,7 +16,7 @@ The maintainer made these choices after the specification was written. They repl
 - **Leaving a form** in which something was typed asks for a confirmation, with the Back button too.
 - **Search engines** must not index the site.
 - **Order of work.** The lots of the issues replace section 9: delivery comes first, and accounts before browsing.
-- **Versions.** One version for each feature: v0.1.0 for the supplements, v0.2.0, _Full Diet_, for the meals and the diet days, v0.3.0 for the ideas and the bugs, the forgotten password and the confirmation of an address.
+- **Versions.** One version for each feature: v0.1.0 for the supplements, v0.2.0, _Full Diet_, for the meals and the diet days, v0.3.0 for the ideas and the bugs, the forgotten password and the confirmation of an address, v0.4.0 for the health entries.
 - **Pull requests.** Each version is delivered in a single pull request per repository, with one commit for each issue.
 
 Do not change the repository of the API from here: tell the maintainer what is missing.
@@ -34,7 +34,7 @@ Do not change the repository of the API from here: tell the maintainer what is m
 | a text, in French or in English                                  | `design/locales/fr.json` and `en.json`                   |
 | the data of the mockups, as the API sends it                     | `design/demo.json`, with `design/images`                 |
 | to click through every screen                                    | `design/prototype.html`, in a browser                    |
-| the places kept for training and health, **not to build**        | `design/later/`                                          |
+| the places kept for training, **not to build**                   | `design/later/`                                          |
 
 - Read `design/SPEC.md` in full before the first line of code. Before building a screen, open all its `.png` and `.html` files.
 - Never guess a size or a colour from a picture: read it in `mockup.css`.
@@ -63,6 +63,7 @@ Vite, React, TypeScript in strict mode, Tailwind CSS 4 and shadcn/ui are the mai
 - **Texts.** None in the components: they all come from `src/locales`, where both files always have the same keys.
 - **API.** Its types are generated, never written by hand. Data from the server only lives in TanStack Query.
 - **Dialogs.** What is open is in the address, and `src/lib/opened.ts` reads and writes it. A step of a form has no address: it says with `useOpened` what the Back button does.
+- **Health.** Only the owner of an entry changes it: an admin has no more rights than any member. « No answer » is never shown as 0.
 - **Nutrition.** Totals come from the API. The browser only computes the lines of a table and the total of a form, with `src/lib/nutrition.ts`. Round once, to show a figure.
 - **Session.** `src/api/session.ts` is the only file that knows the tokens. A page that needs an account gets the handle `MEMBERS_ONLY` in `src/router.tsx`, and nothing else.
 - **Rules.** Doses in words, stock levels, nutrition, dates and numbers are pure functions in `src/lib`, with unit tests that cover the tables of the specification.

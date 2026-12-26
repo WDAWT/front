@@ -15,11 +15,13 @@ import { ForgottenPasswordPage } from "@/pages/forgotten-password"
 import { HomePage } from "@/pages/home"
 import { LogInPage } from "@/pages/log-in"
 import { MyDietDaysPage } from "@/pages/my-diet-days"
+import { MyHealthPage } from "@/pages/my-health"
 import { MyMealsPage } from "@/pages/my-meals"
 import { MyProfilePage } from "@/pages/my-profile"
 import { MySupplementsPage } from "@/pages/my-supplements"
 import { NotFoundPage } from "@/pages/not-found"
 import { PublicDietDaysPage } from "@/pages/public-diet-days"
+import { PublicHealthPage } from "@/pages/public-health"
 import { PublicMealsPage } from "@/pages/public-meals"
 import { PublicProfilePage } from "@/pages/public-profile"
 import { PublicSupplementsPage } from "@/pages/public-supplements"
@@ -57,6 +59,7 @@ export const router = createBrowserRouter([
                   { index: true, Component: PublicSupplementsPage },
                   { path: "meals", Component: PublicMealsPage },
                   { path: "days", Component: PublicDietDaysPage },
+                  { path: "health", Component: PublicHealthPage },
                 ],
               },
               {
@@ -67,6 +70,7 @@ export const router = createBrowserRouter([
                   { index: true, Component: MySupplementsPage },
                   { path: "meals", Component: MyMealsPage },
                   { path: "days", Component: MyDietDaysPage },
+                  { path: "health", Component: MyHealthPage },
                 ],
               },
               {
