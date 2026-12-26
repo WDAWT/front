@@ -24,7 +24,7 @@ type Screen = {
   answers?: Answers
 }
 
-type Answers = Record<string, { status?: number; json: unknown }>
+type Answers = Record<string, { status?: number; json?: unknown }>
 
 // The mockups round the drawings of these icons: a few pixels of their curves differ a little.
 const LANGUAGES = 18
@@ -133,6 +133,10 @@ const NEW_MEMBER = {
   "/users/me/diet-days": { json: [] },
 }
 
+/** The links of the e-mails. */
+const RESET = "/reset-password#token=demo"
+const LINK_OVER = { status: 422, json: { code: "invalid_link" } }
+
 /** Three days hold this meal. */
 const CHICKEN = "Poulet, riz et haricots verts"
 const MY_MEALS = demo.meals[demo.me.id as keyof typeof demo.meals]
@@ -179,6 +183,82 @@ const SCREENS: Screen[] = [
     path: "/register",
     prepare: failToSignUp,
     faint: LANGUAGES + ALERT,
+  },
+  {
+    name: "forgotten-password-light",
+    path: "/login",
+    prepare: forgetPassword,
+    faint: LANGUAGES,
+  },
+  {
+    name: "forgotten-password-dark",
+    path: "/login",
+    prepare: forgetPassword,
+    faint: LANGUAGES,
+  },
+  {
+    name: "forgotten-password-english-light",
+    path: "/forgotten-password",
+    prepare: fillEmailInEnglish,
+    faint: LANGUAGES,
+  },
+  {
+    name: "forgotten-password-limit-light",
+    path: "/login",
+    prepare: reachLimit,
+    faint: LANGUAGES,
+    answers: {
+      "/auth/forgotten-password": {
+        status: 429,
+        json: { code: "email_quota_reached" },
+      },
+    },
+  },
+  {
+    name: "forgotten-password-sent-light",
+    path: "/login",
+    prepare: askForLink,
+    faint: LANGUAGES,
+  },
+  {
+    name: "mobile-forgotten-password-light",
+    path: "/login",
+    prepare: forgetPassword,
+    faint: LANGUAGES,
+  },
+  {
+    name: "mobile-forgotten-password-sent-light",
+    path: "/login",
+    prepare: askForLink,
+    faint: LANGUAGES,
+  },
+  {
+    name: "reset-password-light",
+    path: RESET,
+    prepare: fillNewPassword,
+    faint: LANGUAGES,
+  },
+  {
+    name: "mobile-reset-password-dark",
+    path: RESET,
+    prepare: fillNewPassword,
+    faint: LANGUAGES,
+  },
+  {
+    name: "reset-password-expired-light",
+    path: RESET,
+    prepare: changePassword,
+    faint: LANGUAGES,
+    answers: { "/auth/reset-password": LINK_OVER },
+  },
+  {
+    name: "login-password-changed-light",
+    path: RESET,
+    prepare: async (page) => {
+      await changePassword(page)
+      await fillLogIn(page)
+    },
+    faint: LANGUAGES,
   },
   { name: "home-light", path: "/", isMember: true },
   { name: "home-dark", path: "/", isMember: true },
@@ -712,6 +792,8 @@ const ANSWERS: Answers = {
   "/meals": { status: 201, json: CHICKEN_COPY },
   "/auth/login": { status: 401, json: { code: "wrong_credentials" } },
   "/auth/register": { status: 409, json: { code: "username_taken" } },
+  "/auth/forgotten-password": { status: 204 },
+  "/auth/reset-password": { status: 204 },
 }
 
 for (const screen of SCREENS) {
@@ -823,6 +905,48 @@ async function failToSignUp(page: Page) {
   await page.getByText("Ce nom est déjà pris.").waitFor()
   await page.getByLabel("Mot de passe", { exact: true }).fill("magnes")
   await hideFocus(page)
+}
+
+/** The address typed in the login page follows. */
+async function forgetPassword(page: Page) {
+  await page.getByLabel("E-mail").fill("camille@example.com")
+  await page.getByRole("link", { name: "Mot de passe oublié ?" }).click()
+  await page.getByRole("button", { name: "Envoyer le lien" }).waitFor()
+}
+
+async function fillEmailInEnglish(page: Page) {
+  await speakEnglish(page)
+  await page.getByLabel("E-mail").fill("camille@example.com")
+  await hideFocus(page)
+}
+
+async function reachLimit(page: Page) {
+  await forgetPassword(page)
+  await page.getByRole("button", { name: "Envoyer le lien" }).click()
+  await page.getByRole("alert").waitFor()
+}
+
+async function askForLink(page: Page) {
+  await forgetPassword(page)
+  await page.getByRole("button", { name: "Envoyer le lien" }).click()
+  await page.getByRole("button", { name: "Renvoyer le lien" }).waitFor()
+}
+
+async function fillNewPassword(page: Page) {
+  await page
+    .getByLabel("Nouveau mot de passe", { exact: true })
+    .fill("motdepasse")
+  await hideFocus(page)
+}
+
+async function changePassword(page: Page) {
+  await fillNewPassword(page)
+  await page.getByRole("button", { name: "Changer le mot de passe" }).click()
+  await page
+    .getByRole("link", { name: "Retour à la connexion" })
+    .or(page.getByRole("status"))
+    .waitFor()
+  await page.mouse.move(0, 0)
 }
 
 async function openMenu(page: Page) {

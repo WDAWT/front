@@ -1,7 +1,9 @@
+import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
 import { ApiError } from "@/api/client"
+import { askForNewPassword } from "@/api/emails"
 import { changePassword } from "@/api/me"
 import { Button } from "@/components/ui/button"
 import { Field } from "@/components/ui/field"
@@ -20,7 +22,7 @@ const FIELDS: Record<string, keyof typeof EMPTY> = {
 }
 
 type PasswordFormProps = {
-  /** Tells the browser which password it keeps. */
+  /** Tells the browser which password it keeps, and where to send a link. */
   email?: string
   /** Says if something would be lost by leaving. Must stay the same function. */
   onChange: (hasChanges: boolean) => void
@@ -85,14 +87,46 @@ export function PasswordForm({ email, onChange }: PasswordFormProps) {
           />
         </Field>
       </div>
-      <Button
-        type="submit"
-        variant="outline"
-        isPending={isSubmitting}
-        className="justify-self-start"
-      >
-        {t("settings.changePassword")}
-      </Button>
+      <div className="flex flex-wrap gap-2.5">
+        <Button
+          type="submit"
+          variant="outline"
+          isPending={isSubmitting}
+          className="max-md:grow"
+        >
+          {t("settings.changePassword")}
+        </Button>
+        {email && <ForgottenPassword email={email} />}
+      </div>
     </form>
+  )
+}
+
+/** The link comes to the address of the account: there is nothing to type. */
+function ForgottenPassword({ email }: { email: string }) {
+  const { t } = useTranslation()
+  const [isPending, setIsPending] = useState(false)
+
+  async function send() {
+    setIsPending(true)
+    try {
+      await askForNewPassword(email)
+      showToast(t("email.linkSent", { email }))
+    } catch (error) {
+      showErrorToast(t(errorKey(error)))
+    } finally {
+      setIsPending(false)
+    }
+  }
+
+  return (
+    <Button
+      variant="link"
+      size="sm"
+      isPending={isPending}
+      onClick={() => void send()}
+    >
+      {t("settings.forgotPassword")}
+    </Button>
   )
 }

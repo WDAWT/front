@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router"
 
 import { ApiError, api, dataOf } from "@/api/client"
 import { openSession } from "@/api/session"
+import { AccountTitle } from "@/components/account-text"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Field } from "@/components/ui/field"
 import { Input, PasswordInput } from "@/components/ui/input"
@@ -53,9 +54,7 @@ export function SignUpPage() {
       onSubmit={(event) => void handleSubmit(signUp)(event)}
       className="grid gap-5"
     >
-      <h1 className="text-3xl leading-[1.3] font-bold">
-        {t("auth.signUpTitle")}
-      </h1>
+      <AccountTitle>{t("auth.signUpTitle")}</AccountTitle>
       <Field
         label={t("auth.username")}
         hint={t("auth.usernameHint")}

@@ -6,12 +6,12 @@ import {
   type Location,
 } from "react-router"
 
-import { AccountLayout } from "@/components/account-layout"
+import { AccountLayout, VISITORS_ONLY } from "@/components/account-layout"
 import { Layout, MEMBERS_ONLY } from "@/components/layout"
 import { LoadError } from "@/components/load-error"
+import { ForgottenPasswordPage } from "@/pages/forgotten-password"
 import { HomePage } from "@/pages/home"
 import { LogInPage } from "@/pages/log-in"
-
 import { MyDietDaysPage } from "@/pages/my-diet-days"
 import { MyMealsPage } from "@/pages/my-meals"
 import { MyProfilePage } from "@/pages/my-profile"
@@ -21,6 +21,7 @@ import { PublicDietDaysPage } from "@/pages/public-diet-days"
 import { PublicMealsPage } from "@/pages/public-meals"
 import { PublicProfilePage } from "@/pages/public-profile"
 import { PublicSupplementsPage } from "@/pages/public-supplements"
+import { ResetPasswordPage } from "@/pages/reset-password"
 import { SettingsPage } from "@/pages/settings"
 import { SignUpPage } from "@/pages/sign-up"
 
@@ -33,8 +34,10 @@ export const router = createBrowserRouter([
       {
         Component: AccountLayout,
         children: [
-          { path: "/login", Component: LogInPage },
-          { path: "/register", Component: SignUpPage },
+          { path: "/login", Component: LogInPage, handle: VISITORS_ONLY },
+          { path: "/register", Component: SignUpPage, handle: VISITORS_ONLY },
+          { path: "/forgotten-password", Component: ForgottenPasswordPage },
+          { path: "/reset-password", Component: ResetPasswordPage },
         ],
       },
       {

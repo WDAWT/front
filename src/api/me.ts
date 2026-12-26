@@ -13,12 +13,12 @@ export type Me = components["schemas"]["MyProfile"]
 /** The two photos of a member, with the names of the API. */
 export type ProfilePhoto = "avatar" | "background"
 
-const QUERY_KEY = ["me"]
+export const ME_KEY = ["me"]
 
 /** The profile of the member. A visitor has none. */
 export function useMe() {
   return useQuery({
-    queryKey: QUERY_KEY,
+    queryKey: ME_KEY,
     queryFn: ({ signal }) => dataOf(api.GET("/api/v1/users/me", { signal })),
     enabled: useSession() === "member",
   })
@@ -31,14 +31,14 @@ export function isAdmin(me: Me | undefined): boolean {
 
 /** To call after a change. Never fails: without an answer, the page keeps what it shows. */
 export function refreshMe(): Promise<void> {
-  return queryClient.invalidateQueries({ queryKey: QUERY_KEY })
+  return queryClient.invalidateQueries({ queryKey: ME_KEY })
 }
 
 export async function editMe(
   body: components["schemas"]["EditProfileRequest"]
 ): Promise<Me> {
   const me = await dataOf(api.PATCH("/api/v1/users/me", { body }))
-  queryClient.setQueryData(QUERY_KEY, me)
+  queryClient.setQueryData(ME_KEY, me)
   if (body.username !== undefined) refreshMembers()
   return me
 }

@@ -139,6 +139,48 @@ export async function buy(
   await callApi(page, "POST", `/supplements/${supplementId}/restocks`, purchase)
 }
 
+/**
+ * The API stops by itself after 60 links a day to confirm an address, and the other tests reach this
+ * limit. Starts the day again, in the database of `docker compose up`.
+ */
+export function renewEmails() {
+  const command = "compose exec -T postgres psql -U wdawt -d wdawt -c"
+  execFileSync("docker", [...command.split(" "), "DELETE FROM daily_emails"], {
+    stdio: "pipe",
+  })
+}
+
+/** The mailbox of `docker compose up`, which receives every e-mail of the API. */
+const MAILBOX = "http://localhost:8125/api/v1"
+
+type Message = { ID: string; Subject: string }
+
+/** Waits for the e-mails that someone received, and gives them, the last one first. */
+export async function emailsOf(page: Page, email: string, count: number) {
+  const query = new URLSearchParams({ query: `to:"${email}"` })
+  let messages: Message[] = []
+  await expect(async () => {
+    const answer = await page.request.get(`${MAILBOX}/search?${query}`)
+    messages = (await answer.json()).messages
+    expect(messages).toHaveLength(count)
+  }).toPass({ timeout: 10_000 })
+  return Promise.all(
+    messages.map(async ({ ID, Subject }) => {
+      const answer = await page.request.get(`${MAILBOX}/message/${ID}`)
+      const { Text } = (await answer.json()) as { Text: string }
+      return {
+        subject: Subject,
+        // The address in the e-mail is the one of this site.
+        link: Text.match(/http:\/\/localhost:3000\S+/)?.[0] ?? "",
+      }
+    })
+  )
+}
+
+/** The band under the bar of a member whose address is not confirmed yet. */
+export const reminder = (page: Page) =>
+  page.getByRole("status").filter({ hasText: "ton adresse" })
+
 let adminEmail: string | undefined
 
 /** Goes to a page as an admin. */
