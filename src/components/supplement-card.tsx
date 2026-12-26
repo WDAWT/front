@@ -1,4 +1,3 @@
-import { PlusIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router"
@@ -8,7 +7,7 @@ import { SupplementPhoto } from "@/components/supplement-photo"
 import { Skeleton } from "@/components/ui/skeleton"
 import { WeekRack } from "@/components/week-rack"
 import { doseAmount, shortDoseFrequency } from "@/lib/dose"
-import { ADD_LINK, sheetLink, type SheetTab } from "@/lib/opened"
+import { sheetLink, type SheetTab } from "@/lib/opened"
 import { cn } from "@/lib/utils"
 
 const cardClassName =
@@ -73,23 +72,6 @@ export function SupplementCard({
           </p>
         )}
       </div>
-    </Link>
-  )
-}
-
-/** The first card of your own profile: it opens the form. */
-export function AddCard() {
-  const { t } = useTranslation()
-
-  return (
-    <Link
-      {...ADD_LINK}
-      className="flex h-full min-h-37.5 items-center justify-center gap-3.5 rounded-card border-[1.5px] border-dashed border-input p-3.5 font-semibold text-accent-foreground hover:border-pill-soft"
-    >
-      <span className="grid size-11 place-items-center rounded-full bg-accent">
-        <PlusIcon className="size-6.5" />
-      </span>
-      {t("form.addTitle")}
     </Link>
   )
 }

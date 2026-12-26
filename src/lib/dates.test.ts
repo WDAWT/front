@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest"
 
-import { daysBetween, longDate, shortDate, today } from "./dates"
+import { daysBetween, dayTitle, longDate, shortDate, today } from "./dates"
 
 beforeEach(() => void vi.useFakeTimers())
 afterEach(() => void vi.useRealTimers())
@@ -48,4 +48,11 @@ test.each([
 test("a purchase always has its year", () => {
   expect(longDate("2026-12-03", "fr")).toBe("3 décembre 2026")
   expect(longDate("2026-12-03", "en")).toBe("December 3, 2026")
+})
+
+test("the home page says which day it is", () => {
+  const moment = new Date(2026, 11, 24, 14, 30)
+
+  expect(dayTitle(moment, "fr")).toBe("Jeudi 24 décembre")
+  expect(dayTitle(moment, "en")).toBe("Thursday, December 24")
 })

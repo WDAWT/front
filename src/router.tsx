@@ -9,11 +9,18 @@ import {
 import { AccountLayout } from "@/components/account-layout"
 import { Layout, MEMBERS_ONLY } from "@/components/layout"
 import { LoadError } from "@/components/load-error"
+import { HomePage } from "@/pages/home"
 import { LogInPage } from "@/pages/log-in"
-import { MembersPage } from "@/pages/members"
+
+import { MyDietDaysPage } from "@/pages/my-diet-days"
+import { MyMealsPage } from "@/pages/my-meals"
 import { MyProfilePage } from "@/pages/my-profile"
+import { MySupplementsPage } from "@/pages/my-supplements"
 import { NotFoundPage } from "@/pages/not-found"
+import { PublicDietDaysPage } from "@/pages/public-diet-days"
+import { PublicMealsPage } from "@/pages/public-meals"
 import { PublicProfilePage } from "@/pages/public-profile"
+import { PublicSupplementsPage } from "@/pages/public-supplements"
 import { SettingsPage } from "@/pages/settings"
 import { SignUpPage } from "@/pages/sign-up"
 
@@ -36,9 +43,26 @@ export const router = createBrowserRouter([
           {
             ErrorBoundary: BrokenPage,
             children: [
-              { path: "/", Component: MembersPage },
-              { path: "/users/:userId", Component: PublicProfilePage },
-              { path: "/me", Component: MyProfilePage, handle: MEMBERS_ONLY },
+              { path: "/", Component: HomePage },
+              {
+                path: "/users/:userId",
+                Component: PublicProfilePage,
+                children: [
+                  { index: true, Component: PublicSupplementsPage },
+                  { path: "meals", Component: PublicMealsPage },
+                  { path: "days", Component: PublicDietDaysPage },
+                ],
+              },
+              {
+                path: "/me",
+                Component: MyProfilePage,
+                handle: MEMBERS_ONLY,
+                children: [
+                  { index: true, Component: MySupplementsPage },
+                  { path: "meals", Component: MyMealsPage },
+                  { path: "days", Component: MyDietDaysPage },
+                ],
+              },
               {
                 path: "/settings",
                 Component: SettingsPage,

@@ -4,13 +4,24 @@ import {
   API,
   callApi,
   logIn,
+  members,
   menu,
   PASSWORD,
   signUp,
   visitAsAdmin,
   visitProfile,
 } from "./helpers.ts"
-import { button, card, question, sheet, toast } from "./my-page.ts"
+import {
+  addDay,
+  addFood,
+  addMeal,
+  button,
+  card,
+  question,
+  sheet,
+  tab,
+  toast,
+} from "./my-page.ts"
 
 test.use({ locale: "fr-FR" })
 
@@ -20,12 +31,20 @@ test("an admin deletes an account, which is gone from the list", async ({
   page,
 }) => {
   const { id, name } = await visitProfile(page, { name: "Zinc" })
-  let members = [{ id, username: name, avatar_url: null }]
+  const member = {
+    id,
+    username: name,
+    avatar_url: null,
+    supplements_count: 1,
+    meals_count: 0,
+    diet_days_count: 0,
+  }
+  let everyone = [member]
   let answer = () => {}
   let isReady = Promise.resolve()
   await page.route(`${API}/users?*`, async (route) => {
     await isReady
-    await route.fulfill({ json: { items: members, total: members.length } })
+    await route.fulfill({ json: { items: everyone, total: everyone.length } })
   })
   await visitAsAdmin(page, "/")
   await card(page, name).click()
@@ -37,20 +56,20 @@ test("an admin deletes an account, which is gone from the list", async ({
   await expect(question(page)).toBeHidden()
   await expect(title(page)).toHaveText(name)
 
-  members = []
+  everyone = []
   isReady = new Promise((resolve) => (answer = resolve))
   await button(page, "Supprimer ce compte").click()
   await button(page, "Supprimer").click()
   await expect(toast(page, "Compte supprimé")).toBeVisible()
   await expect(page).toHaveURL("/")
-  await expect(title(page)).toHaveText("Membres")
+  await expect(members(page)).toHaveText("Membres")
   // Not even while the new list is coming.
   expect(await card(page, name).count()).toBe(0)
   answer()
-  await expect(title(page)).toHaveText("Membres0")
+  await expect(members(page)).toHaveText("Membres0")
 
   await page.goBack()
-  await expect(title(page)).toHaveText("Membres0")
+  await expect(members(page)).toHaveText("Membres0")
   await page.goto(`/users/${id}`)
   await expect(title(page)).toHaveText("Profil introuvable")
 })
@@ -71,7 +90,53 @@ test("an admin deletes the supplement of someone else", async ({ page }) => {
   await expect(question(page)).toBeHidden()
   await expect(card(page, "Zinc")).toHaveCount(0)
   await expect(card(page, "Fer")).toBeVisible()
-  await expect(page.getByRole("main")).toContainText("1 complément")
+  await expect(tab(page, "Compléments")).toHaveText(/1$/)
+})
+
+test("an admin deletes the meal and the day of someone else", async ({
+  page,
+}) => {
+  await page.goto("/register")
+  await signUp(page)
+  const { id } = await callApi<{ id: string }>(page, "GET", "/users/me")
+  const food = await addFood(page, {})
+  const foods = [{ food_id: food.id, quantity: 100 }]
+  const meals = [
+    await addMeal(page, { name: "Collation", foods }),
+    await addMeal(page, { name: "Dîner", foods }),
+  ]
+  await addDay(page, {
+    name: "Journée ON",
+    meals: meals.map(({ id }) => ({ time: "08:00", meal_id: id })),
+  })
+  await page.evaluate(() => localStorage.clear())
+  await visitAsAdmin(page, `/users/${id}/meals`)
+
+  await card(page, "Collation").click()
+  const meal = sheet(page, "Collation")
+  await expect(meal.getByRole("link", { name: "Modifier" })).toHaveCount(0)
+  await expect(meal.getByRole("link", { name: "Dupliquer" })).toHaveCount(0)
+  await meal.getByRole("button", { name: "Supprimer" }).click()
+  await expect(button(page, "Annuler")).toBeFocused()
+  await button(page, "Supprimer").click()
+  await expect(toast(page, "Repas supprimé")).toBeVisible()
+  await expect(card(page, "Collation")).toHaveCount(0)
+  await expect(tab(page, "Repas")).toHaveText(/1$/)
+
+  // The day has lost it too.
+  await tab(page, "Journées").click()
+  await expect(card(page, "Journée ON")).toContainText("1 repas, à 08:00")
+  await card(page, "Journée ON").click()
+  await sheet(page, "Journée ON")
+    .getByRole("button", { name: "Supprimer" })
+    .click()
+  await expect(question(page)).toContainText("Ses repas restent sur le profil.")
+  await button(page, "Supprimer").click()
+  await expect(toast(page, "Journée supprimée")).toBeVisible()
+  await expect(page).toHaveURL(`/users/${id}/days`)
+  await expect(page.getByRole("main")).toContainText(
+    "n'a pas encore créé de journée."
+  )
 })
 
 test("only an admin sees these buttons, and not on their own page", async ({

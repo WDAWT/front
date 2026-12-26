@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Food add light</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<div class="app shell">
+  <div class="scroll">
+    <header class="nav">
+      <div class="nav-side">
+        <div class="nav-pop">
+          <button class="nav-user" aria-haspopup="menu" aria-label="Ouvrir le menu du profil">
+            <img class="avatar" src="../images/avatar-camille.webp" alt="">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </div>
+        <div class="nav-pop">
+          <button class="icon-btn" aria-haspopup="dialog" aria-label="Notifications, 2 non lues">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="bell"><path d="M10.27 21a2 2 0 0 0 3.46 0"></path><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"></path></svg>
+            <span class="badge-count">2</span>
+          </button>
+        </div>
+      </div>
+      <button class="wordmark" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M6.6 11.3V7a5.4 5.4 0 0 1 10.8 0v4.3z" style="fill: var(--primary)"></path><path d="M6.6 12.7V17a5.4 5.4 0 0 0 10.8 0v-4.3z" style="fill: var(--pill-soft)"></path></g></svg><span class="long">What Drugs Are We Taking</span><span class="short">WDAWT</span></button>
+      <div class="nav-side end">
+        <button class="icon-btn" aria-label="Passer en mode sombre">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="moon"><path d="M20.99 12.49a9 9 0 1 1-9.48-9.48c.41-.02.62.46.4.8a6 6 0 0 0 8.27 8.27c.35-.21.83 0 .81.41"></path></svg>
+        </button>
+      </div>
+    </header>
+    <main class="wrap profile">
+      <header class="profile-head">
+        <img class="cover" src="../images/couverture-collines.webp" alt="">
+        <div class="profile-id">
+          <img class="avatar" src="../images/avatar-camille.webp" alt="">
+          <div class="profile-name alone"><h1>Camille</h1></div>
+          <div class="profile-actions"><button class="btn btn-outline"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="pencil"><path d="M21.17 6.81a2.82 2.82 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4"></path></svg>Modifier mon profil</button></div>
+        </div>
+      </header>
+      <div class="profile-tabs">
+        <div class="tabs" role="tablist" aria-label="Rubriques du profil">
+          <button role="tab" class=""><span class="long">Compléments alimentaires</span><span class="short">Compléments</span><span class="n">&nbsp;7</span></button><button role="tab" aria-selected="" class="on"><span class="long">Repas</span><span class="short">Repas</span><span class="n">&nbsp;7</span></button><button role="tab" class=""><span class="long">Journées alimentaires</span><span class="short">Journées</span><span class="n">&nbsp;3</span></button>
+        </div>
+        <div class="tab-tools"><button class="link-btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="apple"><path d="M12 6.528V3a1 1 0 0 1 1-1"></path><path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21"></path></svg>Mes aliments</button></div>
+      </div>
+      <div class="phone"><div class="phone-tools"><button class="btn btn-outline"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="apple"><path d="M12 6.528V3a1 1 0 0 1 1-1"></path><path d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21"></path></svg>Mes aliments</button></div></div>
+      <section class="supps">
+        <button class="supp supp-add"><span class="plus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="plus"><path d="M5 12h14M12 5v14"></path></svg></span><span>Créer un repas</span></button>
+        <button class="eat">
+          <span class="eat-top"><span class="eat-name">Porridge banane</span><span class="eat-kcal">433&nbsp;kcal</span><span class="eat-sub">Flocons d'avoine, lait demi-écrémé, banane, myrtille</span></span>
+          <span class="eat-body"><span class="split" aria-hidden="true"><i class="c" style="flex-grow: 278.5"></i><i class="p" style="flex-grow: 60.6"></i><i class="f" style="flex-grow: 74"></i></span><span class="macros"><span class="macro"><span><i class="key c"></i>Glucides</span><b>70&nbsp;g</b></span><span class="macro"><span><i class="key p"></i>Protéines</span><b>15&nbsp;g</b></span><span class="macro"><span><i class="key fi"></i>Fibres</span><b>11&nbsp;g</b></span><span class="macro"><span><i class="key f"></i>Lipides</span><b>8,2&nbsp;g</b></span></span></span>
+          <span class="eat-foot"><span class="minis"><span class="mini"><img src="../images/produit-vitamine-d3.webp" alt=""></span></span><span>Vitamine D3</span></span>
+        </button><button class="eat">
+          <span class="eat-top"><span class="eat-name">Poulet, riz et haricots verts</span><span class="eat-kcal">629&nbsp;kcal</span><span class="eat-sub">Riz blanc, poulet, haricot vert</span></span>
+          <span class="eat-body"><span class="split" aria-hidden="true"><i class="c" style="flex-grow: 307.6"></i><i class="p" style="flex-grow: 241.1"></i><i class="f" style="flex-grow: 42.3"></i></span><span class="macros"><span class="macro"><span><i class="key c"></i>Glucides</span><b>77&nbsp;g</b></span><span class="macro"><span><i class="key p"></i>Protéines</span><b>60&nbsp;g</b></span><span class="macro"><span><i class="key fi"></i>Fibres</span><b>17&nbsp;g</b></span><span class="macro"><span><i class="key f"></i>Lipides</span><b>4,7&nbsp;g</b></span></span></span>
+          <span class="eat-foot"><span class="minis"><span class="mini"><img src="../images/produit-creatine.webp" alt=""></span><span class="mini"><img src="../images/produit-omega-3.webp" alt=""></span></span><span>Créatine monohydrate, Oméga-3</span></span>
+        </button><button class="eat">
+          <span class="eat-top"><span class="eat-name">Skyr, amandes et whey</span><span class="eat-kcal">329&nbsp;kcal</span><span class="eat-sub">Skyr nature, amande</span></span>
+          <span class="eat-body"><span class="split" aria-hidden="true"><i class="c" style="flex-grow: 37.6"></i><i class="p" style="flex-grow: 180.1"></i><i class="f" style="flex-grow: 105.8"></i></span><span class="macros"><span class="macro"><span><i class="key c"></i>Glucides</span><b>9,4&nbsp;g</b></span><span class="macro"><span><i class="key p"></i>Protéines</span><b>45&nbsp;g</b></span><span class="macro"><span><i class="key fi"></i>Fibres</span><b>2,5&nbsp;g</b></span><span class="macro"><span><i class="key f"></i>Lipides</span><b>12&nbsp;g</b></span></span></span>
+          <span class="eat-foot"><span class="minis"><span class="mini"><img src="../images/produit-whey.webp" alt=""></span></span><span>Whey native vanille</span></span>
+        </button><button class="eat">
+          <span class="eat-top"><span class="eat-name">Saumon, patate douce et brocoli</span><span class="eat-kcal">676&nbsp;kcal</span><span class="eat-sub">Saumon, patate douce, brocoli, huile d'olive vierge extra</span></span>
+          <span class="eat-body"><span class="split" aria-hidden="true"><i class="c" style="flex-grow: 183.2"></i><i class="p" style="flex-grow: 192.8"></i><i class="f" style="flex-grow: 276"></i></span><span class="macros"><span class="macro"><span><i class="key c"></i>Glucides</span><b>46&nbsp;g</b></span><span class="macro"><span><i class="key p"></i>Protéines</span><b>48&nbsp;g</b></span><span class="macro"><span><i class="key fi"></i>Fibres</span><b>12&nbsp;g</b></span><span class="macro"><span><i class="key f"></i>Lipides</span><b>31&nbsp;g</b></span></span></span>
+          <span class="eat-foot"><span class="minis"><span class="mini"><img src="../images/produit-omega-3.webp" alt=""></span></span><span>Oméga-3</span></span>
+        </button><button class="eat">
+          <span class="eat-top"><span class="eat-name">Avant de dormir</span><span class="eat-sub">Seulement des compléments</span></span>
+          <span class="takes"><span class="take"><span class="mini"><img src="../images/produit-magnesium.webp" alt=""></span><span><b>Magnésium bisglycinate</b><span class="muted">2&nbsp;gélules</span></span></span><span class="take"><span class="mini"><img src="../images/produit-zinc.webp" alt=""></span><span><b>Zinc</b><span class="muted">1&nbsp;comprimé</span></span></span></span>
+        </button><button class="eat">
+          <span class="eat-top"><span class="eat-name">Œufs, pain complet et avocat</span><span class="eat-kcal">490&nbsp;kcal</span><span class="eat-sub">Œuf dur, pain complet ou intégral, avocat</span></span>
+          <span class="eat-body"><span class="split" aria-hidden="true"><i class="c" style="flex-grow: 134.3"></i><i class="p" style="flex-grow: 99.6"></i><i class="f" style="flex-grow: 235.1"></i></span><span class="macros"><span class="macro"><span><i class="key c"></i>Glucides</span><b>34&nbsp;g</b></span><span class="macro"><span><i class="key p"></i>Protéines</span><b>25&nbsp;g</b></span><span class="macro"><span><i class="key fi"></i>Fibres</span><b>8,4&nbsp;g</b></span><span class="macro"><span><i class="key f"></i>Lipides</span><b>26&nbsp;g</b></span></span></span>
+          <span class="eat-foot"><span class="minis"><span class="mini"><img src="../images/produit-vitamine-d3.webp" alt=""></span></span><span>Vitamine D3</span></span>
+        </button><button class="eat">
+          <span class="eat-top"><span class="eat-name">Pâtes bolognaise</span><span class="eat-kcal">630&nbsp;kcal</span><span class="eat-sub">Pâtes sèches, bœuf, sauce tomate maison</span></span>
+          <span class="eat-body"><span class="split" aria-hidden="true"><i class="c" style="flex-grow: 325.4"></i><i class="p" style="flex-grow: 191.8"></i><i class="f" style="flex-grow: 100.4"></i></span><span class="macros"><span class="macro"><span><i class="key c"></i>Glucides</span><b>81&nbsp;g</b></span><span class="macro"><span><i class="key p"></i>Protéines</span><b>48&nbsp;g</b></span><span class="macro"><span><i class="key fi"></i>Fibres</span><b>≥&nbsp;5,3&nbsp;g</b></span><span class="macro"><span><i class="key f"></i>Lipides</span><b>11&nbsp;g</b></span></span></span>
+          <span class="eat-foot"><span class="minis"><span class="mini"><img src="../images/produit-omega-3.webp" alt=""></span></span><span>Oméga-3</span></span>
+        </button>
+      </section>
+    </main>
+  </div>
+  <div class="overlay">
+    <button class="scrim" aria-label="Fermer"></button>
+    <div class="dialog full" role="dialog" aria-modal="true" aria-label="Aliment" style="max-width: 720px">
+      <button class="icon-btn dialog-close" aria-label="Fermer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="x"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+      <div class="dialog-head">
+        <h2>Créer un aliment</h2>
+        <p class="muted">Recopie l'étiquette. Toi seul le retrouves dans la recherche.</p>
+      </div>
+      <div class="dialog-body">
+        <div class="field"><label class="label" for="a-name">Nom</label><input class="input" id="a-name" maxlength="100" value="Kéfir" placeholder="Ex. : Skyr nature" style=""></div>
+        <div class="group">
+          <div class="label-row"><span class="label">Valeurs nutritionnelles pour</span><div class="segmented" role="group" aria-label="Valeurs pour"><button class="">100 g</button><button class="on" aria-pressed="">100 ml</button></div></div>
+          <div class="values">
+            <div class="field"><label class="label" for="a-kcal">Calories</label><span class="input-wrap kcal"><input class="input" id="a-kcal" inputmode="decimal" value="51" style=""><span class="suffix">kcal</span></span></div>
+            <div class="field"><label class="label" for="a-carb">Glucides</label><span class="input-wrap"><input class="input" id="a-carb" inputmode="decimal" value="4,5" style=""><span class="suffix">g</span></span></div>
+            <div class="field"><label class="label" for="a-prot">Protéines</label><span class="input-wrap"><input class="input" id="a-prot" inputmode="decimal" value="3,3" style=""><span class="suffix">g</span></span></div>
+            <div class="field"><label class="label" for="a-fib">Fibres</label><span class="input-wrap"><input class="input" id="a-fib" inputmode="decimal" value="" placeholder="?" style=""><span class="suffix">g</span></span></div>
+            <div class="field"><label class="label" for="a-fat">Lipides</label><span class="input-wrap"><input class="input" id="a-fat" inputmode="decimal" value="2" style=""><span class="suffix">g</span></span></div>
+          </div>
+          <p class="hint">Laisse les fibres vides si l'étiquette n'en parle pas.</p>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button class="btn btn-outline">Retour au repas</button>
+        <button class="btn btn-primary">Ajouter au repas</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

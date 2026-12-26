@@ -29,11 +29,14 @@ export function TableHead({ className, ...props }: ComponentProps<"th">) {
   )
 }
 
-export function TableBody(props: ComponentProps<"tbody">) {
+export function TableBody({ className, ...props }: ComponentProps<"tbody">) {
   return (
     <tbody
       data-slot="table-body"
-      className="*:last:*:border-b-0 [&_td,&_th]:h-12 [&_td,&_th]:border-b [&_td,&_th]:font-normal"
+      className={cn(
+        "*:last:*:border-b-0 [&_td,&_th]:h-12 [&_td,&_th]:border-b [&_td,&_th]:font-normal",
+        className
+      )}
       {...props}
     />
   )

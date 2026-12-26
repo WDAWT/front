@@ -215,7 +215,7 @@ function Item({ notification, supplementName, onLeave }: ItemProps) {
     <Row isUnread={isUnread}>
       {supplementId ? (
         <Link
-          {...onMyPage(sheetLink(supplementId, "stock"), pathname)}
+          {...onMyPage(sheetLink(supplementId, "stock"), "/me", pathname)}
           onClick={() => {
             onLeave()
             if (isUnread) void reading.run(() => markRead(id))

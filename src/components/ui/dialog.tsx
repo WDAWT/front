@@ -43,14 +43,17 @@ export function DialogContent({
 export function AlertDialogContent({
   title,
   text,
+  finalFocus,
   children,
 }: {
   title: string
   text: string
+  /** Where the focus goes once it is closed. */
+  finalFocus?: DialogPrimitive.Popup.Props["finalFocus"]
   children: ComponentProps<"div">["children"]
 }) {
   return (
-    <Popup className="md:max-w-115">
+    <Popup finalFocus={finalFocus} className="md:max-w-115">
       <DialogHeader>{title}</DialogHeader>
       <DialogBody>
         <DialogPrimitive.Description className="text-muted-foreground">
@@ -86,12 +89,19 @@ function Popup({ isFull, className, ...props }: DialogContentProps) {
   )
 }
 
-export function DialogHeader({ children }: { children: string }) {
+export function DialogHeader({
+  hint,
+  children,
+}: {
+  hint?: string
+  children: string
+}) {
   return (
     <div className="shrink-0 pt-4.5 pr-16 pb-1.5 pl-4.5 md:pt-6 md:pr-18 md:pl-7">
       <DialogTitle className="text-xl font-strong wrap-anywhere">
         {children}
       </DialogTitle>
+      {hint && <p className="mt-1 text-muted-foreground">{hint}</p>}
     </div>
   )
 }

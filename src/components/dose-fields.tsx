@@ -54,7 +54,7 @@ export function DoseFields({ form, isUnitLocked, hint }: DoseFieldsProps) {
           <Select
             aria-describedby={errors.dose_unit && errorId}
             disabled={isUnitLocked}
-            {...register("dose_unit")}
+            {...register("dose_unit", { deps: ["nutrition"] })}
           >
             {DOSE_UNITS.map((unit) => (
               <option key={unit} value={unit}>

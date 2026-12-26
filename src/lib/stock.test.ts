@@ -1,7 +1,13 @@
 import { afterAll, beforeAll, describe, expect, test } from "vitest"
 
 import i18n, { type Language } from "./i18n"
-import { stockAmount, stockCountdown, stockEnd, stockLevel } from "./stock"
+import {
+  stockAmount,
+  stockCountdown,
+  stockEnd,
+  stockLevel,
+  toBuyAgain,
+} from "./stock"
 
 const TODAY = "2026-12-24"
 
@@ -14,6 +20,17 @@ test.each([
   ["2027-01-01", "ok"],
 ])("what runs out on %s is %s", (runs_out_on, level) => {
   expect(stockLevel({ runs_out_on }, TODAY)).toBe(level)
+})
+
+test("what to buy again starts with the most urgent", () => {
+  const days = ["2027-01-01", "2026-12-31", null, "2026-12-20", "2026-12-25"]
+  const supplements = days.map((runs_out_on) => ({ runs_out_on }))
+
+  expect(toBuyAgain(supplements, TODAY).map((one) => one.runs_out_on)).toEqual([
+    "2026-12-20",
+    "2026-12-25",
+    "2026-12-31",
+  ])
 })
 
 const EXAMPLES: Record<

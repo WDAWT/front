@@ -1,7 +1,13 @@
 import type { components } from "@/api/schema"
 
 import type { ErrorKey } from "./errors"
-import { formatNumber } from "./numbers"
+import { numberField, parseNumber } from "./numbers"
+import {
+  areSameValues,
+  nutritionFieldsOf,
+  nutritionOf,
+  type NutritionFields,
+} from "./nutrition-form"
 
 type Supplement = components["schemas"]["SupplementResponse"]
 type NewSupplement = components["schemas"]["CreateSupplementRequest"]
@@ -15,6 +21,7 @@ export type SupplementFields = {
   dose_unit: components["schemas"]["DoseUnit"]
   intakes_per_day: number
   days_per_week: number
+  nutrition: NutritionFields
   timing: string
   purchase_url: string
   affiliate_code: string
@@ -31,8 +38,6 @@ export const DOSE_UNITS = [
   "sachet",
 ] as const
 
-const MOST = 9_999_999.999
-
 /** The fields of a supplement, or those of a new one. */
 export function fieldsOf(
   supplement: Supplement | undefined,
@@ -41,12 +46,11 @@ export function fieldsOf(
   return {
     name: supplement?.name ?? "",
     strength: supplement?.strength ?? "",
-    dose_amount: formatNumber(supplement?.dose_amount ?? 1, language, {
-      useGrouping: false,
-    }),
+    dose_amount: numberField(supplement?.dose_amount ?? 1, language),
     dose_unit: supplement?.dose_unit ?? "capsule",
     intakes_per_day: supplement?.intakes_per_day ?? 1,
     days_per_week: supplement?.days_per_week ?? 7,
+    nutrition: nutritionFieldsOf(supplement?.nutrition, language),
     timing: supplement?.timing ?? "",
     purchase_url: supplement?.purchase_url ?? "",
     affiliate_code: supplement?.affiliate_code ?? "",
@@ -54,11 +58,9 @@ export function fieldsOf(
   }
 }
 
-/** With the comma or the point. Gives nothing for what the API would refuse. */
+/** Gives nothing for what the API would refuse. */
 export function parseAmount(text: string): number | undefined {
-  if (!/^(\d+([.,]\d{0,3})?|[.,]\d{1,3})$/.test(text.trim())) return undefined
-  const amount = Number(text.replace(",", "."))
-  return amount > 0 && amount <= MOST ? amount : undefined
+  return parseNumber(text) || undefined
 }
 
 /** What the API receives for a new supplement. The fields are valid. */
@@ -67,6 +69,7 @@ export function supplementOf(fields: SupplementFields): NewSupplement {
     ...fields,
     name: fields.name.trim(),
     dose_amount: parseAmount(fields.dose_amount)!,
+    nutrition: nutritionOf(fields.nutrition),
     strength: textOrNull(fields.strength),
     timing: textOrNull(fields.timing),
     purchase_url: textOrNull(fields.purchase_url),
@@ -80,11 +83,18 @@ export function changesOf(
   supplement: Supplement,
   fields: SupplementFields
 ): Changes {
-  return Object.fromEntries(
+  const changes: Changes = Object.fromEntries(
     Object.entries(supplementOf(fields)).filter(
-      ([key, value]) => value !== supplement[key as keyof Supplement]
+      ([key, value]) =>
+        key !== "nutrition" && value !== supplement[key as keyof Supplement]
     )
   )
+  const nutrition = nutritionOf(fields.nutrition)
+  // The values were for the former unit.
+  if (changes.dose_unit || !areSameValues(nutrition, supplement.nutrition)) {
+    changes.nutrition = nutrition
+  }
+  return changes
 }
 
 // The rules of the API (src/domain/model/supplement.py), to answer without waiting for it. Each

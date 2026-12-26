@@ -97,6 +97,10 @@ export async function callApi<Answer>(
   )
 }
 
+/** On the home page, with how many there are. */
+export const members = (page: Page) =>
+  page.getByRole("main").getByRole("heading", { name: /^Membres/ })
+
 /** A new member with some supplements, seen by a visitor. */
 export async function visitProfile(page: Page, ...supplements: object[]) {
   await page.goto("/register")
@@ -113,9 +117,9 @@ export async function visitProfile(page: Page, ...supplements: object[]) {
   }
   await logOut(page)
   await page.goto("/")
-  await expect(page.getByRole("heading")).toContainText("Membres")
+  await expect(members(page)).toBeVisible()
   await page.goto(`/users/${id}`)
-  await expect(page.getByRole("heading")).toHaveText(name)
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(name)
   return { id, name, supplements: added }
 }
 

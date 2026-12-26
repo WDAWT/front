@@ -4,6 +4,7 @@ import {
   API,
   callApi,
   logIn,
+  members,
   menu,
   PASSWORD,
   signUp,
@@ -434,7 +435,7 @@ test("a deleted account leads to the members, as a visitor", async ({
   await button(page, "Supprimer").click()
   await expect(page).toHaveURL("/")
   await expect(page.getByRole("link", { name: "Se connecter" })).toBeVisible()
-  await expect(page.getByRole("heading")).toContainText("Membres")
+  await expect(members(page)).toBeVisible()
   await expect(otherTab).toHaveURL("/login?next=%2Fme")
 
   await page.goto(`/users/${id}`)

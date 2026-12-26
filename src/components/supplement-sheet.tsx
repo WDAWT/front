@@ -2,29 +2,27 @@ import { ExternalLinkIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 
-import type { Supplement } from "@/api/members"
+import type { Meal, Supplement } from "@/api/members"
 import { AffiliateCode } from "@/components/affiliate-code"
 import { SupplementPhoto } from "@/components/supplement-photo"
 import { buttonVariants } from "@/components/ui/button"
-import {
-  Dialog,
-  DialogContent,
-  DialogFooter,
-  DialogTitle,
-} from "@/components/ui/dialog"
-import { Drawer, DrawerContent } from "@/components/ui/drawer"
+import { DialogFooter, DialogTitle } from "@/components/ui/dialog"
+import { Sheet } from "@/components/ui/sheet"
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs"
 import { WeekRack } from "@/components/week-rack"
 import { doseAmount, doseFrequency } from "@/lib/dose"
+import { mealsWithSupplement } from "@/lib/meal"
+import { nutritionText } from "@/lib/nutrition"
 import type { SheetTab } from "@/lib/opened"
 import { shopOf } from "@/lib/shop"
-import { useIsPhone } from "@/lib/use-is-phone"
 import { cn } from "@/lib/utils"
 
 type SupplementSheetProps = {
   isOpen: boolean
   /** Still there while the sheet closes. */
   supplement?: Supplement
+  /** Those of the same member, once they are loaded. */
+  meals?: Meal[]
   onClose: (reason: string) => void
   /** For its owner. */
   owner?: OwnerProps
@@ -41,34 +39,26 @@ type OwnerProps = {
   stock: ReactNode
 }
 
-/** Opens above a profile: a window on a computer, from the bottom on a phone. */
+/** Opens above a profile. */
 export function SupplementSheet({
   isOpen,
   supplement,
+  meals = [],
   onClose,
   owner,
   buttons,
   children,
 }: SupplementSheetProps) {
-  const isPhone = useIsPhone()
-  const onOpenChange = (_: boolean, { reason }: { reason: string }) =>
-    onClose(reason)
-  const content = supplement && (
-    <>
-      <Details supplement={supplement} owner={owner} />
-      {buttons && <DialogFooter>{buttons}</DialogFooter>}
-      {children}
-    </>
-  )
-
-  return isPhone ? (
-    <Drawer open={isOpen} onOpenChange={onOpenChange}>
-      <DrawerContent>{content}</DrawerContent>
-    </Drawer>
-  ) : (
-    <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-220">{content}</DialogContent>
-    </Dialog>
+  return (
+    <Sheet isOpen={isOpen} onClose={onClose}>
+      {supplement && (
+        <>
+          <Details supplement={supplement} meals={meals} owner={owner} />
+          {buttons && <DialogFooter>{buttons}</DialogFooter>}
+          {children}
+        </>
+      )}
+    </Sheet>
   )
 }
 
@@ -80,9 +70,11 @@ const panelClassName =
 
 function Details({
   supplement,
+  meals,
   owner,
 }: {
   supplement: Supplement
+  meals: Meal[]
   owner?: OwnerProps
 }) {
   const { t, i18n } = useTranslation()
@@ -147,7 +139,7 @@ function Details({
             value={"details" satisfies SheetTab}
             className={panelClassName}
           >
-            <Facts supplement={supplement} />
+            <Facts supplement={supplement} meals={meals} />
           </TabsPanel>
           <TabsPanel
             value={"stock" satisfies SheetTab}
@@ -162,7 +154,7 @@ function Details({
         <div className={mainClassName}>
           {title}
           <div className={panelClassName}>
-            <Facts supplement={supplement} />
+            <Facts supplement={supplement} meals={meals} />
           </div>
         </div>
       )}
@@ -170,16 +162,33 @@ function Details({
   )
 }
 
-function Facts({ supplement }: { supplement: Supplement }) {
-  const { t } = useTranslation()
-  const { timing, description, affiliate_code: code } = supplement
+function Facts({
+  supplement,
+  meals,
+}: {
+  supplement: Supplement
+  meals: Meal[]
+}) {
+  const { t, i18n } = useTranslation()
+  const { timing, nutrition, description, affiliate_code: code } = supplement
+  const names = mealsWithSupplement(meals, supplement.id).map(
+    ({ name }) => name
+  )
   const shop = shopOf(supplement.purchase_url)
 
   return (
     <>
-      {(timing || description) && (
+      {(timing || nutrition || names.length > 0 || description) && (
         <dl className="grid grid-cols-[84px_minmax(0,1fr)] gap-x-4 gap-y-2.5 md:grid-cols-[112px_minmax(0,1fr)]">
           {timing && <Fact term={t("supplement.when")}>{timing}</Fact>}
+          {nutrition && (
+            <Fact term={t("supplement.nutrition")}>
+              {nutritionText(nutrition, supplement.dose_unit, i18n)}
+            </Fact>
+          )}
+          {names.length > 0 && (
+            <Fact term={t("supplement.meals")}>{names.join(", ")}</Fact>
+          )}
           {description && (
             <Fact term={t("supplement.description")}>{description}</Fact>
           )}

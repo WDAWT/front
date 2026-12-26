@@ -1,13 +1,31 @@
-import { useCallback, useEffect, useRef } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { useLocation, useNavigate, useSearchParams } from "react-router"
 
+import { useLatest } from "./use-latest"
 import { useLeaveQuestion } from "./use-leave-question"
 
 // What is open above a profile is in its address, so that links and the Back button work:
-// `?supplement=:id` is a sheet, `?add` an empty form and `?edit=:id` a filled one.
-const OPENED = ["supplement", "tab", "add", "edit"]
+// `?supplement=:id`, `?meal=:id` and `?day=:id` are sheets, `?add` is an empty form, `?edit=:id` a
+// filled one and `?copy=:id` a filled one that creates something else.
+const OPENED = [
+  "supplement",
+  "tab",
+  "meal",
+  "day",
+  "add",
+  "edit",
+  "copy",
+  "foods",
+  "reorder",
+]
+
+/** Those that open a form. */
+const FORMS = ["add", "edit", "copy"] as const
 
 export type SheetTab = "details" | "stock"
+
+/** A step of a form takes what would close its dialog, and gives it back when it ends. */
+export type SetBack = (back: ((reason?: string) => void) | undefined) => void
 
 /** For a link that opens something above its own page: `<Link {...sheetLink(id)}>`. */
 function linkTo(search: string) {
@@ -21,17 +39,42 @@ function linkTo(search: string) {
 
 export const sheetLink = (id: string, tab: SheetTab = "details") =>
   linkTo(`?supplement=${id}${tab === "stock" ? "&tab=stock" : ""}`)
+export const mealLink = (id: string) => linkTo(`?meal=${id}`)
+export const dayLink = (id: string) => linkTo(`?day=${id}`)
+/** Above its day, which is still there once the meal is closed. */
+export const mealOfDayLink = (dayId: string, mealId: string) =>
+  linkTo(`?day=${dayId}&meal=${mealId}`)
 export const editLink = (id: string) => linkTo(`?edit=${id}`)
+export const copyLink = (id: string) => linkTo(`?copy=${id}`)
 export const ADD_LINK = linkTo("?add")
+export const FOODS_LINK = linkTo("?foods")
+export const REORDER_LINK = linkTo("?reorder")
 
-/** The same link for your own page, from any page. */
-export function onMyPage(link: ReturnType<typeof linkTo>, pathname: string) {
-  const isThere = pathname === "/me"
+/** The tabs of your own profile. */
+export type MyPage = "/me" | "/me/meals" | "/me/days"
+
+/** The same link for one of your own pages, from any page. */
+export function onMyPage(
+  link: ReturnType<typeof linkTo>,
+  page: MyPage,
+  pathname: string
+) {
+  const isThere = pathname === page
   return {
     ...link,
-    to: `/me${link.to}`,
-    // Elsewhere, closing what it opens must stay on your page.
+    to: `${page}${link.to}`,
+    // Elsewhere, closing what it opens must stay on your page, seen from its top.
     state: isThere ? link.state : undefined,
+    preventScrollReset: isThere,
+  }
+}
+
+/** From a toast, which stays when the member goes on: the page is the one of the click. */
+export function useOpenOnMyPage() {
+  const navigate = useNavigate()
+  return (link: ReturnType<typeof linkTo>, page: MyPage) => {
+    const { to, ...options } = onMyPage(link, page, window.location.pathname)
+    void navigate(to, options)
   }
 }
 
@@ -39,7 +82,8 @@ export function onMyPage(link: ReturnType<typeof linkTo>, pathname: string) {
  * What is open, and how to close it.
  *
  * A form says with `setHasChanges` that something typed would be lost. Then nothing leaves it, not
- * even the Back button, before `question` has its answer.
+ * even the Back button, before `question` has its answer. While it shows a step, only the Back
+ * button leaves it.
  */
 export function useOpened() {
   const location = useLocation()
@@ -59,7 +103,22 @@ export function useOpened() {
     isClosing.current = false
   }, [location, isAsking])
 
+  const back = useRef<(reason?: string) => void>(undefined)
+  const setBack: SetBack = useCallback((value) => {
+    back.current = value
+  }, [])
+
   function close(reason?: string) {
+    closeThose(OPENED, reason)
+  }
+
+  /** The day under it stays open. */
+  function closeMealOfDay() {
+    closeThose(["meal"])
+  }
+
+  function closeThose(names: string[], reason?: string) {
+    if (back.current) return back.current(reason)
     // A click beside what was typed is often a mistake.
     if (reason === "outside-press" && hasChanges.current) return
     if (isClosing.current) return
@@ -68,7 +127,7 @@ export function useOpened() {
       void navigate(-1)
     } else {
       const others = new URLSearchParams(parameters)
-      for (const name of OPENED) others.delete(name)
+      for (const name of names) others.delete(name)
       setParameters(others, { replace: true, preventScrollReset: true })
     }
   }
@@ -92,6 +151,8 @@ export function useOpened() {
     tab,
     showTab,
     close,
+    closeMealOfDay,
+    setBack,
     setHasChanges,
     question: question && {
       stay: question.stay,
@@ -101,5 +162,34 @@ export function useOpened() {
         question.leave()
       },
     },
+  }
+}
+
+/** The form that the address opens for one of these. While it closes, it is still there. */
+export function useOpenedForm<Item extends { id: string }>(
+  parameters: URLSearchParams,
+  items: Item[]
+) {
+  const action = FORMS.find((name) => parameters.has(name))
+  const id = parameters.get(action ?? "")
+  const item = items.find((item) => item.id === id)
+  const asked = action && `${action} ${id}`
+
+  const [openedKey, setOpenedKey] = useState<string>()
+  // Something deleted elsewhere does not take away what is being typed. Its address opens nothing.
+  const isOpen =
+    action === "add" || item !== undefined || (!!asked && asked === openedKey)
+  if (openedKey !== (isOpen ? asked : undefined)) {
+    setOpenedKey(isOpen ? asked : undefined)
+  }
+
+  const key = useLatest(isOpen ? asked : undefined)
+  const shown = useLatest(item)
+  const [shownAction, shownId] = key?.split(" ") ?? []
+  return {
+    isOpen,
+    key,
+    item: shown?.id === shownId ? shown : undefined,
+    isCopy: shownAction === "copy",
   }
 }

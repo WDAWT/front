@@ -1,5 +1,7 @@
 import { expect, type Page } from "@playwright/test"
 
+import type { components } from "../src/api/schema.d.ts"
+
 import { callApi, signUp, SUPPLEMENT } from "./helpers.ts"
 
 // What the tests of `/me` look for.
@@ -19,6 +21,11 @@ export const button = (page: Page, name: string) =>
 export const card = (page: Page, name: string) =>
   page.getByRole("main").getByRole("link", { name })
 
+export const tab = (page: Page, name: string) =>
+  page
+    .getByRole("navigation", { name: "Rubriques du profil" })
+    .getByRole("link", { name: new RegExp(`^${name}`) })
+
 /** A new member on their own page, with some supplements. */
 export async function openMyProfile(page: Page, ...supplements: object[]) {
   await page.goto("/register")
@@ -36,3 +43,38 @@ export async function openMyProfile(page: Page, ...supplements: object[]) {
   await expect(card(page, "Ajouter un complément")).toBeVisible()
   return added
 }
+
+/** As when the member comes back to the tab: the page asks for everything again. */
+export const comeBack = (page: Page) =>
+  page.evaluate(() => {
+    document.dispatchEvent(new Event("visibilitychange", { bubbles: true }))
+  })
+
+type Schemas = components["schemas"]
+export type Food = Schemas["FoodResponse"]
+export type Meal = Schemas["MealResponse"]
+export type DietDay = Schemas["DietDayResponse"]
+
+export const link = (page: Page, name: string) =>
+  page.getByRole("dialog").getByRole("link", { name, exact: true })
+
+export const addFood = (page: Page, food: object) =>
+  callApi<Food>(page, "POST", "/foods", {
+    name: "Skyr nature",
+    unit: "gram",
+    nutrition: { energy_kcal: 62, carbs: 4, protein: 11, fiber: 0, fat: 0.2 },
+    ...food,
+  })
+
+/** What the catalogue finds first. */
+export async function findFood(page: Page, search: string): Promise<Food> {
+  const query = new URLSearchParams({ search, limit: "1" })
+  const [food] = await callApi<Food[]>(page, "GET", `/foods?${query}`)
+  return food
+}
+
+export const addMeal = (page: Page, meal: object) =>
+  callApi<Meal>(page, "POST", "/meals", meal)
+
+export const addDay = (page: Page, day: object) =>
+  callApi<DietDay>(page, "POST", "/diet-days", day)

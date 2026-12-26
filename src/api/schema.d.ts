@@ -293,7 +293,9 @@ export interface paths {
         post?: never;
         /**
          * Delete a supplement
-         * @description Also deletes its image and its restocks. An admin can delete those of others.
+         * @description Also deletes its image and its restocks, and removes it from your meals.
+         *
+         *     An admin can delete those of others.
          */
         delete: operations["delete_supplement_api_v1_supplements__supplement_id__delete"];
         options?: never;
@@ -303,7 +305,8 @@ export interface paths {
          * @description Send only what changes. `null` clears an optional field.
          *
          *     A new dose applies from today: the days already past keep the previous one. The unit cannot
-         *     change once you have recorded a purchase.
+         *     change once you have recorded a purchase, or once a meal uses this supplement. When it changes,
+         *     send the nutrition again: the former values are erased.
          */
         patch: operations["edit_supplement_api_v1_supplements__supplement_id__patch"];
         trace?: never;
@@ -390,6 +393,273 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/foods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Find a food
+         * @description In the catalogue and among your own foods, by their French or English name.
+         *
+         *     Accents and case do not matter, and a plural also finds its singular. Your own foods come first,
+         *     then the names that start with the first word, then the shortest ones.
+         */
+        get: operations["find_foods_api_v1_foods_get"];
+        put?: never;
+        /**
+         * Create a food
+         * @description For what the catalogue does not have. Only you find it in the search.
+         */
+        post: operations["create_food_api_v1_foods_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/me/foods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the foods you created
+         * @description From the first added to the last.
+         */
+        get: operations["read_my_foods_api_v1_users_me_foods_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/foods/{food_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete one of your foods
+         * @description Also removes it from your meals.
+         */
+        delete: operations["delete_food_api_v1_foods__food_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Edit one of your foods
+         * @description Send only what changes. Your meals follow.
+         *
+         *     The unit cannot change once a meal uses this food.
+         */
+        patch: operations["edit_food_api_v1_foods__food_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/users/me/meals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read your own meals
+         * @description From the first created to the last.
+         */
+        get: operations["read_my_meals_api_v1_users_me_meals_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{user_id}/meals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the meals of a user
+         * @description From the first created to the last.
+         */
+        get: operations["read_meals_api_v1_users__user_id__meals_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/meals/{meal_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read a meal */
+        get: operations["read_meal_api_v1_meals__meal_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete a meal
+         * @description Also removes it from the diet days. An admin can delete those of others.
+         */
+        delete: operations["delete_meal_api_v1_meals__meal_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Edit one of your meals
+         * @description Send only what changes. `foods` and `supplements` are each sent whole.
+         */
+        patch: operations["edit_meal_api_v1_meals__meal_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/meals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create a meal
+         * @description With at least one food or one supplement. The stock of the supplements does not change.
+         */
+        post: operations["create_meal_api_v1_meals_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/me/diet-days": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read your own diet days
+         * @description In the order you chose.
+         */
+        get: operations["read_my_diet_days_api_v1_users_me_diet_days_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/me/diet-days/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Reorder your diet days
+         * @description The first one is the one that the home page opens.
+         */
+        put: operations["reorder_diet_days_api_v1_users_me_diet_days_order_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{user_id}/diet-days": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the diet days of a user
+         * @description In the order this user chose.
+         */
+        get: operations["read_diet_days_api_v1_users__user_id__diet_days_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/diet-days": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the latest diet days
+         * @description Of everyone, each with its owner, from the newest to the oldest.
+         */
+        get: operations["read_latest_diet_days_api_v1_diet_days_get"];
+        put?: never;
+        /**
+         * Create a diet day
+         * @description With at least one of your meals. It comes after your other days.
+         */
+        post: operations["create_diet_day_api_v1_diet_days_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/diet-days/{diet_day_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read a diet day */
+        get: operations["read_diet_day_api_v1_diet_days__diet_day_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete a diet day
+         * @description Its meals stay. An admin can delete those of others.
+         */
+        delete: operations["delete_diet_day_api_v1_diet_days__diet_day_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Edit one of your diet days
+         * @description Send only what changes. `meals` is sent whole.
+         */
+        patch: operations["edit_diet_day_api_v1_diet_days__diet_day_id__patch"];
         trace?: never;
     };
     "/api/v1/notifications": {
@@ -493,6 +763,96 @@ export interface components {
             new_password: string;
         };
         /**
+         * CreateDietDayRequest
+         * @example {
+         *       "meals": [
+         *         {
+         *           "meal_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+         *           "time": "08:00"
+         *         }
+         *       ],
+         *       "name": "Journée ON"
+         *     }
+         */
+        CreateDietDayRequest: {
+            /**
+             * Name
+             * @description 1 to 100 characters
+             */
+            name: string;
+            /**
+             * Description
+             * @description At most 2000 characters, such as when you follow it
+             */
+            description?: string | null;
+            /**
+             * Meals
+             * @description Meals of your own, in any order. The same one can come back at another time. From 1 to 100.
+             * @default []
+             */
+            meals: components["schemas"]["MealTimeRequest"][];
+        };
+        /**
+         * CreateFoodRequest
+         * @example {
+         *       "name": "Skyr nature",
+         *       "nutrition": {
+         *         "carbs": 4,
+         *         "energy_kcal": 62,
+         *         "fat": 0.2,
+         *         "protein": 11
+         *       },
+         *       "unit": "gram"
+         *     }
+         */
+        CreateFoodRequest: {
+            /**
+             * Name
+             * @description 1 to 100 characters
+             */
+            name: string;
+            /** @description What it is measured in */
+            unit: components["schemas"]["FoodUnit"];
+            /** @description For 100 g or 100 ml: at most 900 kcal, and at most 100 g of each */
+            nutrition: components["schemas"]["NutritionRequest"];
+        };
+        /**
+         * CreateMealRequest
+         * @example {
+         *       "foods": [
+         *         {
+         *           "food_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+         *           "quantity": 200
+         *         }
+         *       ],
+         *       "name": "Poulet, riz et haricots"
+         *     }
+         */
+        CreateMealRequest: {
+            /**
+             * Name
+             * @description 1 to 100 characters
+             */
+            name: string;
+            /**
+             * Description
+             * @description At most 2000 characters, such as the recipe
+             */
+            description?: string | null;
+            /**
+             * Foods
+             * @description In the order to show. Each food once, from the catalogue or created by you.
+             * @default []
+             */
+            foods: components["schemas"]["FoodAmountRequest"][];
+            /**
+             * Supplements
+             * @description In the order to show. Each one once, from your program. At most 100 in all.
+             * @default []
+             */
+            supplements: components["schemas"]["SupplementAmountRequest"][];
+        };
+        /**
          * CreateRestockRequest
          * @example {
          *       "purchased_on": "2026-12-01",
@@ -573,6 +933,61 @@ export interface components {
              * @description Free text such as the moments of the day, at most 200 characters
              */
             timing?: string | null;
+            /** @description What it brings to a meal: for one `dose_unit`, or for 100 g or 100 ml when it is counted in grams or in milliliters. `null` when it does not matter. */
+            nutrition?: components["schemas"]["NutritionRequest"] | null;
+        };
+        /** DayMealResponse */
+        DayMealResponse: {
+            /**
+             * Time
+             * @description Hours and minutes, without a date or a time zone
+             * @example 08:00
+             */
+            time: string;
+            meal: components["schemas"]["MealResponse"];
+        };
+        /**
+         * DietDayOwner
+         * @description Public, like `PublicProfile`: never add a private field.
+         */
+        DietDayOwner: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Username */
+            username: string;
+            /** Avatar Url */
+            avatar_url: string | null;
+        };
+        /** DietDayResponse */
+        DietDayResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Owner Id
+             * Format: uuid
+             */
+            owner_id: string;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Meals
+             * @description In the order of their times
+             */
+            meals: components["schemas"]["DayMealResponse"][];
+            totals: components["schemas"]["TotalsResponse"];
         };
         /**
          * DoseUnit
@@ -580,6 +995,74 @@ export interface components {
          * @enum {string}
          */
         DoseUnit: "capsule" | "tablet" | "gram" | "milliliter" | "scoop" | "drop" | "sachet";
+        /**
+         * EditDietDayRequest
+         * @example {
+         *       "name": "Journée OFF"
+         *     }
+         */
+        EditDietDayRequest: {
+            /**
+             * Name
+             * @description 1 to 100 characters
+             */
+            name?: string;
+            /**
+             * Description
+             * @description At most 2000 characters, such as when you follow it
+             */
+            description?: string | null;
+            /**
+             * Meals
+             * @description Replaces the whole list. Meals of your own, in any order. The same one can come back at another time. From 1 to 100.
+             */
+            meals?: components["schemas"]["MealTimeRequest"][];
+        };
+        /**
+         * EditFoodRequest
+         * @example {
+         *       "name": "Skyr vanille"
+         *     }
+         */
+        EditFoodRequest: {
+            /**
+             * Name
+             * @description 1 to 100 characters
+             */
+            name?: string;
+            /** @description What it is measured in */
+            unit?: components["schemas"]["FoodUnit"];
+            /** @description For 100 g or 100 ml: at most 900 kcal, and at most 100 g of each */
+            nutrition?: components["schemas"]["NutritionRequest"];
+        };
+        /**
+         * EditMealRequest
+         * @example {
+         *       "name": "Poulet, riz et brocoli"
+         *     }
+         */
+        EditMealRequest: {
+            /**
+             * Name
+             * @description 1 to 100 characters
+             */
+            name?: string;
+            /**
+             * Description
+             * @description At most 2000 characters, such as the recipe
+             */
+            description?: string | null;
+            /**
+             * Foods
+             * @description Replaces the whole list. In the order to show. Each food once, from the catalogue or created by you.
+             */
+            foods?: components["schemas"]["FoodAmountRequest"][];
+            /**
+             * Supplements
+             * @description Replaces the whole list. In the order to show. Each one once, from your program. At most 100 in all.
+             */
+            supplements?: components["schemas"]["SupplementAmountRequest"][];
+        };
         /** EditProfileRequest */
         EditProfileRequest: {
             /**
@@ -649,6 +1132,8 @@ export interface components {
              * @description Free text such as the moments of the day, at most 200 characters
              */
             timing?: string | null;
+            /** @description What it brings to a meal: for one `dose_unit`, or for 100 g or 100 ml when it is counted in grams or in milliliters. `null` when it does not matter. */
+            nutrition?: components["schemas"]["NutritionRequest"] | null;
         };
         /** ErrorResponse */
         ErrorResponse: {
@@ -657,6 +1142,48 @@ export interface components {
             /** Message */
             message: string;
         };
+        /** FoodAmountRequest */
+        FoodAmountRequest: {
+            /**
+             * Food Id
+             * Format: uuid
+             */
+            food_id: string;
+            /**
+             * Quantity
+             * @description In the `unit` of the food. More than 0, with at most 3 decimals
+             */
+            quantity: number | string;
+        };
+        /** FoodResponse */
+        FoodResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Owner Id
+             * @description `null` for a food of the catalogue
+             */
+            owner_id: string | null;
+            /** Name */
+            name: string;
+            /**
+             * Name En
+             * @description Only in the catalogue
+             */
+            name_en: string | null;
+            unit: components["schemas"]["FoodUnit"];
+            /** @description For 100 g or 100 ml */
+            nutrition: components["schemas"]["NutritionResponse"];
+        };
+        /**
+         * FoodUnit
+         * @description What a food is measured in. Its nutrition is for 100 of them.
+         * @enum {string}
+         */
+        FoodUnit: "gram" | "milliliter";
         /** ImageResponse */
         ImageResponse: {
             /**
@@ -664,6 +1191,35 @@ export interface components {
              * @description Address of the new image. It changes with each image.
              */
             url: string;
+        };
+        /** LatestDietDay */
+        LatestDietDay: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Owner Id
+             * Format: uuid
+             */
+            owner_id: string;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string | null;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Meals
+             * @description In the order of their times
+             */
+            meals: components["schemas"]["DayMealResponse"][];
+            totals: components["schemas"]["TotalsResponse"];
+            owner: components["schemas"]["DietDayOwner"];
         };
         /** LiveResponse */
         LiveResponse: {
@@ -690,6 +1246,60 @@ export interface components {
              */
             password: string;
         };
+        /** MealFoodResponse */
+        MealFoodResponse: {
+            /**
+             * Quantity
+             * @description In the `unit` of the food
+             */
+            quantity: number;
+            food: components["schemas"]["FoodResponse"];
+        };
+        /** MealResponse */
+        MealResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Owner Id
+             * Format: uuid
+             */
+            owner_id: string;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string | null;
+            /** Foods */
+            foods: components["schemas"]["MealFoodResponse"][];
+            /** Supplements */
+            supplements: components["schemas"]["MealSupplementResponse"][];
+            totals: components["schemas"]["TotalsResponse"];
+        };
+        /** MealSupplementResponse */
+        MealSupplementResponse: {
+            /**
+             * Quantity
+             * @description In the `dose_unit` of the supplement
+             */
+            quantity: number;
+            supplement: components["schemas"]["SupplementOfMeal"];
+        };
+        /** MealTimeRequest */
+        MealTimeRequest: {
+            /**
+             * Time
+             * @description Hours and minutes, without a date or a time zone
+             * @example 08:00
+             */
+            time: string;
+            /**
+             * Meal Id
+             * Format: uuid
+             */
+            meal_id: string;
+        };
         /** MyProfile */
         MyProfile: {
             /**
@@ -714,6 +1324,12 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+            /** Supplements Count */
+            supplements_count: number;
+            /** Meals Count */
+            meals_count: number;
+            /** Diet Days Count */
+            diet_days_count: number;
         };
         /**
          * MySupplement
@@ -754,6 +1370,8 @@ export interface components {
             days_per_week: number;
             /** Timing */
             timing: string | null;
+            /** @description What it brings to a meal: for one `dose_unit`, or for 100 g or 100 ml when it is counted in grams or in milliliters. `null` when it does not matter. */
+            nutrition: components["schemas"]["NutritionResponse"] | null;
             /**
              * Estimated Stock
              * @description What should be left today, in `dose_unit`. `null` until a first purchase.
@@ -823,6 +1441,70 @@ export interface components {
              */
             unread: number;
         };
+        /**
+         * NutritionRequest
+         * @example {
+         *       "carbs": 4,
+         *       "energy_kcal": 62,
+         *       "fat": 0.2,
+         *       "protein": 11
+         *     }
+         */
+        NutritionRequest: {
+            /**
+             * Energy Kcal
+             * @description Calories, in kcal, with at most 3 decimals
+             */
+            energy_kcal: number | string;
+            /**
+             * Carbs
+             * @description In grams
+             */
+            carbs: number | string;
+            /**
+             * Protein
+             * @description In grams
+             */
+            protein: number | string;
+            /**
+             * Fiber
+             * @description In grams. `null` when the label does not give it
+             */
+            fiber?: number | string | null;
+            /**
+             * Fat
+             * @description In grams
+             */
+            fat: number | string;
+        };
+        /** NutritionResponse */
+        NutritionResponse: {
+            /**
+             * Energy Kcal
+             * @description Calories, in kcal
+             */
+            energy_kcal: number;
+            /**
+             * Carbs
+             * @description In grams
+             */
+            carbs: number;
+            /**
+             * Protein
+             * @description In grams
+             */
+            protein: number;
+            /**
+             * Fiber
+             * @description In grams. `null` when the label does not give it
+             */
+            fiber: number | null;
+            /**
+             * Fat
+             * @description In grams
+             */
+            fat: number;
+        };
         /** PublicProfile */
         PublicProfile: {
             /**
@@ -836,6 +1518,12 @@ export interface components {
             avatar_url: string | null;
             /** Background Url */
             background_url: string | null;
+            /** Supplements Count */
+            supplements_count: number;
+            /** Meals Count */
+            meals_count: number;
+            /** Diet Days Count */
+            diet_days_count: number;
         };
         /** ReadyResponse */
         ReadyResponse: {
@@ -884,6 +1572,14 @@ export interface components {
              */
             created: number;
         };
+        /** ReorderDietDaysRequest */
+        ReorderDietDaysRequest: {
+            /**
+             * Diet Day Ids
+             * @description All your days, each one once
+             */
+            diet_day_ids: string[];
+        };
         /** RestockResponse */
         RestockResponse: {
             /**
@@ -908,6 +1604,37 @@ export interface components {
          * @enum {string}
          */
         Role: "user" | "admin";
+        /** SupplementAmountRequest */
+        SupplementAmountRequest: {
+            /**
+             * Supplement Id
+             * Format: uuid
+             */
+            supplement_id: string;
+            /**
+             * Quantity
+             * @description In the `dose_unit` of the supplement. More than 0, with at most 3 decimals
+             */
+            quantity: number | string;
+        };
+        /**
+         * SupplementOfMeal
+         * @description Public: never add the doses, the restocks or the stock here.
+         */
+        SupplementOfMeal: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /** Image Url */
+            image_url: string | null;
+            dose_unit: components["schemas"]["DoseUnit"];
+            /** @description For one `dose_unit`, or for 100 g or 100 ml */
+            nutrition: components["schemas"]["NutritionResponse"] | null;
+        };
         /**
          * SupplementResponse
          * @description Public: never add the restocks, the stock or the reminders here.
@@ -947,6 +1674,8 @@ export interface components {
             days_per_week: number;
             /** Timing */
             timing: string | null;
+            /** @description What it brings to a meal: for one `dose_unit`, or for 100 g or 100 ml when it is counted in grams or in milliliters. `null` when it does not matter. */
+            nutrition: components["schemas"]["NutritionResponse"] | null;
         };
         /** TokensResponse */
         TokensResponse: {
@@ -971,6 +1700,42 @@ export interface components {
              */
             expires_in: number;
         };
+        /**
+         * TotalsResponse
+         * @description Not rounded: round them once, to show them.
+         */
+        TotalsResponse: {
+            /**
+             * Energy Kcal
+             * @description Calories, in kcal
+             */
+            energy_kcal: number;
+            /**
+             * Carbs
+             * @description In grams
+             */
+            carbs: number;
+            /**
+             * Protein
+             * @description In grams
+             */
+            protein: number;
+            /**
+             * Fiber
+             * @description In grams
+             */
+            fiber: number;
+            /**
+             * Fat
+             * @description In grams
+             */
+            fat: number;
+            /**
+             * Has Unknown Fiber
+             * @description Whether the fiber of something is unknown. There is then at least `fiber`.
+             */
+            has_unknown_fiber: boolean;
+        };
         /** UserSummary */
         UserSummary: {
             /**
@@ -982,6 +1747,12 @@ export interface components {
             username: string;
             /** Avatar Url */
             avatar_url: string | null;
+            /** Supplements Count */
+            supplements_count: number;
+            /** Meals Count */
+            meals_count: number;
+            /** Diet Days Count */
+            diet_days_count: number;
         };
         /** UsersPage */
         UsersPage: {
@@ -2218,6 +2989,888 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    find_foods_api_v1_foods_get: {
+        parameters: {
+            query: {
+                /** @description The start of each word is enough */
+                search: string;
+                /** @description Number of items to return */
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoodResponse"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_food_api_v1_foods_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateFoodRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoodResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_my_foods_api_v1_users_me_foods_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoodResponse"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    delete_food_api_v1_foods__food_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                food_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    edit_food_api_v1_foods__food_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                food_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditFoodRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FoodResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_my_meals_api_v1_users_me_meals_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MealResponse"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_meals_api_v1_users__user_id__meals_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MealResponse"][];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_meal_api_v1_meals__meal_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                meal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MealResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    delete_meal_api_v1_meals__meal_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                meal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    edit_meal_api_v1_meals__meal_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                meal_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditMealRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MealResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_meal_api_v1_meals_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateMealRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MealResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_my_diet_days_api_v1_users_me_diet_days_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DietDayResponse"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    reorder_diet_days_api_v1_users_me_diet_days_order_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderDietDaysRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DietDayResponse"][];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_diet_days_api_v1_users__user_id__diet_days_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DietDayResponse"][];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_latest_diet_days_api_v1_diet_days_get: {
+        parameters: {
+            query?: {
+                /** @description Number of items to return */
+                limit?: number;
+                /** @description Leaves out the days of this user, such as yourself */
+                exclude_owner_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LatestDietDay"][];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_diet_day_api_v1_diet_days_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateDietDayRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DietDayResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_diet_day_api_v1_diet_days__diet_day_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                diet_day_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DietDayResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    delete_diet_day_api_v1_diet_days__diet_day_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                diet_day_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    edit_diet_day_api_v1_diet_days__diet_day_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                diet_day_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditDietDayRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DietDayResponse"];
+                };
             };
             /** @description Unauthorized */
             401: {
