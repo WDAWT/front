@@ -4,7 +4,7 @@ import { Navigate, Outlet, useLocation, useParams } from "react-router"
 import { isAdmin, refreshMe, useMe } from "@/api/me"
 import { isNotFound } from "@/api/client"
 import { useHealthEntries } from "@/api/health"
-import { refreshProfile, useProfile } from "@/api/members"
+import { refreshProfile, useProfile, useWorkouts } from "@/api/members"
 import { useSession } from "@/api/session"
 import { DeleteMember } from "@/components/delete-member"
 import { LoadError } from "@/components/load-error"
@@ -21,6 +21,7 @@ export function PublicProfilePage() {
   const path = `/users/${userId}`
   const me = useMe()
   const { data: profile, error, refetch } = useProfile(userId)
+  const { data: workouts } = useWorkouts(userId)
   const { data: health } = useHealthEntries(userId, {
     // They are for members. Yours are on the other page.
     enabled:
@@ -62,7 +63,12 @@ export function PublicProfilePage() {
         )}
       </ProfileHead>
       {alert}
-      <ProfileTabs path={path} user={shown} healthCount={health?.total} />
+      <ProfileTabs
+        path={path}
+        user={shown}
+        workoutsCount={workouts?.length}
+        healthCount={health?.total}
+      />
       <Outlet
         context={
           {

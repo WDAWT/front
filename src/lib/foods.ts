@@ -1,6 +1,6 @@
 import type { components } from "@/api/schema"
 
-import { lowerFirst } from "./text"
+import { shortList } from "./text"
 
 type FoodName = Pick<components["schemas"]["FoodResponse"], "name" | "name_en">
 
@@ -12,13 +12,7 @@ export function foodName(
   return language === "en" ? (name_en ?? name) : name
 }
 
-/** « Riz blanc, poulet, haricot vert »: what comes before the first comma or parenthesis. */
+/** « Riz blanc, poulet, haricot vert » */
 export function shortNames(foods: FoodName[], language: string): string {
-  return foods
-    .map((food) => {
-      const name = foodName(food, language)
-      return name.split(/[,(]/)[0].trim() || name
-    })
-    .map((name, index) => (index === 0 ? name : lowerFirst(name)))
-    .join(", ")
+  return shortList(foods.map((food) => foodName(food, language)))
 }

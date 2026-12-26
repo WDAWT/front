@@ -1,53 +1,67 @@
-import { PlusIcon } from "lucide-react"
-import { useEffect, useState } from "react"
-import { useFieldArray, useForm, useWatch } from "react-hook-form"
+import { CircleAlertIcon } from "lucide-react"
+import { useEffect, useRef, useState } from "react"
+import { flushSync } from "react-dom"
+import { useForm, useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
 import { ApiError, isOutdated } from "@/api/client"
 import { refreshMyCard } from "@/api/me"
-import { refreshLatestDietDays, type DietDay, type Meal } from "@/api/members"
+import {
+  refreshLatestDietDays,
+  type DietDay,
+  type Meal,
+  type Workout,
+} from "@/api/members"
 import { addDietDay, editDietDay, refreshMyDietDays } from "@/api/my-diet-days"
 import { refreshMyMeals } from "@/api/my-meals"
-import { Line, Lines, RemoveButton } from "@/components/form-lines"
+import { refreshMyWorkouts } from "@/api/my-workouts"
+import { DayKindChoice } from "@/components/day-kind-choice"
+import { DayMealFields } from "@/components/day-meal-fields"
+import { DayWorkoutFields } from "@/components/day-workout-fields"
 import { FormTotal } from "@/components/form-total"
 import { LargeHoursRack } from "@/components/hours-rack"
 import { Button } from "@/components/ui/button"
 import { DialogBody, DialogFooter, DialogHeader } from "@/components/ui/dialog"
-import { ErrorText, Field } from "@/components/ui/field"
+import { Field } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Select } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { showErrorToast, showToast } from "@/components/ui/toast"
+import { Warning } from "@/components/warning"
+import { WorkoutForm } from "@/components/workout-form"
+import { WorkoutTotal } from "@/components/workout-total"
+import { holdsMeals, holdsWorkout, type DayKind } from "@/lib/diet-day"
 import {
-  deletedMeals,
   dietDayFieldsOf,
   dietDayOf,
-  dietDayProblem,
   dietDayTotals,
-  isRepeated,
-  nextLine,
-  repeatedProblem,
+  isComplete,
+  leavingText,
   type DietDayFields,
 } from "@/lib/diet-day-form"
 import { errorKey, textOf } from "@/lib/errors"
-import { energyText, hasEnergy } from "@/lib/nutrition"
-import { dayLink, useOpenOnPage } from "@/lib/opened"
+import { dayLink, useOpenOnPage, type SetBack } from "@/lib/opened"
 import { nameError } from "@/lib/supplement-form"
 import { copyName } from "@/lib/text"
-import { timeText } from "@/lib/times"
 import { useIsShown } from "@/lib/use-is-shown"
 import { useUnsaved } from "@/lib/use-unsaved"
 
-/** What the API refuses about the meals. */
-const MEALS_CODES = ["empty_day", "repeated_meal"]
+/** Where to say what the API refuses about the content. */
+const PARTS: Record<string, "meals" | "workout"> = {
+  empty_day: "meals",
+  repeated_meal: "meals",
+  missing_workout: "workout",
+}
 
 type DietDayFormProps = {
   /** The one to edit or to copy, or nothing to create one. */
   day?: DietDay
-  /** Creates another one, with the same meals. */
+  /** Creates another one, with the same content. */
   isCopy?: boolean
-  /** Those of the member: at least one. */
+  /** Those of the member. */
   meals: Meal[]
+  workouts: Workout[]
+  /** The form of a workout is a step above this one. */
+  setBack: SetBack
   /** Says if something would be lost by leaving. Must stay the same function. */
   onChange: (hasChanges: boolean) => void
   onClose: () => void
@@ -58,6 +72,8 @@ export function DietDayForm({
   day: current,
   isCopy = false,
   meals,
+  workouts,
+  setBack,
   onChange,
   onClose,
 }: DietDayFormProps) {
@@ -66,34 +82,55 @@ export function DietDayForm({
   // As it was when the form opened: only what is typed counts as a change.
   const [day] = useState(current)
   const edited = isCopy ? undefined : day
-  const {
-    register,
-    control,
-    getValues,
-    handleSubmit,
-    setError,
-    formState: { errors, isDirty, isSubmitting, isSubmitted },
-  } = useForm<DietDayFields>({
+  const form = useForm<DietDayFields>({
     defaultValues: {
-      ...dietDayFieldsOf(day),
+      ...dietDayFieldsOf(day, meals.length > 0 ? "diet" : "training"),
       ...(day && isCopy && { name: copyName(day.name, t) }),
     },
   })
-  const { fields, append, remove } = useFieldArray({ control, name: "meals" })
-  const typed = useWatch({ control, name: "meals" })
-  // What is typed is one step late when a line has just been added.
-  const lines = fields.map((field, index) => typed[index] ?? field)
-  useUnsaved(isDirty, onChange)
+  const { register, control, getValues, setValue, setError, clearErrors } = form
+  const { errors, isDirty, isSubmitting } = form.formState
+  const fields = useWatch({ control }) as DietDayFields
+  const { kind } = fields
+
+  const [isCreating, setIsCreating] = useState(false)
+  const [isWorkoutChanged, setIsWorkoutChanged] = useState(false)
+  useUnsaved(isDirty || isWorkoutChanged, onChange)
   const isShown = useIsShown()
 
-  // A meal deleted elsewhere has left its days: this one too.
-  useEffect(() => {
-    const deleted = deletedMeals(getValues("meals"), meals)
-    if (deleted.length > 0) remove(deleted)
-  }, [meals, getValues, remove])
+  // What is missing for one kind is not for another: each one starts without any error.
+  const [isTried, setIsTried] = useState(false)
+  function changeKind(kind: DayKind) {
+    setValue("kind", kind, { shouldDirty: true })
+    setIsTried(false)
+    clearErrors()
+  }
 
+  // Its day asks for another one.
+  useEffect(() => {
+    const id = getValues("workout.workoutId")
+    if (id && !workouts.some((workout) => workout.id === id)) {
+      setValue("workout.workoutId", "", { shouldDirty: true })
+    }
+  }, [workouts, getValues, setValue])
+
+  const createButton = useRef<HTMLButtonElement>(null)
+  function closeWorkout() {
+    flushSync(() => setIsCreating(false))
+    createButton.current?.focus()
+  }
+
+  const element = useRef<HTMLFormElement>(null)
   async function save(fields: DietDayFields) {
-    if (dietDayProblem(fields.meals)) return
+    if (!isComplete(fields)) {
+      const part = element.current!.querySelector("fieldset:has([role=alert])")!
+      // On a phone, it can be further down, with no field to lead there.
+      part.querySelector("[role=alert]")!.scrollIntoView({ block: "nearest" })
+      part
+        .querySelector<HTMLElement>("[aria-invalid=true], [data-add]")
+        ?.focus()
+      return
+    }
     try {
       if (edited) {
         if (isDirty) await editDietDay(edited.id, dietDayOf(fields))
@@ -115,30 +152,51 @@ export function DietDayForm({
     } catch (error) {
       const message = errorKey(error)
       const code = error instanceof ApiError ? error.code : ""
-      if (MEALS_CODES.includes(code)) {
-        setError("root", { message })
+      if (Object.hasOwn(PARTS, code)) {
+        setError(`root.${PARTS[code]}`, { message })
       } else {
         showErrorToast(t(message))
-        // The day, or one of the meals.
+        // The day, one of the meals, or the workout.
         if (isOutdated(error) || code === "invalid_input") {
-          await refreshMyMeals()
+          await Promise.all([refreshMyMeals(), refreshMyWorkouts()])
         }
       }
     }
   }
 
-  const problem = isSubmitted ? dietDayProblem(lines) : repeatedProblem(lines)
-  const mealsError = problem ? t(problem) : textOf(errors.root, t)
+  if (isCreating) {
+    return (
+      <WorkoutForm
+        setBack={setBack}
+        onChange={setIsWorkoutChanged}
+        onClose={closeWorkout}
+        onAdded={({ id }) => {
+          setValue("workout.workoutId", id, { shouldDirty: true })
+          closeWorkout()
+        }}
+      />
+    )
+  }
+
+  const hasMeals = holdsMeals(kind)
+  const hasWorkout = holdsWorkout(kind)
+  const leaving = edited && leavingText(edited, kind, i18n)
+  const workout = workouts.find(({ id }) => id === fields.workout.workoutId)
   return (
     <form
+      ref={element}
       noValidate
-      onSubmit={(event) => void handleSubmit(save)(event)}
+      onSubmit={(event) => {
+        flushSync(() => setIsTried(true))
+        void form.handleSubmit(save)(event)
+      }}
       className="flex min-h-0 grow flex-col"
     >
       <DialogHeader>
         {t(edited ? "day.editTitle" : "day.addTitle")}
       </DialogHeader>
       <DialogBody>
+        <DayKindChoice kind={kind} onChange={changeKind} />
         <Field label={t("form.name")} error={textOf(errors.name, t)}>
           <Input
             maxLength={100}
@@ -150,74 +208,34 @@ export function DietDayForm({
         <div className="rounded-panel bg-muted p-4 md:p-5">
           <LargeHoursRack
             isOnMuted
-            times={lines.map(({ time }) => time).filter(Boolean)}
+            times={
+              hasMeals
+                ? fields.meals.map(({ time }) => time).filter(Boolean)
+                : []
+            }
+            workoutTime={hasWorkout ? fields.workout.time : undefined}
           />
         </div>
-        <fieldset className="grid min-w-0 justify-items-start gap-2.5">
-          <legend className="mb-2.5 text-sm font-semibold">
-            {t("day.meals")}
-          </legend>
-          {fields.length > 0 && (
-            <Lines>
-              {fields.map(({ id }, index) => {
-                const line = lines[index]
-                const meal = meals.find(({ id }) => id === line.mealId)
-                const name = meal?.name ?? ""
-                const isWrong = isRepeated(lines, index)
-                return (
-                  <Line
-                    key={id}
-                    className="grid-cols-[128px_minmax(0,1fr)_44px] md:grid-cols-[128px_minmax(0,1fr)_76px_44px] md:pl-2"
-                  >
-                    <Input
-                      type="time"
-                      aria-label={t("day.timeOf", { name })}
-                      aria-invalid={isWrong || (isSubmitted && !line.time)}
-                      {...register(`meals.${index}.time`)}
-                    />
-                    <div className="max-md:col-span-full max-md:row-start-2 max-md:mr-2.5">
-                      <Select
-                        aria-label={t("day.mealAt", {
-                          time: line.time && timeText(line.time, i18n.language),
-                        })}
-                        aria-invalid={isWrong}
-                        {...register(`meals.${index}.mealId`)}
-                      >
-                        {meals.map(({ id, name }) => (
-                          <option key={id} value={id}>
-                            {name}
-                          </option>
-                        ))}
-                      </Select>
-                    </div>
-                    <span className="text-right whitespace-nowrap text-muted-foreground tabular-nums">
-                      {meal &&
-                        hasEnergy(meal.totals) &&
-                        energyText(meal.totals.energy_kcal, i18n)}
-                    </span>
-                    <RemoveButton
-                      aria-label={t("meal.removeItem", { name })}
-                      onRemove={() => remove(index)}
-                    />
-                  </Line>
-                )
-              })}
-            </Lines>
-          )}
-          <Button
-            data-add=""
-            variant="outline"
-            onClick={() =>
-              append(nextLine(lines, meals), {
-                focusName: `meals.${fields.length}.time`,
-              })
-            }
-          >
-            <PlusIcon />
-            {t("day.addMeal")}
-          </Button>
-          {mealsError && <ErrorText role="alert">{mealsError}</ErrorText>}
-        </fieldset>
+        {hasWorkout && (
+          <DayWorkoutFields
+            form={form}
+            workouts={workouts}
+            isTried={isTried}
+            createRef={createButton}
+            onCreate={() => {
+              // Its form would stay in the place of this one, which is about to close.
+              if (!isSubmitting) setIsCreating(true)
+            }}
+          />
+        )}
+        {hasMeals && (
+          <DayMealFields form={form} meals={meals} isTried={isTried} />
+        )}
+        {leaving && (
+          <Warning role="status" icon={CircleAlertIcon}>
+            {leaving}
+          </Warning>
+        )}
         <Field label={t("day.notes")} isOptional>
           <Textarea
             maxLength={2000}
@@ -227,7 +245,11 @@ export function DietDayForm({
           />
         </Field>
       </DialogBody>
-      <FormTotal totals={dietDayTotals(lines, meals)} />
+      {hasMeals ? (
+        <FormTotal totals={dietDayTotals(fields.meals, meals)} />
+      ) : (
+        workout && <WorkoutTotal tasks={workout.tasks} />
+      )}
       <DialogFooter>
         <Button variant="outline" onClick={onClose}>
           {t("common.cancel")}

@@ -22,9 +22,15 @@ const TABS = [
     count: "meals_count",
   },
   {
+    path: "/workouts",
+    name: "profile.tabWorkouts",
+    shortName: "profile.tabWorkouts",
+    count: "workouts_count",
+  },
+  {
     path: "/days",
     name: "profile.tabDays",
-    shortName: "profile.tabDaysShort",
+    shortName: "profile.tabDays",
     count: "diet_days_count",
   },
   {
@@ -43,9 +49,11 @@ type ProfileTabsProps = {
   /** Nothing while it loads. */
   user?: Pick<
     components["schemas"]["PublicProfile"],
-    Exclude<CountName, "health_count">
+    Exclude<CountName, "workouts_count" | "health_count">
   >
-  /** The profile does not have it. Nothing when nobody else can know it. */
+  /** The profile does not have it, nor the next one. */
+  workoutsCount?: number
+  /** Nothing when nobody else can know it. */
   healthCount?: number
   /** For its owner: on the right, or under the tabs of a phone. */
   tool?: { link: LinkProps; Icon: LucideIcon; name: string; longName: string }
@@ -54,11 +62,16 @@ type ProfileTabsProps = {
 export function ProfileTabs({
   path,
   user,
+  workoutsCount,
   healthCount,
   tool,
 }: ProfileTabsProps) {
   const { t } = useTranslation()
-  const counts = user && { ...user, health_count: healthCount }
+  const counts = user && {
+    ...user,
+    workouts_count: workoutsCount,
+    health_count: healthCount,
+  }
 
   return (
     <>

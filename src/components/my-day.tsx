@@ -7,8 +7,9 @@ import type { useMe } from "@/api/me"
 import type { DietDay } from "@/api/members"
 import { useMyDietDays } from "@/api/my-diet-days"
 import { useMySupplements } from "@/api/my-supplements"
+import { useMyWorkouts } from "@/api/my-workouts"
 import { BuyAgain } from "@/components/buy-again"
-import { DayMeals } from "@/components/day-meals"
+import { DaySlots } from "@/components/day-slots"
 import { EnergyTotal } from "@/components/diet-sheet"
 import { EmptyDay } from "@/components/empty-day"
 import { EnergySplit } from "@/components/energy-split"
@@ -43,33 +44,48 @@ export function MyDay({
   // The next visit starts with the first one again.
   const [chosenId, setChosenId] = useState<string>()
   const day = days.data?.find(({ id }) => id === chosenId) ?? days.data?.[0]
-  // Without a day, the first step depends on your meals.
-  const isPending = days.isPending || (days.data?.length === 0 && me.isPending)
+
+  // Without a day, the first step depends on your meals, then on your workouts.
+  const isFirst = days.data?.length === 0
+  const hasMeals = Boolean(me.data?.meals_count)
+  const workouts = useMyWorkouts({
+    subscribed: isFirst && !me.isPending && !hasMeals,
+  })
+  const isPending =
+    days.isPending ||
+    (isFirst && (me.isPending || (!hasMeals && workouts.isPending)))
+  // Without the workouts, nothing says what comes first.
+  const failed =
+    isFirst && !hasMeals && workouts.isLoadingError ? workouts : days
   const hasTotal = day !== undefined && hasEnergy(day.totals)
 
   return (
     <div className="grid items-start gap-3 md:gap-3.5 lg:grid-cols-3">
       <Card aria-label={t("home.title")} className="lg:col-span-2">
-        {days.error && (
+        {failed.error && (
           <LoadError
-            error={days.error}
-            onRetry={() => void days.refetch()}
-            className={cn(days.data && "mb-5")}
+            error={failed.error}
+            onRetry={() => void failed.refetch()}
+            className={cn(failed.data && "mb-5")}
           />
         )}
         {isPending && <DaySkeleton />}
         {days.data &&
+          failed.data &&
           !isPending &&
           (day ? (
             <>
               {days.data.length > 1 && (
                 <DayChoice days={days.data} day={day} onChoose={setChosenId} />
               )}
-              <LargeHoursRack times={day.meals.map(({ time }) => time)} />
-              <DayMeals day={day} now={now} />
+              <LargeHoursRack
+                times={day.meals.map(({ time }) => time)}
+                workoutTime={day.workout?.time}
+              />
+              <DaySlots day={day} now={now} />
             </>
           ) : (
-            <FirstDay hasMeals={Boolean(me.data?.meals_count)} />
+            <FirstDay isReady={hasMeals || Boolean(workouts.data?.length)} />
           ))}
       </Card>
       <div className="grid gap-3 md:gap-3.5">
@@ -144,18 +160,34 @@ function DayChoice({ days, day, onChoose }: DayChoiceProps) {
   )
 }
 
-/** A day holds meals: without any, they come first. */
-function FirstDay({ hasMeals }: { hasMeals: boolean }) {
+/** A day holds meals and a workout: without any of them, they come first. */
+function FirstDay({ isReady }: { isReady: boolean }) {
   const { t } = useTranslation()
 
   return (
     <EmptyDay
       title={t("home.firstTitle")}
       text={t("home.firstText")}
-      link={onPage(ADD_LINK, hasMeals ? "/me/days" : "/me/meals", "/")}
-    >
-      {t(hasMeals ? "nav.createDay" : "nav.createMeal")}
-    </EmptyDay>
+      steps={
+        isReady
+          ? [
+              {
+                label: t("day.addTitle"),
+                link: onPage(ADD_LINK, "/me/days", "/"),
+              },
+            ]
+          : [
+              {
+                label: t("meal.addTitle"),
+                link: onPage(ADD_LINK, "/me/meals", "/"),
+              },
+              {
+                label: t("workout.addTitle"),
+                link: onPage(ADD_LINK, "/me/workouts", "/"),
+              },
+            ]
+      }
+    />
   )
 }
 

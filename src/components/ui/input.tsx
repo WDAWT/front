@@ -51,6 +51,7 @@ export function UnitInput({
       />
       <span
         id={unitId}
+        data-slot="unit"
         className="pointer-events-none absolute inset-y-0 right-3.25 flex items-center text-muted-foreground"
       >
         {unit}

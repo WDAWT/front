@@ -15,6 +15,7 @@ import {
   type Status,
 } from "@/api/feedback"
 import { Notice } from "@/components/notice"
+import { Warning } from "@/components/warning"
 import { Button } from "@/components/ui/button"
 import { DialogBody, DialogFooter, DialogHeader } from "@/components/ui/dialog"
 import { Field } from "@/components/ui/field"
@@ -224,21 +225,12 @@ function Locked({ status }: { status: string }) {
   const { t } = useTranslation()
 
   return (
-    <div
-      ref={scrollTo}
-      role="alert"
-      className="flex items-start gap-3 rounded-card bg-warning px-4 py-3.5 text-sm text-warning-foreground"
-    >
-      <LockIcon className="mt-px shrink-0" />
-      <p>
-        <b className="block text-base font-strong">
-          {t("feedback.lockedTitle")}
-        </b>
-        {t("feedback.lockedText", {
-          status: status.replaceAll(" ", "\u00a0"),
-        })}
-      </p>
-    </div>
+    <Warning ref={scrollTo} role="alert" icon={LockIcon}>
+      <b className="block text-base font-strong">{t("feedback.lockedTitle")}</b>
+      {t("feedback.lockedText", {
+        status: status.replaceAll(" ", "\u00a0"),
+      })}
+    </Warning>
   )
 }
 

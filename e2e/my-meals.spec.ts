@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { textsInSystemFonts } from "../screens/fonts.ts"
-import { API, callApi, waitForOpening } from "./helpers.ts"
+import { API, callApi, holdAnswer, waitForOpening } from "./helpers.ts"
 import {
   addDay,
   addFood,
@@ -286,6 +286,64 @@ test("what is deleted elsewhere leaves the meal being typed", async ({
   await expect(page.getByLabel("Nom")).toHaveValue("Copie")
   await button(page, "Créer le repas").click()
   await expect(card(page, "Copie")).toContainText("62 kcal")
+})
+
+test("what was just created elsewhere stays in the meal", async ({ page }) => {
+  await openMyMeals(page)
+  const skyr = await addFood(page, {})
+  const meal = await addMeal(page, {
+    name: "Goûter",
+    foods: [{ food_id: skyr.id, quantity: 100 }],
+  })
+  await comeBack(page)
+  // The form now knows the foods of the member.
+  await card(page, "Goûter").click()
+  await link(page, "Modifier").click()
+  await expect(page.getByLabel("Quantité de Skyr nature")).toBeVisible()
+  await page.keyboard.press("Escape")
+  await page.keyboard.press("Escape")
+  await expect(page).toHaveURL("/me/meals")
+
+  const granola = await addFood(page, { name: "Granola" })
+  await callApi(page, "PATCH", `/meals/${meal.id}`, {
+    foods: [skyr, granola].map(({ id }) => ({ food_id: id, quantity: 50 })),
+  })
+  await comeBack(page)
+  await expect(card(page, "Goûter")).toContainText("granola")
+  await card(page, "Goûter").click()
+  const foods = page.waitForResponse(`${API}/users/me/foods`)
+  await link(page, "Modifier").click()
+  await foods
+  await expect(page.getByLabel("Quantité de Granola")).toHaveValue("50")
+  await page.getByLabel("Nom").fill("Quatre heures")
+  await button(page, "Enregistrer").click()
+  await expect(toast(page, "Modifications enregistrées")).toBeVisible()
+  const [{ foods: saved }] = await listMine(page)
+  expect(saved).toHaveLength(2)
+})
+
+test("nothing opens above a meal that is being saved", async ({ page }) => {
+  await openMyMeals(page)
+  const { id } = await addFood(page, {})
+  const meal = await addMeal(page, {
+    name: "Goûter",
+    foods: [{ food_id: id, quantity: 100 }],
+  })
+  await page.goto(`/me/meals?copy=${meal.id}`)
+  await page.getByLabel("Nom").fill("Copie")
+  await search(page).fill("zzkéfir")
+  const create = results(page).filter({ hasText: "Créer « zzkéfir »" })
+  await expect(create).toBeVisible()
+
+  const answer = await holdAnswer(page, "POST", /\/meals$/)
+  await page.getByLabel("Nom").press("Enter")
+  await search(page).click()
+  await create.click()
+  await expect(form(page)).toBeVisible()
+  answer()
+  await expect(toast(page, "Repas créé")).toBeVisible()
+  await expect(form(page)).toBeHidden()
+  expect(await listMine(page)).toHaveLength(2)
 })
 
 test("a food that nothing has is created without losing the meal", async ({

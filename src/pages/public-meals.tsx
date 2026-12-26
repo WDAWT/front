@@ -1,4 +1,3 @@
-import { Trash2Icon } from "lucide-react"
 import { useTranslation } from "react-i18next"
 
 import { useDietDays, useMeals, type DietDay, type Meal } from "@/api/members"
@@ -6,8 +5,8 @@ import { DeleteMeal } from "@/components/delete-meal"
 import { DietCardSkeleton } from "@/components/diet-card"
 import { MealCard } from "@/components/meal-card"
 import { MealSheet } from "@/components/meal-sheet"
+import { DeleteButton } from "@/components/owner-buttons"
 import { ProfileGrid } from "@/components/profile-grid"
-import { Button } from "@/components/ui/button"
 import { useOpened } from "@/lib/opened"
 import { usePublicTab } from "@/lib/public-tab"
 import { useDeleting } from "@/lib/use-deleting"
@@ -47,18 +46,13 @@ export function PublicMealsPage() {
         buttons={
           canDelete &&
           shown && (
-            <Button
-              variant="outline-destructive"
+            <DeleteButton
               isPending={isWaiting}
               onClick={() => {
                 close()
                 void ask(shown)
               }}
-              className="md:mr-auto"
-            >
-              <Trash2Icon />
-              {t("common.delete")}
-            </Button>
+            />
           )
         }
       />

@@ -29,6 +29,7 @@ export async function compare(
   )
   const { picture, ...counts } = await page.evaluate(
     async ({ sources, leftOut }) => {
+      const DIALOG = "[role=dialog], [role=alertdialog]"
       const canvas = document.createElement("canvas")
       const context = canvas.getContext("2d", { willReadFrequently: true })!
       const [mockup, site] = await Promise.all(
@@ -43,10 +44,18 @@ export async function compare(
       )
 
       // Chromium draws the edge of a round photo in two ways, and the mockups hold both.
-      const photos = [...document.images].map((photo): Area => {
+      const photos = [...document.images].map((photo) => {
         const { left, top, right, bottom } = photo.getBoundingClientRect()
-        return [left - 1, top - 1, right + 1, bottom + 1]
+        const area: Area = [left - 1, top - 1, right + 1, bottom + 1]
+        return { area, dialog: photo.closest(DIALOG) }
       })
+      // Not what a dialog holds above the photos of the page.
+      const isInPhoto = (x: number, y: number) => {
+        const dialog = document.elementFromPoint(x, y)?.closest(DIALOG) ?? null
+        return photos.some(
+          (photo) => photo.dialog === dialog && isIn([photo.area], x, y)
+        )
+      }
       const isIn = (areas: Area[], x: number, y: number) =>
         areas.some(
           ([left, top, right, bottom]) =>
@@ -65,7 +74,7 @@ export async function compare(
         const x = (red / 4) % site.width
         const y = Math.floor(red / 4 / site.width)
         if (isIn(leftOut, x, y)) continue
-        if (gap <= 96 && isIn(photos, x, y)) continue
+        if (gap <= 96 && isInPhoto(x, y)) continue
         if (gap > 32) visible++
         else faint++
         site.data.set(gap > 32 ? [255, 0, 0] : [255, 160, 0], red)

@@ -53,6 +53,7 @@ export const comeBack = (page: Page) =>
 type Schemas = components["schemas"]
 export type Food = Schemas["FoodResponse"]
 export type Meal = Schemas["MealResponse"]
+export type Workout = Schemas["WorkoutResponse"]
 export type DietDay = Schemas["DietDayResponse"]
 
 export const link = (page: Page, name: string) =>
@@ -75,6 +76,9 @@ export async function findFood(page: Page, search: string): Promise<Food> {
 
 export const addMeal = (page: Page, meal: object) =>
   callApi<Meal>(page, "POST", "/meals", meal)
+
+export const addWorkout = (page: Page, workout: object) =>
+  callApi<Workout>(page, "POST", "/workouts", workout)
 
 export const addDay = (page: Page, day: object) =>
   callApi<DietDay>(page, "POST", "/diet-days", day)

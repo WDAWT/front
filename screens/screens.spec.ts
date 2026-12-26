@@ -57,6 +57,10 @@ const FRAME = 8
 // The icons under these sheets, in a table or in a line fall between two pixels, at the same place as in the
 // mockups.
 const FOOTER = 40
+/** So does the drawing of a workout. */
+const DUMBBELL = 9
+/** And the one that adds a photo. */
+const ADD_PHOTO = 3
 
 const THEO = "/users/7fde8b5c-5cda-4901-b643-1a251a5c20b9"
 
@@ -133,6 +137,7 @@ const NEW_MEMBER = {
   "/notifications": { json: { items: [], total: 0, unread: 0 } },
   "/users/me/meals": { json: [] },
   "/users/me/foods": { json: [] },
+  "/users/me/workouts": { json: [] },
   "/users/me/diet-days": { json: [] },
   ...NO_HEALTH,
 }
@@ -164,6 +169,27 @@ const ADMIN = {
 const CHICKEN = "Poulet, riz et haricots verts"
 const MY_MEALS = demo.meals[demo.me.id as keyof typeof demo.meals]
 const MY_DAYS = demo.dietDays[demo.me.id as keyof typeof demo.dietDays]
+const MY_WORKOUTS = demo.workouts[demo.me.id as keyof typeof demo.workouts]
+const THEO_WORKOUTS =
+  demo.workouts[THEO.split("/")[2] as keyof typeof demo.workouts]
+/** By its name, in the address of the page of its owner. */
+const workoutAt = (name: string, action = "workout") =>
+  `/me/workouts?${action}=${MY_WORKOUTS.find((workout) => workout.name === name)!.id}`
+const PUSH = workoutAt("Push", "edit")
+const LEG_DAY = MY_DAYS.find(({ kind }) => kind === "training")!
+/** Camille deleted this workout: its day only keeps the time. */
+const NO_PUSH = {
+  "/users/me/workouts": {
+    json: MY_WORKOUTS.filter(({ name }) => name !== "Push"),
+  },
+  "/users/me/diet-days": {
+    json: MY_DAYS.map((day) =>
+      day.workout?.workout.name === "Push"
+        ? { ...day, workout: { ...day.workout, workout: null } }
+        : day
+    ),
+  },
+}
 const CHICKEN_COPY = {
   ...MY_MEALS.find(({ name }) => name === CHICKEN)!,
   id: "4f0c1c52-6e2e-4a0b-9d1d-3f6b2c1f7a90",
@@ -354,14 +380,22 @@ const SCREENS: Screen[] = [
     faint: LANGUAGES,
     answers: { "/auth/verify-email": LINK_OVER },
   },
-  { name: "home-light", path: "/", isMember: true },
-  { name: "home-dark", path: "/", isMember: true },
+  { name: "home-light", path: "/", isMember: true, faint: DUMBBELL },
+  { name: "home-dark", path: "/", isMember: true, faint: DUMBBELL },
+  {
+    name: "home-training-light",
+    path: "/",
+    isMember: true,
+    prepare: chooseLegDay,
+    faint: DUMBBELL,
+  },
   {
     name: "home-first-light",
     path: "/",
     isMember: true,
     answers: {
       "/users/me": { json: { ...demo.me, ...NOTHING_TO_EAT } },
+      "/users/me/workouts": { json: [] },
       "/users/me/diet-days": { json: [] },
       ...NO_HEALTH,
       "/users": {
@@ -380,7 +414,8 @@ const SCREENS: Screen[] = [
     path: "/",
     isMember: true,
     prepare: openCreate,
-    faint: CORNERS + CREATE,
+    // In the menu, and in the day.
+    faint: CORNERS + CREATE + 2 * DUMBBELL,
   },
   {
     name: "mobile-home-light",
@@ -397,6 +432,14 @@ const SCREENS: Screen[] = [
     leftOut: [CAPSULE, PHOTO],
   },
   {
+    name: "mobile-home-training-dark",
+    path: "/",
+    isMember: true,
+    prepare: chooseLegDay,
+    faint: PHONE_LOGO + PHONE_NUMBER,
+    leftOut: [CAPSULE, PHOTO],
+  },
+  {
     name: "home-health-light",
     path: "/",
     isMember: true,
@@ -408,6 +451,7 @@ const SCREENS: Screen[] = [
     path: "/",
     isMember: true,
     answers: FILLED,
+    faint: DUMBBELL,
   },
   {
     name: "home-health-weekly-light",
@@ -600,6 +644,7 @@ const SCREENS: Screen[] = [
     path: "/me",
     isMember: true,
     prepare: fillSupplement,
+    faint: ADD_PHOTO,
   },
   {
     name: "supplement-edit-dark",
@@ -838,6 +883,67 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: (page) => openEdit(page, "Journée ON"),
     faint: FOOTER,
+  },
+  {
+    name: "day-mine-light",
+    path: `/me/days?day=${MY_DAYS[0].id}`,
+    isMember: true,
+    faint: CORNERS,
+  },
+  {
+    name: "day-training-light",
+    path: `/me/days?day=${LEG_DAY.id}`,
+    isMember: true,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-day-training-light",
+    path: `/me/days?day=${LEG_DAY.id}`,
+    isMember: true,
+    prepare: waitForOpening,
+    faint: FOOTER,
+  },
+  {
+    name: "day-workout-gone-light",
+    path: `/me/days?day=${MY_DAYS[0].id}`,
+    isMember: true,
+    answers: NO_PUSH,
+    faint: CORNERS,
+  },
+  {
+    name: "day-add-light",
+    path: "/me/days",
+    isMember: true,
+    prepare: openNewDay,
+    faint: CORNERS,
+  },
+  {
+    name: "day-edit-dark",
+    path: "/me/days",
+    isMember: true,
+    prepare: (page) => openEdit(page, "Journée ON"),
+    faint: CORNERS,
+  },
+  {
+    name: "day-edit-off-light",
+    path: "/me/days",
+    isMember: true,
+    prepare: (page) => openEdit(page, "Journée OFF"),
+    faint: CORNERS,
+  },
+  {
+    name: "day-edit-training-light",
+    path: `/me/days?edit=${LEG_DAY.id}`,
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "day-edit-kind-light",
+    path: "/me/days",
+    isMember: true,
+    prepare: keepOnlyWorkout,
+    faint: CORNERS,
   },
   {
     name: "day-delete-light",
@@ -1248,6 +1354,212 @@ const SCREENS: Screen[] = [
     faint: CORNERS,
     answers: ADMIN,
   },
+  {
+    name: "my-workouts-light",
+    path: "/me/workouts",
+    isMember: true,
+  },
+  {
+    name: "my-workouts-dark",
+    path: "/me/workouts",
+    isMember: true,
+  },
+  {
+    name: "my-workouts-english-light",
+    path: "/me/workouts",
+    isMember: true,
+    prepare: speakEnglish,
+  },
+  {
+    name: "my-workouts-empty-light",
+    path: "/me/workouts",
+    isMember: true,
+    answers: NEW_MEMBER,
+  },
+  {
+    name: "mobile-my-workouts-light",
+    path: "/me/workouts",
+    isMember: true,
+  },
+  {
+    name: "public-workouts-light",
+    path: `${THEO}/workouts`,
+    isMember: true,
+  },
+  {
+    name: "workout-mine-light",
+    path: workoutAt("Push"),
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "workout-mine-dark",
+    path: workoutAt("Circuit express"),
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-workout-mine-dark",
+    path: workoutAt("Push"),
+    isMember: true,
+    prepare: waitForOpening,
+  },
+  {
+    name: "workout-public-light",
+    path: `${THEO}/workouts?workout=${THEO_WORKOUTS[0].id}`,
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "workout-delete-light",
+    path: "/me/workouts",
+    isMember: true,
+    prepare: (page) => askToDelete(page, "Push"),
+    faint: CORNERS,
+  },
+  {
+    name: "workout-add-light",
+    path: "/me/workouts?add",
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "workout-errors-light",
+    path: "/me/workouts?add",
+    isMember: true,
+    prepare: sendEmptyWorkout,
+    faint: CORNERS,
+  },
+  {
+    name: "workout-methods-light",
+    path: "/me/workouts?add",
+    isMember: true,
+    prepare: addTask,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-workout-methods-light",
+    path: "/me/workouts?add",
+    isMember: true,
+    prepare: addTask,
+  },
+  {
+    name: "workout-edit-light",
+    path: PUSH,
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "workout-edit-dark",
+    path: PUSH,
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-workout-edit-light",
+    path: PUSH,
+    isMember: true,
+    prepare: waitForOpening,
+  },
+  {
+    name: "workout-edit-english-light",
+    path: PUSH,
+    isMember: true,
+    prepare: speakEnglish,
+    faint: CORNERS,
+  },
+  {
+    name: "task-classic-light",
+    path: PUSH,
+    isMember: true,
+    prepare: (page) => openTask(page, "Développé militaire"),
+    faint: CORNERS,
+  },
+  {
+    name: "task-top-set-light",
+    path: PUSH,
+    isMember: true,
+    prepare: (page) => openTask(page, "Développé couché"),
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-task-top-set-light",
+    path: PUSH,
+    isMember: true,
+    prepare: (page) => openTask(page, "Développé couché"),
+  },
+  {
+    name: "task-top-set-english-light",
+    path: PUSH,
+    isMember: true,
+    prepare: openTaskInEnglish,
+    faint: CORNERS,
+  },
+  {
+    name: "task-drop-set-light",
+    path: PUSH,
+    isMember: true,
+    prepare: (page) => openTask(page, "Extension triceps à la poulie"),
+    faint: CORNERS,
+  },
+  {
+    name: "task-bi-set-light",
+    path: PUSH,
+    isMember: true,
+    prepare: (page) =>
+      openTask(page, "Élévations latérales + Élévations frontales"),
+    faint: CORNERS,
+  },
+  {
+    name: "task-superset-light",
+    path: workoutAt("Jambes", "edit"),
+    isMember: true,
+    prepare: (page) => openTask(page, "Leg extension + Leg curl"),
+    faint: CORNERS,
+  },
+  {
+    name: "task-circuit-light",
+    path: PUSH,
+    isMember: true,
+    prepare: (page) =>
+      openTask(page, "Pompes, dips sur banc, gainage dynamique"),
+    faint: CORNERS,
+  },
+  {
+    name: "task-circuit-dark",
+    path: PUSH,
+    isMember: true,
+    prepare: (page) =>
+      openTask(page, "Pompes, dips sur banc, gainage dynamique"),
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-task-circuit-light",
+    path: PUSH,
+    isMember: true,
+    prepare: (page) =>
+      openTask(page, "Pompes, dips sur banc, gainage dynamique"),
+  },
+  {
+    name: "task-heavier-light",
+    path: PUSH,
+    isMember: true,
+    prepare: makeDropSet,
+    faint: CORNERS,
+  },
+  {
+    name: "task-errors-light",
+    path: "/me/workouts?add",
+    isMember: true,
+    prepare: sendEmptyTask,
+    faint: CORNERS,
+  },
 ]
 
 /** What the search of a food finds. */
@@ -1259,6 +1571,7 @@ const ANSWERS: Answers = {
   "/users/me": { json: demo.me },
   "/users/me/supplements": { json: demo.mySupplements },
   "/users/me/meals": { json: MY_MEALS },
+  "/users/me/workouts": { json: MY_WORKOUTS },
   "/users/me/diet-days": { json: MY_DAYS },
   "/users/me/foods": { json: demo.myFoods },
   "/diet-days": { json: demo.latestDietDays },
@@ -1278,6 +1591,12 @@ const ANSWERS: Answers = {
   ...Object.fromEntries(
     Object.entries(demo.meals).map(([id, json]) => [
       `/users/${id}/meals`,
+      { json },
+    ])
+  ),
+  ...Object.fromEntries(
+    Object.entries(demo.workouts).map(([id, json]) => [
+      `/users/${id}/workouts`,
       { json },
     ])
   ),
@@ -1589,6 +1908,15 @@ async function openMenu(page: Page) {
   await page.mouse.move(0, 0)
 }
 
+async function chooseLegDay(page: Page) {
+  const day = page.getByRole("radio", { name: LEG_DAY.name })
+  await day.click()
+  // On a phone, the mockup did not scroll to it.
+  await day.evaluate((chosen) => (chosen.parentElement!.scrollLeft = 0))
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
 async function openCreate(page: Page) {
   await page.getByRole("button", { name: "Créer" }).click()
   await page.getByRole("menuitem", { name: "Un repas" }).waitFor()
@@ -1710,6 +2038,20 @@ async function deleteSkyr(page: Page) {
   await page.mouse.move(0, 0)
 }
 
+async function openNewDay(page: Page) {
+  await page.getByRole("link", { name: "Créer une journée" }).click()
+  await waitForOpening(page)
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function keepOnlyWorkout(page: Page) {
+  await openEdit(page, "Journée ON")
+  await page.getByRole("radio", { name: "Entraînement Séance" }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
 async function sendEmptyDay(page: Page) {
   await page.getByRole("link", { name: "Créer une journée" }).click()
   await page.getByRole("button", { name: "Créer la journée" }).click()
@@ -1720,6 +2062,49 @@ async function sendEmptyDay(page: Page) {
 async function openOrder(page: Page) {
   await page.getByRole("link", { name: "Ranger" }).click()
   await page.getByRole("dialog").waitFor()
+  await page.mouse.move(0, 0)
+}
+
+async function sendEmptyWorkout(page: Page) {
+  await waitForOpening(page)
+  await page.getByRole("button", { name: "Créer la séance" }).click()
+  await page.getByText("Ajoute au moins une tâche.").waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function addTask(page: Page) {
+  await waitForOpening(page)
+  await page.getByRole("button", { name: "Ajouter une tâche" }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function openTask(page: Page, name: string, action = "Modifier") {
+  await waitForOpening(page)
+  await page.getByRole("button", { name: `${action} ${name}` }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function openTaskInEnglish(page: Page) {
+  await speakEnglish(page)
+  await openTask(page, "Développé couché", "Edit")
+}
+
+async function makeDropSet(page: Page) {
+  await openTask(page, "Développé militaire")
+  await page.getByRole("button", { name: "Changer" }).click()
+  await page.getByRole("button", { name: "Drop set" }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function sendEmptyTask(page: Page) {
+  await addTask(page)
+  await page.getByRole("button", { name: "Bi-set" }).click()
+  await page.getByRole("button", { name: "Ajouter à la séance" }).click()
+  await hideFocus(page)
   await page.mouse.move(0, 0)
 }
 

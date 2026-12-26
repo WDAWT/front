@@ -5,12 +5,14 @@ import { useLatest } from "./use-latest"
 import { useLeaveQuestion } from "./use-leave-question"
 
 // What is open above a page is in its address, so that links and the Back button work:
-// `?supplement=:id`, `?meal=:id`, `?day=:id`, `?entry=:id` and `?post=:id` are sheets, `?add` is an
-// empty form, `?edit=:id` a filled one and `?copy=:id` a filled one that creates something else.
+// `?supplement=:id`, `?meal=:id`, `?workout=:id`, `?day=:id`, `?entry=:id` and `?post=:id` are sheets,
+// `?add` is an empty form, `?edit=:id` a filled one and `?copy=:id` a filled one that creates
+// something else.
 const OPENED = [
   "supplement",
   "tab",
   "meal",
+  "workout",
   "day",
   "entry",
   "post",
@@ -43,12 +45,15 @@ function linkTo(search: string) {
 export const sheetLink = (id: string, tab: SheetTab = "details") =>
   linkTo(`?supplement=${id}${tab === "stock" ? "&tab=stock" : ""}`)
 export const mealLink = (id: string) => linkTo(`?meal=${id}`)
+export const workoutLink = (id: string) => linkTo(`?workout=${id}`)
 export const dayLink = (id: string) => linkTo(`?day=${id}`)
 export const entryLink = (id: string) => linkTo(`?entry=${id}`)
 export const postLink = (id: string) => linkTo(`?post=${id}`)
 /** Above its day, which is still there once the meal is closed. */
 export const mealOfDayLink = (dayId: string, mealId: string) =>
   linkTo(`?day=${dayId}&meal=${mealId}`)
+export const workoutOfDayLink = (dayId: string, workoutId: string) =>
+  linkTo(`?day=${dayId}&workout=${workoutId}`)
 export const editLink = (id: string) => linkTo(`?edit=${id}`)
 export const copyLink = (id: string) => linkTo(`?copy=${id}`)
 export const ADD_LINK = linkTo("?add")
@@ -60,6 +65,7 @@ export const FIX_EMAIL_LINK = linkTo("?fix-email")
 export type OpeningPage =
   | "/me"
   | "/me/meals"
+  | "/me/workouts"
   | "/me/days"
   | "/me/health"
   | "/settings"
@@ -139,9 +145,9 @@ export function useOpened(hasPageChanges = () => false) {
     close()
   }
 
-  /** The day under it stays open. */
-  function closeMealOfDay() {
-    closeThose(["meal"])
+  /** A meal or the workout of a day. The day under it stays open. */
+  function closeAboveDay() {
+    closeThose(["meal", "workout"])
   }
 
   function closeThose(names: string[], reason?: string) {
@@ -179,7 +185,7 @@ export function useOpened(hasPageChanges = () => false) {
     showTab,
     close,
     closeSaved,
-    closeMealOfDay,
+    closeAboveDay,
     setBack,
     setHasChanges,
     question: question && {
@@ -193,10 +199,15 @@ export function useOpened(hasPageChanges = () => false) {
   }
 }
 
-/** The form that the address opens for one of these. While it closes, it is still there. */
+/**
+ * The form that the address opens for one of these. While it closes, it is still there.
+ *
+ * Without `canAdd`, an empty one does not open.
+ */
 export function useOpenedForm<Item extends { id: string }>(
   parameters: URLSearchParams,
-  items: Item[]
+  items: Item[],
+  { canAdd = true } = {}
 ) {
   const action = FORMS.find((name) => parameters.has(name))
   const id = parameters.get(action ?? "")
@@ -206,7 +217,9 @@ export function useOpenedForm<Item extends { id: string }>(
   const [openedKey, setOpenedKey] = useState<string>()
   // Something deleted elsewhere does not take away what is being typed. Its address opens nothing.
   const isOpen =
-    action === "add" || item !== undefined || (!!asked && asked === openedKey)
+    (action === "add" && canAdd) ||
+    item !== undefined ||
+    (!!asked && asked === openedKey)
   if (openedKey !== (isOpen ? asked : undefined)) {
     setOpenedKey(isOpen ? asked : undefined)
   }

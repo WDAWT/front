@@ -659,6 +659,103 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/users/me/workouts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read your own workouts
+         * @description From the first created to the last.
+         */
+        get: operations["read_my_workouts_api_v1_users_me_workouts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{user_id}/workouts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the workouts of a user
+         * @description From the first created to the last.
+         */
+        get: operations["read_workouts_api_v1_users__user_id__workouts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workouts/{workout_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read a workout */
+        get: operations["read_workout_api_v1_workouts__workout_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete a workout
+         * @description The days that hold it stay, without a workout. An admin can delete those of others.
+         */
+        delete: operations["delete_workout_api_v1_workouts__workout_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Edit one of your workouts
+         * @description Send only what changes. `tasks` is sent whole.
+         */
+        patch: operations["edit_workout_api_v1_workouts__workout_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/workouts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create a workout
+         * @description The method of a task decides what it is made of:
+         *
+         *     | `method` | Exercises | Sets of each exercise | Rest |
+         *     |---|---|---|---|
+         *     | `classic` | 1 | 1 or more | after each set |
+         *     | `top_set` | 1 | the top set, then 1 or more back-off sets | after each set |
+         *     | `drop_set` | 1 | 2 or more | after each set |
+         *     | `bi_set`, `superset` | 2 | 1, at each round | after each round |
+         *     | `circuit` | 2 or more | 1, at each round | after each round |
+         *
+         *     Anything else is refused with `invalid_task`, and the message gives the number of the task. A
+         *     list that is too long for every method gets `validation_error`. A drop set whose weight does not
+         *     go down is accepted.
+         */
+        post: operations["create_workout_api_v1_workouts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/me/diet-days": {
         parameters: {
             query?: never;
@@ -734,7 +831,13 @@ export interface paths {
         put?: never;
         /**
          * Create a diet day
-         * @description With at least one of your meals. It comes after your other days.
+         * @description It comes after your other days. Its `kind` decides what it contains:
+         *
+         *     | `kind` | Meals | Workout |
+         *     |---|---|---|
+         *     | `diet` (OFF) | at least one | none |
+         *     | `diet_and_training` (ON) | at least one | one |
+         *     | `training` | none | one |
          */
         post: operations["create_diet_day_api_v1_diet_days_post"];
         delete?: never;
@@ -756,7 +859,7 @@ export interface paths {
         post?: never;
         /**
          * Delete a diet day
-         * @description Its meals stay. An admin can delete those of others.
+         * @description Its meals and its workout stay. An admin can delete the days of others.
          */
         delete: operations["delete_diet_day_api_v1_diet_days__diet_day_id__delete"];
         options?: never;
@@ -764,6 +867,9 @@ export interface paths {
         /**
          * Edit one of your diet days
          * @description Send only what changes. `meals` is sent whole.
+         *
+         *     With another `kind`, also send what it needs and empty what it cannot have: `"meals": []` for a
+         *     `training` day, `"workout": null` for a `diet` one. Nothing disappears without a word.
          */
         patch: operations["edit_diet_day_api_v1_diet_days__diet_day_id__patch"];
         trace?: never;
@@ -1100,13 +1206,18 @@ export interface components {
         /**
          * CreateDietDayRequest
          * @example {
+         *       "kind": "diet_and_training",
          *       "meals": [
          *         {
          *           "meal_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
          *           "time": "08:00"
          *         }
          *       ],
-         *       "name": "Journée ON"
+         *       "name": "Journée ON",
+         *       "workout": {
+         *         "time": "18:00",
+         *         "workout_id": "3fa85f64-5717-4562-b3fc-2c963f66afa6"
+         *       }
          *     }
          */
         CreateDietDayRequest: {
@@ -1121,11 +1232,18 @@ export interface components {
              */
             description?: string | null;
             /**
+             * @description Meals only (OFF), meals and a workout (ON), or a workout only
+             * @default diet
+             */
+            kind: components["schemas"]["DayKind"];
+            /**
              * Meals
-             * @description Meals of your own, in any order. The same one can come back at another time. From 1 to 100.
+             * @description Meals of your own, in any order. The same one can come back at another time. From 1 to 100, or none in a `training` day.
              * @default []
              */
             meals: components["schemas"]["MealTimeRequest"][];
+            /** @description One of your own workouts. Required unless the day is a `diet` one, which has none. */
+            workout?: components["schemas"]["WorkoutTimeRequest"] | null;
         };
         /**
          * CreateFeedbackRequest
@@ -1359,6 +1477,87 @@ export interface components {
             /** @description What it brings to a meal: for one `dose_unit`, or for 100 g or 100 ml when it is counted in grams or in milliliters. `null` when it does not matter. */
             nutrition?: components["schemas"]["NutritionRequest"] | null;
         };
+        /**
+         * CreateWorkoutRequest
+         * @example {
+         *       "name": "Push",
+         *       "tasks": [
+         *         {
+         *           "exercises": [
+         *             {
+         *               "name": "Développé couché",
+         *               "sets": [
+         *                 {
+         *                   "reps": 5,
+         *                   "rest_seconds": 180,
+         *                   "weight_kg": 60
+         *                 },
+         *                 {
+         *                   "reps": 8,
+         *                   "rest_seconds": 120,
+         *                   "weight_kg": 50
+         *                 },
+         *                 {
+         *                   "reps": 8,
+         *                   "rest_seconds": 120,
+         *                   "weight_kg": 50
+         *                 }
+         *               ]
+         *             }
+         *           ],
+         *           "method": "top_set"
+         *         },
+         *         {
+         *           "exercises": [
+         *             {
+         *               "name": "Curl",
+         *               "sets": [
+         *                 {
+         *                   "reps": 12,
+         *                   "weight_kg": 12.5
+         *                 }
+         *               ]
+         *             },
+         *             {
+         *               "name": "Dips",
+         *               "sets": [
+         *                 {
+         *                   "reps": 12
+         *                 }
+         *               ]
+         *             }
+         *           ],
+         *           "method": "superset",
+         *           "rest_seconds": 90,
+         *           "rounds": 3
+         *         }
+         *       ]
+         *     }
+         */
+        CreateWorkoutRequest: {
+            /**
+             * Name
+             * @description 1 to 100 characters
+             */
+            name: string;
+            /**
+             * Description
+             * @description At most 2000 characters
+             */
+            description?: string | null;
+            /**
+             * Tasks
+             * @description In the order to follow. From 1 to 50, each with its own method.
+             * @default []
+             */
+            tasks: components["schemas"]["TaskRequest"][];
+        };
+        /**
+         * DayKind
+         * @description What a day is made of. It stays the same when its meals or its workout are deleted.
+         * @enum {string}
+         */
+        DayKind: "diet" | "diet_and_training" | "training";
         /** DayMealResponse */
         DayMealResponse: {
             /**
@@ -1368,6 +1567,17 @@ export interface components {
              */
             time: string;
             meal: components["schemas"]["MealResponse"];
+        };
+        /** DayWorkoutResponse */
+        DayWorkoutResponse: {
+            /**
+             * Time
+             * @description Hours and minutes, without a date or a time zone
+             * @example 08:00
+             */
+            time: string;
+            /** @description `null` once it is deleted: its owner has to choose another one */
+            workout: components["schemas"]["WorkoutResponse"] | null;
         };
         /**
          * DietDayOwner
@@ -1405,11 +1615,15 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+            /** @description Meals only (OFF), meals and a workout (ON), or a workout only */
+            kind: components["schemas"]["DayKind"];
             /**
              * Meals
              * @description In the order of their times
              */
             meals: components["schemas"]["DayMealResponse"][];
+            /** @description `null` for a `diet` day */
+            workout: components["schemas"]["DayWorkoutResponse"] | null;
             totals: components["schemas"]["TotalsResponse"];
         };
         /**
@@ -1435,11 +1649,15 @@ export interface components {
              * @description At most 2000 characters, such as when you follow it
              */
             description?: string | null;
+            /** @description Meals only (OFF), meals and a workout (ON), or a workout only */
+            kind?: components["schemas"]["DayKind"];
             /**
              * Meals
-             * @description Replaces the whole list. Meals of your own, in any order. The same one can come back at another time. From 1 to 100.
+             * @description Replaces the whole list. Meals of your own, in any order. The same one can come back at another time. From 1 to 100, or none in a `training` day.
              */
             meals?: components["schemas"]["MealTimeRequest"][];
+            /** @description One of your own workouts. Required unless the day is a `diet` one, which has none. */
+            workout?: components["schemas"]["WorkoutTimeRequest"] | null;
         };
         /**
          * EditFeedbackRequest
@@ -1639,6 +1857,29 @@ export interface components {
             /** @description What it brings to a meal: for one `dose_unit`, or for 100 g or 100 ml when it is counted in grams or in milliliters. `null` when it does not matter. */
             nutrition?: components["schemas"]["NutritionRequest"] | null;
         };
+        /**
+         * EditWorkoutRequest
+         * @example {
+         *       "name": "Push, light"
+         *     }
+         */
+        EditWorkoutRequest: {
+            /**
+             * Name
+             * @description 1 to 100 characters
+             */
+            name?: string;
+            /**
+             * Description
+             * @description At most 2000 characters
+             */
+            description?: string | null;
+            /**
+             * Tasks
+             * @description Replaces the whole list. In the order to follow. From 1 to 50, each with its own method.
+             */
+            tasks?: components["schemas"]["TaskRequest"][];
+        };
         /** EmailVerificationRequest */
         EmailVerificationRequest: {
             /**
@@ -1653,6 +1894,30 @@ export interface components {
             code: string;
             /** Message */
             message: string;
+        };
+        /** ExerciseRequest */
+        ExerciseRequest: {
+            /**
+             * Name
+             * @description Free text. 1 to 100 characters
+             * @example Développé couché
+             */
+            name: string;
+            /**
+             * Sets
+             * @description For a group, only one: it is done again at each round. Otherwise, at most 50, and at least 2 for a top set, which comes first, and for a drop set
+             */
+            sets: components["schemas"]["SetRequest"][];
+        };
+        /** ExerciseResponse */
+        ExerciseResponse: {
+            /** Name */
+            name: string;
+            /**
+             * Sets
+             * @description In order. For a group, only one: it is done again at each round
+             */
+            sets: components["schemas"]["SetResponse"][];
         };
         /**
          * FeedbackAuthor
@@ -1931,11 +2196,15 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+            /** @description Meals only (OFF), meals and a workout (ON), or a workout only */
+            kind: components["schemas"]["DayKind"];
             /**
              * Meals
              * @description In the order of their times
              */
             meals: components["schemas"]["DayMealResponse"][];
+            /** @description `null` for a `diet` day */
+            workout: components["schemas"]["DayWorkoutResponse"] | null;
             totals: components["schemas"]["TotalsResponse"];
             owner: components["schemas"]["DietDayOwner"];
         };
@@ -2371,6 +2640,39 @@ export interface components {
          * @enum {string}
          */
         Role: "user" | "admin";
+        /** SetRequest */
+        SetRequest: {
+            /**
+             * Weight Kg
+             * @description `null` at bodyweight. Otherwise more than 0, with at most 3 decimals
+             */
+            weight_kg?: number | string | null;
+            /**
+             * Reps
+             * @description From 1 to 1000
+             */
+            reps: number;
+            /**
+             * Rest Seconds
+             * @description After this set, from 0 to 3600. Always `null` in a group
+             */
+            rest_seconds?: number | null;
+        };
+        /** SetResponse */
+        SetResponse: {
+            /**
+             * Weight Kg
+             * @description `null` at bodyweight
+             */
+            weight_kg: number | null;
+            /** Reps */
+            reps: number;
+            /**
+             * Rest Seconds
+             * @description After this set. Always `null` in a group
+             */
+            rest_seconds: number | null;
+        };
         /** SupplementAmountRequest */
         SupplementAmountRequest: {
             /**
@@ -2444,6 +2746,47 @@ export interface components {
             /** @description What it brings to a meal: for one `dose_unit`, or for 100 g or 100 ml when it is counted in grams or in milliliters. `null` when it does not matter. */
             nutrition: components["schemas"]["NutritionResponse"] | null;
         };
+        /**
+         * TaskRequest
+         * @description A *group* is a `bi_set`, a `superset` or a `circuit`.
+         */
+        TaskRequest: {
+            method: components["schemas"]["TrainingMethod"];
+            /**
+             * Rounds
+             * @description For a group only, where it is required: from 1 to 50
+             */
+            rounds?: number | null;
+            /**
+             * Rest Seconds
+             * @description At the end of each round, from 0 to 3600. For a group only, where it is required
+             */
+            rest_seconds?: number | null;
+            /**
+             * Exercises
+             * @description One, or two for a bi-set or a superset, or from 2 to 20 for a circuit
+             */
+            exercises: components["schemas"]["ExerciseRequest"][];
+        };
+        /** TaskResponse */
+        TaskResponse: {
+            method: components["schemas"]["TrainingMethod"];
+            /**
+             * Rounds
+             * @description For a group only
+             */
+            rounds: number | null;
+            /**
+             * Rest Seconds
+             * @description At the end of each round, for a group only
+             */
+            rest_seconds: number | null;
+            /**
+             * Exercises
+             * @description In order
+             */
+            exercises: components["schemas"]["ExerciseResponse"][];
+        };
         /** TokensResponse */
         TokensResponse: {
             /**
@@ -2503,6 +2846,12 @@ export interface components {
              */
             has_unknown_fiber: boolean;
         };
+        /**
+         * TrainingMethod
+         * @description How a task is done, which decides what it is made of.
+         * @enum {string}
+         */
+        TrainingMethod: "classic" | "top_set" | "drop_set" | "bi_set" | "superset" | "circuit";
         /** UserSummary */
         UserSummary: {
             /**
@@ -2539,6 +2888,42 @@ export interface components {
              * @description What follows `#token=` in the link
              */
             token: string;
+        };
+        /** WorkoutResponse */
+        WorkoutResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Owner Id
+             * Format: uuid
+             */
+            owner_id: string;
+            /** Name */
+            name: string;
+            /** Description */
+            description: string | null;
+            /**
+             * Tasks
+             * @description In order
+             */
+            tasks: components["schemas"]["TaskResponse"][];
+        };
+        /** WorkoutTimeRequest */
+        WorkoutTimeRequest: {
+            /**
+             * Time
+             * @description Hours and minutes, without a date or a time zone
+             * @example 08:00
+             */
+            time: string;
+            /**
+             * Workout Id
+             * Format: uuid
+             */
+            workout_id: string;
         };
     };
     responses: never;
@@ -4543,6 +4928,284 @@ export interface operations {
             };
         };
     };
+    read_my_workouts_api_v1_users_me_workouts_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkoutResponse"][];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_workouts_api_v1_users__user_id__workouts_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkoutResponse"][];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_workout_api_v1_workouts__workout_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workout_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkoutResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    delete_workout_api_v1_workouts__workout_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workout_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `forbidden` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    edit_workout_api_v1_workouts__workout_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workout_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditWorkoutRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkoutResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `forbidden` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `empty_workout`, `invalid_task`, `invalid_input`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_workout_api_v1_workouts_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateWorkoutRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkoutResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `empty_workout`, `invalid_task`, `invalid_input`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     read_my_diet_days_api_v1_users_me_diet_days_get: {
         parameters: {
             query?: never;
@@ -4728,7 +5391,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Unprocessable Content */
+            /** @description `empty_day`, `repeated_meal`, `missing_workout`, `invalid_input`, `validation_error` */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -4886,7 +5549,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Unprocessable Content */
+            /** @description `empty_day`, `repeated_meal`, `missing_workout`, `invalid_input`, `validation_error` */
             422: {
                 headers: {
                     [name: string]: unknown;

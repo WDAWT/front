@@ -1,5 +1,5 @@
 {
- "about": "Fictional data, on a fictional Christmas Eve, at 14:30 in Paris. People, products and shops are invented. Foods come from the Ciqual table 2025, Anses. What v0.1 already had is a real answer of the API. What is new (counts, nutrition, foods, meals, diet days) has the shapes proposed in SPEC.md, section 7: the real API will be right. Serve images/ as /demo.",
+ "about": "Fictional data, on a fictional Christmas Eve, at 14:30 in Paris. People, products and shops are invented. Foods come from the Ciqual table 2025, Anses. What v0.1 already had is a real answer of the API. What came after it has the shapes proposed in SPEC.md, section 7: the real API will be right. Serve images/ as /demo.",
  "today": "2026-12-24",
  "now": "14:30",
  "me": {
@@ -16,7 +16,7 @@
   "created_at": "2026-06-01T07:00:00Z",
   "supplements_count": 7,
   "meals_count": 7,
-  "diet_days_count": 3
+  "diet_days_count": 4
  },
  "users": {
   "items": [
@@ -34,7 +34,7 @@
     "avatar_url": "/demo/avatar-camille.webp",
     "supplements_count": 7,
     "meals_count": 7,
-    "diet_days_count": 3
+    "diet_days_count": 4
    },
    {
     "id": "a94b2ce1-5ce2-4401-947f-09f085495258",
@@ -127,7 +127,7 @@
    "background_url": "/demo/couverture-collines.webp",
    "supplements_count": 7,
    "meals_count": 7,
-   "diet_days_count": 3
+   "diet_days_count": 4
   },
   "7fde8b5c-5cda-4901-b643-1a251a5c20b9": {
    "id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
@@ -2323,15 +2323,342 @@
   ],
   "bfabcd4d-5d94-4bb3-968a-f706685d2d97": []
  },
+ "workouts": {
+  "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d": [
+   {
+    "id": "846f7ef7-c7fc-4fff-a13c-0052968129b4",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Push",
+    "description": "Pectoraux, épaules et triceps. Dix minutes d'échauffement avant.",
+    "tasks": [
+     {
+      "method": "top_set",
+      "rounds": null,
+      "rest_seconds": null,
+      "exercises": [
+       {
+        "name": "Développé couché",
+        "sets": [
+         {"weight_kg": 60, "reps": 5, "rest_seconds": 180},
+         {"weight_kg": 50, "reps": 8, "rest_seconds": 120},
+         {"weight_kg": 50, "reps": 8, "rest_seconds": 120},
+         {"weight_kg": 50, "reps": 8, "rest_seconds": 120}
+        ]
+       }
+      ]
+     },
+     {
+      "method": "classic",
+      "rounds": null,
+      "rest_seconds": null,
+      "exercises": [
+       {
+        "name": "Développé militaire",
+        "sets": [
+         {"weight_kg": 30, "reps": 10, "rest_seconds": 90},
+         {"weight_kg": 30, "reps": 10, "rest_seconds": 90},
+         {"weight_kg": 30, "reps": 10, "rest_seconds": 90},
+         {"weight_kg": 30, "reps": 10, "rest_seconds": 90}
+        ]
+       }
+      ]
+     },
+     {
+      "method": "bi_set",
+      "rounds": 3,
+      "rest_seconds": 90,
+      "exercises": [
+       {"name": "Élévations latérales", "sets": [{"weight_kg": 8, "reps": 15, "rest_seconds": null}]},
+       {"name": "Élévations frontales", "sets": [{"weight_kg": 6, "reps": 12, "rest_seconds": null}]}
+      ]
+     },
+     {
+      "method": "drop_set",
+      "rounds": null,
+      "rest_seconds": null,
+      "exercises": [
+       {
+        "name": "Extension triceps à la poulie",
+        "sets": [
+         {"weight_kg": 25, "reps": 10, "rest_seconds": 0},
+         {"weight_kg": 20, "reps": 10, "rest_seconds": 0},
+         {"weight_kg": 15, "reps": 12, "rest_seconds": 90}
+        ]
+       }
+      ]
+     },
+     {
+      "method": "circuit",
+      "rounds": 3,
+      "rest_seconds": 60,
+      "exercises": [
+       {"name": "Pompes", "sets": [{"weight_kg": null, "reps": 15, "rest_seconds": null}]},
+       {"name": "Dips sur banc", "sets": [{"weight_kg": null, "reps": 12, "rest_seconds": null}]},
+       {"name": "Gainage dynamique", "sets": [{"weight_kg": null, "reps": 20, "rest_seconds": null}]}
+      ]
+     }
+    ]
+   },
+   {
+    "id": "9f575489-bf8c-4fdd-a8d5-088e43c1a8de",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Jambes",
+    "description": null,
+    "tasks": [
+     {
+      "method": "top_set",
+      "rounds": null,
+      "rest_seconds": null,
+      "exercises": [
+       {
+        "name": "Squat",
+        "sets": [
+         {"weight_kg": 80, "reps": 5, "rest_seconds": 180},
+         {"weight_kg": 65, "reps": 8, "rest_seconds": 150},
+         {"weight_kg": 65, "reps": 8, "rest_seconds": 150},
+         {"weight_kg": 65, "reps": 8, "rest_seconds": 150}
+        ]
+       }
+      ]
+     },
+     {
+      "method": "classic",
+      "rounds": null,
+      "rest_seconds": null,
+      "exercises": [
+       {
+        "name": "Soulevé de terre roumain",
+        "sets": [
+         {"weight_kg": 50, "reps": 10, "rest_seconds": 120},
+         {"weight_kg": 55, "reps": 10, "rest_seconds": 120},
+         {"weight_kg": 60, "reps": 8, "rest_seconds": 120}
+        ]
+       }
+      ]
+     },
+     {
+      "method": "superset",
+      "rounds": 4,
+      "rest_seconds": 90,
+      "exercises": [
+       {"name": "Leg extension", "sets": [{"weight_kg": 35, "reps": 15, "rest_seconds": null}]},
+       {"name": "Leg curl", "sets": [{"weight_kg": 30, "reps": 15, "rest_seconds": null}]}
+      ]
+     },
+     {
+      "method": "classic",
+      "rounds": null,
+      "rest_seconds": null,
+      "exercises": [
+       {
+        "name": "Mollets debout",
+        "sets": [
+         {"weight_kg": 40, "reps": 15, "rest_seconds": 60},
+         {"weight_kg": 40, "reps": 15, "rest_seconds": 60},
+         {"weight_kg": 40, "reps": 15, "rest_seconds": 60},
+         {"weight_kg": 40, "reps": 15, "rest_seconds": 60}
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "65795434-bb5c-4113-9ab6-902e5432b762",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Pull",
+    "description": "Dos et biceps.",
+    "tasks": [
+     {
+      "method": "classic",
+      "rounds": null,
+      "rest_seconds": null,
+      "exercises": [
+       {
+        "name": "Tractions",
+        "sets": [
+         {"weight_kg": null, "reps": 8, "rest_seconds": 120},
+         {"weight_kg": null, "reps": 8, "rest_seconds": 120},
+         {"weight_kg": null, "reps": 8, "rest_seconds": 120},
+         {"weight_kg": null, "reps": 8, "rest_seconds": 120}
+        ]
+       }
+      ]
+     },
+     {
+      "method": "classic",
+      "rounds": null,
+      "rest_seconds": null,
+      "exercises": [
+       {
+        "name": "Rowing barre",
+        "sets": [
+         {"weight_kg": 42.5, "reps": 10, "rest_seconds": 90},
+         {"weight_kg": 42.5, "reps": 10, "rest_seconds": 90},
+         {"weight_kg": 42.5, "reps": 10, "rest_seconds": 90},
+         {"weight_kg": 42.5, "reps": 10, "rest_seconds": 90}
+        ]
+       }
+      ]
+     },
+     {
+      "method": "superset",
+      "rounds": 3,
+      "rest_seconds": 60,
+      "exercises": [
+       {"name": "Curl haltères", "sets": [{"weight_kg": 10, "reps": 12, "rest_seconds": null}]},
+       {"name": "Extension triceps", "sets": [{"weight_kg": 12, "reps": 12, "rest_seconds": null}]}
+      ]
+     }
+    ]
+   },
+   {
+    "id": "0e0f1460-b77b-4963-8bc5-0d8633bcb349",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Circuit express",
+    "description": "Quand je n'ai que vingt minutes.",
+    "tasks": [
+     {
+      "method": "circuit",
+      "rounds": 4,
+      "rest_seconds": 90,
+      "exercises": [
+       {"name": "Squat sauté", "sets": [{"weight_kg": null, "reps": 15, "rest_seconds": null}]},
+       {"name": "Pompes", "sets": [{"weight_kg": null, "reps": 12, "rest_seconds": null}]},
+       {"name": "Kettlebell swing", "sets": [{"weight_kg": 16, "reps": 20, "rest_seconds": null}]},
+       {"name": "Fentes", "sets": [{"weight_kg": null, "reps": 20, "rest_seconds": null}]},
+       {"name": "Relevés de jambes", "sets": [{"weight_kg": null, "reps": 15, "rest_seconds": null}]}
+      ]
+     }
+    ]
+   }
+  ],
+  "7fde8b5c-5cda-4901-b643-1a251a5c20b9": [
+   {
+    "id": "5d1ccb91-e656-4bb6-98fa-6ad8d307369f",
+    "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "name": "Haut du corps",
+    "description": "Lourd le lundi, plus léger le jeudi.",
+    "tasks": [
+     {
+      "method": "top_set",
+      "rounds": null,
+      "rest_seconds": null,
+      "exercises": [
+       {
+        "name": "Développé couché",
+        "sets": [
+         {"weight_kg": 100, "reps": 4, "rest_seconds": 240},
+         {"weight_kg": 85, "reps": 8, "rest_seconds": 150},
+         {"weight_kg": 85, "reps": 8, "rest_seconds": 150}
+        ]
+       }
+      ]
+     },
+     {
+      "method": "classic",
+      "rounds": null,
+      "rest_seconds": null,
+      "exercises": [
+       {
+        "name": "Rowing barre",
+        "sets": [
+         {"weight_kg": 80, "reps": 8, "rest_seconds": 120},
+         {"weight_kg": 80, "reps": 8, "rest_seconds": 120},
+         {"weight_kg": 80, "reps": 8, "rest_seconds": 120},
+         {"weight_kg": 80, "reps": 8, "rest_seconds": 120}
+        ]
+       }
+      ]
+     },
+     {
+      "method": "superset",
+      "rounds": 4,
+      "rest_seconds": 90,
+      "exercises": [
+       {"name": "Curl barre", "sets": [{"weight_kg": 35, "reps": 10, "rest_seconds": null}]},
+       {"name": "Barre au front", "sets": [{"weight_kg": 30, "reps": 10, "rest_seconds": null}]}
+      ]
+     },
+     {
+      "method": "drop_set",
+      "rounds": null,
+      "rest_seconds": null,
+      "exercises": [
+       {
+        "name": "Élévations latérales",
+        "sets": [
+         {"weight_kg": 14, "reps": 12, "rest_seconds": 0},
+         {"weight_kg": 10, "reps": 12, "rest_seconds": 0},
+         {"weight_kg": 6, "reps": 15, "rest_seconds": 90}
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "8dc90265-c74f-4903-9611-1e189b9dc427",
+    "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+    "name": "Bas du corps",
+    "description": null,
+    "tasks": [
+     {
+      "method": "top_set",
+      "rounds": null,
+      "rest_seconds": null,
+      "exercises": [
+       {
+        "name": "Squat",
+        "sets": [
+         {"weight_kg": 130, "reps": 5, "rest_seconds": 240},
+         {"weight_kg": 110, "reps": 8, "rest_seconds": 180},
+         {"weight_kg": 110, "reps": 8, "rest_seconds": 180},
+         {"weight_kg": 110, "reps": 8, "rest_seconds": 180}
+        ]
+       }
+      ]
+     },
+     {
+      "method": "classic",
+      "rounds": null,
+      "rest_seconds": null,
+      "exercises": [
+       {
+        "name": "Presse à cuisses",
+        "sets": [
+         {"weight_kg": 180, "reps": 12, "rest_seconds": 120},
+         {"weight_kg": 180, "reps": 12, "rest_seconds": 120},
+         {"weight_kg": 180, "reps": 12, "rest_seconds": 120},
+         {"weight_kg": 180, "reps": 12, "rest_seconds": 120}
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "588686f7-5697-4b6b-99bc-c165c3ec1deb": [],
+  "e74ebb9a-abad-496b-bdc9-b82a4c7b883c": [],
+  "913180bc-c108-4526-a2a8-b5541bb8053c": [],
+  "f7488719-e428-4a9f-ad92-a27266d2bbd6": [],
+  "434538ba-b8c2-45e3-8d96-beffb775069d": [],
+  "1b7b4950-946c-4668-a815-bf5b39c912c2": [],
+  "a94b2ce1-5ce2-4401-947f-09f085495258": [],
+  "fb7537e8-61d1-4889-bfad-831b398f3409": [],
+  "df782d19-2c31-4e1b-af67-b36ff8ccc25c": [],
+  "bfabcd4d-5d94-4bb3-968a-f706685d2d97": []
+ },
  "dietDays": {
   "588686f7-5697-4b6b-99bc-c165c3ec1deb": [],
   "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d": [
    {
     "id": "5d4adce4-5016-4dc0-bf76-940c0cc92a1b",
     "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
-    "name": "Journée ON",
-    "description": "Les jours de musculation : lundi, mercredi, vendredi et samedi.",
+    "name": "Journée ON Push",
+    "description": "Le lundi et le jeudi.",
     "created_at": "2026-12-08T18:00:00Z",
+    "kind": "diet_and_training",
     "meals": [
      {
       "time": "08:00",
@@ -2616,6 +2943,83 @@
       }
      }
     ],
+    "workout": {
+     "time": "18:00",
+     "workout": {
+      "id": "846f7ef7-c7fc-4fff-a13c-0052968129b4",
+      "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+      "name": "Push",
+      "description": "Pectoraux, épaules et triceps. Dix minutes d'échauffement avant.",
+      "tasks": [
+       {
+        "method": "top_set",
+        "rounds": null,
+        "rest_seconds": null,
+        "exercises": [
+         {
+          "name": "Développé couché",
+          "sets": [
+           {"weight_kg": 60, "reps": 5, "rest_seconds": 180},
+           {"weight_kg": 50, "reps": 8, "rest_seconds": 120},
+           {"weight_kg": 50, "reps": 8, "rest_seconds": 120},
+           {"weight_kg": 50, "reps": 8, "rest_seconds": 120}
+          ]
+         }
+        ]
+       },
+       {
+        "method": "classic",
+        "rounds": null,
+        "rest_seconds": null,
+        "exercises": [
+         {
+          "name": "Développé militaire",
+          "sets": [
+           {"weight_kg": 30, "reps": 10, "rest_seconds": 90},
+           {"weight_kg": 30, "reps": 10, "rest_seconds": 90},
+           {"weight_kg": 30, "reps": 10, "rest_seconds": 90},
+           {"weight_kg": 30, "reps": 10, "rest_seconds": 90}
+          ]
+         }
+        ]
+       },
+       {
+        "method": "bi_set",
+        "rounds": 3,
+        "rest_seconds": 90,
+        "exercises": [
+         {"name": "Élévations latérales", "sets": [{"weight_kg": 8, "reps": 15, "rest_seconds": null}]},
+         {"name": "Élévations frontales", "sets": [{"weight_kg": 6, "reps": 12, "rest_seconds": null}]}
+        ]
+       },
+       {
+        "method": "drop_set",
+        "rounds": null,
+        "rest_seconds": null,
+        "exercises": [
+         {
+          "name": "Extension triceps à la poulie",
+          "sets": [
+           {"weight_kg": 25, "reps": 10, "rest_seconds": 0},
+           {"weight_kg": 20, "reps": 10, "rest_seconds": 0},
+           {"weight_kg": 15, "reps": 12, "rest_seconds": 90}
+          ]
+         }
+        ]
+       },
+       {
+        "method": "circuit",
+        "rounds": 3,
+        "rest_seconds": 60,
+        "exercises": [
+         {"name": "Pompes", "sets": [{"weight_kg": null, "reps": 15, "rest_seconds": null}]},
+         {"name": "Dips sur banc", "sets": [{"weight_kg": null, "reps": 12, "rest_seconds": null}]},
+         {"name": "Gainage dynamique", "sets": [{"weight_kg": null, "reps": 20, "rest_seconds": null}]}
+        ]
+       }
+      ]
+     }
+    },
     "totals": {"energy_kcal": 2067.0, "carbs": 201.732, "protein": 168.655, "fiber": 41.57, "fat": 55.347, "has_unknown_fiber": false}
    },
    {
@@ -2624,6 +3028,7 @@
     "name": "Journée OFF",
     "description": "Sans entraînement, donc sans collation.",
     "created_at": "2026-12-08T18:00:00Z",
+    "kind": "diet",
     "meals": [
      {
       "time": "09:30",
@@ -2851,6 +3256,7 @@
       }
      }
     ],
+    "workout": null,
     "totals": {"energy_kcal": 1794.85, "carbs": 156.294, "protein": 133.372, "fiber": 36.81, "fat": 61.484, "has_unknown_fiber": false}
    },
    {
@@ -2859,6 +3265,7 @@
     "name": "Dimanche en famille",
     "description": null,
     "created_at": "2026-12-13T18:00:00Z",
+    "kind": "diet",
     "meals": [
      {
       "time": "10:30",
@@ -3042,7 +3449,85 @@
       }
      }
     ],
+    "workout": null,
     "totals": {"energy_kcal": 1748.8, "carbs": 191.844, "protein": 133.118, "fiber": 30.44, "fat": 41.979, "has_unknown_fiber": true}
+   },
+   {
+    "id": "23d27d8e-ebc5-4165-b07a-bb443abd54af",
+    "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+    "name": "Samedi jambes",
+    "description": null,
+    "created_at": "2026-12-19T18:00:00Z",
+    "kind": "training",
+    "meals": [],
+    "workout": {
+     "time": "10:00",
+     "workout": {
+      "id": "9f575489-bf8c-4fdd-a8d5-088e43c1a8de",
+      "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
+      "name": "Jambes",
+      "description": null,
+      "tasks": [
+       {
+        "method": "top_set",
+        "rounds": null,
+        "rest_seconds": null,
+        "exercises": [
+         {
+          "name": "Squat",
+          "sets": [
+           {"weight_kg": 80, "reps": 5, "rest_seconds": 180},
+           {"weight_kg": 65, "reps": 8, "rest_seconds": 150},
+           {"weight_kg": 65, "reps": 8, "rest_seconds": 150},
+           {"weight_kg": 65, "reps": 8, "rest_seconds": 150}
+          ]
+         }
+        ]
+       },
+       {
+        "method": "classic",
+        "rounds": null,
+        "rest_seconds": null,
+        "exercises": [
+         {
+          "name": "Soulevé de terre roumain",
+          "sets": [
+           {"weight_kg": 50, "reps": 10, "rest_seconds": 120},
+           {"weight_kg": 55, "reps": 10, "rest_seconds": 120},
+           {"weight_kg": 60, "reps": 8, "rest_seconds": 120}
+          ]
+         }
+        ]
+       },
+       {
+        "method": "superset",
+        "rounds": 4,
+        "rest_seconds": 90,
+        "exercises": [
+         {"name": "Leg extension", "sets": [{"weight_kg": 35, "reps": 15, "rest_seconds": null}]},
+         {"name": "Leg curl", "sets": [{"weight_kg": 30, "reps": 15, "rest_seconds": null}]}
+        ]
+       },
+       {
+        "method": "classic",
+        "rounds": null,
+        "rest_seconds": null,
+        "exercises": [
+         {
+          "name": "Mollets debout",
+          "sets": [
+           {"weight_kg": 40, "reps": 15, "rest_seconds": 60},
+           {"weight_kg": 40, "reps": 15, "rest_seconds": 60},
+           {"weight_kg": 40, "reps": 15, "rest_seconds": 60},
+           {"weight_kg": 40, "reps": 15, "rest_seconds": 60}
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    "totals": {"energy_kcal": 0, "carbs": 0, "protein": 0, "fiber": 0, "fat": 0, "has_unknown_fiber": false}
    }
   ],
   "a94b2ce1-5ce2-4401-947f-09f085495258": [],
@@ -3057,6 +3542,7 @@
     "name": "Journée sans viande",
     "description": null,
     "created_at": "2026-12-23T18:00:00Z",
+    "kind": "diet",
     "meals": [
      {
       "time": "08:00",
@@ -3262,6 +3748,7 @@
       }
      }
     ],
+    "workout": null,
     "totals": {"energy_kcal": 1714.7, "carbs": 203.087, "protein": 76.172, "fiber": 47.528, "fat": 56.65, "has_unknown_fiber": false}
    }
   ],
@@ -3273,6 +3760,7 @@
     "name": "Veille de course",
     "description": null,
     "created_at": "2026-12-19T18:00:00Z",
+    "kind": "diet",
     "meals": [
      {
       "time": "08:30",
@@ -3475,6 +3963,7 @@
       }
      }
     ],
+    "workout": null,
     "totals": {"energy_kcal": 1993.7, "carbs": 262.9935, "protein": 107.21, "fiber": 21.384, "fat": 52.48, "has_unknown_fiber": false}
    }
   ],
@@ -3485,6 +3974,7 @@
     "name": "Jour de muscu",
     "description": "Cinq jours sur sept. Le shaker se prend juste après la séance.",
     "created_at": "2026-12-21T18:00:00Z",
+    "kind": "diet_and_training",
     "meals": [
      {
       "time": "07:00",
@@ -3802,6 +4292,72 @@
       }
      }
     ],
+    "workout": {
+     "time": "17:00",
+     "workout": {
+      "id": "5d1ccb91-e656-4bb6-98fa-6ad8d307369f",
+      "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+      "name": "Haut du corps",
+      "description": "Lourd le lundi, plus léger le jeudi.",
+      "tasks": [
+       {
+        "method": "top_set",
+        "rounds": null,
+        "rest_seconds": null,
+        "exercises": [
+         {
+          "name": "Développé couché",
+          "sets": [
+           {"weight_kg": 100, "reps": 4, "rest_seconds": 240},
+           {"weight_kg": 85, "reps": 8, "rest_seconds": 150},
+           {"weight_kg": 85, "reps": 8, "rest_seconds": 150}
+          ]
+         }
+        ]
+       },
+       {
+        "method": "classic",
+        "rounds": null,
+        "rest_seconds": null,
+        "exercises": [
+         {
+          "name": "Rowing barre",
+          "sets": [
+           {"weight_kg": 80, "reps": 8, "rest_seconds": 120},
+           {"weight_kg": 80, "reps": 8, "rest_seconds": 120},
+           {"weight_kg": 80, "reps": 8, "rest_seconds": 120},
+           {"weight_kg": 80, "reps": 8, "rest_seconds": 120}
+          ]
+         }
+        ]
+       },
+       {
+        "method": "superset",
+        "rounds": 4,
+        "rest_seconds": 90,
+        "exercises": [
+         {"name": "Curl barre", "sets": [{"weight_kg": 35, "reps": 10, "rest_seconds": null}]},
+         {"name": "Barre au front", "sets": [{"weight_kg": 30, "reps": 10, "rest_seconds": null}]}
+        ]
+       },
+       {
+        "method": "drop_set",
+        "rounds": null,
+        "rest_seconds": null,
+        "exercises": [
+         {
+          "name": "Élévations latérales",
+          "sets": [
+           {"weight_kg": 14, "reps": 12, "rest_seconds": 0},
+           {"weight_kg": 10, "reps": 12, "rest_seconds": 0},
+           {"weight_kg": 6, "reps": 15, "rest_seconds": 90}
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
     "totals": {"energy_kcal": 2288.13, "carbs": 197.838, "protein": 202.8875, "fiber": 48.5494, "fat": 65.5225, "has_unknown_fiber": false}
    },
    {
@@ -3810,6 +4366,7 @@
     "name": "Jour de repos",
     "description": null,
     "created_at": "2026-12-15T18:00:00Z",
+    "kind": "diet",
     "meals": [
      {
       "time": "08:30",
@@ -4038,6 +4595,7 @@
       }
      }
     ],
+    "workout": null,
     "totals": {"energy_kcal": 1856.0, "carbs": 189.272, "protein": 145.3705, "fiber": 41.0294, "fat": 49.0415, "has_unknown_fiber": false}
    }
   ],
@@ -4050,6 +4608,7 @@
    "name": "Journée sans viande",
    "description": null,
    "created_at": "2026-12-23T18:00:00Z",
+   "kind": "diet",
    "meals": [
     {
      "time": "08:00",
@@ -4255,6 +4814,7 @@
      }
     }
    ],
+   "workout": null,
    "totals": {"energy_kcal": 1714.7, "carbs": 203.087, "protein": 76.172, "fiber": 47.528, "fat": 56.65, "has_unknown_fiber": false},
    "owner": {"id": "434538ba-b8c2-45e3-8d96-beffb775069d", "username": "Nadia", "avatar_url": "/demo/avatar-nadia.webp"}
   },
@@ -4264,6 +4824,7 @@
    "name": "Jour de muscu",
    "description": "Cinq jours sur sept. Le shaker se prend juste après la séance.",
    "created_at": "2026-12-21T18:00:00Z",
+   "kind": "diet_and_training",
    "meals": [
     {
      "time": "07:00",
@@ -4581,6 +5142,72 @@
      }
     }
    ],
+   "workout": {
+    "time": "17:00",
+    "workout": {
+     "id": "5d1ccb91-e656-4bb6-98fa-6ad8d307369f",
+     "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
+     "name": "Haut du corps",
+     "description": "Lourd le lundi, plus léger le jeudi.",
+     "tasks": [
+      {
+       "method": "top_set",
+       "rounds": null,
+       "rest_seconds": null,
+       "exercises": [
+        {
+         "name": "Développé couché",
+         "sets": [
+          {"weight_kg": 100, "reps": 4, "rest_seconds": 240},
+          {"weight_kg": 85, "reps": 8, "rest_seconds": 150},
+          {"weight_kg": 85, "reps": 8, "rest_seconds": 150}
+         ]
+        }
+       ]
+      },
+      {
+       "method": "classic",
+       "rounds": null,
+       "rest_seconds": null,
+       "exercises": [
+        {
+         "name": "Rowing barre",
+         "sets": [
+          {"weight_kg": 80, "reps": 8, "rest_seconds": 120},
+          {"weight_kg": 80, "reps": 8, "rest_seconds": 120},
+          {"weight_kg": 80, "reps": 8, "rest_seconds": 120},
+          {"weight_kg": 80, "reps": 8, "rest_seconds": 120}
+         ]
+        }
+       ]
+      },
+      {
+       "method": "superset",
+       "rounds": 4,
+       "rest_seconds": 90,
+       "exercises": [
+        {"name": "Curl barre", "sets": [{"weight_kg": 35, "reps": 10, "rest_seconds": null}]},
+        {"name": "Barre au front", "sets": [{"weight_kg": 30, "reps": 10, "rest_seconds": null}]}
+       ]
+      },
+      {
+       "method": "drop_set",
+       "rounds": null,
+       "rest_seconds": null,
+       "exercises": [
+        {
+         "name": "Élévations latérales",
+         "sets": [
+          {"weight_kg": 14, "reps": 12, "rest_seconds": 0},
+          {"weight_kg": 10, "reps": 12, "rest_seconds": 0},
+          {"weight_kg": 6, "reps": 15, "rest_seconds": 90}
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
    "totals": {"energy_kcal": 2288.13, "carbs": 197.838, "protein": 202.8875, "fiber": 48.5494, "fat": 65.5225, "has_unknown_fiber": false},
    "owner": {"id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9", "username": "Théo", "avatar_url": "/demo/avatar-theo.webp"}
   },
@@ -4590,6 +5217,7 @@
    "name": "Veille de course",
    "description": null,
    "created_at": "2026-12-19T18:00:00Z",
+   "kind": "diet",
    "meals": [
     {
      "time": "08:30",
@@ -4792,6 +5420,7 @@
      }
     }
    ],
+   "workout": null,
    "totals": {"energy_kcal": 1993.7, "carbs": 262.9935, "protein": 107.21, "fiber": 21.384, "fat": 52.48, "has_unknown_fiber": false},
    "owner": {"id": "1b7b4950-946c-4668-a815-bf5b39c912c2", "username": "Sarah", "avatar_url": "/demo/avatar-sarah.webp"}
   }

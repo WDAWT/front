@@ -8,6 +8,7 @@ import type { components } from "./schema"
 
 export type Supplement = components["schemas"]["SupplementResponse"]
 export type Meal = components["schemas"]["MealResponse"]
+export type Workout = components["schemas"]["WorkoutResponse"]
 export type DietDay = components["schemas"]["DietDayResponse"]
 
 const PAGE_SIZE = 48
@@ -116,6 +117,20 @@ export function useMeals(userId: string, { enabled = true } = {}) {
   })
 }
 
+export function useWorkouts(userId: string, { enabled = true } = {}) {
+  return useQuery({
+    enabled,
+    queryKey: ["workouts", userId],
+    queryFn: ({ signal }) =>
+      dataOf(
+        api.GET("/api/v1/users/{user_id}/workouts", {
+          params: { path: { user_id: userId } },
+          signal,
+        })
+      ),
+  })
+}
+
 export function useDietDays(userId: string, { enabled = true } = {}) {
   return useQuery({
     enabled,
@@ -130,12 +145,12 @@ export function useDietDays(userId: string, { enabled = true } = {}) {
   })
 }
 
-/** After an admin deleted something there: a profile, its three lists and their numbers. */
+/** After an admin deleted something there: a profile, its lists and their numbers. */
 export async function refreshProfile(userId: string): Promise<void> {
   refreshMembers()
   refreshLatestDietDays()
   await Promise.all(
-    ["profile", "supplements", "meals", "diet-days"].map((name) =>
+    ["profile", "supplements", "meals", "workouts", "diet-days"].map((name) =>
       queryClient.invalidateQueries({ queryKey: [name, userId] })
     )
   )
