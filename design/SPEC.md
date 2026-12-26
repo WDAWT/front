@@ -2,7 +2,7 @@
 
 What each screen does, what it asks the API and how it behaves. The sizes that are not here are in `html/mockup.css`. The look mixes two directions of the first mockups: the compact layout of B and the emerald colours of C.
 
-It describes v0.3.0: v0.1, then v0.2.0, Full Diet, with the meals, the diet days, the tabs of a profile and the home page, then the ideas and the bugs of the members, the forgotten password and the confirmation of an e-mail address, whose screens the maintainer approved on December 26, 2026. It was written for the API at commit [`97b697c`](https://github.com/WDAWT/back/commit/97b697c) of `develop`. When the API has changed since, the API is right: say so to the maintainer before building the screen.
+It describes v0.4.0: v0.1, then v0.2.0, Full Diet, with the meals, the diet days, the tabs of a profile and the home page, then v0.3.0, with the ideas and the bugs of the members, the forgotten password and the confirmation of an e-mail address, then the health entries, whose screens the maintainer approved on December 26, 2026. It was written for the API at commit [`3d65e78`](https://github.com/WDAWT/back/commit/3d65e78) of `develop`. When the API has changed since, the API is right: say so to the maintainer before building the screen.
 
 1. [Screens](#1-screens)
 2. [Addresses](#2-addresses)
@@ -27,7 +27,7 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `register-dark` | `/register` | Visitor | dark | 1440 × 900 |
 | `home-light` | `/` | Camille, who has three days. Whole page | light | 1440 × 1840 |
 | `home-dark` | `/` | Whole page | dark | 1440 × 1840 |
-| `home-first-light` | `/` | A member who has no day yet. Whole page | light | 1440 × 1450 |
+| `home-first-light` | `/` | A member who has no day yet. Whole page | light | 1440 × 1510 |
 | `home-visitor-light` | `/` | Visitor: no day of their own, no profile menu, no bell. Whole page | light | 1440 × 1090 |
 | `home-create-light` | `/` | Click « Créer » | light | 1440 × 900 |
 | `profile-menu-light` | `/` | Click the avatar | light | 1440 × 900 |
@@ -76,8 +76,8 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `day-edit-light` | `/me/days?edit=:id` | « Modifier » in the day, or on the home page | light | 1440 × 1040 |
 | `day-delete-light` | `/me/days` | « Supprimer » in the day | light | 1440 × 900 |
 | `days-reorder-light` | `/me/days?reorder` | « Ranger » | light | 1440 × 900 |
-| `settings-light` | `/settings` | Whole page | light | 1440 × 1882 |
-| `settings-dark` | `/settings` | Whole page | dark | 1440 × 1882 |
+| `settings-light` | `/settings` | Whole page | light | 1440 × 2145 |
+| `settings-dark` | `/settings` | Whole page | dark | 1440 × 2145 |
 | `account-delete-light` | `/settings` | Last button of the page | light | 1440 × 900 |
 | `forgotten-password-light` | `/forgotten-password` | « Mot de passe oublié ? » on the login page | light | 1440 × 900 |
 | `forgotten-password-dark` | `/forgotten-password` | The same | dark | 1440 × 900 |
@@ -91,7 +91,7 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `confirm-email-done-light` | `/confirm-email#token=…` | After « Confirmer mon adresse » | light | 1440 × 900 |
 | `confirm-email-expired-light` | `/confirm-email#token=…` | The same, with a link that no longer works (`invalid_link`) | light | 1440 × 900 |
 | `home-unconfirmed-light` | `/` | A member whose address is not confirmed yet | light | 1440 × 900 |
-| `settings-unconfirmed-light` | `/settings` | The same member. Whole page | light | 1440 × 1970 |
+| `settings-unconfirmed-light` | `/settings` | The same member. Whole page | light | 1440 × 2228 |
 | `email-fix-light` | `/settings?fix-email` | « Corriger l'adresse » | light | 1440 × 900 |
 | `feedback-light` | `/feedback` | The ideas, the most voted first. Whole page | light | 1440 × 1530 |
 | `feedback-dark` | `/feedback` | Whole page | dark | 1440 × 1530 |
@@ -113,8 +113,30 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `post-decline-light` | `/feedback?post=:id` | An admin, after « Abandonné ». Shown while typing | light | 1440 × 900 |
 | `post-decline-dark` | `/feedback?post=:id` | The same | dark | 1440 × 900 |
 | `post-decline-english-light` | `/feedback?post=:id` | The same, in English | light | 1440 × 900 |
+| `home-health-light` | `/` | My entry of the day is filled in | light | 1440 × 1010 |
+| `home-health-dark` | `/` | The same | dark | 1440 × 1010 |
+| `home-health-weekly-light` | `/` | A member who fills in an entry a week, and has not yet | light | 1440 × 1010 |
+| `my-health-light` | `/me/health` | Camille fills in an entry a day, and shares them. Whole page | light | 1440 × 2024 |
+| `my-health-english-light` | `/me/health` | In English | light | 1440 × 900 |
+| `my-health-private-light` | `/me/health` | The sharing is off | light | 1440 × 900 |
+| `my-health-empty-light` | `/me/health` | No entry yet. Whole page | light | 1440 × 700 |
+| `health-mine-light` | `/me/health?entry=:id` | Click one of my entries | light | 1440 × 900 |
+| `health-mine-dark` | `/me/health?entry=:id` | An entry without all its answers | dark | 1440 × 900 |
+| `health-delete-light` | `/me/health?entry=:id` | « Supprimer » in my entry | light | 1440 × 900 |
+| `health-add-light` | `/me/health?add` | « Remplir la fiche d'aujourd'hui » | light | 1440 × 1200 |
+| `health-errors-light` | `/me/health?add` | « Enregistrer » on an empty form | light | 1440 × 1200 |
+| `health-add-week-light` | `/me/health?add` | The same form, for a member who fills in an entry a week | light | 1440 × 1200 |
+| `health-edit-light` | `/me/health?edit=:id` | « Modifier » in my entry | light | 1440 × 1300 |
+| `health-edit-dark` | `/me/health?edit=:id` | The same | dark | 1440 × 1300 |
+| `health-edit-english-light` | `/me/health?edit=:id` | The same, in English | light | 1440 × 1300 |
+| `public-health-light` | `/users/:userId/health` | Théo fills in an entry a week, and shares them. Whole page | light | 1440 × 1070 |
+| `public-health-private-light` | `/users/:userId/health` | Sarah does not share hers (`health_private`). Whole page | light | 1440 × 720 |
+| `public-health-visitor-light` | `/users/:userId/health` | Visitor, on Théo's page. Whole page | light | 1440 × 777 |
+| `health-public-light` | `/users/:userId/health?entry=:id` | Click an entry of Théo | light | 1440 × 900 |
+| `settings-health-private-light` | `/settings` | An entry a week, and the sharing is off. Whole page | light | 1440 × 2145 |
+| `health-share-light` | `/settings` | The switch of the sharing, to turn it on again | light | 1440 × 900 |
 | `mobile-login-light` | `/login` | Visitor | light | 390 × 844 |
-| `mobile-home-light` | `/` | Whole page | light | 390 × 3340 |
+| `mobile-home-light` | `/` | Whole page | light | 390 × 3497 |
 | `mobile-home-dark` | `/` | Logged in | dark | 390 × 844 |
 | `mobile-profile-menu-light` | `/` | Tap the avatar | light | 390 × 844 |
 | `mobile-notifications-light` | `/` | Tap the bell | light | 390 × 844 |
@@ -133,7 +155,7 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `mobile-food-add-light` | `/me/meals?add` | « Créer » under a search that found nothing. Shown while typing | light | 390 × 844 |
 | `mobile-day-mine-dark` | `/me/days?day=:id` | Tap one of your days: the sheet comes from the bottom | dark | 390 × 844 |
 | `mobile-day-edit-light` | `/me/days?edit=:id` | The whole form | light | 390 × 1240 |
-| `mobile-settings-light` | `/settings` | Whole page | light | 390 × 2331 |
+| `mobile-settings-light` | `/settings` | Whole page | light | 390 × 2720 |
 | `mobile-forgotten-password-light` | `/forgotten-password` | « Mot de passe oublié ? » on the login page | light | 390 × 844 |
 | `mobile-forgotten-password-sent-light` | `/forgotten-password` | After « Envoyer le lien » | light | 390 × 844 |
 | `mobile-reset-password-dark` | `/reset-password#token=…` | The link of the e-mail | dark | 390 × 844 |
@@ -147,8 +169,16 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `mobile-post-decline-light` | `/feedback?post=:id` | An admin, after « Abandonné » | light | 390 × 844 |
 
 In the pictures of dialogs and menus, the page behind stops at the bottom of the window. The site scrolls normally.
+| `mobile-home-health-light` | `/` | My entry of the day is filled in. Whole page | light | 390 × 3620 |
+| `mobile-my-health-light` | `/me/health` | The first of my entries | light | 390 × 1600 |
+| `mobile-health-add-light` | `/me/health?add` | The form takes the whole screen | light | 390 × 1200 |
+| `mobile-health-add-week-light` | `/me/health?add` | The same, for a member who fills in an entry a week | light | 390 × 1200 |
+| `mobile-health-edit-dark` | `/me/health?edit=:id` | « Modifier » in my entry | dark | 390 × 1400 |
+| `mobile-health-public-light` | `/users/:userId/health?entry=:id` | Tap an entry of Théo: the sheet comes from the bottom | light | 390 × 844 |
+| `mobile-public-health-private-light` | `/users/:userId/health` | Sarah does not share hers | light | 390 × 844 |
+| `mobile-health-share-light` | `/settings` | The switch of the sharing, to turn it on again | light | 390 × 844 |
 
-`later/` holds two pictures that are **not to build**. They show where training and health could go one day, so that nothing built now stands in their way.
+`later/` holds two pictures that are **not to build**. They show where training could go one day, so that nothing built now stands in their way.
 
 ## 2. Addresses
 
@@ -160,9 +190,10 @@ In the pictures of dialogs and menus, the page behind stops at the bottom of the
 | `/reset-password#token=…`, `/confirm-email#token=…` | What the links of the e-mails open | everyone, on any device. What follows `#` never leaves the browser |
 | `/users/:userId` | Public profile, on the supplements | everyone. Your own goes to `/me` |
 | `/users/:userId/meals`, `/users/:userId/days` | The other tabs of a public profile | everyone. Your own lead to `/me/meals` and `/me/days` |
+| `/users/:userId/health` | The health entries of a member | everyone, but a visitor only reads that they are for members. Your own leads to `/me/health` |
 | `/me` | My profile, on the supplements | logged in |
-| `/me/meals`, `/me/days` | The other tabs of my profile | logged in |
-| `/settings` | Edit my profile. `?fix-email` opens the correction of an address that is not confirmed yet | logged in |
+| `/me/meals`, `/me/days`, `/me/health` | The other tabs of my profile | logged in |
+| `/settings` | Edit my profile. `?fix-email` opens the correction of an address that is not confirmed yet, and `#health` shows the section of the health entries | logged in |
 | `/feedback`, `/feedback/bugs` | The ideas and the bugs of the members | logged in |
 | anything else | Page not found | everyone |
 
@@ -179,6 +210,8 @@ What is open on a profile is in the address, so that a link can be shared and th
 | | `?meal=:id` | a meal of that day. Closing it goes back to the day |
 | | `?add`, `?edit=:id`, `?copy=:id` | the form of a day (`/me/days` only) |
 | | `?reorder` | the order of my days (`/me/days` only) |
+| Health | `?entry=:id` | a health entry |
+| | `?add`, `?edit=:id` | the form of a health entry: empty or filled (`/me/health` only). The day that is chosen in it is not in the address |
 
 An idea or a bug works the same way, on both tabs of its page: `?post=:id` opens it, `?add` the empty form and `?edit=:id` the filled one, for its author and only while it is pending. The order and the filter are not in the address.
 
@@ -225,6 +258,10 @@ Figtree everywhere, except « ≥ », which its package does not have: this sign
 | Foods of a meal, times and meals of a day on a card, numbers of a member | `text-sm leading-[1.45]` | |
 | « Glucides, Protéines, Fibres, Lipides », source of the values | `text-hint` | |
 | Hours under the rack | `text-xs font-normal` | |
+| Name of a health entry on a card, hours of sleep in its sheet | `text-name font-strong`, 26px `font-bold` | |
+| Scores of a health entry, on a card and in the form | `text-sm`, `font-strong` or `font-semibold` for the figure | |
+| Scores in the sheet of a health entry | `text-base`, `font-strong` for the figure | `text-sm` |
+| Day or week to fill in, in the form of a health entry | 16px, `font-strong`, under a word of 13.5px | |
 
 Figures that line up use `tabular-nums`. The other sizes are in `html/mockup.css`.
 
@@ -239,7 +276,7 @@ Figures that line up use `tabular-nums`. The other sizes are in `html/mockup.css
 
 ### Icons
 
-The sizes are above. The ones that always mean the same thing: `utensils` for a meal, `calendar-days` for a day, `pill` for a supplement, `apple` for my foods, `arrow-up-down` to reorder, `arrow-up` and `arrow-down` to move a day, `search`, and `copy` to duplicate. For the ideas and the bugs: `lightbulb` for an idea and for their page, `bug` for a bug, `arrow-up` to vote, and for each status `clock`, `hammer`, `check` and `ban`, in the order of section 6. `mail` for what arrives by e-mail and `lock` for what no longer changes.
+The sizes are above. The ones that always mean the same thing: `utensils` for a meal, `calendar-days` for a day, `pill` for a supplement, `apple` for my foods, `arrow-up-down` to reorder, `arrow-up` and `arrow-down` to move a day, `search`, and `copy` to duplicate. For the ideas and the bugs: `lightbulb` for an idea and for their page, `bug` for a bug, `arrow-up` to vote, and for each status `clock`, `hammer`, `check` and `ban`, in the order of section 6. `mail` for what arrives by e-mail and `lock` for what no longer changes. `heart-pulse` for the health entries, `eye` when they are shared and `lock` when they are private.
 
 ### Phone
 
@@ -255,7 +292,8 @@ The phone layout applies below 768px (`md`). What changes, besides the sizes:
 - in the forms of a meal and of a day, each line takes two rows;
 - in the login pages, the strip of capsules replaces the left half;
 - the filters of the ideas scroll sideways, up to the edges of the screen. The status of a post goes above its title;
-- the four statuses that an admin chooses from are in two rows.
+- the four statuses that an admin chooses from are in two rows;
+- in the form of a health entry, each scale takes the whole width, under its question.
 
 ### Languages and theme
 
@@ -324,7 +362,7 @@ The picture, or the first letter of the username on `bg-accent`. It measures 40p
 - **Right:** a moon in light mode or a sun in dark mode, which changes the theme.
 - **Visitor:** « Se connecter » and « Créer un compte » on the left, the language button and the theme on the right.
 
-The profile menu holds the avatar, the username and the e-mail address, then: view my profile, edit my profile, add a supplement (« Ajouter un complément »), create a meal (« Créer un repas »), create a day (« Créer une journée »), the ideas and the bugs (« Idées et bugs »), the language, and log out, which leads to `/login`. Choosing a language keeps the menu open.
+The profile menu holds the avatar, the username and the e-mail address, then: view my profile, edit my profile, add a supplement (« Ajouter un complément »), create a meal (« Créer un repas »), create a day (« Créer une journée »), fill in a health entry (« Remplir ma fiche Santé »), the ideas and the bugs (« Idées et bugs »), the language, and log out, which leads to `/login`. Choosing a language keeps the menu open.
 
 ### Address to confirm
 
@@ -473,6 +511,57 @@ Same frame as the form of a meal.
 
 `Dialog` of 480px at most: one line for each day, with buttons to move it up and down. « Enregistrer » sends the order. The first day is the one that opens on the home page.
 
+### Scores
+
+A score is out of ten: ten capsules, as many full as the score, and the figure beside them. There is no new colour. Full ones are `bg-pill` for the quality of the sleep and of the digestion, where high is good, and `bg-fat` for the stress, the pain and the fatigue, where high is hard. Empty ones are `bg-pill-empty`, or `bg-pill-empty-deep` on a `bg-muted` surface. The capsules are hidden from screen readers, who hear « 7 sur 10 ».
+
+| | Capsule | Between capsules | On a phone |
+|---|---|---|---|
+| on a card and on the home page | 8 × 18px | 3.5px | |
+| in the sheet | 13 × 26px | 5px | 8 × 20px, 3.5px |
+
+No answer is not 0: `health.noAnswer` takes the place of the capsules.
+
+### Health entry card
+
+Same grid, padding and hover as a supplement card. The whole card is one link.
+
+- Its day or its week, then « 7 h 20 de sommeil », or `health.sleepUnknown`.
+- The five scores, with their short names: sleep, digestion, stress, pain, fatigue.
+- After a line at the bottom, where it is sore on one line, then its notes on two lines at most. Neither is there without an answer.
+
+### Health entry sheet
+
+`Dialog` of 640px at most on a computer, `Drawer` from the bottom on a phone.
+
+- Its day or its week, then « Fiche quotidienne » or « Fiche hebdomadaire ».
+- A `bg-muted` band: the hours of sleep and their quality.
+- The four other scores, with their whole names.
+- The soreness: where, « Oui » without more, « Aucune », or `health.noAnswer`. Then the notes, with their line breaks.
+- **For its owner:** delete and edit. **Nothing for the others,** admins included.
+
+### Health entry form
+
+`Dialog` of 640px at most, the whole screen on a phone. The title and the buttons stay in view while the fields scroll.
+
+| Field | Sent as | Rule |
+|---|---|---|
+| The day or the week | `period`, `starts_on` | one of those that `GET /users/me/health-periods` gives: today and the 6 days before, or this week and the previous one |
+| Hours of sleep | `sleep_minutes` | hours and minutes, 24 h at most, 59 minutes at most. For a week, the average of a night |
+| The five scores | `sleep_quality`, `digestion_quality`, `stress_level`, `pain_level`, `fatigue_level` | from 0 to 10 |
+| Soreness | `has_soreness` | yes or no |
+| Where | `soreness_areas` | only with « Oui », 500 characters at most. A free text, which the common areas help to write |
+| Notes | `notes` | 2000 characters at most |
+
+- **No answer is required, but one is needed:** « Réponds à au moins une question. » An answer that is taken back is sent as `null`, never as 0.
+- The days go from the oldest to today. A capsule under each one is full when it is filled in. An empty form starts on today or, when it is filled in, on the last day that is not.
+- **Choosing a day that is filled in** opens its entry, and « Enregistrer » then edits it. The title follows. When something was typed, a confirmation comes first. Between two days that are not filled in, what was typed stays.
+- An entry that is older than those days, or of the other frequency, still changes: the form then has no choice of day.
+- Each scale is a `radiogroup` of eleven choices. Below the one that is chosen, those from 1 are tinted. A click on the chosen one takes the answer back.
+- « Non » and « Oui » are taken back the same way. « Non » forgets where it was sore.
+- A common area adds its name at the end of the text, or removes it. What was typed stays as it is.
+- At the bottom, a line says who reads the entry, as the setting says for all of them, and « Changer » opens `/settings#health`.
+
 ### Status of an idea or of a bug
 
 A chip with an icon: `bg-muted` while it is pending, `bg-warning` in progress, `bg-accent` when it is done, and only an outline when it is declined. An idea is « Appliqué », a bug is « Corrigé ».
@@ -508,10 +597,11 @@ When an admin takes the post while its author edits it, the API refuses the chan
 
 ### Confirmations and toasts
 
-- `AlertDialog` before deleting a supplement, a meal, a day, one of your foods, an idea or a bug, an account, or your own account. Leaving a form in which something was typed asks for a confirmation too. Nothing else does.
+- `AlertDialog` before deleting a supplement, a meal, a day, one of your foods, a health entry, an idea or a bug, an account, or your own account, and before sharing your health entries again. Leaving a form in which something was typed asks for a confirmation too. Nothing else does.
 - The question names what loses it: « Ce repas est dans 3 journées : Journée ON, Journée OFF et Dimanche en famille. Il en sera retiré. » `Intl.ListFormat` writes the list. The title is always `supplement.deleteTitle`: « Supprimer Journée ON ? ».
 - Toasts stay at the bottom right for 4 seconds, or 6 when they have a button, with a tick on `bg-foreground`.
 - After an action on a meal or a day: `meal.added` and `day.added`, with « Voir » which opens it, `meal.deleted`, `day.deleted` and `day.reordered`. An edit says `common.saved`.
+- After a health entry: `health.saved`, with « Voir » which opens it, and `health.deleted`. The title of the question is `health.deleteDayTitle` or `health.deleteWeekTitle`.
 - After an idea: `feedback.ideaSent`, with « Voir » which opens it, `feedback.ideaDeleted`. After a bug: `feedback.bugSent` and `feedback.bugDeleted`. An admin gets `feedback.statusSaved`.
 - After a link to confirm the address, sent from the settings: `email.linkSent`, with that address. « Mot de passe actuel oublié ? » says `auth.sentAgain`: the API never says if a link left.
 
@@ -545,11 +635,12 @@ The link of the e-mail opens `/confirm-email#token=…`, on any device and witho
 
 **My day**, for a member:
 
-- The title, the date of the day, and « Créer »: a meal, a day or a supplement. It opens the form on your profile.
+- The title, the date of the day, and « Créer »: a meal, a day, a supplement or a health entry. It opens the form on your profile.
 - The first of your days (section 4). A segmented control shows the others, and scrolls sideways when they are many. The next visit starts again with the first one.
 - « Modifier » opens the form of the day that is shown. It is not there on a phone.
 - The large hours rack, then the meals: time, name, foods, supplements with their amounts, energy. « Prochain » marks the first one from now on. A meal opens in `/me/meals?meal=:id`.
-- On the right, or below on a phone: the total of that day, then « À racheter ».
+- On the right, or below on a phone: the total of that day, « À racheter », then « Santé ».
+- « Santé », under « À racheter »: your entry of today, or of this week, as on a card but without the soreness and the notes. A click opens its sheet on your profile. When it is not filled in, one sentence says so and a button opens the form: `health.intro` and `health.fillFirst` until the first entry, then `health.missingToday` or `health.missingThisWeek` and `health.fill`. « Mes fiches » leads to `/me/health`, from the first entry.
 - « À racheter » lists your supplements that are out of stock or run out within 7 days, the most urgent first, with the words and the colours of the stock line. Each one opens its stock tab.
 
 **Latest days of the members:** the 3 latest ones of the others, from the newest. A card opens `/users/:userId/days?day=:id`.
@@ -565,11 +656,14 @@ The link of the e-mail opens `/confirm-email#token=…`, on any device and witho
 ### Public profile and my profile
 
 - The cover or the capsule pattern, the avatar and the username.
-- Three tabs, each with its number, and none at 0: « Compléments alimentaires », « Repas » and « Journées alimentaires ». They are links to their addresses, in a `nav`. More tabs will come: nothing may assume that there are three.
+- Four tabs, each with its number, and none at 0: « Compléments alimentaires », « Repas », « Journées alimentaires » and « Santé ». They are links to their addresses, in a `nav`. More tabs will come: nothing may assume that there are four.
 - The first card of your own tabs, with a « + », opens the form. A day needs a meal first: without any, the tab shows the empty rack and « Crée d'abord un repas ».
 - Meals go from the first created to the last, like supplements. Your days follow your order, on your public profile too.
 - « Mes aliments » is on the right of the tabs, on « Repas ». « Ranger » is there on « Journées alimentaires », from 2 days.
 - On your own supplements, the cards show your stock. After adding one, a toast offers to add a purchase: it opens the stock tab of the new supplement.
+- **« Santé », on yours:** a line says how often you fill in an entry and who reads them, with « Réglages » which leads to `/settings#health`. The first card opens the form. Its words say what is missing: `health.fillFirst`, `health.fillToday` or `health.fillThisWeek`, then `health.catchUpDay` or `health.catchUpWeek`. It goes away once every day that can be filled is.
+- **« Santé », on the others:** their entries, when they share them. Otherwise `health.privateTitle`, and nothing says how many there are, or if there are any. A visitor reads `health.membersTitle` on every profile, with « Se connecter » which comes back: the site does not say who shares.
+- Health entries go from the newest to the oldest, 12 at a time, then « Voir les fiches plus anciennes » while `total` is larger. The number of the tab is that `total`. It is not there when they are private, and for a visitor.
 - An admin can delete the account of someone else, and then goes back to `/` with the toast `profile.accountDeleted`.
 
 ### Ideas and bugs
@@ -591,6 +685,7 @@ The link of the e-mail opens `/confirm-email#token=…`, on any device and witho
 | Identity | Changes the username. The e-mail address has a chip, confirmed or not. Once confirmed, it cannot change. Before, « Recevoir un lien » sends one, and « Corriger l'adresse » opens a dialog that asks for the right address and the current password |
 | Password | Asks for the current one. The other devices are logged out. « Mot de passe actuel oublié ? » sends a link to the address of the account |
 | Preferences | Reminders, language and theme, applied at once |
+| Health | How often you fill in an entry, and whether you share them, applied at once. Both are for all the entries, past and future. Turning the sharing off is immediate. Turning it on again asks first when there are entries, and says how many: some were written in private |
 | Delete my account | After a confirmation, forgets the session and leads to `/`. The ideas and the bugs stay without a name when they are in progress or done, and go away otherwise |
 
 ## 6. Rules
@@ -607,6 +702,20 @@ The link of the e-mail opens `/confirm-email#token=…`, on any device and witho
 - One vote for each member and each post, never for your own.
 - Nobody can comment or answer.
 - These rules only decide what the site shows. The API checks them again.
+
+### Health entries
+
+- **Nothing on the site shows a private entry,** not even its number, and an admin has no more rights than the others on the entries of someone else. The API checks it all: the site only shows what it answers.
+- The sharing is one setting for all the entries. No entry has its own.
+- A new frequency applies at once. The old entries stay as they are, and both kinds are in the same list.
+- « Aujourd'hui », and what can be filled in, come from the API and not from the clock of the browser.
+
+| | French | English |
+|---|---|---|
+| Hours of sleep | « 7 h 20 », « 7 h 05 », « 7 h », « 45 min » | « 7 h 20 min », « 7 h », « 45 min » |
+| A day | « Mercredi 23 décembre » | « Wednesday, December 23 » |
+| A week, from Monday to Sunday | « Semaine du 7 au 13 décembre », « Semaine du 30 novembre au 6 décembre » | « Week of December 7 to 13 », « Week of November 30 to December 6 » |
+| Of another year | the year at the end | the same |
 
 ### Dose in words
 
@@ -690,7 +799,7 @@ Its routes are described at <http://localhost:8000/docs> once `docker compose up
 
 The site always calls `/api/v1/…` on its own address. In development, the Vite proxy sends it to `http://localhost:8000`. On the cluster, the ingress does the same. The image of the front end therefore has no address inside, and the same one serves `dev` and `prod`.
 
-`demo.json` has examples of each shape. `email_verified` is new in my profile, and an idea or a bug is a post:
+`demo.json` has examples of each shape. `health_frequency` (`daily` or `weekly`) and `health_shared` are new, and only in my profile. An idea or a bug is a post:
 
 | Shape | Fields |
 |---|---|
@@ -701,6 +810,7 @@ The site always calls `/api/v1/…` on its own address. In development, the Vite
 | Totals | the five values, not rounded, and `has_unknown_fiber` |
 | Supplement | the fields of its form, its stock, and `nutrition`, or `null` |
 | Post | `id`, `author` (`id`, `username` and `avatar_url`, or `null` once the account is deleted), `category`, `title`, `description`, `status`, `decline_reason`, `votes_count`, `voted`, `created_at` |
+| Health entry | `id`, `owner_id`, `period` (`day` or `week`), `starts_on` (the day, or the Monday of the week), `sleep_minutes`, `sleep_quality`, `digestion_quality`, `stress_level`, `pain_level`, `fatigue_level`, `has_soreness`, `soreness_areas`, `notes`. `null` when there is no answer |
 | User in a list, public profile, my profile | among others, `supplements_count`, `meals_count` and `diet_days_count` |
 
 ### Session
@@ -731,6 +841,9 @@ The body is always `{"code": "…", "message": "…"}`. Show `errors.<code>`, ne
 | `email_verified` | toast, then refresh |
 | `invalid_link` | the page of the link says that it no longer works |
 | `feedback_locked` | in the form of a post (section 4). Elsewhere, toast, then refresh |
+| `empty_health_entry` | under the notes of the form of a health entry |
+| `health_period_closed`, `health_entry_exists` | in the same place, and the days are asked again: midnight has passed, or another tab has filled it in |
+| `health_private` | the tab says that the entries are private |
 | `votes_closed` | toast, then refresh |
 | `invalid_password` | under the new password |
 | `wrong_password` | under the current password |
@@ -747,13 +860,13 @@ The body is always `{"code": "…", "message": "…"}`. Show `errors.<code>`, ne
 | any other code | toast with `errors.unknown` |
 | no answer at all | toast with `errors.network` |
 
-Check the same rules in the browser first, when the form is sent, to answer without waiting. Its texts are more precise: `errors.nutrition_incomplete`, `errors.nutrition_all_or_none`, `errors.energy_too_high`, `errors.nutrient_out_of_range`, `errors.invalid_amount`, `errors.time_missing`, `errors.title_missing`, `errors.idea_missing` and `errors.bug_missing`.
+Check the same rules in the browser first, when the form is sent, to answer without waiting. Its texts are more precise: `errors.nutrition_incomplete`, `errors.nutrition_all_or_none`, `errors.energy_too_high`, `errors.nutrient_out_of_range`, `errors.invalid_amount`, `errors.time_missing`, `errors.title_missing`, `errors.idea_missing`, `errors.bug_missing` and `errors.sleep_too_long`.
 
 ### Who calls what
 
 | Action | Request | Then refresh |
 |---|---|---|
-| Home | `GET /users/me/diet-days`, `GET /users/me/supplements` and `GET /diet-days?limit=3&exclude_owner_id=:id`, where each day also has its `owner` | |
+| Home | `GET /users/me/diet-days`, `GET /users/me/supplements`, `GET /users/me/health-periods`, `GET /users/me/health-entries?limit=12` for their number, and `GET /diet-days?limit=3&exclude_owner_id=:id`, where each day also has its `owner` | |
 | Members | `GET /users?limit=48&offset=…` | |
 | Public profile | `GET /users/:id`, and the list of its open tab: `GET /users/:id/supplements`, `/meals` or `/diet-days` | |
 | My profile | `GET /users/me`, and `GET /users/me/supplements`, `/meals` or `/diet-days` | |
@@ -782,6 +895,12 @@ Check the same rules in the browser first, when the form is sent, to answer with
 | Send, edit or delete one | `POST /feedback`, `PATCH` or `DELETE` on `/feedback/:id` | the ideas and the bugs |
 | Vote, take it back | `PUT` or `DELETE` on `/feedback/:id/vote`, which answers with the post | only this post |
 | Its status, as an admin | `PUT /feedback/:id/status`, with `decline_reason` only when it is `declined` | the ideas and the bugs |
+| My health entries, and their number | `GET /users/me/health-entries?limit=12&offset=…` | |
+| Those of someone else | `GET /users/:id/health-entries?limit=12&offset=…`, logged in. A 403 with `health_private` when they are private | |
+| Open one that is not in the list | `GET /health-entries/:id`. A private one answers like an unknown one | |
+| What I can fill in | `GET /users/me/health-periods`, from the newest to the oldest, each with its entry or `null` | |
+| Fill in, edit or delete one | `POST /health-entries`, `PATCH` with only what changed or `DELETE` on `/health-entries/:id` | my health entries, what I can fill in |
+| How often, and the sharing | `PATCH /users/me` with `health_frequency` or `health_shared` | my profile, what I can fill in |
 | Delete a user, as an admin | `DELETE /users/:id` | members |
 
 When the unit of a supplement changes, send its `nutrition` again: the values were for the former unit.
@@ -803,7 +922,7 @@ An admin is a user whose `roles` contain `admin`. The API checks it again anyway
 - **A part of the home page that fails:** its error and « Réessayer » in its place. The other parts stay. A search that fails says `errors.network` instead of its results, and still offers to create a food.
 - **A single day:** no choice of days and no « Modifier » on the home page.
 - **Meals but no day:** the button of `home-first-light` is « Créer une journée ».
-- **Nothing to buy again:** « À racheter » is not there. Without a day either, the first panel takes the whole width.
+- **Nothing to buy again:** « À racheter » is not there. « Santé » always is: the first panel never takes the whole width.
 - **No day from anyone:** the section is not there. For a visitor, `members.title` becomes the title of the page.
 - **No meal yet:** « Mes aliments » is there as soon as you have a food of your own or a meal. Without any food of your own, it says `food.listEmpty`.
 - **A meal that lost everything it had:** its name and `meal.empty`. **A day that lost its meals:** `day.summary_zero` and empty racks.
@@ -814,13 +933,16 @@ An admin is a user whose `roles` contain `admin`. The API checks it again anyway
 - **Leaving a form** in which something was typed asks for a confirmation. It counts for the food too, and for the reason that an admin types.
 - **An address to a post that does not exist any more,** or to the form of one that can no longer change: the list opens alone.
 - **A post of the other tab:** its address opens it anyway.
+- **An address to a health entry that does not exist, or that is private:** the tab opens alone, without saying which.
+- **A member who shares, without any entry:** `profile.noHealth`.
+- **Every day that can be filled in is:** the first card of the tab is not there, and `?add` opens the entry of today.
 - **A link asked too often:** `errors.too_many_links`. The band stays as it is.
 
 ### Demo mode
 
 `npm run demo` starts the site without a backend, to compare it with the pictures. MSW answers with `design/demo.json`, keeps the changes in memory until the page is reloaded, and serves `design/images` as `/demo`. Camille is logged in, and today is always December 24, 2026. None of it goes into the production build.
 
-`demo.json` holds real answers of the API: `me`, `users`, `mySupplements`, `myFoods`, `foodSearch`, `latestDietDays` and `notifications`, then `profiles`, `supplements`, `meals` and `dietDays` for each user, `restocks` for each supplement of Camille, and `feedback` for each category.
+`demo.json` holds real answers of the API: `me`, `users`, `mySupplements`, `myFoods`, `foodSearch`, `latestDietDays` and `notifications`, then `profiles`, `supplements`, `meals` and `dietDays` for each user, `restocks` for each supplement of Camille, `feedback` for each category, and `healthEntries` for each user, or `null` when they are private.
 
 ## 9. Order of work
 
@@ -857,6 +979,14 @@ v0.3.0, whose lots all come in one pull request:
 | 1. Password and address | Forgotten password, links of the e-mails, band, settings | `forgotten-password-*`, `reset-password-*`, `confirm-email-*`, `email-fix-*`, `home-unconfirmed-*`, `settings-*`, `login-*`, `register-*` |
 | 2. Ideas and bugs | Page, votes, sheet, form, statuses, profile menu, texts of the account deletion | `feedback-*`, `post-*`, `profile-menu-*`, `my-profile-english-*`, `account-delete-*` |
 
+v0.4.0, whose lots all come in one pull request:
+
+| Lot | Content | Pictures |
+|---|---|---|
+| 1. Settings | How often, sharing, text of the account deletion | `settings-*`, `health-share-*`, `account-delete-*`, `public-profile-admin-*` |
+| 2. Health entries | Tab of a profile, cards, sheet, form, deletion, private entries, visitors | `my-health-*`, `public-health-*`, `health-*`, and every picture of a profile, which has one more tab |
+| 3. Home | Entry of today or of this week, « Créer », profile menu | `home-*`, `notifications-dark`, `profile-menu-*` |
+
 The names also stand for their `mobile-` versions.
 
-**Not in this version:** search among the members, a page for `POST /admin/jobs/restock-reminders`, which an admin can call from the documentation of the API, a dated log of what was really eaten, calorie goals, a day planned for each weekday, copying the meal of someone else, a photo of a meal, portions such as « 2 œufs », barcodes and brands, and charts. Comments under an idea or a bug are left out on purpose.
+**Not in this version:** search among the members, a page for `POST /admin/jobs/restock-reminders`, which an admin can call from the documentation of the API, a dated log of what was really eaten, calorie goals, a day planned for each weekday, copying the meal of someone else, a photo of a meal, portions such as « 2 œufs », barcodes and brands, and charts. Comments under an idea or a bug, and a visibility for each health entry, are left out on purpose.

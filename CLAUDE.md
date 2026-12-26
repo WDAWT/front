@@ -34,7 +34,7 @@ Do not change the repository of the API from here: tell the maintainer what is m
 | a text, in French or in English                                  | `design/locales/fr.json` and `en.json`                   |
 | the data of the mockups, as the API sends it                     | `design/demo.json`, with `design/images`                 |
 | to click through every screen                                    | `design/prototype.html`, in a browser                    |
-| the places kept for training and health, **not to build**        | `design/later/`                                          |
+| the places kept for training, **not to build**                   | `design/later/`                                          |
 
 - Read `design/SPEC.md` in full before the first line of code. Before building a screen, open all its `.png` and `.html` files.
 - Never guess a size or a colour from a picture: read it in `mockup.css`.

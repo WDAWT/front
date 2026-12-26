@@ -859,3 +859,101 @@ select.input { appearance: none; padding-right: 38px; }
   .remind > p { align-items: flex-start; }
   .remind > div { margin-left: 18px; }
 }
+
+/* ==== v0.4.0, health ==== */
+
+/* A score out of ten: ten capsules. Green when high is good, dark when high is hard. No new colour. */
+.rates { display: grid; gap: 7px; }
+.rate { display: grid; grid-template-columns: minmax(0, 1fr) auto 22px; align-items: center; gap: 0 14px; min-height: 22px; font-size: 14px; line-height: 1.45; }
+.rate-name { color: var(--muted-foreground); }
+.rate b { font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
+.rate-none { grid-column: 2 / -1; text-align: right; color: var(--muted-foreground); }
+.caps { display: flex; gap: 3.5px; }
+.caps i { width: 8px; height: 18px; border-radius: 99px; background: var(--pill-empty); }
+.caps.good i.on { background: var(--pill); }
+.caps.load i.on { background: var(--fat); }
+
+/* ---- An entry, on a card ---- */
+.health-card .eat-name { grid-column: 1 / -1; }
+.health-foot { display: grid; gap: 2px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); font-size: 14px; line-height: 1.45; }
+.health-sore { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.health-note { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--muted-foreground); }
+.health-line { min-height: 40px; margin: -6px 0 14px; }
+.health-more { display: flex; justify-content: center; margin-top: 20px; }
+.health-shut { justify-items: center; padding: 48px 20px; text-align: center; }
+.health-shut p { margin: 6px auto 0; }
+
+/* ---- An entry, in a dialog ---- */
+.rates.wide { gap: 0; }
+.rates.wide .rate { grid-template-columns: minmax(0, 1fr) auto 72px; min-height: 48px; border-top: 1px solid var(--border); font-size: 15px; }
+.rates.wide .rate:first-child { border-top: 0; }
+.rates.wide .caps { gap: 5px; }
+.rates.wide .caps i { width: 13px; height: 26px; }
+.view > .rates.wide { margin: -10px 0; padding: 0 20px; }
+.health-band { gap: 4px 24px; }
+.health-band .rates.wide .rate { gap: 0 14px; min-height: 26px; }
+.health-band .caps i:not(.on) { background: var(--pill-empty-deep); }
+.health-facts { margin: 0 20px; padding-top: 22px; border-top: 1px solid var(--border); }
+.lines-kept { white-space: pre-line; }
+
+/* ---- Fill in an entry ---- */
+.when { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.when.weeks { grid-template-columns: 1fr 1fr; }
+.when-one { display: grid; justify-items: center; gap: 1px; padding: 8px 4px 9px; border: 1px solid var(--input); border-radius: calc(var(--radius) - 2px); font-size: 13.5px; line-height: 1.4; text-align: center; color: var(--muted-foreground); }
+.when-one b { font-size: 16px; font-weight: 650; color: var(--foreground); font-variant-numeric: tabular-nums; }
+.when-one i { width: 24px; height: 7px; margin-top: 5px; border-radius: 99px; background: var(--pill-empty); }
+.when-one.done i { background: var(--pill); }
+.when-one.on { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); background: var(--accent); color: var(--accent-foreground); }
+.when-one.on b { color: inherit; }
+.when-one.on:not(.done) i { background: var(--pill-soft); }
+.when + .hint { margin: -8px 0 -6px; }
+.asks { display: grid; }
+.ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 24px; padding: 14px 0; border-top: 1px solid var(--border); }
+.ask:last-child { padding-bottom: 0; }
+.ask-name { display: grid; min-width: 0; line-height: 1.4; }
+.ask-name b { font-weight: 600; }
+.ask-sleep { display: flex; gap: 8px; }
+.ask-sleep .input-wrap { width: 86px; }
+.ask-sleep .input { padding-right: 30px; font-variant-numeric: tabular-nums; }
+.ask-sleep .input-wrap + .input-wrap { width: 100px; }
+.ask-sleep .input-wrap + .input-wrap .input { padding-right: 46px; }
+.ask > .field, .ask > .error, .ask-more { grid-column: 1 / -1; }
+.ask-more { display: grid; gap: 10px; }
+.score { display: grid; grid-template-columns: repeat(11, 30px); gap: 4px; }
+.score button { height: 44px; border-radius: 99px; background: var(--muted); font-size: 14px; font-weight: 600; text-align: center; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.score button:hover { background: var(--pill-empty); }
+.score.good .under { background: var(--pill-soft); color: var(--foreground); }
+.score.good .on { background: var(--primary); color: var(--primary-foreground); }
+.score.load .under { background: var(--pill-empty-deep); color: var(--foreground); }
+.score.load .on { background: var(--fat); color: var(--background); }
+.zones { display: flex; flex-wrap: wrap; gap: 8px; }
+.zone { min-height: 36px; padding: 0 14px; border: 1px solid var(--input); border-radius: 99px; font-size: 14px; font-weight: 600; }
+.zone:hover { background: var(--muted); }
+.zone.on { border-color: transparent; background: var(--accent); color: var(--accent-foreground); }
+.health-who { margin-bottom: -10px; }
+
+/* ---- On the home page ---- */
+.box-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -8px -10px 4px 0; }
+.box > .muted { margin-bottom: 14px; font-size: 14px; }
+.box .health-day { display: grid; gap: 12px; width: 100%; }
+
+/* ---- Phone ---- */
+@container app (max-width: 720px) {
+  .ask { grid-template-columns: 1fr; gap: 9px; }
+  .ask-name { grid-template-columns: auto 1fr; gap: 0 12px; align-items: baseline; }
+  .ask-name .hint { text-align: right; }
+  .score { grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 3px; }
+  .ask-sleep .input-wrap, .ask-sleep .input-wrap + .input-wrap { flex: 1; width: auto; }
+  .ask .segmented { display: grid; grid-template-columns: 1fr 1fr; }
+  .profile-tabs .tabs:has(> :nth-child(4)) { gap: 15px; }
+  .profile-tabs .tabs:has(> :nth-child(4)) .n { margin-left: 0; }
+  .when { gap: 4px; }
+  .when-one i { width: 20px; }
+  .rates.wide .rate { grid-template-columns: minmax(0, 1fr) auto 64px; gap: 0 10px; font-size: 14px; }
+  .health-band .rates.wide .rate { grid-template-columns: minmax(0, 1fr) auto 58px; gap: 0 10px; }
+  .rates.wide .caps { gap: 3.5px; }
+  .rates.wide .caps i { width: 8px; height: 20px; }
+  .view > .rates.wide { padding: 0; }
+  .health-facts { margin: 0; padding-top: 18px; }
+  .health-shut { padding: 32px 16px; }
+}

@@ -858,6 +858,115 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/users/me/health-entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read your own health entries
+         * @description From the newest to the oldest, shared or not.
+         */
+        get: operations["read_my_health_entries_api_v1_users_me_health_entries_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/me/health-periods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * See which health entries you can fill in
+         * @description Today and the 6 days before, or this week and the previous one, depending on your
+         *     `health_frequency`. Each comes with its entry, once you have filled it in.
+         */
+        get: operations["read_my_health_periods_api_v1_users_me_health_periods_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{user_id}/health-entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the health entries of a member
+         * @description From the newest to the oldest, unless this member keeps them private.
+         */
+        get: operations["read_health_entries_api_v1_users__user_id__health_entries_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/health-entries/{entry_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read a health entry
+         * @description A private entry answers as if it did not exist.
+         */
+        get: operations["read_health_entry_api_v1_health_entries__entry_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete one of your health entries
+         * @description Only yours, even for an admin.
+         */
+        delete: operations["delete_health_entry_api_v1_health_entries__entry_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Edit one of your health entries
+         * @description Whatever its age. Send only what changes. At least one answer must remain.
+         */
+        patch: operations["edit_health_entry_api_v1_health_entries__entry_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/health-entries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Fill in a health entry
+         * @description With at least one answer, for a day or a week given by `GET /users/me/health-periods`.
+         */
+        post: operations["create_health_entry_api_v1_health_entries_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/notifications": {
         parameters: {
             query?: never;
@@ -1062,6 +1171,73 @@ export interface components {
             unit: components["schemas"]["FoodUnit"];
             /** @description For 100 g or 100 ml: at most 900 kcal, and at most 100 g of each */
             nutrition: components["schemas"]["NutritionRequest"];
+        };
+        /**
+         * CreateHealthEntryRequest
+         * @example {
+         *       "has_soreness": true,
+         *       "period": "day",
+         *       "sleep_minutes": 440,
+         *       "sleep_quality": 7,
+         *       "soreness_areas": "Jambes, bas du dos",
+         *       "starts_on": "2026-12-24",
+         *       "stress_level": 3
+         *     }
+         */
+        CreateHealthEntryRequest: {
+            /** @description The one of your `health_frequency` */
+            period: components["schemas"]["HealthPeriod"];
+            /**
+             * Starts On
+             * Format: date
+             * @description The day, or the Monday of the week
+             */
+            starts_on: string;
+            /**
+             * Sleep Minutes
+             * @description Time slept, from 0 to 1440. For a week, the average of a night
+             */
+            sleep_minutes?: number | null;
+            /**
+             * Sleep Quality
+             * @description From 0, poor, to 10, excellent
+             */
+            sleep_quality?: number | null;
+            /**
+             * Digestion Quality
+             * @description From 0, poor, to 10, excellent
+             */
+            digestion_quality?: number | null;
+            /**
+             * Stress Level
+             * @description Stress and anxiety, from 0, none, to 10, very high
+             */
+            stress_level?: number | null;
+            /**
+             * Pain Level
+             * @description From 0, none, to 10, very strong
+             */
+            pain_level?: number | null;
+            /**
+             * Fatigue Level
+             * @description From 0, none, to 10, very strong
+             */
+            fatigue_level?: number | null;
+            /**
+             * Has Soreness
+             * @description Whether some muscles are sore
+             */
+            has_soreness?: boolean | null;
+            /**
+             * Soreness Areas
+             * @description Free text, at most 500 characters. Only when `has_soreness` is true.
+             */
+            soreness_areas?: string | null;
+            /**
+             * Notes
+             * @description Free text, at most 2000 characters
+             */
+            notes?: string | null;
         };
         /**
          * CreateMealRequest
@@ -1302,6 +1478,60 @@ export interface components {
             nutrition?: components["schemas"]["NutritionRequest"];
         };
         /**
+         * EditHealthEntryRequest
+         * @description `null` takes an answer back.
+         * @example {
+         *       "sleep_quality": 8
+         *     }
+         */
+        EditHealthEntryRequest: {
+            /**
+             * Sleep Minutes
+             * @description Time slept, from 0 to 1440. For a week, the average of a night
+             */
+            sleep_minutes?: number | null;
+            /**
+             * Sleep Quality
+             * @description From 0, poor, to 10, excellent
+             */
+            sleep_quality?: number | null;
+            /**
+             * Digestion Quality
+             * @description From 0, poor, to 10, excellent
+             */
+            digestion_quality?: number | null;
+            /**
+             * Stress Level
+             * @description Stress and anxiety, from 0, none, to 10, very high
+             */
+            stress_level?: number | null;
+            /**
+             * Pain Level
+             * @description From 0, none, to 10, very strong
+             */
+            pain_level?: number | null;
+            /**
+             * Fatigue Level
+             * @description From 0, none, to 10, very strong
+             */
+            fatigue_level?: number | null;
+            /**
+             * Has Soreness
+             * @description Whether some muscles are sore. Anything but true also clears the areas.
+             */
+            has_soreness?: boolean | null;
+            /**
+             * Soreness Areas
+             * @description Free text, at most 500 characters. Only when `has_soreness` is true.
+             */
+            soreness_areas?: string | null;
+            /**
+             * Notes
+             * @description Free text, at most 2000 characters
+             */
+            notes?: string | null;
+        };
+        /**
          * EditMealRequest
          * @example {
          *       "name": "Poulet, riz et brocoli"
@@ -1343,6 +1573,14 @@ export interface components {
              * @example true
              */
             restock_reminders_enabled?: boolean;
+            /** @description Whether you fill in a health entry for each day or for each week */
+            health_frequency?: components["schemas"]["HealthFrequency"];
+            /**
+             * Health Shared
+             * @description Whether the other members can read your health entries, all of them
+             * @example false
+             */
+            health_shared?: boolean;
         };
         /**
          * EditSupplementRequest
@@ -1566,6 +1804,99 @@ export interface components {
              */
             language: components["schemas"]["Language"];
         };
+        /** HealthEntriesPage */
+        HealthEntriesPage: {
+            /** Items */
+            items: components["schemas"]["HealthEntryResponse"][];
+            /**
+             * Total
+             * @description Number of entries of this member, all pages included
+             */
+            total: number;
+        };
+        /**
+         * HealthEntryResponse
+         * @description `null` means that there is no answer, which is not the same as 0.
+         */
+        HealthEntryResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Owner Id
+             * Format: uuid
+             */
+            owner_id: string;
+            period: components["schemas"]["HealthPeriod"];
+            /**
+             * Starts On
+             * Format: date
+             * @description The day, or the Monday of the week
+             */
+            starts_on: string;
+            /**
+             * Sleep Minutes
+             * @description Time slept, from 0 to 1440. For a week, the average of a night
+             */
+            sleep_minutes: number | null;
+            /**
+             * Sleep Quality
+             * @description From 0, poor, to 10, excellent
+             */
+            sleep_quality: number | null;
+            /**
+             * Digestion Quality
+             * @description From 0, poor, to 10, excellent
+             */
+            digestion_quality: number | null;
+            /**
+             * Stress Level
+             * @description Stress and anxiety, from 0, none, to 10, very high
+             */
+            stress_level: number | null;
+            /**
+             * Pain Level
+             * @description From 0, none, to 10, very strong
+             */
+            pain_level: number | null;
+            /**
+             * Fatigue Level
+             * @description From 0, none, to 10, very strong
+             */
+            fatigue_level: number | null;
+            /**
+             * Has Soreness
+             * @description Whether some muscles are sore
+             */
+            has_soreness: boolean | null;
+            /** Soreness Areas */
+            soreness_areas: string | null;
+            /** Notes */
+            notes: string | null;
+        };
+        /**
+         * HealthFrequency
+         * @description How often a member fills in a health entry.
+         * @enum {string}
+         */
+        HealthFrequency: "daily" | "weekly";
+        /**
+         * HealthPeriod
+         * @enum {string}
+         */
+        HealthPeriod: "day" | "week";
+        /** HealthPeriodsResponse */
+        HealthPeriodsResponse: {
+            /** @description The one of your `health_frequency` */
+            period: components["schemas"]["HealthPeriod"];
+            /**
+             * Items
+             * @description From the newest to the oldest. The first one is today, or this week.
+             */
+            items: components["schemas"]["OpenHealthPeriod"][];
+        };
         /** ImageResponse */
         ImageResponse: {
             /**
@@ -1711,6 +2042,13 @@ export interface components {
             roles: components["schemas"]["Role"][];
             /** Restock Reminders Enabled */
             restock_reminders_enabled: boolean;
+            /** @description Whether you fill in a health entry for each day or for each week */
+            health_frequency: components["schemas"]["HealthFrequency"];
+            /**
+             * Health Shared
+             * @description Whether the other members can read your health entries, all of them
+             */
+            health_shared: boolean;
             /**
              * Created At
              * Format: date-time
@@ -1896,6 +2234,17 @@ export interface components {
              * @description In grams
              */
             fat: number;
+        };
+        /** OpenHealthPeriod */
+        OpenHealthPeriod: {
+            /**
+             * Starts On
+             * Format: date
+             * @description The day, or the Monday of the week
+             */
+            starts_on: string;
+            /** @description `null` until you fill it in */
+            entry: components["schemas"]["HealthEntryResponse"] | null;
         };
         /** PublicProfile */
         PublicProfile: {
@@ -5012,6 +5361,368 @@ export interface operations {
                 };
             };
             /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_my_health_entries_api_v1_users_me_health_entries_get: {
+        parameters: {
+            query?: {
+                /** @description Number of items to return */
+                limit?: number;
+                /** @description Number of items to skip */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthEntriesPage"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_my_health_periods_api_v1_users_me_health_periods_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthPeriodsResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_health_entries_api_v1_users__user_id__health_entries_get: {
+        parameters: {
+            query?: {
+                /** @description Number of items to return */
+                limit?: number;
+                /** @description Number of items to skip */
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                user_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthEntriesPage"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `health_private` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_health_entry_api_v1_health_entries__entry_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthEntryResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    delete_health_entry_api_v1_health_entries__entry_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `forbidden` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    edit_health_entry_api_v1_health_entries__entry_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                entry_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditHealthEntryRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthEntryResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `forbidden` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `empty_health_entry`, `invalid_input`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_health_entry_api_v1_health_entries_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateHealthEntryRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthEntryResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `health_entry_exists` */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `health_period_closed`, `empty_health_entry`, `invalid_input`, `validation_error` */
             422: {
                 headers: {
                     [name: string]: unknown;
