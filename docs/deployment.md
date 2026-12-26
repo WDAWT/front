@@ -56,7 +56,11 @@ The API must accept the address of the site: add it to its `CORS_ORIGINS`.
 
 ## Version of the API
 
-Deploy the API first, then the site: a version of the site needs an API of the same version or later. The site 0.2.0 asks for the meals and the diet days, which the API 0.1.0 does not know: its home page would show errors. The other way round is fine, the site 0.1.0 works with the API 0.2.0.
+Deploy the API first, then the site: a version of the site needs an API of the same version or later. The site 0.3.0 asks for the ideas and the bugs, and for the links sent by e-mail, which the API 0.2.0 does not know: these pages would show errors. The other way round is fine, the site 0.2.0 works with the API 0.3.0.
+
+## Links of the e-mails
+
+The API sends e-mails that lead to two pages of the site, `/reset-password` and `/confirm-email`. Its `SITE_URL` must be the public address of the site, without a slash at the end, and each environment has its own. The token of the link comes after a `#`: browsers do not send it, so it never appears in the logs of nginx or of the ingress.
 
 ## Ingress
 
