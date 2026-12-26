@@ -21,6 +21,11 @@ export function setLanguage(language: Language): void {
   void i18next.changeLanguage(language)
 }
 
+/** For the e-mails, which come in the language of the site. */
+export function currentLanguage(): Language {
+  return i18next.language as Language
+}
+
 i18next.on("languageChanged", (language) => {
   document.documentElement.lang = language
 })

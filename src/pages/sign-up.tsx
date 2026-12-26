@@ -14,6 +14,7 @@ import {
   usernameError,
 } from "@/lib/account-rules"
 import { errorKey, textOf } from "@/lib/errors"
+import { currentLanguage } from "@/lib/i18n"
 
 type Form = { username: string; email: string; password: string }
 
@@ -33,7 +34,9 @@ export function SignUpPage() {
   const { register, handleSubmit, setError, formState } = useForm<Form>()
   const { errors, isSubmitting } = formState
 
-  async function signUp(body: Form) {
+  async function signUp(fields: Form) {
+    // The link that confirms the address leaves at once.
+    const body = { ...fields, language: currentLanguage() }
     try {
       openSession(await dataOf(api.POST("/api/v1/auth/register", { body })))
     } catch (error) {
