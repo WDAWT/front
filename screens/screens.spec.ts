@@ -65,6 +65,8 @@ const FOOTER = 40
 const TILES = 61
 /** The bottom of the capsules crosses two of them. */
 const RACK: Area = [409, 252, 1031, 262]
+/** So does this eye: when its dialog has its own frame, the mockup draws this pixel like the site. */
+const EYE: Area = [254, 810, 255, 811]
 
 const THEO = "/users/7fde8b5c-5cda-4901-b643-1a251a5c20b9"
 
@@ -172,6 +174,33 @@ const CHICKEN_COPY = {
   ...MY_MEALS.find(({ name }) => name === CHICKEN)!,
   id: "4f0c1c52-6e2e-4a0b-9d1d-3f6b2c1f7a90",
   name: `${CHICKEN} (copie)`,
+}
+
+/** Those of a member, from the newest to the oldest. Nothing when they are private. */
+const ENTRIES = demo.healthEntries
+type Entry = NonNullable<(typeof ENTRIES)[keyof typeof ENTRIES]>[number]
+const entriesOf = (id: string) =>
+  ENTRIES[id as keyof typeof ENTRIES] as Entry[] | null
+const MY_ENTRIES = entriesOf(demo.me.id)!
+
+/** Today and the six days before, or this week and the one before, for someone who wrote these. */
+function periodsWith(entries: Entry[], period: "day" | "week" = "day") {
+  const starts =
+    period === "week"
+      ? ["2026-12-21", "2026-12-14"]
+      : [24, 23, 22, 21, 20, 19, 18].map((day) => `2026-12-${day}`)
+  const items = starts.map((starts_on) => ({
+    starts_on,
+    entry:
+      entries.find(
+        (entry) => entry.period === period && entry.starts_on === starts_on
+      ) ?? null,
+  }))
+  return { json: { period, items } }
+}
+
+const PRIVATE = {
+  "/users/me": { json: { ...demo.me, health_shared: false } },
 }
 
 const SCREENS: Screen[] = [
@@ -812,6 +841,34 @@ const SCREENS: Screen[] = [
     answers: UNCONFIRMED,
   },
   {
+    name: "settings-health-private-light",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Clair"),
+    faint: MONITOR,
+    answers: {
+      "/users/me": {
+        json: { ...demo.me, health_shared: false, health_frequency: "weekly" },
+      },
+    },
+  },
+  {
+    name: "health-share-light",
+    path: "/settings",
+    isMember: true,
+    prepare: shareAgain,
+    answers: PRIVATE,
+  },
+  {
+    name: "mobile-health-share-light",
+    path: "/settings",
+    isMember: true,
+    prepare: shareAgain,
+    faint: TILES,
+    leftOut: [EYE],
+    answers: PRIVATE,
+  },
+  {
     name: "email-fix-light",
     path: "/settings",
     isMember: true,
@@ -1053,6 +1110,12 @@ const ANSWERS: Answers = {
   ...Object.fromEntries(
     POSTS.map((json) => [`/feedback/${json.id}`, { json }])
   ),
+  "/users/me/health-periods": periodsWith(MY_ENTRIES),
+  ...Object.fromEntries(
+    Object.values(ENTRIES)
+      .flatMap((entries) => (entries ?? []) as Entry[])
+      .map((json) => [`/health-entries/${json.id}`, { json }])
+  ),
   "/meals": { status: 201, json: CHICKEN_COPY },
   "/auth/login": { status: 401, json: { code: "wrong_credentials" } },
   "/auth/register": { status: 409, json: { code: "username_taken" } },
@@ -1075,6 +1138,16 @@ function postsFor(search: URLSearchParams) {
   }
 }
 
+/** One page of the entries of a member. */
+function healthOf(pathname: string, search: URLSearchParams) {
+  const id = pathname.split("/").at(-2)!
+  const entries = entriesOf(id === "me" ? demo.me.id : id)
+  if (!entries) return { status: 403, json: { code: "health_private" } }
+  const offset = Number(search.get("offset"))
+  const items = entries.slice(offset, offset + Number(search.get("limit")))
+  return { json: { items, total: entries.length } }
+}
+
 for (const screen of SCREENS) {
   test(screen.name, async ({ page }) => {
     const mockup = readFileSync(`design/screens/${screen.name}.png`)
@@ -1093,6 +1166,9 @@ for (const screen of SCREENS) {
         ...ANSWERS,
         ...(pathname.endsWith("/feedback") && {
           "/feedback": { json: postsFor(searchParams) },
+        }),
+        ...(pathname.endsWith("/health-entries") && {
+          [pathname.replace("/api/v1", "")]: healthOf(pathname, searchParams),
         }),
         ...screen.answers,
       }
@@ -1135,6 +1211,8 @@ for (const screen of SCREENS) {
 
 /** The mockups round every number of these drawings, which is enough to change some of their pixels. */
 const ROUNDED = {
+  "lucide-eye":
+    "M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0",
   "lucide-moon":
     "M20.99 12.49a9 9 0 1 1-9.48-9.48c.41-.02.62.46.4.8a6 6 0 0 0 8.27 8.27c.35-.21.83 0 .81.41",
   "lucide-pencil":
@@ -1458,6 +1536,15 @@ async function askToDelete(page: Page, name: string) {
 
 async function chooseTheme(page: Page, theme: string) {
   await page.getByRole("radio", { name: theme }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+/** Some entries were written while the others could not read them. */
+async function shareAgain(page: Page) {
+  await page.getByRole("switch", { name: "Partager mes fiches Santé" }).click()
+  await page.getByRole("alertdialog").waitFor()
+  await page.evaluate(() => window.scrollTo(0, 0))
   await hideFocus(page)
   await page.mouse.move(0, 0)
 }

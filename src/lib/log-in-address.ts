@@ -4,8 +4,9 @@ import type { Location } from "react-router"
 export function logInAddress({
   pathname,
   search,
-}: Pick<Location, "pathname" | "search">): string {
-  return `/login?${new URLSearchParams({ next: pathname + search })}`
+  hash,
+}: Pick<Location, "pathname" | "search" | "hash">): string {
+  return `/login?${new URLSearchParams({ next: pathname + search + hash })}`
 }
 
 /**

@@ -4,6 +4,7 @@ import { PHOTO_SIDES, shrinkPhoto } from "@/lib/photo"
 import { queryClient } from "@/lib/query-client"
 
 import { api, ApiError, bodyOf, dataOf } from "./client"
+import { forgetHealthPeriods } from "./health"
 import { refreshMembers } from "./members"
 import type { components } from "./schema"
 import { forgetSession, replaceTokens, useSession } from "./session"
@@ -39,7 +40,10 @@ export async function editMe(
 ): Promise<Me> {
   const me = await dataOf(api.PATCH("/api/v1/users/me", { body }))
   queryClient.setQueryData(ME_KEY, me)
+  // Another answer can be on its way, and be older than this one.
+  void refreshMe()
   if (body.username !== undefined) refreshMembers()
+  if (body.health_frequency !== undefined) forgetHealthPeriods()
   return me
 }
 

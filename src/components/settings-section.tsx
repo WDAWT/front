@@ -1,6 +1,10 @@
 import { useId, type ReactNode } from "react"
 
+import { cn } from "@/lib/utils"
+
 type SettingsSectionProps = {
+  /** For an address that leads to it. */
+  id?: string
   title: string
   hint?: string
   /** What the panel holds, from top to bottom. */
@@ -8,6 +12,7 @@ type SettingsSectionProps = {
 }
 
 export function SettingsSection({
+  id,
   title,
   hint,
   children,
@@ -16,6 +21,7 @@ export function SettingsSection({
 
   return (
     <section
+      id={id}
       aria-labelledby={titleId}
       className="grid gap-3.5 border-t py-6.5 *:min-w-0 md:grid-cols-[252px_minmax(0,1fr)] md:gap-x-12 md:py-8"
     >
@@ -29,5 +35,25 @@ export function SettingsSection({
         {children}
       </div>
     </section>
+  )
+}
+
+type SettingsLineProps = {
+  /** It goes under its name when the phone has no room beside it. */
+  isWide?: boolean
+  children: ReactNode
+}
+
+/** A setting that applies at once: its name, then what changes it. */
+export function SettingsLine({ isWide, children }: SettingsLineProps) {
+  return (
+    <div
+      className={cn(
+        "flex items-center justify-between gap-5 not-first:border-t not-first:pt-5",
+        isWide && "max-md:flex-wrap"
+      )}
+    >
+      {children}
+    </div>
   )
 }
