@@ -24,13 +24,14 @@ export function PostList({
 }: PostListProps) {
   const { t } = useTranslation()
   const posts = query.data?.items
+  const failed = [query, me].find(({ isError }) => isError)
 
   return (
     <>
-      {query.isError && !query.isFetchNextPageError && (
+      {failed && !query.isFetchNextPageError && (
         <LoadError
-          error={query.error}
-          onRetry={() => void query.refetch()}
+          error={failed.error}
+          onRetry={() => void failed.refetch()}
           className="mb-7"
         />
       )}

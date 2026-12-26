@@ -15,6 +15,8 @@ type DeletePostProps = {
   post: Post
   onDeleted: () => void
   onClose: () => void
+  /** Once it is deleted, or kept. */
+  finalFocus: () => HTMLElement | null
 }
 
 export function DeletePost({
@@ -22,6 +24,7 @@ export function DeletePost({
   post,
   onDeleted,
   onClose,
+  finalFocus,
 }: DeletePostProps) {
   const { t } = useTranslation()
   const { title, votes_count: count } = post
@@ -44,6 +47,7 @@ export function DeletePost({
         onDeleted()
       }}
       onOutdated={refreshFeedback}
+      finalFocus={finalFocus}
     />
   )
 }

@@ -10,22 +10,35 @@ type SheetProps = {
   onClose: (reason: string) => void
   /** A text, without a table: it is 640px wide on a computer instead of 880px. */
   isText?: boolean
+  /** Where the focus goes once it is closed. Without it: to what opened the sheet. */
+  finalFocus?: () => HTMLElement | null
   children: ReactNode
 }
 
 /** To read something above a page: a window on a computer, from the bottom on a phone. */
-export function Sheet({ isOpen, onClose, isText, children }: SheetProps) {
+export function Sheet({
+  isOpen,
+  onClose,
+  isText,
+  finalFocus,
+  children,
+}: SheetProps) {
   const isPhone = useIsPhone()
   const onOpenChange = (_: boolean, { reason }: { reason: string }) =>
     onClose(reason)
 
   return isPhone ? (
     <Drawer open={isOpen} onOpenChange={onOpenChange}>
-      <DrawerContent isText={isText}>{children}</DrawerContent>
+      <DrawerContent isText={isText} finalFocus={finalFocus}>
+        {children}
+      </DrawerContent>
     </Drawer>
   ) : (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className={isText ? "max-w-160" : "max-w-220"}>
+      <DialogContent
+        finalFocus={finalFocus}
+        className={isText ? "max-w-160" : "max-w-220"}
+      >
         {children}
       </DialogContent>
     </Dialog>

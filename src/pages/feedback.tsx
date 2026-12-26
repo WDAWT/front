@@ -19,7 +19,7 @@ import { Card } from "@/components/ui/card"
 import { Segment, Segments } from "@/components/ui/segments"
 import { QuietSelect } from "@/components/ui/select"
 import { dayOf } from "@/lib/dates"
-import { PAGES, STATUSES, statusKey } from "@/lib/feedback"
+import { ADD_POST_ID, PAGES, STATUSES, statusKey } from "@/lib/feedback"
 import { ADD_LINK } from "@/lib/opened"
 import { useLatest } from "@/lib/use-latest"
 import { useNow } from "@/lib/use-now"
@@ -50,7 +50,7 @@ export function FeedbackPage() {
   return (
     <div className="mx-auto max-w-233">
       <PageHead title={t("feedback.title")} hint={t("feedback.hint")}>
-        <AddLink category={category} />
+        <AddLink id={ADD_POST_ID} category={category} />
       </PageHead>
       <PageTabs
         label={t("feedback.tabs")}
@@ -122,11 +122,14 @@ function filterKey(filter: Filter, category: Category) {
   return statusKey(filter, category)
 }
 
-function AddLink({ category }: { category: Category }) {
+type AddLinkProps = { id?: string; category: Category }
+
+function AddLink({ id, category }: AddLinkProps) {
   const { t } = useTranslation()
 
   return (
     <Link
+      id={id}
       {...ADD_LINK}
       className={buttonVariants({ className: "max-md:w-full max-md:px-3.5" })}
     >

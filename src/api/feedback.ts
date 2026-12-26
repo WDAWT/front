@@ -69,7 +69,7 @@ export function usePosts(category: Category, filter: Filter, order: Order) {
  * One of them, from its address. What a list already knows of it shows at once. Nothing when it does
  * not exist any more.
  */
-export function usePost(id: string | null): Post | undefined {
+export function usePost(id: string | null) {
   const { data, error } = useQuery({
     enabled: id !== null,
     queryKey: [...POST_KEY, id],
@@ -78,7 +78,9 @@ export function usePost(id: string | null): Post | undefined {
     // The next opening starts from the list again, which is more recent.
     gcTime: 0,
   })
-  return isNotFound(error) ? undefined : data
+  return isNotFound(error)
+    ? { post: undefined, error: null }
+    : { post: data, error }
 }
 
 export function readPost(id: string, signal?: AbortSignal) {
@@ -94,7 +96,11 @@ async function readOpenPost(id: string, signal: AbortSignal) {
     updateLists(id, post)
     return post
   } catch (error) {
-    if (isNotFound(error)) updateLists(id)
+    if (isNotFound(error) && listedPost(id)) {
+      updateLists(id)
+      // Their numbers count it too.
+      void refreshPosts()
+    }
     throw error
   }
 }
@@ -130,26 +136,45 @@ export function deletePost(id: string) {
 }
 
 /** Only an admin can. The reason is only for a post that is declined. */
-export function changeStatus(id: string, status: Status, reason: string) {
+export async function changeStatus(id: string, status: Status, reason: string) {
   const body = {
     status,
     ...(status === "declined" && { decline_reason: reason || null }),
   }
-  return dataOf(
-    api.PUT("/api/v1/feedback/{post_id}/status", { params: of(id), body })
+  showPost(
+    await dataOf(
+      api.PUT("/api/v1/feedback/{post_id}/status", { params: of(id), body })
+    )
   )
 }
 
 /** The post keeps its place in the lists: it does not run away from the mouse. */
 export async function vote(id: string, isFor: boolean) {
   const path = "/api/v1/feedback/{post_id}/vote"
-  const post = await dataOf(
-    isFor
-      ? api.PUT(path, { params: of(id) })
-      : api.DELETE(path, { params: of(id) })
+  showPost(
+    await dataOf(
+      isFor
+        ? api.PUT(path, { params: of(id) })
+        : api.DELETE(path, { params: of(id) })
+    )
   )
-  queryClient.setQueryData<Post>([...POST_KEY, id], (open) => open && post)
-  updateLists(id, post)
+}
+
+/** After an answer that holds the post, wherever it is on the page. */
+function showPost(post: Post) {
+  function show() {
+    queryClient.setQueryData<Post>(
+      [...POST_KEY, post.id],
+      (open) => open && post
+    )
+    updateLists(post.id, post)
+  }
+  show()
+  // What is being read was asked before this answer: it may bring the post as it was.
+  const reads = queryClient
+    .getQueryCache()
+    .findAll({ queryKey: FEEDBACK_KEY, fetchStatus: "fetching" })
+  void Promise.allSettled(reads.map(({ promise }) => promise)).then(show)
 }
 
 /** In its place, or out of them without it. */

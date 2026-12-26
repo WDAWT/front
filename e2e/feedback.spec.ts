@@ -1,10 +1,11 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import type { components } from "../src/api/schema.d.ts"
 
 import {
   API,
   callApi,
+  holdAnswer,
   logIn,
   logOut,
   menu,
@@ -32,8 +33,8 @@ const addPost = (page: Page, post: Partial<Post> & { title: string }) =>
 const changeStatus = (page: Page, { id }: Post, body: object) =>
   callApi<Post>(page, "PUT", `/feedback/${id}/status`, body)
 
-const radio = (page: Page, name: string) =>
-  page.getByRole("radio", { name, exact: true })
+const radio = (place: Page | Locator, name: string) =>
+  place.getByRole("radio", { name, exact: true })
 const tab = (page: Page, name: string) =>
   page
     .getByRole("navigation", { name: "Idées ou bugs" })
@@ -151,40 +152,6 @@ test("a member suggests an idea, turns it into a bug, then deletes it", async ({
   })
 })
 
-test("a member votes, from the list and from the sheet, and takes it back", async ({
-  page,
-}) => {
-  const { post } = await openPostOfAnother(page)
-  const { title } = post
-  await expect(sheet(page, title)).toContainText("Ça te serait utile aussi ?")
-  await button(page, "Voter").click()
-  await expect(button(page, "Retirer mon vote")).toBeVisible()
-  await expect(sheet(page, title)).toContainText("1 vote")
-  await expect(sheet(page, title)).toContainText("Dont le tien.")
-  await page.keyboard.press("Escape")
-  await expect(page).toHaveURL("/feedback")
-
-  // Among the newest, so that it is on the first page.
-  await page.getByLabel("Trier").selectOption("Les plus récents")
-  const capsule = vote(page, title)
-  await expect(capsule).toHaveAccessibleName(
-    `Retirer mon vote pour « ${title} », 1 vote`
-  )
-  await capsule.click()
-  await expect(capsule).toHaveAccessibleName(`Voter pour « ${title} », 0 vote`)
-  // With the keyboard, and the focus stays on it.
-  await expect(capsule).toBeFocused()
-  await page.keyboard.press("Space")
-  await expect(capsule).toHaveAccessibleName(
-    `Retirer mon vote pour « ${title} », 1 vote`
-  )
-  await expect(capsule).toBeFocused()
-
-  await page.reload()
-  await page.getByLabel("Trier").selectOption("Les plus récents")
-  await expect(capsule).toHaveAccessibleName(/^Retirer mon vote/)
-})
-
 /** A post that is still waiting, whose author has logged out. */
 async function writePost(page: Page) {
   const { name, email } = await openFeedback(page)
@@ -205,7 +172,7 @@ test("an admin takes a post, which does not change any more", async ({
   await expect(sheet(page, post.title)).toContainText(name)
   await expect(link(page, "Modifier")).toBeHidden()
   await expect(button(page, "Enregistrer")).toBeDisabled()
-  await radio(page, "En cours").click()
+  await radio(sheet(page, post.title), "En cours").click()
   await button(page, "Enregistrer").click()
   await toast(page, "Statut enregistré").waitFor()
   await expect(page).toHaveURL("/feedback/bugs")
@@ -233,7 +200,7 @@ test("an admin declines a post and says why", async ({ page }) => {
   const reason = page.getByLabel("Pourquoi ce refus")
   await expect(button(page, "Enregistrer")).toBeDisabled()
   await expect(reason).toBeHidden()
-  await radio(page, "Abandonné").click()
+  await radio(sheet(page, post.title), "Abandonné").click()
   await reason.fill(why)
   // What was typed is not lost by mistake.
   await page.keyboard.press("Escape")
@@ -353,11 +320,13 @@ test("the tabs, the order and the filters", async ({ page }) => {
   await expect(
     page.getByRole("link", { name: "Signaler un bug" })
   ).toBeVisible()
+  await radio(page, "À moi").click()
   await expect(card(page, bug.title)).toBeVisible()
 
   await page.goBack()
   await expect(page).toHaveURL("/feedback")
   await expect(radio(page, "Tout")).toBeChecked()
+  await radio(page, "À moi").click()
   await expect(card(page, titles[2])).toBeVisible()
   // From the form of an idea to the tab of the bugs.
   await page.getByRole("link", { name: "Proposer une idée" }).click()
@@ -374,17 +343,103 @@ test("the tabs, the order and the filters", async ({ page }) => {
   await toast(page, "Bug signalé").waitFor()
 })
 
-test("twenty posts come first, then the others", async ({ page }) => {
-  await openFeedback(page)
-  for (let index = 0; index < 21; index++) {
-    await addPost(page, { title: `Idée numéro ${index}` })
-  }
-  await page.reload()
-  await radio(page, "À moi").click()
-  await expect(cards(page)).toHaveCount(20)
-  await button(page, "Voir plus").click()
-  await expect(cards(page)).toHaveCount(21)
-  await expect(button(page, "Voir plus")).toBeHidden()
+// One after the other: the posts of one would push those of the next off the first page.
+test.describe("the first page", () => {
+  test.describe.configure({ mode: "default" })
+
+  test("a member votes, from the list and from the sheet, and takes it back", async ({
+    page,
+  }) => {
+    const { post } = await openPostOfAnother(page)
+    const { title } = post
+    await expect(sheet(page, title)).toContainText("Ça te serait utile aussi ?")
+    await button(page, "Voter").click()
+    await expect(button(page, "Retirer mon vote")).toBeVisible()
+    await expect(sheet(page, title)).toContainText("1 vote")
+    await expect(sheet(page, title)).toContainText("Dont le tien.")
+    await page.keyboard.press("Escape")
+    await expect(page).toHaveURL("/feedback")
+
+    // Among the newest, so that it is on the first page.
+    await page.getByLabel("Trier").selectOption("Les plus récents")
+    const capsule = vote(page, title)
+    await expect(capsule).toHaveAccessibleName(
+      `Retirer mon vote pour « ${title} », 1 vote`
+    )
+    await capsule.click()
+    await expect(capsule).toHaveAccessibleName(
+      `Voter pour « ${title} », 0 vote`
+    )
+    // With the keyboard, and the focus stays on it.
+    await expect(capsule).toBeFocused()
+    await page.keyboard.press("Space")
+    await expect(capsule).toHaveAccessibleName(
+      `Retirer mon vote pour « ${title} », 1 vote`
+    )
+    await expect(capsule).toBeFocused()
+
+    await page.reload()
+    await page.getByLabel("Trier").selectOption("Les plus récents")
+    await expect(capsule).toHaveAccessibleName(/^Retirer mon vote/)
+  })
+
+  test("twenty posts come first, then the others", async ({ page }) => {
+    await openFeedback(page)
+    for (let index = 0; index < 21; index++) {
+      await addPost(page, { title: `Idée numéro ${index}` })
+    }
+    await page.reload()
+    await radio(page, "À moi").click()
+    await expect(cards(page)).toHaveCount(20)
+    await button(page, "Voir plus").click()
+    await expect(cards(page)).toHaveCount(21)
+    await expect(button(page, "Voir plus")).toBeHidden()
+  })
+
+  test("a vote stays, whatever was being read at that time", async ({
+    page,
+  }) => {
+    await openFeedback(page)
+    for (let index = 0; index < 20; index++) {
+      await addPost(page, { title: `Bug numéro ${index}`, category: "bug" })
+    }
+    const { id, title } = await addPost(page, {
+      title: uniqueTitle("Un bug"),
+      category: "bug",
+    })
+    await logOut(page)
+    await page.goto("/register")
+    await signUp(page)
+    await page.goto("/feedback/bugs")
+    await page.getByLabel("Trier").selectOption("Les plus récents")
+    const voted = `Retirer mon vote pour « ${title} », 1 vote`
+    const notVoted = `Voter pour « ${title} », 0 vote`
+
+    await test.step("the next page", async () => {
+      const answer = await holdAnswer(page, "GET", /offset=20/)
+      await button(page, "Voir plus").click()
+      await vote(page, title).click()
+      await expect(vote(page, title)).toHaveAccessibleName(voted)
+      answer()
+      await expect(cards(page).nth(20)).toBeVisible()
+      await expect(vote(page, title)).toHaveAccessibleName(voted)
+    })
+
+    await test.step("its own sheet", async () => {
+      const answer = await holdAnswer(page, "GET", new RegExp(`${id}$`))
+      await card(page, title).click()
+      await button(page, "Retirer mon vote").click()
+      await expect(button(page, "Voter")).toBeVisible()
+      const read = page.waitForResponse((response) =>
+        response.url().endsWith(id)
+      )
+      answer()
+      await read
+      await expect(sheet(page, title)).toContainText("0 vote")
+      await page.keyboard.press("Escape")
+      await expect(vote(page, title)).toHaveAccessibleName(notVoted)
+    })
+  })
 })
 
 test("the first idea of the site", async ({ page }) => {
@@ -464,6 +519,162 @@ test("nothing typed in the form is lost by mistake", async ({ page }) => {
   await expect(page.getByRole("dialog")).toBeHidden()
 })
 
+test("an answer that comes late closes nothing else", async ({ page }) => {
+  await visitAsAdmin(page, "/")
+  const first = await addPost(page, { title: uniqueTitle("Une idée") })
+  const second = await addPost(page, { title: uniqueTitle("Une autre") })
+  await page.goto("/feedback")
+  await radio(page, "À moi").click()
+
+  await test.step("a status", async () => {
+    await card(page, first.title).click()
+    await radio(sheet(page, first.title), "En cours").click()
+    const answer = await holdAnswer(page, "PUT", /\/status$/)
+    await button(page, "Enregistrer").click()
+    await page.keyboard.press("Escape")
+    await expect(sheet(page, first.title)).toBeHidden()
+
+    await card(page, second.title).click()
+    await radio(sheet(page, second.title), "Abandonné").click()
+    await page.getByLabel("Pourquoi ce refus").fill("Déjà prévu.")
+    answer()
+    await toast(page, "Statut enregistré").waitFor()
+    await expect(page.getByLabel("Pourquoi ce refus")).toHaveValue(
+      "Déjà prévu."
+    )
+    await page.keyboard.press("Escape")
+    await button(page, "Quitter").click()
+    await expect(page).toHaveURL("/feedback")
+    await expect(card(page, first.title)).toContainText("En cours")
+  })
+
+  await test.step("a deletion", async () => {
+    await card(page, second.title).click()
+    await button(page, "Supprimer").click()
+    const answer = await holdAnswer(page, "DELETE", /\/feedback\/[^/]+$/)
+    await question(page).getByRole("button", { name: "Supprimer" }).click()
+    await button(page, "Annuler").click()
+    await expect(sheet(page, second.title)).toBeVisible()
+    await page.keyboard.press("Escape")
+    await expect(sheet(page, second.title)).toBeHidden()
+    answer()
+    await toast(page, "Idée supprimée").waitFor()
+    await expect(card(page, second.title)).toBeHidden()
+    await expect(page).toHaveURL("/feedback")
+  })
+})
+
+test("a post sent late does not change the filter", async ({ page }) => {
+  await openFeedback(page)
+  await addPost(page, { title: uniqueTitle("Une idée") })
+  await page.reload()
+  await page.getByRole("link", { name: "Proposer une idée" }).click()
+  await page.getByLabel("Titre").fill(uniqueTitle("Une autre"))
+  await page.getByLabel("Description").fill("Avec quelques détails.")
+  const answer = await holdAnswer(page, "POST", /\/feedback$/)
+  await button(page, "Envoyer").click()
+  await page.keyboard.press("Escape")
+  await button(page, "Quitter").click()
+  await radio(page, "À moi").click()
+  answer()
+  await toast(page, "Idée envoyée").waitFor()
+  await expect(radio(page, "À moi")).toBeChecked()
+  await expect(cards(page)).toHaveCount(2)
+})
+
+test("a reason comes back after the question before deleting", async ({
+  page,
+}) => {
+  await visitAsAdmin(page, "/")
+  const post = await addPost(page, {
+    title: uniqueTitle("Un classement"),
+    category: "bug",
+  })
+  await page.goto("/feedback/bugs")
+  await radio(page, "À moi").click()
+  await card(page, post.title).click()
+  const reason = page.getByLabel("Pourquoi ce refus")
+  await radio(sheet(page, post.title), "Abandonné").click()
+  await reason.fill("Déjà prévu.")
+  await button(page, "Supprimer").click()
+  await question(page).getByRole("button", { name: "Annuler" }).click()
+  await expect(reason).toHaveValue("Déjà prévu.")
+
+  // The Back button asks too.
+  await button(page, "Supprimer").click()
+  await expect(question(page)).toContainText("Supprimer ce bug ?")
+  await page.goBack()
+  await expect(question(page)).toContainText("Quitter")
+  await button(page, "Rester").click()
+  await expect(reason).toHaveValue("Déjà prévu.")
+
+  await button(page, "Supprimer").click()
+  await question(page).getByRole("button", { name: "Supprimer" }).click()
+  await toast(page, "Bug supprimé").waitFor()
+  await expect(sheet(page, post.title)).toBeHidden()
+  await expect(page).toHaveURL("/feedback/bugs")
+})
+
+test("the focus is never lost", async ({ page }) => {
+  await openFeedback(page)
+  const { title } = await addPost(page, { title: uniqueTitle("Une idée") })
+  await page.reload()
+  await radio(page, "À moi").click()
+  const add = page.getByRole("link", { name: "Proposer une idée" }).first()
+
+  await card(page, title).focus()
+  await page.keyboard.press("Enter")
+  await expect(sheet(page, title)).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(card(page, title)).toBeFocused()
+
+  await page.keyboard.press("Enter")
+  await button(page, "Supprimer").click()
+  await question(page).getByRole("button", { name: "Supprimer" }).click()
+  await toast(page, "Idée supprimée").waitFor()
+  await expect(add).toBeFocused()
+})
+
+test("a post that someone else deleted goes away, and the numbers follow", async ({
+  page,
+}) => {
+  await openFeedback(page)
+  const { id, title } = await addPost(page, { title: uniqueTitle("Une idée") })
+  await page.reload()
+  await radio(page, "À moi").click()
+  await expect(cards(page)).toHaveCount(1)
+  await callApi(page, "DELETE", `/feedback/${id}`)
+
+  const lists = page.waitForResponse(/\/feedback\?.*mine=true/)
+  await card(page, title).click()
+  await expect(
+    page.getByText("Tu n'as pas encore proposé d'idée.")
+  ).toBeVisible()
+  await expect(page.getByRole("dialog")).toBeHidden()
+  await lists
+})
+
+test("what cannot be read says so", async ({ page }) => {
+  const { post } = await openPostOfAnother(page)
+  const fail = { status: 500, body: "" }
+
+  await page.route(`${API}/feedback/${post.id}`, (route) => route.fulfill(fail))
+  // In the other tab, whose list does not hold it.
+  await page.goto(`/feedback/bugs?post=${post.id}`)
+  await toast(page, "Quelque chose n'a pas marché.").waitFor()
+  await expect(page.getByRole("dialog")).toBeHidden()
+
+  // Without the profile, every vote would seem closed.
+  await page.unrouteAll()
+  await page.route(`${API}/users/me`, (route) => route.fulfill(fail))
+  await page.reload()
+  const alert = page.getByRole("main").getByRole("alert")
+  await expect(alert).toContainText("Quelque chose n'a pas marché.")
+  await page.unrouteAll()
+  await button(page, "Réessayer").click()
+  await expect(sheet(page, post.title)).toContainText("Ça te serait utile")
+})
+
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true })
 
@@ -475,13 +686,37 @@ test.describe("on a phone", () => {
     await logOut(page)
     await visitAsAdmin(page, `/feedback?post=${post.id}`)
     await waitForOpening(page)
-    await radio(page, "En cours").tap()
-    await expect(radio(page, "En cours")).toBeChecked()
+    await radio(sheet(page, post.title), "En cours").tap()
+    await expect(radio(sheet(page, post.title), "En cours")).toBeChecked()
     // The sheet also follows the mouse down: it must not take this click.
-    await radio(page, "Appliqué").click()
-    await expect(radio(page, "Appliqué")).toBeChecked()
+    await radio(sheet(page, post.title), "Appliqué").click()
+    await expect(radio(sheet(page, post.title), "Appliqué")).toBeChecked()
     await button(page, "Enregistrer").tap()
     await toast(page, "Statut enregistré").waitFor()
     await expect(page).toHaveURL("/feedback")
+  })
+
+  test("a reason stays when the phone is turned, and when it is selected", async ({
+    page,
+  }) => {
+    const { post, address } = await writePost(page)
+    await visitAsAdmin(page, address)
+    await waitForOpening(page)
+    await radio(sheet(page, post.title), "Abandonné").tap()
+    const reason = page.getByLabel("Pourquoi ce refus")
+    await reason.fill("Déjà prévu.")
+
+    // A mouse, in a narrow window.
+    const { x, y } = (await reason.boundingBox())!
+    await page.mouse.move(x + 20, y + 10)
+    await page.mouse.down()
+    await page.mouse.move(x + 60, y + 300, { steps: 5 })
+    await page.mouse.up()
+    await expect(question(page)).toBeHidden()
+    await expect(sheet(page, post.title)).toBeVisible()
+
+    await page.setViewportSize({ width: 844, height: 390 })
+    await expect(reason).toHaveValue("Déjà prévu.")
+    await expect(radio(sheet(page, post.title), "Abandonné")).toBeChecked()
   })
 })

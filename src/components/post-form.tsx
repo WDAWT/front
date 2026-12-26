@@ -103,13 +103,13 @@ export function PostForm({
 
       if (post) showToast(t("common.saved"))
       else {
-        onAdded()
         showToast(t(TEXTS[category].sent), {
           label: t("common.view"),
           onClick: () => open(postLink(id), PAGES[category]),
         })
       }
       if (isShown.current) {
+        if (!post) onAdded()
         onChange(false)
         onClose(category)
       }
@@ -200,7 +200,8 @@ export function PostForm({
         {/* The same button, so that it keeps the focus. */}
         <Button
           type={lockedAs ? "button" : "submit"}
-          isPending={isSubmitting}
+          // Closing does not wait for the list.
+          isPending={isSubmitting && !lockedAs}
           onClick={lockedAs && (() => onClose())}
         >
           {t(lockedAs ? "common.close" : submitKey)}

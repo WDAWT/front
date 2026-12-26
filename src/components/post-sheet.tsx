@@ -5,18 +5,10 @@ import {
   PencilIcon,
   Trash2Icon,
 } from "lucide-react"
-import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Link, useLocation } from "react-router"
 
-import { isOutdated } from "@/api/client"
-import {
-  changeStatus,
-  refreshFeedback,
-  refreshPosts,
-  type Post,
-  type Status,
-} from "@/api/feedback"
+import type { Post } from "@/api/feedback"
 import type { Me } from "@/api/me"
 import { LeaveQuestion } from "@/components/leave-question"
 import { Notice } from "@/components/notice"
@@ -28,8 +20,6 @@ import { Field } from "@/components/ui/field"
 import { Segment, Segments } from "@/components/ui/segments"
 import { Sheet, SheetBody, SheetFooter } from "@/components/ui/sheet"
 import { Textarea } from "@/components/ui/textarea"
-import { showErrorToast, showToast } from "@/components/ui/toast"
-import { errorKey } from "@/lib/errors"
 import {
   frozenKey,
   rightsOn,
@@ -39,7 +29,7 @@ import {
 } from "@/lib/feedback"
 import { editLink } from "@/lib/opened"
 import type { LeaveQuestion as Question } from "@/lib/use-leave-question"
-import { useUnsaved } from "@/lib/use-unsaved"
+import type { StatusForm } from "@/lib/use-status-form"
 import { useVote } from "@/lib/use-vote"
 
 type PostViewProps = {
@@ -47,11 +37,10 @@ type PostViewProps = {
   me?: Me
   /** The day in Paris. */
   today: string
-  /** Says if something would be lost by leaving. Must stay the same function. */
-  onChange: (hasChanges: boolean) => void
+  /** For an admin. */
+  form: StatusForm
   /** Asks before it deletes the post. */
   onDelete: () => void
-  onClose: (reason?: string) => void
 }
 
 type PostSheetProps = Omit<PostViewProps, "post"> & {
@@ -59,28 +48,29 @@ type PostSheetProps = Omit<PostViewProps, "post"> & {
   /** Still there while the sheet closes. */
   post?: Post
   question?: Question
+  onClose: (reason: string) => void
+  /** Where the focus goes then. */
+  finalFocus: () => HTMLElement | null
 }
 
 /** An idea or a bug, to read. An admin changes its status there. */
-export function PostSheet({ isOpen, question, ...props }: PostSheetProps) {
-  const { post, onClose } = props
-
+export function PostSheet({
+  isOpen,
+  post,
+  question,
+  onClose,
+  finalFocus,
+  ...props
+}: PostSheetProps) {
   return (
-    <Sheet isOpen={isOpen} onClose={onClose} isText>
+    <Sheet isOpen={isOpen} onClose={onClose} finalFocus={finalFocus} isText>
       {post && <PostView key={post.id} {...props} post={post} />}
       <LeaveQuestion question={question} />
     </Sheet>
   )
 }
 
-function PostView({
-  post,
-  me,
-  today,
-  onChange,
-  onDelete,
-  onClose,
-}: PostViewProps) {
+function PostView({ post, me, today, form, onDelete }: PostViewProps) {
   const { t } = useTranslation()
   const { state } = useLocation()
   const { isMine, canVote, canEdit, canDelete, canChangeStatus } = rightsOn(
@@ -88,7 +78,6 @@ function PostView({
     me
   )
   const frozen = isMine && !canChangeStatus && frozenKey(post.status)
-  const form = useStatusForm(post, { onChange, onClose })
 
   return (
     <>
@@ -145,7 +134,7 @@ function PostView({
           )}
           {canChangeStatus && (
             <Button
-              disabled={!form.hasChanges}
+              disabled={!form.hasChanges && !form.isSaving}
               isPending={form.isSaving}
               onClick={() => void form.save()}
             >
@@ -188,53 +177,9 @@ function Votes({ post, isMine, canVote }: VotesProps) {
   )
 }
 
-/** Its button is out of what scrolls, at the bottom of the sheet. */
-function useStatusForm(
-  post: Post,
-  { onChange, onClose }: Pick<PostViewProps, "onChange" | "onClose">
-) {
-  const { t } = useTranslation()
-  // Until something is chosen, it follows the post.
-  const [chosen, setStatus] = useState<Status>()
-  const [typed, setReason] = useState<string>()
-  const [isSaving, setIsSaving] = useState(false)
-
-  const status = chosen ?? post.status
-  const reason = typed ?? post.decline_reason ?? ""
-  const hasNewReason =
-    status === "declined" && reason.trim() !== (post.decline_reason ?? "")
-  useUnsaved(hasNewReason, onChange)
-
-  async function save() {
-    setIsSaving(true)
-    try {
-      await changeStatus(post.id, status, reason.trim())
-      await refreshPosts()
-      showToast(t("feedback.statusSaved"))
-      onChange(false)
-      onClose()
-    } catch (error) {
-      showErrorToast(t(errorKey(error)))
-      if (isOutdated(error)) await refreshFeedback()
-    } finally {
-      setIsSaving(false)
-    }
-  }
-
-  return {
-    status,
-    setStatus,
-    reason,
-    setReason,
-    hasChanges: status !== post.status || hasNewReason,
-    isSaving,
-    save,
-  }
-}
-
 type StatusFieldsProps = {
   post: Post
-  form: ReturnType<typeof useStatusForm>
+  form: StatusForm
 }
 
 /** For an admin. */

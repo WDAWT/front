@@ -114,8 +114,10 @@ export function useOpened(hasPageChanges = () => false) {
 
   // Going back takes a moment: closing twice would leave the page.
   const isClosing = useRef(false)
+  const visit = useRef(location.key)
   useEffect(() => {
     isClosing.current = false
+    visit.current = location.key
   }, [location, isAsking])
 
   const back = useRef<(reason?: string) => void>(undefined)
@@ -125,6 +127,13 @@ export function useOpened(hasPageChanges = () => false) {
 
   function close(reason?: string) {
     closeThose(OPENED, reason)
+  }
+
+  /** After an answer: nothing is lost any more. Someone may have closed it, or gone, before. */
+  function closeSaved() {
+    if (visit.current !== location.key) return
+    setHasChanges(false)
+    close()
   }
 
   /** The day under it stays open. */
@@ -166,6 +175,7 @@ export function useOpened(hasPageChanges = () => false) {
     tab,
     showTab,
     close,
+    closeSaved,
     closeMealOfDay,
     setBack,
     setHasChanges,

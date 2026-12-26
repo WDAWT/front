@@ -6,7 +6,7 @@ import { PostAuthor } from "@/components/post-author"
 import { PostStatus } from "@/components/post-status"
 import { Skeleton } from "@/components/ui/skeleton"
 import { VoteCapsule } from "@/components/vote-capsule"
-import { rightsOn } from "@/lib/feedback"
+import { cardId, rightsOn } from "@/lib/feedback"
 import { postLink } from "@/lib/opened"
 import { cn } from "@/lib/utils"
 
@@ -27,6 +27,7 @@ export function PostCard({ post, me, today }: PostCardProps) {
     <article className={cn(cardClassName, "hover:border-pill-soft")}>
       <VoteCapsule post={post} canVote={canVote} />
       <Link
+        id={cardId(post.id)}
         {...postLink(post.id)}
         className="group grid min-w-0 gap-1 rounded-sm"
       >

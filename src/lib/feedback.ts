@@ -13,6 +13,10 @@ export const PAGES = {
   bug: "/feedback/bugs",
 } as const satisfies Record<Category, OpeningPage>
 
+/** What takes the focus once a post is closed. */
+export const ADD_POST_ID = "add-post"
+export const cardId = (id: string) => `post-${id}`
+
 /** An idea is « Appliqué », and a bug « Corrigé ». */
 export function statusKey(status: Status, category: Category) {
   if (status === "pending") return "feedback.pending"

@@ -45,7 +45,10 @@ export function DrawerContent({
               isText && "text-muted-foreground"
             )}
           />
-          {children}
+          {/* Only a finger moves it: a mouse clicks, and selects a text. */}
+          <DrawerPrimitive.Content className="contents">
+            {children}
+          </DrawerPrimitive.Content>
         </DrawerPrimitive.Popup>
       </DrawerPrimitive.Viewport>
     </DrawerPrimitive.Portal>

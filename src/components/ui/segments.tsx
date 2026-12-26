@@ -28,8 +28,6 @@ export function Segment({ className, ...props }: Radio.Root.Props) {
   return (
     <Radio.Root
       data-slot="segment"
-      // In a drawer, which would take the click for the beginning of a swipe.
-      data-base-ui-swipe-ignore=""
       className={cn(segmentClassName, className)}
       {...props}
     />

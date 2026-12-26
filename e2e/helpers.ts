@@ -91,7 +91,7 @@ export async function callApi<Answer>(
         body: body && JSON.stringify(body),
       })
       if (!response.ok) throw new Error(await response.text())
-      return response.json()
+      return response.status === 204 ? undefined : response.json()
     },
     { method, path, body }
   )
@@ -148,6 +148,25 @@ export function renewEmails() {
   execFileSync("docker", [...command.split(" "), "DELETE FROM daily_emails"], {
     stdio: "pipe",
   })
+}
+
+/** Keeps the next answer of the API, as a slow network does. Gives what lets it go. */
+export async function holdAnswer(
+  page: Page,
+  method: string,
+  url: RegExp
+): Promise<() => void> {
+  let letGo = () => {}
+  const isFree = new Promise<void>((resolve) => (letGo = resolve))
+  let isHeld = false
+  await page.route(url, async (route) => {
+    if (isHeld || route.request().method() !== method) return route.fallback()
+    isHeld = true
+    const response = await route.fetch()
+    await isFree
+    await route.fulfill({ response })
+  })
+  return () => letGo()
 }
 
 /** The mailbox of `docker compose up`, which receives every e-mail of the API. */
