@@ -1,11 +1,8 @@
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { choiceCardClassName } from "@/components/ui/choice-card"
 import { cn } from "@/lib/utils"
-
-/** For a `Radio` that looks the same. */
-export const choiceCardClassName =
-  "group flex min-w-0 cursor-pointer rounded-card bg-popover text-left hover:bg-muted data-checked:border-primary data-checked:bg-accent data-checked:text-accent-foreground data-checked:shadow-[inset_0_0_0_1px_var(--primary)] data-pressed:border-primary data-pressed:bg-accent data-pressed:text-accent-foreground data-pressed:shadow-[inset_0_0_0_1px_var(--primary)]"
 
 const toggleVariants = cva("border border-input", {
   variants: {

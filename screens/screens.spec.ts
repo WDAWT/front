@@ -172,6 +172,20 @@ const THEO_WORKOUTS =
 const workoutAt = (name: string, action = "workout") =>
   `/me/workouts?${action}=${MY_WORKOUTS.find((workout) => workout.name === name)!.id}`
 const PUSH = workoutAt("Push", "edit")
+const LEG_DAY = MY_DAYS.find(({ kind }) => kind === "training")!
+/** Camille deleted this workout: its day only keeps the time. */
+const NO_PUSH = {
+  "/users/me/workouts": {
+    json: MY_WORKOUTS.filter(({ name }) => name !== "Push"),
+  },
+  "/users/me/diet-days": {
+    json: MY_DAYS.map((day) =>
+      day.workout?.workout.name === "Push"
+        ? { ...day, workout: { ...day.workout, workout: null } }
+        : day
+    ),
+  },
+}
 const CHICKEN_COPY = {
   ...MY_MEALS.find(({ name }) => name === CHICKEN)!,
   id: "4f0c1c52-6e2e-4a0b-9d1d-3f6b2c1f7a90",
@@ -846,6 +860,67 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: (page) => openEdit(page, "Journée ON"),
     faint: FOOTER,
+  },
+  {
+    name: "day-mine-light",
+    path: `/me/days?day=${MY_DAYS[0].id}`,
+    isMember: true,
+    faint: CORNERS,
+  },
+  {
+    name: "day-training-light",
+    path: `/me/days?day=${LEG_DAY.id}`,
+    isMember: true,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-day-training-light",
+    path: `/me/days?day=${LEG_DAY.id}`,
+    isMember: true,
+    prepare: waitForOpening,
+    faint: FOOTER,
+  },
+  {
+    name: "day-workout-gone-light",
+    path: `/me/days?day=${MY_DAYS[0].id}`,
+    isMember: true,
+    answers: NO_PUSH,
+    faint: CORNERS,
+  },
+  {
+    name: "day-add-light",
+    path: "/me/days",
+    isMember: true,
+    prepare: openNewDay,
+    faint: CORNERS,
+  },
+  {
+    name: "day-edit-dark",
+    path: "/me/days",
+    isMember: true,
+    prepare: (page) => openEdit(page, "Journée ON"),
+    faint: CORNERS,
+  },
+  {
+    name: "day-edit-off-light",
+    path: "/me/days",
+    isMember: true,
+    prepare: (page) => openEdit(page, "Journée OFF"),
+    faint: CORNERS,
+  },
+  {
+    name: "day-edit-training-light",
+    path: `/me/days?edit=${LEG_DAY.id}`,
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "day-edit-kind-light",
+    path: "/me/days",
+    isMember: true,
+    prepare: keepOnlyWorkout,
+    faint: CORNERS,
   },
   {
     name: "day-delete-light",
@@ -1927,6 +2002,20 @@ async function deleteSkyr(page: Page) {
   await openFoods(page)
   await page.getByRole("button", { name: "Supprimer Skyr nature" }).click()
   await page.getByRole("alertdialog").waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function openNewDay(page: Page) {
+  await page.getByRole("link", { name: "Créer une journée" }).click()
+  await waitForOpening(page)
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function keepOnlyWorkout(page: Page) {
+  await openEdit(page, "Journée ON")
+  await page.getByRole("radio", { name: "Entraînement Séance" }).click()
   await hideFocus(page)
   await page.mouse.move(0, 0)
 }

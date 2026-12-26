@@ -6,13 +6,12 @@ import type { DietDay, Workout } from "@/api/members"
 import {
   dietCardClassName,
   DietCardHead,
-  dietCardRowsClassName,
+  DietCardRows,
 } from "@/components/diet-card"
 import { WorkoutStrip } from "@/components/task-glyph"
-import { TaskRows } from "@/components/task-rows"
 import { workoutLink } from "@/lib/opened"
 import { cn } from "@/lib/utils"
-import { exercisesText, taskCount } from "@/lib/workout"
+import { exercisesText, taskCount, taskRows } from "@/lib/workout"
 
 type WorkoutCardProps = {
   workout: Workout
@@ -35,9 +34,7 @@ export function WorkoutCard({ workout, days }: WorkoutCardProps) {
         text={description ?? exercisesText(workout)}
       />
       <WorkoutStrip tasks={tasks} />
-      <ul className={dietCardRowsClassName}>
-        <TaskRows tasks={tasks} />
-      </ul>
+      <DietCardRows {...taskRows(tasks, i18n)} />
       {days.length > 0 && (
         <p className="mt-auto flex min-h-10.75 items-center gap-2.5 border-t pt-2.5 text-sm text-muted-foreground">
           <CalendarDaysIcon className="size-4 shrink-0" />

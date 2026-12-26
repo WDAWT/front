@@ -13,6 +13,8 @@ type DietSheetProps = {
   onClose: (reason: string) => void
   /** Still there while the sheet closes. */
   item?: { name: string; description: string | null; totals: Totals }
+  /** After its name. */
+  chip?: ReactNode
   /** Under the energy. */
   text?: string
   /** At the bottom, for its owner or an admin. */
@@ -28,6 +30,7 @@ export function DietSheet({
   isOpen,
   onClose,
   item,
+  chip,
   text,
   buttons,
   children,
@@ -38,7 +41,7 @@ export function DietSheet({
       {item && (
         <>
           <SheetBody>
-            <DietSheetHead item={item} />
+            <DietSheetHead item={item} chip={chip} />
             {hasEnergy(item.totals) && (
               <Band totals={item.totals} text={text} />
             )}
@@ -54,7 +57,6 @@ export function DietSheet({
 
 type DietSheetHeadProps = {
   item: { name: string; description: string | null }
-  /** After the name: a `Chip`. */
   chip?: ReactNode
 }
 

@@ -52,7 +52,7 @@ export function daySummary(
     ],
     language
   )
-  if (first === last) {
+  if (first.time === last.time) {
     return t("day.at", { what, time: timeText(first.time, language) })
   }
   return t("day.between", {
@@ -96,4 +96,13 @@ export function mealOfDay(
   id: string | null
 ): DayMeal["meal"] | undefined {
   return day?.meals.find(({ meal }) => meal.id === id)?.meal
+}
+
+/** Its workout, when it is still the one of the address. */
+export function workoutOfDay(
+  day: DietDay | undefined,
+  id: string | null
+): Workout | undefined {
+  const workout = day?.workout?.workout
+  return workout && workout.id === id ? workout : undefined
 }

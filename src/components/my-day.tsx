@@ -69,7 +69,7 @@ export function MyDay({
               <DayMeals day={day} now={now} />
             </>
           ) : (
-            <FirstDay hasMeals={Boolean(me.data?.meals_count)} />
+            <FirstDay isReady={Boolean(me.data?.meals_count)} />
           ))}
       </Card>
       <div className="grid gap-3 md:gap-3.5">
@@ -144,18 +144,34 @@ function DayChoice({ days, day, onChoose }: DayChoiceProps) {
   )
 }
 
-/** A day holds meals: without any, they come first. */
-function FirstDay({ hasMeals }: { hasMeals: boolean }) {
+/** A day holds meals and a workout: without any of them, they come first. */
+function FirstDay({ isReady }: { isReady: boolean }) {
   const { t } = useTranslation()
 
   return (
     <EmptyDay
       title={t("home.firstTitle")}
       text={t("home.firstText")}
-      link={onPage(ADD_LINK, hasMeals ? "/me/days" : "/me/meals", "/")}
-    >
-      {t(hasMeals ? "nav.createDay" : "nav.createMeal")}
-    </EmptyDay>
+      steps={
+        isReady
+          ? [
+              {
+                label: t("day.addTitle"),
+                link: onPage(ADD_LINK, "/me/days", "/"),
+              },
+            ]
+          : [
+              {
+                label: t("meal.addTitle"),
+                link: onPage(ADD_LINK, "/me/meals", "/"),
+              },
+              {
+                label: t("workout.addTitle"),
+                link: onPage(ADD_LINK, "/me/workouts", "/"),
+              },
+            ]
+      }
+    />
   )
 }
 

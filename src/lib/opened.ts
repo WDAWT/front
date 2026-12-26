@@ -199,10 +199,15 @@ export function useOpened(hasPageChanges = () => false) {
   }
 }
 
-/** The form that the address opens for one of these. While it closes, it is still there. */
+/**
+ * The form that the address opens for one of these. While it closes, it is still there.
+ *
+ * Without `canAdd`, an empty one does not open.
+ */
 export function useOpenedForm<Item extends { id: string }>(
   parameters: URLSearchParams,
-  items: Item[]
+  items: Item[],
+  { canAdd = true } = {}
 ) {
   const action = FORMS.find((name) => parameters.has(name))
   const id = parameters.get(action ?? "")
@@ -212,7 +217,9 @@ export function useOpenedForm<Item extends { id: string }>(
   const [openedKey, setOpenedKey] = useState<string>()
   // Something deleted elsewhere does not take away what is being typed. Its address opens nothing.
   const isOpen =
-    action === "add" || item !== undefined || (!!asked && asked === openedKey)
+    (action === "add" && canAdd) ||
+    item !== undefined ||
+    (!!asked && asked === openedKey)
   if (openedKey !== (isOpen ? asked : undefined)) {
     setOpenedKey(isOpen ? asked : undefined)
   }

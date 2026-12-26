@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { useTranslation } from "react-i18next"
 
 import type { components } from "@/api/schema"
 import { EnergySplit } from "@/components/energy-split"
@@ -6,16 +7,13 @@ import { Nutrients } from "@/components/nutrients"
 import { SupplementMini } from "@/components/supplement-mini"
 import { Skeleton } from "@/components/ui/skeleton"
 import { hasEnergy, type Totals } from "@/lib/nutrition"
+import { timeText } from "@/lib/times"
 import { cn } from "@/lib/utils"
 
 // What the cards of a meal, of a workout and of a day have in common.
 
 export const dietCardClassName =
   "flex h-full flex-col gap-3 rounded-card border bg-card p-3.5"
-
-/** What it holds, one line each. */
-export const dietCardRowsClassName =
-  "grid gap-1.25 text-sm leading-[1.45] text-muted-foreground tabular-nums"
 
 type DietCardHeadProps = {
   name: string
@@ -36,6 +34,44 @@ export function DietCardHead({ name, figure, text }: DietCardHeadProps) {
         {text}
       </p>
     </div>
+  )
+}
+
+export type CardRow = { time?: string; name: string; figure?: string }
+
+type DietCardRowsProps = {
+  rows: CardRow[]
+  /** How many are not there. */
+  others: number
+  /** Some of them have a time: the names of the others stay in line. */
+  hasTimes?: boolean
+}
+
+/** What it holds, one line each. */
+export function DietCardRows({ rows, others, hasTimes }: DietCardRowsProps) {
+  const { t, i18n } = useTranslation()
+
+  return (
+    <ul className="grid gap-1.25 text-sm leading-[1.45] text-muted-foreground">
+      {rows.map(({ time, name, figure }, index) => (
+        <li
+          key={index}
+          className={cn(
+            "grid gap-2.5 tabular-nums",
+            !hasTimes
+              ? "grid-cols-[minmax(0,1fr)_auto]"
+              : i18n.language === "en"
+                ? "grid-cols-[60px_minmax(0,1fr)_auto]"
+                : "grid-cols-[40px_minmax(0,1fr)_auto]"
+          )}
+        >
+          {hasTimes && <span>{time && timeText(time, i18n.language)}</span>}
+          <span className="truncate text-foreground">{name}</span>
+          <span>{figure}</span>
+        </li>
+      ))}
+      {others > 0 && <li>{t("day.more", { count: others })}</li>}
+    </ul>
   )
 }
 

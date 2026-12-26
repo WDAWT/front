@@ -56,6 +56,16 @@ test.each<[Language, number, string]>([
   }
 )
 
+test("a day where everything is at the same time has only one", async () => {
+  await i18n.changeLanguage("fr")
+  const [{ time }] = meals
+  const day = {
+    meals: [meals[0], { ...meals[1], time }],
+    workout: { ...workout!, time },
+  }
+  expect(daySummary(day, i18n)).toBe("2 repas et 1 séance, à 08:00")
+})
+
 test("the workout comes at its time, after the meal of the same time", () => {
   const timesOf = (time: string) =>
     slotsOf({ meals, workout: { ...workout!, time } }).map((slot) =>

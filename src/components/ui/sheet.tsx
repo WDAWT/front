@@ -12,6 +12,8 @@ type SheetProps = {
   isText?: boolean
   /** A small table: 720px. */
   isNarrow?: boolean
+  /** It starts with one. */
+  hasPhoto?: boolean
   /** Where the focus goes once it is closed. Without it: to what opened the sheet. */
   finalFocus?: () => HTMLElement | null
   children: ReactNode
@@ -23,6 +25,7 @@ export function Sheet({
   onClose,
   isText,
   isNarrow,
+  hasPhoto,
   finalFocus,
   children,
 }: SheetProps) {
@@ -32,7 +35,7 @@ export function Sheet({
 
   return isPhone ? (
     <Drawer open={isOpen} onOpenChange={onOpenChange}>
-      <DrawerContent isText={isText || isNarrow} finalFocus={finalFocus}>
+      <DrawerContent hasPhoto={hasPhoto} finalFocus={finalFocus}>
         {children}
       </DrawerContent>
     </Drawer>

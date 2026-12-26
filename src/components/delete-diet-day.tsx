@@ -4,6 +4,7 @@ import type { DietDay } from "@/api/members"
 import { deleteDietDay } from "@/api/my-diet-days"
 import { DeleteQuestion } from "@/components/delete-question"
 import { showToast } from "@/components/ui/toast"
+import { holdsMeals } from "@/lib/diet-day"
 import { useLatest } from "@/lib/use-latest"
 
 type DeleteDietDayProps = {
@@ -25,13 +26,18 @@ export function DeleteDietDay({
   const { t } = useTranslation()
   const shown = useLatest(day)
   if (!shown) return null
+  const { kind, workout } = shown
+  const hasWorkout = Boolean(workout?.workout)
+  const text = hasWorkout
+    ? t(`day.delete_${kind}`)
+    : t(holdsMeals(kind) ? "day.delete_diet" : "day.deleteEmpty")
 
   return (
     <DeleteQuestion
       isOpen={day !== undefined}
       onClose={onClose}
       title={t("supplement.deleteTitle", { name: shown.name })}
-      text={t(isOfSomeoneElse ? "day.deleteAdmin" : `day.delete_${shown.kind}`)}
+      text={isOfSomeoneElse ? t("day.deleteAdmin") : text}
       onConfirm={async () => {
         await deleteDietDay(shown.id)
         await refresh()
