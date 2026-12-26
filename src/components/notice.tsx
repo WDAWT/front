@@ -28,7 +28,7 @@ export function Notice({
       )}
     >
       <Icon className="shrink-0" />
-      <p>{children}</p>
+      <p className="min-w-0 wrap-anywhere">{children}</p>
       {action}
     </div>
   )

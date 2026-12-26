@@ -38,16 +38,7 @@ export function DietSheet({
       {item && (
         <>
           <SheetBody>
-            <div className="pr-12 wrap-anywhere">
-              <DialogTitle className="text-2xl font-bold max-md:text-[22px]">
-                {item.name}
-              </DialogTitle>
-              {item.description && (
-                <p className="mt-1.5 max-w-[68ch] whitespace-pre-line text-muted-foreground">
-                  {item.description}
-                </p>
-              )}
-            </div>
+            <DietSheetHead item={item} />
             {hasEnergy(item.totals) && (
               <Band totals={item.totals} text={text} />
             )}
@@ -58,6 +49,28 @@ export function DietSheet({
         </>
       )}
     </Sheet>
+  )
+}
+
+type DietSheetHeadProps = {
+  item: { name: string; description: string | null }
+  /** After the name: a `Chip`. */
+  chip?: ReactNode
+}
+
+export function DietSheetHead({ item, chip }: DietSheetHeadProps) {
+  return (
+    <div className="pr-12 wrap-anywhere">
+      <DialogTitle className="text-2xl font-bold max-md:text-[22px]">
+        {item.name}
+        {chip}
+      </DialogTitle>
+      {item.description && (
+        <p className="mt-1.5 max-w-[68ch] whitespace-pre-line text-muted-foreground">
+          {item.description}
+        </p>
+      )}
+    </div>
   )
 }
 

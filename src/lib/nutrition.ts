@@ -100,6 +100,14 @@ export function energyText(value: number, i18n: I18n): string {
   return i18n.t("nutrition.kcal", { value: energyFigure(value, i18n) })
 }
 
+/** The same, or nothing without calories. */
+export function energyIfAny(
+  totals: Pick<Totals, "energy_kcal">,
+  i18n: I18n
+): string | undefined {
+  return hasEnergy(totals) ? energyText(totals.energy_kcal, i18n) : undefined
+}
+
 /** « 113 kcal, 24 g de protéines, 1,5 g de glucides, 1,2 g de lipides par dose » */
 export function nutritionText(
   nutrition: Nutrition,

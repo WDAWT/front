@@ -1,7 +1,5 @@
-import { CopyIcon, PencilIcon, Trash2Icon } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-import { Link, useLocation } from "react-router"
 
 import { refreshMyCard } from "@/api/me"
 import { refreshLatestDietDays, type DietDay, type Meal } from "@/api/members"
@@ -16,23 +14,16 @@ import { DietDaySheet } from "@/components/diet-day-sheet"
 import { EmptyDay } from "@/components/empty-day"
 import { LeaveQuestion } from "@/components/leave-question"
 import { MealSheet } from "@/components/meal-sheet"
+import { OwnerButtons } from "@/components/owner-buttons"
 import { ProfileGrid } from "@/components/profile-grid"
 import { ReorderDays } from "@/components/reorder-days"
-import { Button, buttonVariants } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { mealOfDay } from "@/lib/diet-day"
-import {
-  ADD_LINK,
-  copyLink,
-  editLink,
-  onPage,
-  useOpened,
-  useOpenedForm,
-} from "@/lib/opened"
+import { ADD_LINK, onPage, useOpened, useOpenedForm } from "@/lib/opened"
 import { useLatest } from "@/lib/use-latest"
 
-/** The third tab of your own profile. */
+/** The fourth tab of your own profile. */
 export function MyDietDaysPage() {
   const { t } = useTranslation()
   const days = useMyDietDays()
@@ -43,8 +34,8 @@ export function MyDietDaysPage() {
   const noMeal = meals.data?.length === 0 && (
     <Card>
       <EmptyDay
-        title={t("day.needsMealTitle")}
-        text={t("day.needsMealText")}
+        title={t("day.needsTitle")}
+        text={t("day.needsText")}
         link={onPage(ADD_LINK, "/me/meals", "/me/days")}
       >
         {t("meal.addTitle")}
@@ -75,10 +66,8 @@ export function MyDietDaysPage() {
 
 /** What the address opens above the page: a sheet, a form, and what they ask. */
 function Opened({ days, meals }: { days: DietDay[]; meals: Meal[] }) {
-  const { t } = useTranslation()
-  const { parameters, close, closeMealOfDay, setHasChanges, question } =
+  const { parameters, close, closeAboveDay, setHasChanges, question } =
     useOpened()
-  const { state } = useLocation()
 
   const sheet = days.find(({ id }) => id === parameters.get("day"))
   const shownSheet = useLatest(sheet)
@@ -96,43 +85,20 @@ function Opened({ days, meals }: { days: DietDay[]; meals: Meal[] }) {
         onClose={close}
         buttons={
           shownSheet && (
-            <>
-              <Button
-                variant="outline-destructive"
-                onClick={() => {
-                  close()
-                  setDeleting(shownSheet)
-                }}
-                className="md:mr-auto"
-              >
-                <Trash2Icon />
-                {t("common.delete")}
-              </Button>
-              <Link
-                {...copyLink(shownSheet.id)}
-                // In its place: the copy closes on the page, not on the first one.
-                replace
-                state={state}
-                className={buttonVariants({ variant: "outline" })}
-              >
-                <CopyIcon />
-                {t("common.duplicate")}
-              </Link>
-              <Link
-                {...editLink(shownSheet.id)}
-                className={buttonVariants({ variant: "outline" })}
-              >
-                <PencilIcon />
-                {t("common.edit")}
-              </Link>
-            </>
+            <OwnerButtons
+              id={shownSheet.id}
+              onDelete={() => {
+                close()
+                setDeleting(shownSheet)
+              }}
+            />
           )
         }
       >
         <MealSheet
           isOpen={meal !== undefined}
           meal={shownMeal}
-          onClose={closeMealOfDay}
+          onClose={closeAboveDay}
         />
       </DietDaySheet>
       <Dialog

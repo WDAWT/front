@@ -4,7 +4,7 @@ import { Link } from "react-router"
 import type { DietDay } from "@/api/members"
 import { SupplementAmounts } from "@/components/supplement-amounts"
 import { Badge } from "@/components/ui/badge"
-import { nextMeal } from "@/lib/diet-day"
+import { nextSlot } from "@/lib/diet-day"
 import { mealText } from "@/lib/meal"
 import { energyText, hasEnergy } from "@/lib/nutrition"
 import { mealLink, onPage } from "@/lib/opened"
@@ -14,14 +14,10 @@ import { cn } from "@/lib/utils"
 /** The meals of one of your days, on the home page. */
 export function DayMeals({ day, now }: { day: DietDay; now: Date }) {
   const { t, i18n } = useTranslation()
-  const next = nextMeal(day.meals, clockOf(now))
+  const next = nextSlot(day.meals, clockOf(now))
 
   if (day.meals.length === 0) {
-    return (
-      <p className="mt-3 text-muted-foreground">
-        {t("day.summary", { count: 0 })}
-      </p>
-    )
+    return <p className="mt-3 text-muted-foreground">{t("day.noMeals")}</p>
   }
   return (
     <ul className="mt-3">

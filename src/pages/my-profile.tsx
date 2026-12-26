@@ -7,6 +7,7 @@ import { useMyHealthEntries } from "@/api/health"
 import { useMe } from "@/api/me"
 import { useMyDietDays } from "@/api/my-diet-days"
 import { useMyMeals } from "@/api/my-meals"
+import { useMyWorkouts } from "@/api/my-workouts"
 import { LoadError } from "@/components/load-error"
 import { ProfileHead } from "@/components/profile-head"
 import { ProfileTabs } from "@/components/profile-tabs"
@@ -17,6 +18,7 @@ import { FOODS_LINK, REORDER_LINK } from "@/lib/opened"
 export function MyProfilePage() {
   const { t } = useTranslation()
   const { data: me, error, refetch } = useMe()
+  const { data: workouts } = useMyWorkouts()
   const { data: health } = useMyHealthEntries()
   const tool = useTool()
 
@@ -36,6 +38,7 @@ export function MyProfilePage() {
       <ProfileTabs
         path="/me"
         user={me}
+        workoutsCount={workouts?.length}
         healthCount={health?.total}
         tool={tool}
       />

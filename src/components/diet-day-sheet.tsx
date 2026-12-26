@@ -50,9 +50,7 @@ export function DietDaySheet({
           {day.meals.length > 0 ? (
             <Meals day={day} />
           ) : (
-            <p className="text-muted-foreground">
-              {t("day.summary", { count: 0 })}
-            </p>
+            <p className="text-muted-foreground">{t("day.noMeals")}</p>
           )}
         </>
       )}

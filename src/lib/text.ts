@@ -2,7 +2,7 @@ import type { TFunction } from "i18next"
 
 import { localeOf } from "./numbers"
 
-/** For the name of a meal, a day, a food or a supplement. */
+/** For the name of a meal, a workout, a day, a food or a supplement. */
 const LONGEST_NAME = 100
 
 export function upperFirst(text: string): string {
@@ -15,6 +15,14 @@ export function lowerFirst(text: string): string {
   if (/^.[\p{Lu}\d]/u.test(text)) return text
   const [first = "", ...others] = text
   return first.toLocaleLowerCase() + others.join("")
+}
+
+/** « Riz blanc, poulet, haricot vert »: what comes before the first comma or parenthesis of each name. */
+export function shortList(names: string[]): string {
+  return names
+    .map((name) => name.split(/[,(]/)[0].trim() || name)
+    .map((name, index) => (index === 0 ? name : lowerFirst(name)))
+    .join(", ")
 }
 
 /** « Journée ON, Journée OFF et Dimanche en famille » */

@@ -6,12 +6,13 @@ import type { DietDay } from "@/api/members"
 import {
   dietCardClassName,
   DietCardHead,
+  dietCardRowsClassName,
   DietCardSupplements,
   DietCardTotals,
 } from "@/components/diet-card"
 import { HoursRack } from "@/components/hours-rack"
 import { daySummary, supplementsOf } from "@/lib/diet-day"
-import { energyFigure, hasEnergy } from "@/lib/nutrition"
+import { energyFigure, energyIfAny, hasEnergy } from "@/lib/nutrition"
 import { dayLink } from "@/lib/opened"
 import { timeText } from "@/lib/times"
 import { cn } from "@/lib/utils"
@@ -43,15 +44,15 @@ export function DietDayCard({
       {owner}
       <DietCardHead
         name={day.name}
-        totals={totals}
-        text={daySummary(meals, i18n)}
+        figure={energyIfAny(totals, i18n)}
+        text={daySummary(day, i18n)}
       />
       <HoursRack
         times={meals.map(({ time }) => time)}
         className={rackClassName}
       />
       {meals.length > 0 && (
-        <ul className="grid gap-1.25 text-sm leading-[1.45] text-muted-foreground tabular-nums">
+        <ul className={dietCardRowsClassName}>
           {meals.slice(0, MOST_ROWS).map(({ time, meal }) => (
             <li
               key={`${time} ${meal.id}`}

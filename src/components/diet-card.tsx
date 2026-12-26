@@ -1,33 +1,36 @@
-import { useTranslation } from "react-i18next"
+import type { ReactNode } from "react"
 
 import type { components } from "@/api/schema"
 import { EnergySplit } from "@/components/energy-split"
 import { Nutrients } from "@/components/nutrients"
 import { SupplementMini } from "@/components/supplement-mini"
 import { Skeleton } from "@/components/ui/skeleton"
-import { energyText, hasEnergy, type Totals } from "@/lib/nutrition"
+import { hasEnergy, type Totals } from "@/lib/nutrition"
 import { cn } from "@/lib/utils"
 
-// What the card of a meal and the one of a day have in common.
+// What the cards of a meal, of a workout and of a day have in common.
 
 export const dietCardClassName =
   "flex h-full flex-col gap-3 rounded-card border bg-card p-3.5"
 
+/** What it holds, one line each. */
+export const dietCardRowsClassName =
+  "grid gap-1.25 text-sm leading-[1.45] text-muted-foreground tabular-nums"
+
 type DietCardHeadProps = {
   name: string
-  totals: Totals
+  /** On the right: what there is to know first. */
+  figure?: string
   /** Under the name, on one line. */
-  text: string
+  text: ReactNode
 }
 
-export function DietCardHead({ name, totals, text }: DietCardHeadProps) {
-  const { i18n } = useTranslation()
-
+export function DietCardHead({ name, figure, text }: DietCardHeadProps) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3.5 gap-y-0.5">
       <p className="text-name font-strong wrap-anywhere">{name}</p>
       <p className="text-base leading-[1.4] font-strong whitespace-nowrap tabular-nums">
-        {hasEnergy(totals) && energyText(totals.energy_kcal, i18n)}
+        {figure}
       </p>
       <p className="col-span-full truncate text-sm leading-[1.45] text-muted-foreground">
         {text}

@@ -31,7 +31,7 @@ export function DeleteDietDay({
       isOpen={day !== undefined}
       onClose={onClose}
       title={t("supplement.deleteTitle", { name: shown.name })}
-      text={t(isOfSomeoneElse ? "day.deleteTextAdmin" : "day.deleteText")}
+      text={t(isOfSomeoneElse ? "day.deleteAdmin" : `day.delete_${shown.kind}`)}
       onConfirm={async () => {
         await deleteDietDay(shown.id)
         await refresh()

@@ -1,10 +1,10 @@
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
-import { XIcon } from "lucide-react"
+import { ArrowLeftIcon, XIcon } from "lucide-react"
 import { useRef, type ComponentProps } from "react"
 import { useTranslation } from "react-i18next"
 
-import { buttonVariants } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 export const Dialog = DialogPrimitive.Root
@@ -39,8 +39,8 @@ export function DialogContent({
       {...props}
     >
       {!isSmall && (
-        // What scrolls goes under it.
-        <CloseButton className="top-2.5 right-2.5 bg-popover text-muted-foreground md:top-3.5 md:right-3.5" />
+        // What scrolls goes under it. The way back of a step takes its place.
+        <CloseButton className="top-2.5 right-2.5 bg-popover text-muted-foreground group-has-data-[slot=back]/popup:hidden md:top-3.5 md:right-3.5" />
       )}
       {children}
     </Popup>
@@ -64,7 +64,7 @@ export function AlertDialogContent({
     <Popup finalFocus={finalFocus} className="md:max-w-115">
       <DialogHeader>{title}</DialogHeader>
       <DialogBody>
-        <DialogPrimitive.Description className="text-muted-foreground">
+        <DialogPrimitive.Description className="wrap-anywhere text-muted-foreground">
           {text}
         </DialogPrimitive.Description>
       </DialogBody>
@@ -89,7 +89,7 @@ function Popup({
         <DialogPrimitive.Popup
           data-slot="dialog-content"
           className={cn(
-            "relative flex max-h-[94%] w-full flex-col overflow-hidden rounded-t-dialog border-t bg-popover text-popover-foreground shadow-lift duration-100 outline-none [--card:var(--popover)] md:max-h-full md:rounded-dialog md:border data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+            "group/popup relative flex max-h-[94%] w-full flex-col overflow-hidden rounded-t-dialog border-t bg-popover text-popover-foreground shadow-lift duration-100 outline-none [--card:var(--popover)] md:max-h-full md:rounded-dialog md:border data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
             isFull &&
               "max-md:h-full max-md:max-h-full max-md:rounded-none max-md:border-0",
             className
@@ -101,18 +101,41 @@ function Popup({
   )
 }
 
-export function DialogHeader({
-  hint,
-  children,
-}: {
+type DialogHeaderProps = {
   hint?: string
+  /** For a step above another one: how to leave it. */
+  back?: { label: string; onClick: () => void }
   children: string
-}) {
+}
+
+export function DialogHeader({ hint, back, children }: DialogHeaderProps) {
+  const title = (
+    <DialogTitle className="text-xl font-strong wrap-anywhere">
+      {children}
+    </DialogTitle>
+  )
+
+  if (back) {
+    return (
+      <div className="flex shrink-0 items-center gap-1.5 pt-4.5 pr-16 pb-1.5 pl-3.5 md:pt-6 md:pr-18">
+        <Button
+          // What had the focus was in the other step.
+          autoFocus
+          variant="ghost"
+          size="icon"
+          data-slot="back"
+          aria-label={back.label}
+          onClick={back.onClick}
+        >
+          <ArrowLeftIcon />
+        </Button>
+        {title}
+      </div>
+    )
+  }
   return (
     <div className="shrink-0 pt-4.5 pr-16 pb-1.5 pl-4.5 md:pt-6 md:pr-18 md:pl-7">
-      <DialogTitle className="text-xl font-strong wrap-anywhere">
-        {children}
-      </DialogTitle>
+      {title}
       {hint && <p className="mt-1 text-muted-foreground">{hint}</p>}
     </div>
   )

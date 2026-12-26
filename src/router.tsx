@@ -19,12 +19,14 @@ import { MyHealthPage } from "@/pages/my-health"
 import { MyMealsPage } from "@/pages/my-meals"
 import { MyProfilePage } from "@/pages/my-profile"
 import { MySupplementsPage } from "@/pages/my-supplements"
+import { MyWorkoutsPage } from "@/pages/my-workouts"
 import { NotFoundPage } from "@/pages/not-found"
 import { PublicDietDaysPage } from "@/pages/public-diet-days"
 import { PublicHealthPage } from "@/pages/public-health"
 import { PublicMealsPage } from "@/pages/public-meals"
 import { PublicProfilePage } from "@/pages/public-profile"
 import { PublicSupplementsPage } from "@/pages/public-supplements"
+import { PublicWorkoutsPage } from "@/pages/public-workouts"
 import { ResetPasswordPage } from "@/pages/reset-password"
 import { SettingsPage } from "@/pages/settings"
 import { SignUpPage } from "@/pages/sign-up"
@@ -58,6 +60,7 @@ export const router = createBrowserRouter([
                 children: [
                   { index: true, Component: PublicSupplementsPage },
                   { path: "meals", Component: PublicMealsPage },
+                  { path: "workouts", Component: PublicWorkoutsPage },
                   { path: "days", Component: PublicDietDaysPage },
                   { path: "health", Component: PublicHealthPage },
                 ],
@@ -69,6 +72,7 @@ export const router = createBrowserRouter([
                 children: [
                   { index: true, Component: MySupplementsPage },
                   { path: "meals", Component: MyMealsPage },
+                  { path: "workouts", Component: MyWorkoutsPage },
                   { path: "days", Component: MyDietDaysPage },
                   { path: "health", Component: MyHealthPage },
                 ],
