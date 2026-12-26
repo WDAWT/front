@@ -14,6 +14,7 @@ import { EmptyDay } from "@/components/empty-day"
 import { EnergySplit } from "@/components/energy-split"
 import { LargeHoursRack } from "@/components/hours-rack"
 import { LoadError } from "@/components/load-error"
+import { MyHealthNow } from "@/components/my-health-now"
 import { Nutrients } from "@/components/nutrients"
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardTitle } from "@/components/ui/card"
@@ -25,7 +26,7 @@ import { ADD_LINK, editLink, onPage } from "@/lib/opened"
 import { toBuyAgain } from "@/lib/stock"
 import { cn } from "@/lib/utils"
 
-/** What to eat and to take today, then what to buy again. */
+/** What to eat and to take today, then what to buy again and how you feel. */
 export function MyDay({
   now,
   me,
@@ -36,7 +37,8 @@ export function MyDay({
   const { t } = useTranslation()
   const days = useMyDietDays()
   const supplements = useMySupplements()
-  const missing = toBuyAgain(supplements.data ?? [], dayOf(now))
+  const today = dayOf(now)
+  const missing = toBuyAgain(supplements.data ?? [], today)
 
   // The next visit starts with the first one again.
   const [chosenId, setChosenId] = useState<string>()
@@ -45,17 +47,9 @@ export function MyDay({
   const isPending = days.isPending || (days.data?.length === 0 && me.isPending)
   const hasTotal = day !== undefined && hasEnergy(day.totals)
 
-  const hasSide =
-    hasTotal ||
-    missing.length > 0 ||
-    supplements.isPending ||
-    supplements.isError
   return (
     <div className="grid items-start gap-3 md:gap-3.5 lg:grid-cols-3">
-      <Card
-        aria-label={t("home.title")}
-        className={hasSide ? "lg:col-span-2" : "lg:col-span-full"}
-      >
+      <Card aria-label={t("home.title")} className="lg:col-span-2">
         {days.error && (
           <LoadError
             error={days.error}
@@ -78,34 +72,33 @@ export function MyDay({
             <FirstDay hasMeals={Boolean(me.data?.meals_count)} />
           ))}
       </Card>
-      {hasSide && (
-        <div className="grid gap-3 md:gap-3.5">
-          {hasTotal && (
-            <Card>
-              <CardTitle>{t("home.total")}</CardTitle>
-              <div className="mb-3.5">
-                <EnergyTotal totals={day.totals} />
-              </div>
-              <div className="mb-2">
-                <EnergySplit totals={day.totals} size="lg" />
-              </div>
-              <Nutrients totals={day.totals} layout="rows" />
-            </Card>
-          )}
-          {(missing.length > 0 || supplements.isError) && (
-            <Card>
-              <CardTitle>{t("home.buyAgain")}</CardTitle>
-              {supplements.error && (
-                <LoadError
-                  error={supplements.error}
-                  onRetry={() => void supplements.refetch()}
-                />
-              )}
-              <BuyAgain supplements={missing} now={now} />
-            </Card>
-          )}
-        </div>
-      )}
+      <div className="grid gap-3 md:gap-3.5">
+        {hasTotal && (
+          <Card>
+            <CardTitle>{t("home.total")}</CardTitle>
+            <div className="mb-3.5">
+              <EnergyTotal totals={day.totals} />
+            </div>
+            <div className="mb-2">
+              <EnergySplit totals={day.totals} size="lg" />
+            </div>
+            <Nutrients totals={day.totals} layout="rows" />
+          </Card>
+        )}
+        {(missing.length > 0 || supplements.isError) && (
+          <Card>
+            <CardTitle>{t("home.buyAgain")}</CardTitle>
+            {supplements.error && (
+              <LoadError
+                error={supplements.error}
+                onRetry={() => void supplements.refetch()}
+              />
+            )}
+            <BuyAgain supplements={missing} now={now} />
+          </Card>
+        )}
+        <MyHealthNow today={today} />
+      </div>
     </div>
   )
 }

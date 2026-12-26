@@ -113,6 +113,9 @@ const PROBIOTICS = {
 
 /** Someone who only added supplements. */
 const NOTHING_TO_EAT = { meals_count: 0, diet_days_count: 0 }
+const NO_HEALTH = {
+  "/users/me/health-entries": { json: { items: [], total: 0 } },
+}
 
 /** Someone who has just signed up. */
 const NEW_MEMBER = {
@@ -131,7 +134,7 @@ const NEW_MEMBER = {
   "/users/me/meals": { json: [] },
   "/users/me/foods": { json: [] },
   "/users/me/diet-days": { json: [] },
-  "/users/me/health-entries": { json: { items: [], total: 0 } },
+  ...NO_HEALTH,
 }
 
 /** Someone who has not opened the link of the first e-mail yet. */
@@ -191,6 +194,14 @@ function periodsWith(entries: Entry[], period: "day" | "week" = "day") {
       ) ?? null,
   }))
   return { json: { period, items } }
+}
+
+/** She has just filled in the one of today, like yesterday. */
+const FILLED = {
+  "/users/me/health-periods": periodsWith([
+    { ...MY_ENTRIES[0], id: "today", starts_on: demo.today },
+    ...MY_ENTRIES,
+  ]),
 }
 
 /** In the address of the page of its owner. */
@@ -352,6 +363,7 @@ const SCREENS: Screen[] = [
     answers: {
       "/users/me": { json: { ...demo.me, ...NOTHING_TO_EAT } },
       "/users/me/diet-days": { json: [] },
+      ...NO_HEALTH,
       "/users": {
         json: {
           ...demo.users,
@@ -382,6 +394,34 @@ const SCREENS: Screen[] = [
     path: "/",
     isMember: true,
     faint: PHONE_LOGO + PHONE_NUMBER,
+    leftOut: [CAPSULE, PHOTO],
+  },
+  {
+    name: "home-health-light",
+    path: "/",
+    isMember: true,
+    faint: CORNERS,
+    answers: FILLED,
+  },
+  {
+    name: "home-health-dark",
+    path: "/",
+    isMember: true,
+    answers: FILLED,
+  },
+  {
+    name: "home-health-weekly-light",
+    path: "/",
+    isMember: true,
+    faint: CORNERS,
+    answers: WEEKLY,
+  },
+  {
+    name: "mobile-home-health-light",
+    path: "/",
+    isMember: true,
+    answers: FILLED,
+    faint: PHONE_LOGO + PHONE_NUMBER + LETTERS + CARDS,
     leftOut: [CAPSULE, PHOTO],
   },
   {
@@ -833,7 +873,7 @@ const SCREENS: Screen[] = [
     path: "/me/health",
     isMember: true,
     answers: {
-      "/users/me/health-entries": { json: { items: [], total: 0 } },
+      ...NO_HEALTH,
       "/users/me/health-periods": periodsWith([]),
     },
   },

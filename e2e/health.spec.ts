@@ -10,6 +10,7 @@ import {
   inFrench,
   logIn,
   logOut,
+  PASSWORD,
   signUp,
   visitAsAdmin,
 } from "./helpers.ts"
@@ -635,6 +636,83 @@ test("the address of an entry opens it for its owner, on their own page", async 
   await page.goto(`/login?next=${encodeURIComponent(`/me/health?edit=${id}`)}`)
   await logIn(page, email)
   await expect(page.getByLabel("Autres remarques")).toHaveValue("À moi")
+})
+
+test.describe("on a phone, in English", () => {
+  test.use({
+    locale: "en-GB",
+    viewport: { width: 360, height: 640 },
+    hasTouch: true,
+    isMobile: true,
+  })
+
+  test("nothing sticks out, from the menu to the entry", async ({ page }) => {
+    await page.goto("/register")
+    await page
+      .getByLabel("Username")
+      .fill(`Test ${crypto.randomUUID()}`.slice(0, 18))
+    await page.getByLabel("E-mail").fill(`${crypto.randomUUID()}@example.com`)
+    await page.getByLabel("Password", { exact: true }).fill(PASSWORD)
+    await button(page, "Create my account").tap()
+    await button(page, "Open the profile menu").tap()
+    await page.getByRole("menuitem", { name: "Fill in my health entry" }).tap()
+    await expect(page).toHaveURL("/me/health?add")
+
+    /** What is wider than its place, on the page and in the form. */
+    const tooWide = () =>
+      page.evaluate(() =>
+        [document.documentElement, ...document.querySelectorAll("form *")]
+          .filter(
+            ({ scrollWidth, clientWidth }) =>
+              clientWidth > 1 && scrollWidth > clientWidth + 1
+          )
+          .map((element) => element.outerHTML.slice(0, 200))
+      )
+    await score(page, "Stress, anxiety", 10).tap()
+    await page.getByRole("radio", { name: "Yes" }).tap()
+    await button(page, "Shoulders").tap()
+    await page.getByLabel("Other notes").fill("a".repeat(300))
+    expect(await tooWide()).toEqual([])
+    await button(page, "Save").tap()
+    await expect(page).toHaveURL("/me/health")
+    await expect(card(page, "Soreness: Shoulders")).toBeVisible()
+    expect(await tooWide()).toEqual([])
+
+    await card(page, "Soreness: Shoulders").tap()
+    await expect(
+      page.getByRole("dialog").getByText("10 out of 10")
+    ).toBeVisible()
+    expect(await tooWide()).toEqual([])
+  })
+
+  test("the tab that is open is whole, when they are too wide", async ({
+    page,
+  }) => {
+    await page.route(`${API}/users/me`, async (route) => {
+      if (route.request().method() !== "GET") return route.fallback()
+      const response = await route.fetch()
+      const me = await response.json()
+      const counts = {
+        supplements_count: 120,
+        meals_count: 104,
+        diet_days_count: 48,
+      }
+      await route.fulfill({ response, json: { ...me, ...counts } })
+    })
+    await page.goto("/register?next=/me/health")
+    await page
+      .getByLabel("Username")
+      .fill(`Test ${crypto.randomUUID()}`.slice(0, 18))
+    await page.getByLabel("E-mail").fill(`${crypto.randomUUID()}@example.com`)
+    await page.getByLabel("Password", { exact: true }).fill(PASSWORD)
+    await button(page, "Create my account").tap()
+    const tabs = page
+      .getByRole("navigation", { name: "Sections of the profile" })
+      .getByRole("link")
+    await expect(tabs.first()).toContainText("120")
+    await expect(tabs.last()).toBeInViewport({ ratio: 1 })
+    await expect(tabs.first()).not.toBeInViewport({ ratio: 1 })
+  })
 })
 
 /** Closes what is open above the page before. */

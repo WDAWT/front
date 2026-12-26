@@ -175,7 +175,7 @@ test("nobody sees the profile of the member who was there before", async ({
 
   await menu(page).click()
   await expect(page.getByRole("menu")).toHaveText(
-    "Voir mon profilModifier mon profilAjouter un complémentCréer un repasCréer une journéeIdées et bugsLangueFRENSe déconnecter"
+    "Voir mon profilModifier mon profilAjouter un complémentCréer un repasCréer une journéeRemplir ma fiche SantéIdées et bugsLangueFRENSe déconnecter"
   )
 })
 
