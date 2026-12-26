@@ -110,20 +110,27 @@ export function MealForm({
       !supplements.fields.some(({ supplement }) => supplement.id === id)
   )
 
-  // What is deleted elsewhere has left its meals: this one too.
+  // What is deleted elsewhere has left its meals: this one too. An old list does not know what is new.
   const { remove: removeFoods } = foods
   const { remove: removeSupplements } = supplements
   useEffect(() => {
+    if (!myFoods.isFetchedAfterMount) return
     const deleted = deletedFoods(getValues("foods"), myFoods.data)
     if (deleted.length > 0) removeFoods(deleted)
-  }, [myFoods.data, getValues, removeFoods])
+  }, [myFoods.data, myFoods.isFetchedAfterMount, getValues, removeFoods])
   useEffect(() => {
+    if (!mySupplements.isFetchedAfterMount) return
     const deleted = deletedSupplements(
       getValues("supplements"),
       mySupplements.data
     )
     if (deleted.length > 0) removeSupplements(deleted)
-  }, [mySupplements.data, getValues, removeSupplements])
+  }, [
+    mySupplements.data,
+    mySupplements.isFetchedAfterMount,
+    getValues,
+    removeSupplements,
+  ])
 
   /** The name of the food to create, while its form takes the place of this one. */
   const [newFood, setNewFood] = useState<string>()
@@ -255,7 +262,10 @@ export function MealForm({
             }}
             chosenIds={foods.fields.map(({ food }) => food.id)}
             onChoose={addFood}
-            onCreate={setNewFood}
+            onCreate={(name) => {
+              // Its form would stay in the place of this one, which is about to close.
+              if (!isSubmitting) setNewFood(name)
+            }}
           />
           {foods.fields.length > 0 && (
             <Lines>
