@@ -3,18 +3,21 @@ import { useTranslation } from "react-i18next"
 import { Link, type LinkProps } from "react-router"
 
 import type { DietDay } from "@/api/members"
+import { DayKindBadge } from "@/components/day-kind"
 import {
   dietCardClassName,
   DietCardHead,
+  DietCardRows,
   DietCardSupplements,
   DietCardTotals,
 } from "@/components/diet-card"
 import { HoursRack } from "@/components/hours-rack"
-import { daySummary, supplementsOf } from "@/lib/diet-day"
-import { energyFigure, hasEnergy } from "@/lib/nutrition"
+import { WorkoutStrip } from "@/components/task-glyph"
+import { daySummary, holdsMeals, slotsOf, supplementsOf } from "@/lib/diet-day"
+import { energyFigure, energyIfAny, hasEnergy } from "@/lib/nutrition"
 import { dayLink } from "@/lib/opened"
-import { timeText } from "@/lib/times"
 import { cn } from "@/lib/utils"
+import { taskCount, taskRows } from "@/lib/workout"
 
 const MOST_ROWS = 6
 
@@ -34,46 +37,63 @@ export function DietDayCard({
   rackClassName,
 }: DietDayCardProps) {
   const { t, i18n } = useTranslation()
-  const { meals, totals } = day
+  const { kind, meals, totals } = day
   const supplements = supplementsOf(meals)
-  const others = meals.length - MOST_ROWS
+  // Without any meal, what the workout is made of takes the place of the energy.
+  const onlyTasks = holdsMeals(kind) ? undefined : day.workout?.workout?.tasks
+
+  const slots = slotsOf(day)
+  const rows = slots.slice(0, MOST_ROWS).map((slot) => {
+    const { time, meal, workout } = slot
+    if (!meal) {
+      return {
+        time,
+        name: workout?.name ?? t("day.workoutGone"),
+        figure: workout ? taskCount(workout.tasks, i18n) : undefined,
+      }
+    }
+    return {
+      time,
+      name: meal.name,
+      figure: hasEnergy(meal.totals)
+        ? energyFigure(meal.totals.energy_kcal, i18n)
+        : undefined,
+    }
+  })
+  const tasks = onlyTasks && taskRows(onlyTasks, i18n)
 
   return (
     <Link {...link} className={cn(dietCardClassName, "hover:border-pill-soft")}>
       {owner}
       <DietCardHead
         name={day.name}
-        totals={totals}
-        text={daySummary(meals, i18n)}
+        figure={
+          onlyTasks ? taskCount(onlyTasks, i18n) : energyIfAny(totals, i18n)
+        }
+        text={
+          <>
+            <DayKindBadge kind={kind} />
+            {daySummary(day, i18n)}
+          </>
+        }
       />
       <HoursRack
         times={meals.map(({ time }) => time)}
+        workoutTime={day.workout?.time}
         className={rackClassName}
       />
-      {meals.length > 0 && (
-        <ul className="grid gap-1.25 text-sm leading-[1.45] text-muted-foreground tabular-nums">
-          {meals.slice(0, MOST_ROWS).map(({ time, meal }) => (
-            <li
-              key={`${time} ${meal.id}`}
-              className={cn(
-                "grid gap-2.5",
-                i18n.language === "en"
-                  ? "grid-cols-[60px_minmax(0,1fr)_auto]"
-                  : "grid-cols-[40px_minmax(0,1fr)_auto]"
-              )}
-            >
-              <span>{timeText(time, i18n.language)}</span>
-              <span className="truncate text-foreground">{meal.name}</span>
-              <span>
-                {hasEnergy(meal.totals) &&
-                  energyFigure(meal.totals.energy_kcal, i18n)}
-              </span>
-            </li>
-          ))}
-          {others > 0 && <li>{t("day.more", { count: others })}</li>}
-        </ul>
+      {rows.length > 0 && (
+        <DietCardRows
+          hasTimes
+          rows={[...rows, ...(tasks?.rows ?? [])]}
+          others={tasks?.others ?? slots.length - rows.length}
+        />
       )}
-      <DietCardTotals totals={totals} className="mt-auto" />
+      {onlyTasks ? (
+        <WorkoutStrip tasks={onlyTasks} className="mt-auto" />
+      ) : (
+        <DietCardTotals totals={totals} className="mt-auto" />
+      )}
       {supplements.length > 0 && (
         <DietCardSupplements
           supplements={supplements}

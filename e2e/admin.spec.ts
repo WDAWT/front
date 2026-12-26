@@ -15,8 +15,10 @@ import {
   addDay,
   addFood,
   addMeal,
+  addWorkout,
   button,
   card,
+  link,
   question,
   sheet,
   tab,
@@ -93,7 +95,7 @@ test("an admin deletes the supplement of someone else", async ({ page }) => {
   await expect(tab(page, "Compléments")).toHaveText(/1$/)
 })
 
-test("an admin deletes the meal and the day of someone else", async ({
+test("an admin deletes the meal, the workout and the day of someone else", async ({
   page,
 }) => {
   await page.goto("/register")
@@ -105,9 +107,25 @@ test("an admin deletes the meal and the day of someone else", async ({
     await addMeal(page, { name: "Collation", foods }),
     await addMeal(page, { name: "Dîner", foods }),
   ]
+  const workout = await addWorkout(page, {
+    name: "Bras",
+    tasks: [
+      {
+        method: "classic",
+        exercises: [
+          {
+            name: "Curl",
+            sets: [{ weight_kg: 12, reps: 10, rest_seconds: 90 }],
+          },
+        ],
+      },
+    ],
+  })
   await addDay(page, {
     name: "Journée ON",
+    kind: "diet_and_training",
     meals: meals.map(({ id }) => ({ time: "08:00", meal_id: id })),
+    workout: { time: "18:00", workout_id: workout.id },
   })
   await page.evaluate(() => localStorage.clear())
   await visitAsAdmin(page, `/users/${id}/meals`)
@@ -123,14 +141,34 @@ test("an admin deletes the meal and the day of someone else", async ({
   await expect(card(page, "Collation")).toHaveCount(0)
   await expect(tab(page, "Repas")).toHaveText(/1$/)
 
-  // The day has lost it too.
+  await tab(page, "Séances").click()
+  await card(page, "Bras").click()
+  await expect(link(page, "Modifier")).toHaveCount(0)
+  await expect(link(page, "Dupliquer")).toHaveCount(0)
+  await button(page, "Supprimer").click()
+  // Only its owner can pick another one.
+  await expect(question(page)).toContainText(
+    "La journée garde son heure d'entraînement. C'est définitif."
+  )
+  await question(page).getByRole("button", { name: "Supprimer" }).click()
+  await expect(toast(page, "Séance supprimée")).toBeVisible()
+  await expect(card(page, "Bras")).toHaveCount(0)
+  await expect(page.getByRole("main")).toContainText(
+    "n'a pas encore créé de séance."
+  )
+
+  // The day has lost them too, and keeps the time of the workout.
   await tab(page, "Journées").click()
-  await expect(card(page, "Journée ON")).toContainText("1 repas, à 08:00")
+  await expect(card(page, "Journée ON")).toContainText(
+    "1 repas et 1 séance, de 08:00 à 18:00"
+  )
   await card(page, "Journée ON").click()
   await sheet(page, "Journée ON")
     .getByRole("button", { name: "Supprimer" })
     .click()
-  await expect(question(page)).toContainText("Ses repas restent sur le profil.")
+  await expect(question(page)).toContainText(
+    "Ce que la journée contient reste sur le profil."
+  )
   await button(page, "Supprimer").click()
   await expect(toast(page, "Journée supprimée")).toBeVisible()
   await expect(page).toHaveURL(`/users/${id}/days`)

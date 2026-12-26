@@ -50,7 +50,7 @@ export function SupplementSheet({
   children,
 }: SupplementSheetProps) {
   return (
-    <Sheet isOpen={isOpen} onClose={onClose}>
+    <Sheet isOpen={isOpen} onClose={onClose} hasPhoto>
       {supplement && (
         <>
           <Details supplement={supplement} meals={meals} owner={owner} />

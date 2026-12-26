@@ -1,7 +1,7 @@
 import { expect, test } from "vitest"
 
 import i18n from "./i18n"
-import { copyName, listText, lowerFirst, upperFirst } from "./text"
+import { copyName, listText, lowerFirst, shortList, upperFirst } from "./text"
 
 test.each([
   ["kéfir", "Kéfir"],
@@ -29,6 +29,17 @@ test.each([
   ["en", ["ON", "Sunday"], "ON and Sunday"],
 ])("in %s, %j is « %s »", (language, names, text) => {
   expect(listText(names, language)).toBe(text)
+})
+
+test.each([
+  [["Riz blanc, cuit", "Poulet (filet), cuit"], "Riz blanc, poulet"],
+  [["Pompes", "Dips sur banc", "Gainage"], "Pompes, dips sur banc, gainage"],
+  [["TFL gauche", "B12"], "TFL gauche, B12"],
+  // Nothing comes before.
+  [["(Sans nom)"], "(Sans nom)"],
+  [[], ""],
+])("%j is « %s », on one line", (names, text) => {
+  expect(shortList(names)).toBe(text)
 })
 
 test("the name of a copy says so, and is never too long", () => {

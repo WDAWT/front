@@ -17,8 +17,8 @@ type PageTabsProps = {
 /** Tabs that are pages: each one has its address. Its number is only written when there is one. */
 export function PageTabs({ label, tabs, children }: PageTabsProps) {
   const { i18n } = useTranslation()
-  // On a phone, four of them only fit when they are closer.
-  const areMany = tabs.length > 3
+  // On a phone, five of them only fit when they are closer, and without their numbers.
+  const areMany = tabs.length > 4
 
   // On the smallest ones, they scroll: the current one must be whole. The page itself stays there.
   const list = useRef<HTMLUListElement>(null)
@@ -40,7 +40,7 @@ export function PageTabs({ label, tabs, children }: PageTabsProps) {
           ref={list}
           className={cn(
             "-mb-px flex [scrollbar-width:none] overflow-x-auto md:gap-7",
-            areMany ? "gap-3.75" : "gap-5.5"
+            areMany ? "gap-3.5" : "gap-5.5"
           )}
         >
           {tabs.map(({ path, name, count = 0 }) => (
@@ -60,8 +60,8 @@ export function PageTabs({ label, tabs, children }: PageTabsProps) {
                   {count > 0 && (
                     <span
                       className={cn(
-                        "font-medium text-muted-foreground tabular-nums md:ml-0.75",
-                        !areMany && "ml-0.75"
+                        "ml-0.75 font-medium text-muted-foreground tabular-nums",
+                        areMany && "max-md:hidden"
                       )}
                     >
                       {`\u00a0${formatNumber(count, i18n.language)}`}

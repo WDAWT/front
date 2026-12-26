@@ -1,13 +1,18 @@
-import { CopyIcon, PencilIcon, Trash2Icon } from "lucide-react"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
-import { Link, useLocation } from "react-router"
 
 import { refreshMyCard } from "@/api/me"
-import { refreshLatestDietDays, type DietDay, type Meal } from "@/api/members"
+import {
+  refreshLatestDietDays,
+  type DietDay,
+  type Meal,
+  type Workout,
+} from "@/api/members"
 import { refreshMyDietDays, useMyDietDays } from "@/api/my-diet-days"
 import { useMyMeals } from "@/api/my-meals"
+import { useMyWorkouts } from "@/api/my-workouts"
 import { AddCard } from "@/components/add-card"
+import { DayContentSheets } from "@/components/day-content-sheets"
 import { DeleteDietDay } from "@/components/delete-diet-day"
 import { DietCardSkeleton } from "@/components/diet-card"
 import { DietDayCard } from "@/components/diet-day-card"
@@ -15,16 +20,13 @@ import { DietDayForm } from "@/components/diet-day-form"
 import { DietDaySheet } from "@/components/diet-day-sheet"
 import { EmptyDay } from "@/components/empty-day"
 import { LeaveQuestion } from "@/components/leave-question"
-import { MealSheet } from "@/components/meal-sheet"
+import { OwnerButtons } from "@/components/owner-buttons"
 import { ProfileGrid } from "@/components/profile-grid"
 import { ReorderDays } from "@/components/reorder-days"
-import { Button, buttonVariants } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
-import { mealOfDay } from "@/lib/diet-day"
 import {
   ADD_LINK,
-  copyLink,
   editLink,
   onPage,
   useOpened,
@@ -32,23 +34,32 @@ import {
 } from "@/lib/opened"
 import { useLatest } from "@/lib/use-latest"
 
-/** The third tab of your own profile. */
+/** The fourth tab of your own profile. */
 export function MyDietDaysPage() {
   const { t } = useTranslation()
   const days = useMyDietDays()
   // What the forms propose.
   const meals = useMyMeals()
-  const isReady = days.data !== undefined && meals.data !== undefined
+  const workouts = useMyWorkouts()
+  const isReady = days.data && meals.data && workouts.data
 
-  const noMeal = meals.data?.length === 0 && (
+  const isBlank = !meals.data?.length && !workouts.data?.length
+  const blank = isReady && isBlank && (
     <Card>
       <EmptyDay
-        title={t("day.needsMealTitle")}
-        text={t("day.needsMealText")}
-        link={onPage(ADD_LINK, "/me/meals", "/me/days")}
-      >
-        {t("meal.addTitle")}
-      </EmptyDay>
+        title={t("day.needsTitle")}
+        text={t("day.needsText")}
+        steps={[
+          {
+            label: t("meal.addTitle"),
+            link: onPage(ADD_LINK, "/me/meals", "/me/days"),
+          },
+          {
+            label: t("workout.addTitle"),
+            link: onPage(ADD_LINK, "/me/workouts", "/me/days"),
+          },
+        ]}
+      />
     </Card>
   )
 
@@ -57,35 +68,53 @@ export function MyDietDaysPage() {
       <ProfileGrid
         query={{
           data: isReady ? days.data : undefined,
-          error: days.error ?? meals.error,
-          refetch: () => Promise.all([days.refetch(), meals.refetch()]),
+          error: days.error ?? meals.error ?? workouts.error,
+          refetch: () =>
+            Promise.all([days.refetch(), meals.refetch(), workouts.refetch()]),
         }}
         skeleton={<DietCardSkeleton />}
-        first={!noMeal && <AddCard>{t("day.addTitle")}</AddCard>}
-        empty={noMeal}
+        first={!blank && <AddCard>{t("day.addTitle")}</AddCard>}
+        empty={blank}
       >
         {(day) => <DietDayCard day={day} />}
       </ProfileGrid>
-      {/* The days stay when their last meal is deleted. */}
-      {noMeal && !!days.data?.length && <div className="mt-3.5">{noMeal}</div>}
-      {isReady && <Opened days={days.data} meals={meals.data} />}
+      {/* The days stay when what they hold is deleted. */}
+      {blank && days.data.length > 0 && <div className="mt-3.5">{blank}</div>}
+      {isReady && (
+        <Opened
+          days={days.data}
+          meals={meals.data}
+          workouts={workouts.data}
+          isUpToDate={meals.isFetchedAfterMount && workouts.isFetchedAfterMount}
+        />
+      )}
     </>
   )
 }
 
 /** What the address opens above the page: a sheet, a form, and what they ask. */
-function Opened({ days, meals }: { days: DietDay[]; meals: Meal[] }) {
-  const { t } = useTranslation()
-  const { parameters, close, closeMealOfDay, setHasChanges, question } =
+function Opened({
+  days,
+  meals,
+  workouts,
+  isUpToDate,
+}: {
+  days: DietDay[]
+  meals: Meal[]
+  workouts: Workout[]
+  /** With old lists, the form would take what is new out of its day. */
+  isUpToDate: boolean
+}) {
+  const { parameters, close, closeAboveDay, setBack, setHasChanges, question } =
     useOpened()
-  const { state } = useLocation()
 
   const sheet = days.find(({ id }) => id === parameters.get("day"))
   const shownSheet = useLatest(sheet)
-  const meal = mealOfDay(sheet, parameters.get("meal"))
-  const shownMeal = useLatest(meal)
 
-  const form = useOpenedForm(parameters, days)
+  const form = useOpenedForm(parameters, days, {
+    // There would be nothing to put in it.
+    canAdd: meals.length > 0 || workouts.length > 0,
+  })
   const [deleting, setDeleting] = useState<DietDay>()
 
   return (
@@ -93,51 +122,29 @@ function Opened({ days, meals }: { days: DietDay[]; meals: Meal[] }) {
       <DietDaySheet
         isOpen={sheet !== undefined}
         day={shownSheet}
+        editLink={shownSheet && editLink(shownSheet.id)}
         onClose={close}
         buttons={
           shownSheet && (
-            <>
-              <Button
-                variant="outline-destructive"
-                onClick={() => {
-                  close()
-                  setDeleting(shownSheet)
-                }}
-                className="md:mr-auto"
-              >
-                <Trash2Icon />
-                {t("common.delete")}
-              </Button>
-              <Link
-                {...copyLink(shownSheet.id)}
-                // In its place: the copy closes on the page, not on the first one.
-                replace
-                state={state}
-                className={buttonVariants({ variant: "outline" })}
-              >
-                <CopyIcon />
-                {t("common.duplicate")}
-              </Link>
-              <Link
-                {...editLink(shownSheet.id)}
-                className={buttonVariants({ variant: "outline" })}
-              >
-                <PencilIcon />
-                {t("common.edit")}
-              </Link>
-            </>
+            <OwnerButtons
+              id={shownSheet.id}
+              onDelete={() => {
+                close()
+                setDeleting(shownSheet)
+              }}
+            />
           )
         }
       >
-        <MealSheet
-          isOpen={meal !== undefined}
-          meal={shownMeal}
-          onClose={closeMealOfDay}
+        <DayContentSheets
+          day={sheet}
+          days={days}
+          parameters={parameters}
+          onClose={closeAboveDay}
         />
       </DietDaySheet>
       <Dialog
-        // Without any meal, there is nothing to put in a day.
-        open={form.isOpen && meals.length > 0}
+        open={form.isOpen && isUpToDate}
         onOpenChange={(_, { reason }) => close(reason)}
       >
         <DialogContent isFull className="md:max-w-180">
@@ -146,6 +153,8 @@ function Opened({ days, meals }: { days: DietDay[]; meals: Meal[] }) {
             day={form.item}
             isCopy={form.isCopy}
             meals={meals}
+            workouts={workouts}
+            setBack={setBack}
             onChange={setHasChanges}
             onClose={close}
           />

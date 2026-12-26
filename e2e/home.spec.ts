@@ -14,6 +14,7 @@ import {
   addDay,
   addFood,
   addMeal,
+  addWorkout,
   button,
   card,
   openMyProfile,
@@ -65,6 +66,21 @@ async function openMyHome(page: Page) {
     }),
   ]
   return { zinc, noon, training }
+}
+
+const ARMS = {
+  name: "Bras",
+  tasks: [
+    {
+      method: "superset",
+      rounds: 3,
+      rest_seconds: 60,
+      exercises: ["Curl", "Dips"].map((name) => ({
+        name,
+        sets: [{ weight_kg: 12, reps: 10 }],
+      })),
+    },
+  ],
 }
 
 test("a new member composes a first day, starting from the home page", async ({
@@ -264,6 +280,7 @@ test("« Créer » opens each form, with the keyboard too", async ({ page }) => 
   await openMyHome(page)
   for (const [name, address, title] of [
     ["Un repas", "/me/meals", "Créer un repas"],
+    ["Une séance", "/me/workouts", "Créer une séance"],
     ["Une journée", "/me/days", "Créer une journée"],
     ["Un complément", "/me", "Ajouter un complément"],
     ["Ma fiche Santé", "/me/health", "Remplir ma fiche Santé"],
@@ -311,6 +328,82 @@ test("the first step waits to know whether you have meals", async ({
   await expect(
     myDay(page).getByRole("link", { name: "Créer une journée" })
   ).toBeVisible()
+})
+
+test("a member who only has workouts starts with a day", async ({ page }) => {
+  await openMyProfile(page)
+  await page.goto("/")
+  await expect(
+    myDay(page).getByRole("link", { name: "Créer un repas" })
+  ).toBeVisible()
+  await myDay(page).getByRole("link", { name: "Créer une séance" }).click()
+  await expect(page).toHaveURL("/me/workouts?add")
+
+  await addWorkout(page, ARMS)
+  // Nobody is asked to create what they already have.
+  await page.route(`${API}/users/me/workouts`, (route) => route.abort())
+  await page.goto("/")
+  await expect(myDay(page).getByRole("alert")).toBeVisible()
+  await expect(myDay(page).getByRole("link")).toHaveCount(0)
+  await page.unroute(`${API}/users/me/workouts`)
+  await button(page, "Réessayer").click()
+  await myDay(page).getByRole("link", { name: "Créer une journée" }).click()
+  await expect(page).toHaveURL("/me/days?add")
+  await expect(
+    page.getByRole("radio", { name: "Entraînement Séance seulement" })
+  ).toBeChecked()
+})
+
+test("the workout of a day has its place on the home page", async ({
+  page,
+}) => {
+  const { noon } = await openMyHome(page)
+  const workout = await addWorkout(page, ARMS)
+  const { id } = await addDay(page, {
+    kind: "diet_and_training",
+    name: "Lundi",
+    meals: [
+      { time: "12:30", meal_id: noon.id },
+      { time: "20:00", meal_id: noon.id },
+    ],
+    workout: { time: "18:30", workout_id: workout.id },
+  })
+  await addDay(page, {
+    kind: "training",
+    name: "Samedi",
+    meals: [],
+    workout: { time: "10:00", workout_id: workout.id },
+  })
+  await page.clock.setFixedTime(new Date("2026-12-24T14:30:00+01:00"))
+  await page.goto("/")
+  const main = page.getByRole("main")
+
+  await myDay(page).getByRole("radio", { name: "Lundi" }).click()
+  const next = myDay(page).getByRole("listitem").filter({ hasText: "Prochain" })
+  await expect(next).toContainText("18:30Bras")
+  await expect(next).toContainText("Curl, dips")
+  await expect(next).toContainText("Entraînement1 tâche")
+  await expect(main).toContainText("Total de la journée")
+
+  // Its tasks are there when there is nothing to eat.
+  await myDay(page).getByRole("radio", { name: "Samedi" }).click()
+  await expect(myDay(page)).toContainText("Curl + Dips")
+  await expect(myDay(page)).toContainText("Superset")
+  await expect(main).not.toContainText("Total de la journée")
+
+  await myDay(page).getByRole("link", { name: "Bras" }).click()
+  await expect(page).toHaveURL(`/me/workouts?workout=${workout.id}`)
+  await expect(sheet(page, "Bras")).toContainText(
+    "Dans 2 journées : Lundi, à 18:30 ; Samedi, à 10:00"
+  )
+
+  // Once it is deleted, the day asks for another one.
+  await callApi(page, "DELETE", `/workouts/${workout.id}`)
+  await page.goto("/")
+  await myDay(page).getByRole("radio", { name: "Lundi" }).click()
+  await myDay(page).getByRole("link", { name: "Séance à choisir" }).click()
+  await expect(page).toHaveURL(`/me/days?edit=${id}`)
+  await expect(page.getByLabel("Nom", { exact: true })).toHaveValue("Lundi")
 })
 
 test("what is deleted on your profile has left your day", async ({ page }) => {

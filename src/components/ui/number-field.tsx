@@ -3,7 +3,8 @@ import { MinusIcon, PlusIcon } from "lucide-react"
 
 type NumberFieldProps = {
   value: number
-  onChange: (value: number) => void
+  /** It can be typed letter by letter: « 1 » is on the way to « 12 ». */
+  onChange: (value: number, isTyped: boolean) => void
   min: number
   max: number
   lessLabel: string
@@ -17,18 +18,25 @@ const buttonClassName =
 export function NumberField({
   value,
   onChange,
+  min,
+  max,
   lessLabel,
   moreLabel,
-  ...props
 }: NumberFieldProps) {
   return (
     <NumberFieldPrimitive.Root
       data-slot="number-field"
       value={value}
+      min={min}
+      max={max}
       // An empty field gets its number back when it loses the focus.
-      onValueChange={(next) => next !== null && onChange(next)}
+      onValueChange={(next, { reason }) => {
+        if (next === null) return
+        // What is typed is not checked before the field loses the focus.
+        const allowed = Math.min(Math.max(Math.round(next), min), max)
+        onChange(allowed, reason.startsWith("input-"))
+      }}
       format={{ maximumFractionDigits: 0 }}
-      {...props}
     >
       <NumberFieldPrimitive.Group className="grid h-11 grid-cols-[44px_1fr_44px] overflow-hidden rounded-lg border border-input bg-card">
         <NumberFieldPrimitive.Decrement

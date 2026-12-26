@@ -80,7 +80,7 @@ export function DoseFields({ form, isUnitLocked, hint }: DoseFieldsProps) {
               render={({ field }) => (
                 <NumberField
                   value={field.value}
-                  onChange={field.onChange}
+                  onChange={(value) => field.onChange(value)}
                   min={1}
                   max={100}
                   lessLabel={t("form.oneLess")}

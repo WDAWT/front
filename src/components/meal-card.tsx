@@ -10,6 +10,7 @@ import {
 } from "@/components/diet-card"
 import { SupplementAmounts } from "@/components/supplement-amounts"
 import { mealText } from "@/lib/meal"
+import { energyIfAny } from "@/lib/nutrition"
 import { mealLink } from "@/lib/opened"
 import { cn } from "@/lib/utils"
 
@@ -24,7 +25,7 @@ export function MealCard({ meal }: { meal: Meal }) {
     >
       <DietCardHead
         name={meal.name}
-        totals={meal.totals}
+        figure={energyIfAny(meal.totals, i18n)}
         text={mealText(meal, i18n)}
       />
       <DietCardTotals totals={meal.totals} />

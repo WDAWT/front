@@ -13,6 +13,8 @@ type DietSheetProps = {
   onClose: (reason: string) => void
   /** Still there while the sheet closes. */
   item?: { name: string; description: string | null; totals: Totals }
+  /** After its name. */
+  chip?: ReactNode
   /** Under the energy. */
   text?: string
   /** At the bottom, for its owner or an admin. */
@@ -28,6 +30,7 @@ export function DietSheet({
   isOpen,
   onClose,
   item,
+  chip,
   text,
   buttons,
   children,
@@ -38,16 +41,7 @@ export function DietSheet({
       {item && (
         <>
           <SheetBody>
-            <div className="pr-12 wrap-anywhere">
-              <DialogTitle className="text-2xl font-bold max-md:text-[22px]">
-                {item.name}
-              </DialogTitle>
-              {item.description && (
-                <p className="mt-1.5 max-w-[68ch] whitespace-pre-line text-muted-foreground">
-                  {item.description}
-                </p>
-              )}
-            </div>
+            <DietSheetHead item={item} chip={chip} />
             {hasEnergy(item.totals) && (
               <Band totals={item.totals} text={text} />
             )}
@@ -58,6 +52,27 @@ export function DietSheet({
         </>
       )}
     </Sheet>
+  )
+}
+
+type DietSheetHeadProps = {
+  item: { name: string; description: string | null }
+  chip?: ReactNode
+}
+
+export function DietSheetHead({ item, chip }: DietSheetHeadProps) {
+  return (
+    <div className="pr-12 wrap-anywhere">
+      <DialogTitle className="text-2xl font-bold max-md:text-[22px]">
+        {item.name}
+        {chip}
+      </DialogTitle>
+      {item.description && (
+        <p className="mt-1.5 max-w-[68ch] whitespace-pre-line text-muted-foreground">
+          {item.description}
+        </p>
+      )}
+    </div>
   )
 }
 

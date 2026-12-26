@@ -1,11 +1,12 @@
-import { XIcon } from "lucide-react"
+import { ArrowDownIcon, ArrowUpIcon, XIcon } from "lucide-react"
 import type { ComponentProps, ReactNode } from "react"
 import { flushSync } from "react-dom"
+import { useTranslation } from "react-i18next"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-/** What a meal or a day holds, in its form. */
+/** What a meal, a workout or a day holds, in its form. */
 export function Lines(props: Omit<ComponentProps<"ul">, "className">) {
   return <ul className="w-full rounded-dialog border" {...props} />
 }
@@ -45,9 +46,67 @@ export function LineName({
   )
 }
 
+const buttonClassName =
+  "text-muted-foreground data-disabled:opacity-35 [&_svg]:size-4.5"
+
+type MoveButtonsProps = {
+  /** The one of the line. */
+  name: string
+  /** Its place, among `count` of them. */
+  index: number
+  count: number
+  onMove: (to: number) => void
+}
+
+/** Up and down. The focus follows the line. */
+export function MoveButtons({ name, index, count, onMove }: MoveButtonsProps) {
+  const { t } = useTranslation()
+
+  function moveTo(to: number, list: Element) {
+    flushSync(() => onMove(to))
+    const [up, down] =
+      list.children[to].querySelectorAll<HTMLButtonElement>("[data-move]")
+    const [same, other] = to < index ? [up, down] : [down, up]
+    // At one end, only the other one can be used.
+    ;(same.disabled ? other : same).focus()
+  }
+
+  return (
+    <>
+      <Button
+        variant="ghost"
+        size="icon"
+        data-move=""
+        aria-label={t("day.moveUp", { name })}
+        disabled={index === 0}
+        onClick={({ currentTarget }) =>
+          moveTo(index - 1, currentTarget.closest("ul")!)
+        }
+        className={buttonClassName}
+      >
+        <ArrowUpIcon />
+      </Button>
+      <Button
+        variant="ghost"
+        size="icon"
+        data-move=""
+        aria-label={t("day.moveDown", { name })}
+        disabled={index === count - 1}
+        onClick={({ currentTarget }) =>
+          moveTo(index + 1, currentTarget.closest("ul")!)
+        }
+        className={buttonClassName}
+      >
+        <ArrowDownIcon />
+      </Button>
+    </>
+  )
+}
+
 type RemoveButtonProps = {
   "aria-label": string
   onRemove: () => void
+  disabled?: boolean
   className?: string
 }
 
@@ -72,13 +131,15 @@ export function RemoveButton({
         )
         const group = list.parentElement!
         flushSync(onRemove)
-        const others = group.querySelectorAll<HTMLElement>("[data-remove]")
+        const others = group.querySelectorAll<HTMLElement>(
+          "[data-remove]:not([data-disabled])"
+        )
         const next =
           others[Math.min(index, others.length - 1)] ??
           group.querySelector<HTMLElement>("[data-add]")
         next?.focus()
       }}
-      className={cn("text-muted-foreground [&_svg]:size-4.5", className)}
+      className={cn(buttonClassName, className)}
       {...props}
     >
       <XIcon />
