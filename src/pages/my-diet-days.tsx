@@ -26,7 +26,7 @@ import {
   ADD_LINK,
   copyLink,
   editLink,
-  onMyPage,
+  onPage,
   useOpened,
   useOpenedForm,
 } from "@/lib/opened"
@@ -45,7 +45,7 @@ export function MyDietDaysPage() {
       <EmptyDay
         title={t("day.needsMealTitle")}
         text={t("day.needsMealText")}
-        link={onMyPage(ADD_LINK, "/me/meals", "/me/days")}
+        link={onPage(ADD_LINK, "/me/meals", "/me/days")}
       >
         {t("meal.addTitle")}
       </EmptyDay>

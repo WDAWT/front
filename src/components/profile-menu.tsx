@@ -2,6 +2,7 @@ import {
   CalendarDaysIcon,
   ChevronDownIcon,
   LanguagesIcon,
+  LightbulbIcon,
   LogOutIcon,
   PencilIcon,
   PillIcon,
@@ -27,7 +28,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { setLanguage } from "@/lib/i18n"
-import { ADD_LINK, onMyPage } from "@/lib/opened"
+import { ADD_LINK, onPage } from "@/lib/opened"
 
 /** The avatar of the bar. Without an answer about the member, the menu still works. */
 export function ProfileMenu() {
@@ -72,22 +73,27 @@ export function ProfileMenu() {
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuLink
-          render={<Link {...onMyPage(ADD_LINK, "/me", pathname)} />}
+          render={<Link {...onPage(ADD_LINK, "/me", pathname)} />}
         >
           <PillIcon />
           {t("nav.addSupplement")}
         </DropdownMenuLink>
         <DropdownMenuLink
-          render={<Link {...onMyPage(ADD_LINK, "/me/meals", pathname)} />}
+          render={<Link {...onPage(ADD_LINK, "/me/meals", pathname)} />}
         >
           <UtensilsIcon />
           {t("nav.createMeal")}
         </DropdownMenuLink>
         <DropdownMenuLink
-          render={<Link {...onMyPage(ADD_LINK, "/me/days", pathname)} />}
+          render={<Link {...onPage(ADD_LINK, "/me/days", pathname)} />}
         >
           <CalendarDaysIcon />
           {t("nav.createDay")}
+        </DropdownMenuLink>
+        <DropdownMenuSeparator />
+        <DropdownMenuLink render={<Link to="/feedback" />}>
+          <LightbulbIcon />
+          {t("nav.feedback")}
         </DropdownMenuLink>
         <DropdownMenuSeparator />
         <div className="flex items-center justify-between gap-3 py-1 pr-1.5 pl-2.5 font-medium">

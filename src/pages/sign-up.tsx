@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router"
 
 import { ApiError, api, dataOf } from "@/api/client"
 import { openSession } from "@/api/session"
+import { AccountTitle } from "@/components/account-text"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Field } from "@/components/ui/field"
 import { Input, PasswordInput } from "@/components/ui/input"
@@ -14,6 +15,7 @@ import {
   usernameError,
 } from "@/lib/account-rules"
 import { errorKey, textOf } from "@/lib/errors"
+import { currentLanguage } from "@/lib/i18n"
 
 type Form = { username: string; email: string; password: string }
 
@@ -33,7 +35,9 @@ export function SignUpPage() {
   const { register, handleSubmit, setError, formState } = useForm<Form>()
   const { errors, isSubmitting } = formState
 
-  async function signUp(body: Form) {
+  async function signUp(fields: Form) {
+    // The link that confirms the address leaves at once.
+    const body = { ...fields, language: currentLanguage() }
     try {
       openSession(await dataOf(api.POST("/api/v1/auth/register", { body })))
     } catch (error) {
@@ -50,9 +54,7 @@ export function SignUpPage() {
       onSubmit={(event) => void handleSubmit(signUp)(event)}
       className="grid gap-5"
     >
-      <h1 className="text-3xl leading-[1.3] font-bold">
-        {t("auth.signUpTitle")}
-      </h1>
+      <AccountTitle>{t("auth.signUpTitle")}</AccountTitle>
       <Field
         label={t("auth.username")}
         hint={t("auth.usernameHint")}

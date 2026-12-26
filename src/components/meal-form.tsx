@@ -43,7 +43,7 @@ import {
 } from "@/lib/meal-form"
 import { numberField } from "@/lib/numbers"
 import { energyText, gramsText, isWeighed, valuesAmount } from "@/lib/nutrition"
-import { mealLink, useOpenOnMyPage, type SetBack } from "@/lib/opened"
+import { mealLink, useOpenOnPage, type SetBack } from "@/lib/opened"
 import { amountError, nameError, parseAmount } from "@/lib/supplement-form"
 import { copyName } from "@/lib/text"
 import { useIsShown } from "@/lib/use-is-shown"
@@ -74,7 +74,7 @@ export function MealForm({
 }: MealFormProps) {
   const { t, i18n } = useTranslation()
   const { language } = i18n
-  const open = useOpenOnMyPage()
+  const open = useOpenOnPage()
   // As it was when the form opened: only what is typed counts as a change.
   const [meal] = useState(current)
   const edited = isCopy ? undefined : meal

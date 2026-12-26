@@ -223,21 +223,20 @@ test("the search only answers what is typed", async ({ page }) => {
 test("the focus never leaves the form when a line goes away", async ({
   page,
 }) => {
-  await openMyProfile(page, { name: "Zinc" })
+  const [zinc] = await openMyProfile(
+    page,
+    { name: "Zinc" },
+    { name: "Magnésium" }
+  )
   const { id } = await addFood(page, {})
   const meal = await addMeal(page, {
     name: "Shaker",
     foods: [{ food_id: id, quantity: 100 }],
-    supplements: [
-      {
-        supplement_id: (
-          await callApi<{ id: string }[]>(page, "GET", "/users/me/supplements")
-        )[0].id,
-        quantity: 1,
-      },
-    ],
+    supplements: [{ supplement_id: zinc.id, quantity: 1 }],
   })
   await page.goto(`/me/meals?edit=${meal.id}`)
+  // Once the other supplement is there to add.
+  await expect(button(page, "Ajouter un complément")).toBeVisible()
   await button(page, "Retirer Zinc").press("Enter")
   await expect(button(page, "Ajouter un complément")).toBeFocused()
   await button(page, "Retirer Skyr nature").press("Enter")
@@ -258,13 +257,23 @@ test("what is deleted elsewhere leaves the meal being typed", async ({
   await expect(page.getByLabel("Quantité de Pancake")).toBeVisible()
   await page.getByLabel("Nom").fill("Collation du soir")
 
-  // Refused by the API, which does not know it any more: the form shows what is left.
-  await callApi(page, "DELETE", `/foods/${pancake.id}`).catch(() => undefined)
+  // Refused by the API, which does not know it any more: the form shows what is left. Deleted at
+  // the last moment, so that the page cannot read the foods again before.
+  await page.route(
+    `${API}/meals/${meal.id}`,
+    async (route) => {
+      await callApi(page, "DELETE", `/foods/${pancake.id}`)
+      await route.fallback()
+    },
+    { times: 1 }
+  )
   await button(page, "Enregistrer").click()
   await expect(toast(page, "Un champ n'est pas valide.")).toBeVisible()
   await expect(page.getByLabel("Quantité de Pancake")).toHaveCount(0)
   await expect(page.getByLabel("Quantité de Skyr nature")).toHaveValue("100")
   await expect(page.getByLabel("Nom")).toHaveValue("Collation du soir")
+  // Once the page has read everything again.
+  await expect(button(page, "Enregistrer")).toBeEnabled()
   await page.getByLabel("Nom").press("Enter")
   await expect(card(page, "Collation du soir")).toContainText("62 kcal")
 

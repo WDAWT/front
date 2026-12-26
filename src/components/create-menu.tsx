@@ -14,7 +14,7 @@ import {
   DropdownMenuLink,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { ADD_LINK, onMyPage } from "@/lib/opened"
+import { ADD_LINK, onPage } from "@/lib/opened"
 
 /** Leads to the forms of your profile. */
 export function CreateMenu() {
@@ -34,19 +34,19 @@ export function CreateMenu() {
         className="mt-[-0.5px] w-58"
       >
         <DropdownMenuLink
-          render={<Link {...onMyPage(ADD_LINK, "/me/meals", pathname)} />}
+          render={<Link {...onPage(ADD_LINK, "/me/meals", pathname)} />}
         >
           <UtensilsIcon />
           {t("home.createMeal")}
         </DropdownMenuLink>
         <DropdownMenuLink
-          render={<Link {...onMyPage(ADD_LINK, "/me/days", pathname)} />}
+          render={<Link {...onPage(ADD_LINK, "/me/days", pathname)} />}
         >
           <CalendarDaysIcon />
           {t("home.createDay")}
         </DropdownMenuLink>
         <DropdownMenuLink
-          render={<Link {...onMyPage(ADD_LINK, "/me", pathname)} />}
+          render={<Link {...onPage(ADD_LINK, "/me", pathname)} />}
         >
           <PillIcon />
           {t("home.createSupplement")}

@@ -25,12 +25,19 @@ export class ApiError extends Error {
   }
 }
 
-/** The page shows something that is not there any more: it must be refreshed. */
-export function isOutdated(error: unknown): boolean {
+/** Nothing has this address. The second code is for an address that nothing could have. */
+export function isNotFound(error: unknown): boolean {
   return (
     error instanceof ApiError &&
-    (error.code === "not_found" || error.code === "forbidden")
+    (error.code === "not_found" || error.code === "validation_error")
   )
+}
+
+const OUTDATED = ["not_found", "forbidden", "feedback_locked", "votes_closed"]
+
+/** The page shows something that is not there any more, or not like this: it must be refreshed. */
+export function isOutdated(error: unknown): boolean {
+  return error instanceof ApiError && OUTDATED.includes(error.code)
 }
 
 /** What the API answered. Throws an `ApiError` when it refused, or did not answer. */

@@ -758,3 +758,104 @@ select.input { appearance: none; padding-right: 38px; }
   .line.sort-line .line-name, .line.sort-line .icon-btn { grid-column: auto; }
   .values { grid-template-columns: 1fr 1fr; }
 }
+
+/* ==== v0.3.0, ideas and bugs, password by e-mail ==== */
+
+/* ---- The status of an idea or a bug ---- */
+.status { flex: none; display: inline-flex; align-items: center; gap: 5px; padding: 1px 10px 1px 8px; border: 1px solid transparent; border-radius: 99px; font-size: 13.5px; line-height: 22px; font-weight: 600; white-space: nowrap; }
+.status .i { width: 14px; height: 14px; stroke-width: 2.1; }
+.status.pending { background: var(--muted); color: var(--muted-foreground); }
+.status.in_progress { background: var(--warning); color: var(--warning-foreground); }
+.status.done { background: var(--accent); color: var(--accent-foreground); }
+.status.declined { border-color: var(--input); color: var(--muted-foreground); }
+
+/* ---- One capsule to vote: the arrow on top, the number below. Its top half fills up with your vote. ---- */
+.vote { flex: none; display: grid; grid-template-rows: 1fr 1fr; gap: 3px; width: 48px; height: 72px; border-radius: 99px; overflow: hidden; text-align: center; font-variant-numeric: tabular-nums; }
+.vote > * { display: grid; place-items: center; background: var(--muted); }
+.vote > b { padding-bottom: 5px; font-weight: 650; }
+.vote > span { padding-top: 4px; background: var(--pill-empty); }
+.vote:hover > span { background: var(--pill-soft); }
+.vote.on > span { background: var(--primary); color: var(--primary-foreground); }
+.vote.on > b { background: var(--accent); color: var(--accent-foreground); }
+.vote.off { display: flex; flex-direction: column; justify-content: center; gap: 0; border-radius: 0; }
+.vote.off > * { padding: 0; background: none; line-height: 1.35; }
+.vote.off > b { font-size: 17px; }
+.vote.off > span { font-size: 13px; color: var(--muted-foreground); }
+
+/* ---- The list ---- */
+.posts-page { max-width: 980px; }
+.tab-sort { flex: none; position: relative; display: inline-flex; align-items: center; margin-right: -4px; padding-bottom: 2px; color: var(--accent-foreground); }
+.tab-sort select { appearance: none; min-height: 40px; padding: 0 26px 0 30px; border: 0; border-radius: 9px; background: transparent; color: inherit; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.tab-sort select:hover { background: var(--accent); }
+.tab-sort option { background: var(--popover); color: var(--popover-foreground); }
+.tab-sort .i { position: absolute; left: 9px; width: 15px; height: 15px; pointer-events: none; }
+.tab-sort .i:last-child { left: auto; right: 8px; }
+.posts-tools { margin-bottom: 16px; }
+.posts-tools .segmented { max-width: 100%; overflow-x: auto; }
+.posts-tools .segmented button { flex: none; white-space: nowrap; }
+.posts { display: grid; gap: 12px; }
+.post { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 18px 14px 14px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+.post:hover { border-color: var(--pill-soft); }
+.post-open { display: grid; gap: 4px; min-width: 0; border-radius: 6px; }
+.post-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px 16px; }
+.post-title { min-width: 0; font-size: 16px; line-height: 1.45; font-weight: 650; overflow-wrap: anywhere; }
+.post-open:hover .post-title { text-decoration: underline; text-underline-offset: 3px; }
+.post-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; max-width: 76ch; overflow: hidden; color: var(--muted-foreground); }
+.post-open .by { margin-top: 5px; }
+.post-open .by .avatar { width: 24px; height: 24px; font-size: 12px; }
+.posts-none { padding: 20px 0; }
+
+/* ---- One idea or bug, in a dialog ---- */
+.post-view .view-head { display: grid; justify-items: start; gap: 10px; }
+.post-full { white-space: pre-line; overflow-wrap: anywhere; }
+.why { display: grid; gap: 2px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; }
+.why b { font-weight: 650; }
+.why p { white-space: pre-line; overflow-wrap: anywhere; }
+.votes-line { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 14px 16px 14px 18px; border-radius: 16px; background: var(--muted); }
+.votes-line b { display: block; font-size: 17px; line-height: 1.4; font-weight: 650; font-variant-numeric: tabular-nums; }
+.votes-line .muted { display: block; font-size: 14px; }
+.admin-status { padding-top: 22px; border-top: 1px solid var(--border); }
+.admin-status .segmented { justify-self: start; }
+.admin-status .field { margin-top: 8px; }
+.btn[disabled] { opacity: 0.45; cursor: default; }
+.pick-kind { justify-self: start; }
+.pick-kind button { min-width: 96px; }
+.refused { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--warning); color: var(--warning-foreground); font-size: 14px; }
+.refused .i { flex: none; margin-top: 1px; }
+.refused b { display: block; font-size: 15px; font-weight: 650; }
+
+/* ---- Your address is not confirmed yet ---- */
+.remind { display: flex; align-items: center; justify-content: center; gap: 6px 18px; min-height: 52px; padding: 5px 28px; background: var(--accent); color: var(--accent-foreground); font-size: 14px; line-height: 1.45; }
+.remind > p { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.remind > p > span { min-width: 0; overflow-wrap: anywhere; }
+.remind > div { flex: none; display: flex; gap: 2px; }
+.remind .link-btn:hover { background: var(--card); }
+.label-row .status { margin: -2px 0; }
+.mail-tools { display: flex; flex-wrap: wrap; gap: 0 4px; margin: -4px 0 -12px -10px; }
+
+/* ---- Password by e-mail ---- */
+.auth-form > .muted { margin-top: -8px; text-wrap: pretty; }
+.auth-form > .muted b { font-weight: 600; color: var(--foreground); overflow-wrap: anywhere; }
+.auth-mark { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--accent); color: var(--accent-foreground); }
+.auth-mark .i { width: 28px; height: 28px; stroke-width: 1.6; }
+.auth-mark.off { background: var(--muted); color: var(--muted-foreground); }
+.auth-ok { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--accent); color: var(--accent-foreground); font-weight: 500; }
+.forgot { justify-self: start; margin: -4px 0 -10px -10px; }
+
+/* ---- Phone ---- */
+@container app (max-width: 720px) {
+  .posts-tools { margin: 0 -16px 14px; padding: 0 16px; overflow-x: auto; }
+  .posts-tools .segmented { max-width: none; }
+  .posts-page .page-head .btn { width: 100%; }
+  .post { grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px 14px 14px 12px; }
+  .post-top { flex-direction: column-reverse; }
+  .post-text { -webkit-line-clamp: 2; }
+  .admin-status .segmented { display: grid; grid-template-columns: 1fr 1fr; justify-self: stretch; }
+  .votes-line { flex-wrap: wrap; }
+  .votes-line .btn { flex: 1 1 auto; }
+  .pick-kind { justify-self: stretch; }
+  .pick-kind button { flex: 1; }
+  .remind { display: grid; justify-items: start; gap: 0; padding: 12px 16px 6px; }
+  .remind > p { align-items: flex-start; }
+  .remind > div { margin-left: 18px; }
+}

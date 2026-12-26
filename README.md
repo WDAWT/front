@@ -1,6 +1,6 @@
 # WDAWT – front end
 
-_What Drugs Are We Taking_. The name is a joke: the site is about **food supplements**. Users list the supplements they take, compose their meals and put them in diet days, with their calories, carbs, protein, fibre and fat. Anyone can browse their programs, and the site warns them one week before a supplement runs out.
+_What Drugs Are We Taking_. The name is a joke: the site is about **food supplements**. Users list the supplements they take, compose their meals and put them in diet days, with their calories, carbs, protein, fibre and fat. Anyone can browse their programs, and the site warns them one week before a supplement runs out. Members also suggest ideas and report bugs, and vote for those of the others.
 
 This repository contains the site. The API lives in [WDAWT/back](https://github.com/WDAWT/back).
 
@@ -12,7 +12,9 @@ You need Docker.
 docker compose up
 ```
 
-This builds the site from the branch you are on, and starts it with the published API, PostgreSQL and the S3 storage. Then open <http://localhost:3000>.
+This builds the site from the branch you are on, and starts it with the published API, PostgreSQL, the S3 storage and a mailbox. Then open <http://localhost:3000>.
+
+No e-mail leaves your machine: the mailbox keeps them all, at <http://localhost:8125>. This is where the links to confirm an address and to choose another password arrive.
 
 The documentation of the API is at <http://localhost:8100/docs>. The data and the ports are not those of `WDAWT/back`, so both can run at the same time.
 
@@ -59,7 +61,7 @@ Two other commands need a real browser. Install it once, which asks for the admi
 npx playwright install --with-deps chromium
 ```
 
-- `npm run test:e2e` uses the site and the API of `docker compose up`. It leaves a few accounts there, whose names start with `Test`. Some of them are admins.
+- `npm run test:e2e` uses the site and the API of `docker compose up`. It leaves a few accounts there, whose names start with `Test`, and some ideas and bugs. Some of these accounts are admins. It also resets the count of the e-mails of the day, which the API limits.
 - `npm run screens` compares the site with the pictures of `design/screens`, pixel by pixel. It needs nothing else. `.screens` then holds the pages of the site, with what differs in red.
 
 Every pull request goes through the same checks, then builds, starts and scans the image on both architectures.
