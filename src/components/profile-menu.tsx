@@ -1,6 +1,7 @@
 import {
   CalendarDaysIcon,
   ChevronDownIcon,
+  DumbbellIcon,
   HeartPulseIcon,
   LanguagesIcon,
   LightbulbIcon,
@@ -84,6 +85,12 @@ export function ProfileMenu() {
         >
           <UtensilsIcon />
           {t("nav.createMeal")}
+        </DropdownMenuLink>
+        <DropdownMenuLink
+          render={<Link {...onPage(ADD_LINK, "/me/workouts", pathname)} />}
+        >
+          <DumbbellIcon />
+          {t("nav.createWorkout")}
         </DropdownMenuLink>
         <DropdownMenuLink
           render={<Link {...onPage(ADD_LINK, "/me/days", pathname)} />}

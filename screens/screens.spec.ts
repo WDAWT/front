@@ -57,6 +57,10 @@ const FRAME = 8
 // The icons under these sheets, in a table or in a line fall between two pixels, at the same place as in the
 // mockups.
 const FOOTER = 40
+/** So does the drawing of a workout. */
+const DUMBBELL = 9
+/** And the one that adds a photo. */
+const ADD_PHOTO = 3
 
 const THEO = "/users/7fde8b5c-5cda-4901-b643-1a251a5c20b9"
 
@@ -376,14 +380,22 @@ const SCREENS: Screen[] = [
     faint: LANGUAGES,
     answers: { "/auth/verify-email": LINK_OVER },
   },
-  { name: "home-light", path: "/", isMember: true },
-  { name: "home-dark", path: "/", isMember: true },
+  { name: "home-light", path: "/", isMember: true, faint: DUMBBELL },
+  { name: "home-dark", path: "/", isMember: true, faint: DUMBBELL },
+  {
+    name: "home-training-light",
+    path: "/",
+    isMember: true,
+    prepare: chooseLegDay,
+    faint: DUMBBELL,
+  },
   {
     name: "home-first-light",
     path: "/",
     isMember: true,
     answers: {
       "/users/me": { json: { ...demo.me, ...NOTHING_TO_EAT } },
+      "/users/me/workouts": { json: [] },
       "/users/me/diet-days": { json: [] },
       ...NO_HEALTH,
       "/users": {
@@ -402,7 +414,8 @@ const SCREENS: Screen[] = [
     path: "/",
     isMember: true,
     prepare: openCreate,
-    faint: CORNERS + CREATE,
+    // In the menu, and in the day.
+    faint: CORNERS + CREATE + 2 * DUMBBELL,
   },
   {
     name: "mobile-home-light",
@@ -419,6 +432,14 @@ const SCREENS: Screen[] = [
     leftOut: [CAPSULE, PHOTO],
   },
   {
+    name: "mobile-home-training-dark",
+    path: "/",
+    isMember: true,
+    prepare: chooseLegDay,
+    faint: PHONE_LOGO + PHONE_NUMBER,
+    leftOut: [CAPSULE, PHOTO],
+  },
+  {
     name: "home-health-light",
     path: "/",
     isMember: true,
@@ -430,6 +451,7 @@ const SCREENS: Screen[] = [
     path: "/",
     isMember: true,
     answers: FILLED,
+    faint: DUMBBELL,
   },
   {
     name: "home-health-weekly-light",
@@ -622,6 +644,7 @@ const SCREENS: Screen[] = [
     path: "/me",
     isMember: true,
     prepare: fillSupplement,
+    faint: ADD_PHOTO,
   },
   {
     name: "supplement-edit-dark",
@@ -1882,6 +1905,15 @@ async function openMenu(page: Page) {
   await page.getByRole("button", { name: "Ouvrir le menu du profil" }).click()
   await page.getByText("camille@example.com").waitFor()
   // The mockups never show what is under the mouse.
+  await page.mouse.move(0, 0)
+}
+
+async function chooseLegDay(page: Page) {
+  const day = page.getByRole("radio", { name: LEG_DAY.name })
+  await day.click()
+  // On a phone, the mockup did not scroll to it.
+  await day.evaluate((chosen) => (chosen.parentElement!.scrollLeft = 0))
+  await hideFocus(page)
   await page.mouse.move(0, 0)
 }
 
