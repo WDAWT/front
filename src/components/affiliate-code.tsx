@@ -1,8 +1,7 @@
 import { CheckIcon, CopyIcon } from "lucide-react"
-import { useEffect, useState } from "react"
 import { useTranslation } from "react-i18next"
 
-import { showErrorToast } from "@/components/ui/toast"
+import { useCopy } from "@/lib/use-copy"
 import { cn } from "@/lib/utils"
 
 type AffiliateCodeProps = {
@@ -13,24 +12,7 @@ type AffiliateCodeProps = {
 /** Copied on click. */
 export function AffiliateCode({ code, className }: AffiliateCodeProps) {
   const { t } = useTranslation()
-  /** A new number for each copy: the two seconds start again. */
-  const [copies, setCopies] = useState(0)
-  const isCopied = copies > 0
-
-  useEffect(() => {
-    if (copies === 0) return
-    const timer = setTimeout(() => setCopies(0), 2_000)
-    return () => clearTimeout(timer)
-  }, [copies])
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(code)
-      setCopies(copies + 1)
-    } catch {
-      showErrorToast(t("errors.unknown"))
-    }
-  }
+  const { isCopied, copy } = useCopy(code)
 
   return (
     <>

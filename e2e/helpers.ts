@@ -202,11 +202,9 @@ export async function emailsOf(page: Page, email: string, count: number) {
     messages.map(async ({ ID, Subject }) => {
       const answer = await page.request.get(`${MAILBOX}/message/${ID}`)
       const { Text } = (await answer.json()) as { Text: string }
-      return {
-        subject: Subject,
-        // The address in the e-mail is the one of this site.
-        link: Text.match(/http:\/\/localhost:3000\S+/)?.[0] ?? "",
-      }
+      // The address in the e-mail is the one of this site.
+      const links = Text.match(/http:\/\/localhost:3000\S+/g) ?? []
+      return { subject: Subject, link: links[0] ?? "", links }
     })
   )
 }

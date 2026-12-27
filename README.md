@@ -1,6 +1,6 @@
 # WDAWT – front end
 
-_What Drugs Are We Taking_. The name is a joke: the site is about **food supplements**. Users list the supplements they take, compose their meals, write their workouts and put them in days, with their calories, carbs, protein, fibre and fat. Anyone can browse their programs, and the site warns them one week before a supplement runs out. Members also note how they feel, every day or every week, and choose whether the other members can read it. They suggest ideas and report bugs, and vote for those of the others.
+_What Drugs Are We Taking_. The name is a joke: the site is about **food supplements**. Users list the supplements they take, compose their meals, write their workouts and put them in days, with their calories, carbs, protein, fibre and fat. Anyone can browse their programs, and the site warns them one week before a supplement runs out. It can also send them an e-mail earlier, and put the day in Apple Calendar or in Outlook. Members also note how they feel, every day or every week, and choose whether the other members can read it. They suggest ideas and report bugs, and vote for those of the others.
 
 This repository contains the site. The API lives in [WDAWT/back](https://github.com/WDAWT/back).
 
@@ -14,7 +14,7 @@ docker compose up
 
 This builds the site from the branch you are on, and starts it with the published API, PostgreSQL, the S3 storage and a mailbox. Then open <http://localhost:3000>.
 
-No e-mail leaves your machine: the mailbox keeps them all, at <http://localhost:8125>. This is where the links to confirm an address and to choose another password arrive.
+No e-mail leaves your machine: the mailbox keeps them all, at <http://localhost:8125>. This is where the links to confirm an address and to choose another password arrive, and the restock e-mails. These leave every day at 8:00 in Paris. An admin can send them at once, with `POST /api/v1/admin/jobs/restock-emails` in the documentation of the API.
 
 The documentation of the API is at <http://localhost:8100/docs>. The data and the ports are not those of `WDAWT/back`, so both can run at the same time.
 

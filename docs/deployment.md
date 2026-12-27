@@ -56,11 +56,15 @@ The API must accept the address of the site: add it to its `CORS_ORIGINS`.
 
 ## Version of the API
 
-Deploy the API first, then the site: a version of the site needs an API of the same version or later. The site 0.5.0 asks for the workouts and for the kind of each day, which the API 0.4.0 does not know: the home page and every profile would show errors. The other way round is fine, the site 0.4.0 works with the API 0.5.0. Until the site follows, it shows a day that only holds a workout as a day without meals.
+Deploy the API first, then the site: a version of the site needs an API of the same version or later. The site 0.6.0 asks for the restock e-mails and for the calendar, which the API 0.5.0 does not know: a part of the settings would show an error, and every calendar would seem to have a new address. The other way round is fine, the site 0.5.0 works with the API 0.6.0. Until the site follows, nobody can turn the restock e-mails on.
 
 ## Links of the e-mails
 
-The API sends e-mails that lead to two pages of the site, `/reset-password` and `/confirm-email`. Its `SITE_URL` must be the public address of the site, without a slash at the end, and each environment has its own. The token of the link comes after a `#`: browsers do not send it, so it never appears in the logs of nginx or of the ingress.
+The API sends e-mails that lead to three pages of the site on their own, `/reset-password`, `/confirm-email` and `/calendar`, and to the profile and the settings of the member. Its `SITE_URL` must be the public address of the site, without a slash at the end, and each environment has its own. The token of the link comes after a `#`: browsers do not send it, so it never appears in the logs of nginx or of the ingress.
+
+## Calendars
+
+A calendar reads `/calendars/<token>.ics` on the API, not on the site. Outlook and iCloud read it from their own servers: they need the public address of the API, in `API_URL`. Without `https`, or on a private network, only the devices of this network can subscribe. The site opens `webcal://` and Outlook with links: nothing has to be allowed in its security policy.
 
 ## Ingress
 

@@ -9,6 +9,7 @@ import {
 import { AccountLayout, VISITORS_ONLY } from "@/components/account-layout"
 import { Layout, MEMBERS_ONLY } from "@/components/layout"
 import { LoadError } from "@/components/load-error"
+import { CalendarPage } from "@/pages/calendar"
 import { ConfirmEmailPage } from "@/pages/confirm-email"
 import { FeedbackPage } from "@/pages/feedback"
 import { ForgottenPasswordPage } from "@/pages/forgotten-password"
@@ -47,6 +48,7 @@ export const router = createBrowserRouter([
           { path: "/confirm-email", Component: ConfirmEmailPage },
         ],
       },
+      { path: "/calendar", Component: CalendarPage },
       {
         Component: Layout,
         children: [

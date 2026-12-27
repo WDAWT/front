@@ -152,7 +152,14 @@ const restock = (state: keyof typeof demo.restockEmails) => ({
   "/users/me/restock-emails": { json: demo.restockEmails[state] },
 })
 
+/** What the page of the calendar asks, without logging in. */
+const CALENDAR_CALL = `/calendars/${demo.restockEmails.on.calendar.token}`
+const calendar = (state: keyof typeof demo.calendars) => ({
+  [CALENDAR_CALL]: { json: demo.calendars[state] },
+})
+
 /** The links of the e-mails. */
+const CALENDAR = `/calendar#token=${demo.restockEmails.on.calendar.token}`
 const RESET = "/reset-password#token=demo"
 const CONFIRM = "/confirm-email#token=demo"
 const LINK_OVER = { status: 422, json: { code: "invalid_link" } }
@@ -1215,6 +1222,98 @@ const SCREENS: Screen[] = [
     answers: restock("connected"),
   },
   {
+    name: "calendar-light",
+    path: CALENDAR,
+    faint: LANGUAGES,
+    answers: calendar("notAdded"),
+  },
+  {
+    name: "calendar-dark",
+    path: CALENDAR,
+    faint: LANGUAGES,
+    answers: calendar("notAdded"),
+  },
+  {
+    name: "calendar-english-light",
+    path: CALENDAR,
+    prepare: speakEnglish,
+    faint: LANGUAGES,
+    answers: calendar("notAdded"),
+  },
+  {
+    name: "calendar-apple-light",
+    path: CALENDAR,
+    prepare: (page) => pickCalendar(page, /^Apple Calendrier/),
+    faint: LANGUAGES,
+    answers: calendar("notAdded"),
+  },
+  {
+    name: "calendar-outlook-light",
+    path: CALENDAR,
+    prepare: (page) => pickCalendar(page, /^Outlook Compte/),
+    faint: LANGUAGES,
+    answers: calendar("notAdded"),
+  },
+  {
+    name: "calendar-more-light",
+    path: CALENDAR,
+    prepare: showAddress,
+    faint: LANGUAGES,
+    answers: calendar("notAdded"),
+  },
+  {
+    name: "calendar-connected-light",
+    path: CALENDAR,
+    faint: LANGUAGES,
+    answers: calendar("connected"),
+  },
+  {
+    name: "calendar-outdated-light",
+    path: CALENDAR,
+    faint: LANGUAGES + ALERT,
+    answers: calendar("fileOutdated"),
+  },
+  {
+    name: "calendar-empty-light",
+    path: CALENDAR,
+    faint: LANGUAGES,
+    answers: calendar("empty"),
+  },
+  {
+    name: "calendar-gone-light",
+    path: CALENDAR,
+    faint: LANGUAGES,
+    answers: {
+      [CALENDAR_CALL]: { status: 404, json: { code: "not_found" } },
+    },
+  },
+  {
+    name: "mobile-calendar-light",
+    path: CALENDAR,
+    faint: LANGUAGES + PHONE_LOGO,
+    answers: calendar("notAdded"),
+  },
+  {
+    name: "mobile-calendar-apple-light",
+    path: CALENDAR,
+    prepare: (page) => pickCalendar(page, /^Apple Calendrier/),
+    faint: LANGUAGES + PHONE_LOGO,
+    answers: calendar("notAdded"),
+  },
+  {
+    name: "mobile-calendar-more-light",
+    path: CALENDAR,
+    prepare: showAddress,
+    faint: LANGUAGES + PHONE_LOGO,
+    answers: calendar("notAdded"),
+  },
+  {
+    name: "mobile-calendar-outdated-dark",
+    path: CALENDAR,
+    faint: LANGUAGES + ALERT + PHONE_LOGO,
+    answers: calendar("fileOutdated"),
+  },
+  {
     name: "mobile-settings-restock-light",
     path: "/settings",
     isMember: true,
@@ -2216,6 +2315,22 @@ async function typeWrongThreshold(page: Page) {
   await page.getByLabel("Ton seuil").fill("5")
   await page.getByLabel("Ton seuil").press("Enter")
   await chooseTheme(page, "Clair")
+}
+
+async function pickCalendar(page: Page, name: RegExp) {
+  // It opens another tab. The site of Outlook has nothing to do in this test.
+  await page
+    .context()
+    .route("https://outlook.live.com/**", (route) => route.abort())
+  await page.getByRole("link", { name }).click()
+  await page.getByRole("button", { name: "Choisir un autre" }).waitFor()
+  await page.mouse.move(0, 0)
+}
+
+async function showAddress(page: Page) {
+  await page.getByRole("button", { name: "Ça ne marche pas ?" }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
 }
 
 async function changeAddress(page: Page) {

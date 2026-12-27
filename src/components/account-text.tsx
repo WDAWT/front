@@ -1,6 +1,8 @@
 import type { LucideIcon } from "lucide-react"
-import { useEffect, useRef, type MouseEvent, type ReactNode } from "react"
+import type { ReactNode } from "react"
 
+import { ignoreSecondClick } from "@/lib/ignore-second-click"
+import { useFocusWhen } from "@/lib/use-focus-when"
 import { cn } from "@/lib/utils"
 
 type AccountTitleProps = {
@@ -11,11 +13,7 @@ type AccountTitleProps = {
 
 /** The title of a page of the account layout. */
 export function AccountTitle({ isNext = false, children }: AccountTitleProps) {
-  const title = useRef<HTMLHeadingElement>(null)
-
-  useEffect(() => {
-    if (isNext) title.current?.focus()
-  }, [isNext])
+  const title = useFocusWhen<HTMLHeadingElement>(isNext)
 
   return (
     <h1
@@ -37,17 +35,8 @@ export function AccountText({ children }: { children: ReactNode }) {
   )
 }
 
-/**
- * What takes the place of a form once it has an answer. A double click on the button of the form
- * ends here: its second click was not for this.
- */
+/** What takes the place of a form once it has an answer. */
 export function AccountStep({ children }: { children: ReactNode }) {
-  function ignoreSecondClick(event: MouseEvent) {
-    if (event.detail < 2) return
-    event.preventDefault()
-    event.stopPropagation()
-  }
-
   return (
     <div onClickCapture={ignoreSecondClick} className="grid gap-5">
       {children}
