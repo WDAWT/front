@@ -3,6 +3,7 @@ import {
   ChevronDownIcon,
   DumbbellIcon,
   HeartPulseIcon,
+  HouseIcon,
   LanguagesIcon,
   LightbulbIcon,
   LogOutIcon,
@@ -15,6 +16,7 @@ import { useTranslation } from "react-i18next"
 import { Link, useLocation } from "react-router"
 
 import { useMe } from "@/api/me"
+import { chooseLanguage } from "@/api/restock-emails"
 import { logOut } from "@/api/session"
 import { Avatar } from "@/components/ui/avatar"
 import {
@@ -29,7 +31,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { setLanguage } from "@/lib/i18n"
 import { ADD_LINK, onPage } from "@/lib/opened"
 
 /** The avatar of the bar. Without an answer about the member, the menu still works. */
@@ -64,6 +65,10 @@ export function ProfileMenu() {
               </div>
             </DropdownMenuLabel>
           )}
+          <DropdownMenuLink render={<Link to="/" />}>
+            <HouseIcon />
+            {t("nav.home")}
+          </DropdownMenuLink>
           <DropdownMenuLink render={<Link to="/me" />}>
             <UserIcon />
             {t("nav.viewProfile")}
@@ -118,7 +123,7 @@ export function ProfileMenu() {
           <DropdownMenuSegments
             aria-label={t("nav.changeLanguage")}
             value={i18n.language}
-            onValueChange={setLanguage}
+            onValueChange={chooseLanguage}
           >
             <DropdownMenuSegment value="fr">FR</DropdownMenuSegment>
             <DropdownMenuSegment value="en">EN</DropdownMenuSegment>

@@ -33,6 +33,8 @@ const ALERT = 5
 const MONITOR = 2
 /** User, utensils, calendar, languages and log out. */
 const MENU = 52
+/** The house, and the icons under it: on a computer, the pencil falls between two tiles of Chromium. */
+const HOUSE = 19
 /** Utensils, calendar and pill. */
 const CREATE = 10
 /** The two kinds of a post: a bulb and an insect. */
@@ -147,7 +149,19 @@ const UNCONFIRMED = {
   "/users/me": { json: { ...demo.me, email_verified: false } },
 }
 
+/** The restock e-mails in one of their states. */
+const restock = (state: keyof typeof demo.restockEmails) => ({
+  "/users/me/restock-emails": { json: demo.restockEmails[state] },
+})
+
+/** What the page of the calendar asks, without logging in. */
+const CALENDAR_CALL = `/calendars/${demo.restockEmails.on.calendar.token}`
+const calendar = (state: keyof typeof demo.calendars) => ({
+  [CALENDAR_CALL]: { json: demo.calendars[state] },
+})
+
 /** The links of the e-mails. */
+const CALENDAR = `/calendar#token=${demo.restockEmails.on.calendar.token}`
 const RESET = "/reset-password#token=demo"
 const CONFIRM = "/confirm-email#token=demo"
 const LINK_OVER = { status: 422, json: { code: "invalid_link" } }
@@ -487,7 +501,7 @@ const SCREENS: Screen[] = [
     path: "/",
     isMember: true,
     prepare: openMenu,
-    faint: MENU + CORNERS,
+    faint: MENU + HOUSE + CORNERS,
   },
   {
     name: "mobile-profile-menu-light",
@@ -595,7 +609,7 @@ const SCREENS: Screen[] = [
     path: "/me",
     isMember: true,
     prepare: openEnglishMenu,
-    faint: MENU + CORNERS,
+    faint: MENU + HOUSE + CORNERS,
   },
   {
     name: "my-profile-empty-light",
@@ -1147,6 +1161,177 @@ const SCREENS: Screen[] = [
     },
   },
   {
+    name: "settings-restock-light",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Clair"),
+    faint: MONITOR,
+    answers: restock("on"),
+  },
+  {
+    name: "settings-restock-dark",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Sombre"),
+    faint: MONITOR,
+    answers: restock("on"),
+  },
+  {
+    name: "settings-restock-english-light",
+    path: "/settings",
+    isMember: true,
+    prepare: chooseLightInEnglish,
+    faint: MONITOR,
+    answers: restock("on"),
+  },
+  {
+    name: "settings-restock-other-light",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Clair"),
+    faint: MONITOR,
+    answers: restock("otherThreshold"),
+  },
+  {
+    name: "settings-restock-error-light",
+    path: "/settings",
+    isMember: true,
+    prepare: typeWrongThreshold,
+    faint: MONITOR,
+    answers: restock("otherThreshold"),
+  },
+  {
+    name: "settings-restock-connected-light",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Clair"),
+    faint: MONITOR,
+    answers: restock("connected"),
+  },
+  {
+    name: "settings-restock-file-light",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Clair"),
+    faint: MONITOR,
+    answers: restock("file"),
+  },
+  {
+    name: "calendar-address-light",
+    path: "/settings",
+    isMember: true,
+    prepare: changeAddress,
+    answers: restock("connected"),
+  },
+  {
+    name: "calendar-light",
+    path: CALENDAR,
+    faint: LANGUAGES,
+    answers: calendar("notAdded"),
+  },
+  {
+    name: "calendar-dark",
+    path: CALENDAR,
+    faint: LANGUAGES,
+    answers: calendar("notAdded"),
+  },
+  {
+    name: "calendar-english-light",
+    path: CALENDAR,
+    prepare: speakEnglish,
+    faint: LANGUAGES,
+    answers: calendar("notAdded"),
+  },
+  {
+    name: "calendar-apple-light",
+    path: CALENDAR,
+    prepare: (page) => pickCalendar(page, /^Apple Calendrier/),
+    faint: LANGUAGES,
+    answers: calendar("notAdded"),
+  },
+  {
+    name: "calendar-outlook-light",
+    path: CALENDAR,
+    prepare: (page) => pickCalendar(page, /^Outlook Compte/),
+    faint: LANGUAGES,
+    answers: calendar("notAdded"),
+  },
+  {
+    name: "calendar-more-light",
+    path: CALENDAR,
+    prepare: showAddress,
+    faint: LANGUAGES,
+    answers: calendar("notAdded"),
+  },
+  {
+    name: "calendar-connected-light",
+    path: CALENDAR,
+    faint: LANGUAGES,
+    answers: calendar("connected"),
+  },
+  {
+    name: "calendar-outdated-light",
+    path: CALENDAR,
+    faint: LANGUAGES + ALERT,
+    answers: calendar("fileOutdated"),
+  },
+  {
+    name: "calendar-empty-light",
+    path: CALENDAR,
+    faint: LANGUAGES,
+    answers: calendar("empty"),
+  },
+  {
+    name: "calendar-gone-light",
+    path: CALENDAR,
+    faint: LANGUAGES,
+    answers: {
+      [CALENDAR_CALL]: { status: 404, json: { code: "not_found" } },
+    },
+  },
+  {
+    name: "mobile-calendar-light",
+    path: CALENDAR,
+    faint: LANGUAGES + PHONE_LOGO,
+    answers: calendar("notAdded"),
+  },
+  {
+    name: "mobile-calendar-apple-light",
+    path: CALENDAR,
+    prepare: (page) => pickCalendar(page, /^Apple Calendrier/),
+    faint: LANGUAGES + PHONE_LOGO,
+    answers: calendar("notAdded"),
+  },
+  {
+    name: "mobile-calendar-more-light",
+    path: CALENDAR,
+    prepare: showAddress,
+    faint: LANGUAGES + PHONE_LOGO,
+    answers: calendar("notAdded"),
+  },
+  {
+    name: "mobile-calendar-outdated-dark",
+    path: CALENDAR,
+    faint: LANGUAGES + ALERT + PHONE_LOGO,
+    answers: calendar("fileOutdated"),
+  },
+  {
+    name: "mobile-settings-restock-light",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Clair"),
+    faint: MONITOR + PHONE_LOGO + PHONE_NUMBER,
+    answers: restock("on"),
+  },
+  {
+    name: "mobile-settings-restock-connected-light",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Clair"),
+    faint: MONITOR + PHONE_LOGO + PHONE_NUMBER,
+    answers: restock("connected"),
+  },
+  {
     name: "health-share-light",
     path: "/settings",
     isMember: true,
@@ -1615,6 +1800,7 @@ const ANSWERS: Answers = {
   ...Object.fromEntries(
     POSTS.map((json) => [`/feedback/${json.id}`, { json }])
   ),
+  ...restock("off"),
   "/users/me/health-periods": periodsWith(MY_ENTRIES),
   ...Object.fromEntries(
     Object.values(ENTRIES)
@@ -2118,6 +2304,41 @@ async function askToDelete(page: Page, name: string) {
 
 async function chooseTheme(page: Page, theme: string) {
   await page.getByRole("radio", { name: theme }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function chooseLightInEnglish(page: Page) {
+  await speakEnglish(page)
+  await chooseTheme(page, "Light")
+}
+
+async function typeWrongThreshold(page: Page) {
+  await page.getByLabel("Ton seuil").fill("5")
+  await page.getByLabel("Ton seuil").press("Enter")
+  await chooseTheme(page, "Clair")
+}
+
+async function pickCalendar(page: Page, name: RegExp) {
+  // It opens another tab. The site of Outlook has nothing to do in this test.
+  await page
+    .context()
+    .route("https://outlook.live.com/**", (route) => route.abort())
+  await page.getByRole("link", { name }).click()
+  await page.getByRole("button", { name: "Choisir un autre" }).waitFor()
+  await page.mouse.move(0, 0)
+}
+
+async function showAddress(page: Page) {
+  await page.getByRole("button", { name: "Ça ne marche pas ?" }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function changeAddress(page: Page) {
+  await page.getByRole("button", { name: "Changer l'adresse secrète" }).click()
+  await page.getByRole("alertdialog").waitFor()
+  await page.evaluate(() => window.scrollTo(0, 0))
   await hideFocus(page)
   await page.mouse.move(0, 0)
 }

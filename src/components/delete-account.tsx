@@ -12,7 +12,7 @@ export function DeleteAccount() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <div className="flex items-center justify-between gap-5 max-md:flex-wrap">
+    <div className="flex flex-wrap items-center justify-between gap-5">
       <p className="min-w-55 flex-1 text-sm text-muted-foreground">
         {t("settings.deleteAccountHint")}
       </p>
