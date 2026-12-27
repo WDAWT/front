@@ -1130,6 +1130,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/users/me/restock-emails": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the settings of your restock e-mails
+         * @description Also tells what the next e-mail and your calendar contain.
+         */
+        get: operations["read_restock_emails_api_v1_users_me_restock_emails_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Edit the settings of your restock e-mails
+         * @description Only changes the fields you send.
+         *
+         *     Turning the e-mails on takes a confirmed address. A single e-mail then tells, the next morning,
+         *     everything that is already below the threshold. After that, each supplement causes one e-mail
+         *     when it reaches the threshold. Turning them off empties the calendar, which keeps its address.
+         */
+        patch: operations["edit_restock_emails_api_v1_users_me_restock_emails_patch"];
+        trace?: never;
+    };
+    "/api/v1/users/me/restock-emails/calendar-token": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Change the secret address of your calendar
+         * @description The former address stops working at once: connect your calendars again with the new one.
+         */
+        post: operations["change_calendar_token_api_v1_users_me_restock_emails_calendar_token_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/calendars/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read what a calendar shows
+         * @description For the page where users add it to their own calendar. The e-mails lead there.
+         */
+        get: operations["read_calendar_api_v1_calendars__token__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/admin/jobs/restock-reminders": {
         parameters: {
             query?: never;
@@ -1153,10 +1221,84 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/jobs/restock-emails": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send the restock e-mails now
+         * @description Does what the daily job does, without waiting for its hour.
+         *
+         *     Sends an e-mail to each user who has turned them on, if one of their supplements has reached
+         *     their threshold. Each supplement causes one e-mail only, so nothing happens the second time.
+         */
+        post: operations["send_restock_emails_api_v1_admin_jobs_restock_emails_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/calendars/{token}.ics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The address that a calendar reads by itself
+         * @description To subscribe to in Apple Calendar or Outlook.
+         *
+         *     Holds one event at most, which follows the purchases. Empty when the e-mails are off, or have
+         *     nothing to say yet.
+         */
+        get: operations["read_calendar_file_calendars__token__ics_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/calendars/{token}/event.ics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Download the event alone
+         * @description For those who do not want to subscribe: it will not follow the purchases.
+         *
+         *     Answers 404 without an event, like the calendar when it is empty.
+         */
+        get: operations["download_event_calendars__token__event_ics_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /**
+         * CalendarStatus
+         * @description What the user has in their own calendar, as far as the site can tell.
+         * @enum {string}
+         */
+        CalendarStatus: "not_added" | "connected" | "file_added" | "file_outdated";
         /** ChangePasswordRequest */
         ChangePasswordRequest: {
             /**
@@ -1800,6 +1942,23 @@ export interface components {
              */
             health_shared?: boolean;
         };
+        /** EditRestockEmailsRequest */
+        EditRestockEmailsRequest: {
+            /**
+             * Enabled
+             * @description Whether an e-mail tells you when it is time to buy a supplement again
+             * @example true
+             */
+            enabled?: boolean;
+            /**
+             * Threshold Days
+             * @description From 8 to 365. A supplement is to buy again when it runs out in this many days, or fewer
+             * @example 30
+             */
+            threshold_days?: number;
+            /** @description Language of these e-mails and of the calendar */
+            language?: components["schemas"]["Language"];
+        };
         /**
          * EditSupplementRequest
          * @example {
@@ -1894,6 +2053,20 @@ export interface components {
             code: string;
             /** Message */
             message: string;
+        };
+        /** EventResponse */
+        EventResponse: {
+            /**
+             * Day
+             * Format: date
+             * @description The event lasts the whole day
+             */
+            day: string;
+            /**
+             * Supplements
+             * @description The names, the most urgent first
+             */
+            supplements: string[];
         };
         /** ExerciseRequest */
         ExerciseRequest: {
@@ -2287,6 +2460,28 @@ export interface components {
              */
             meal_id: string;
         };
+        /** MyCalendarResponse */
+        MyCalendarResponse: {
+            /** @description `connected`: a calendar read the address in the last 14 days, so it updates by itself. `file_added`: the last file downloaded has the right day. `file_outdated`: it does not any more, or there is nothing left to buy. `not_added`: none of these. */
+            status: components["schemas"]["CalendarStatus"];
+            /**
+             * Read At
+             * @description When a calendar last read the address, to the nearest hour
+             */
+            read_at: string | null;
+            /**
+             * File Day
+             * @description Day of the event in the last file downloaded
+             */
+            file_day: string | null;
+            /** @description What the e-mails have already said to buy. `null` without any, or when they are off */
+            event: components["schemas"]["EventResponse"] | null;
+            /**
+             * Token
+             * @description The secret part of the address that a calendar reads, `/calendars/{token}.ics` on this server
+             */
+            token: string;
+        };
         /** MyProfile */
         MyProfile: {
             /**
@@ -2616,6 +2811,36 @@ export interface components {
              */
             language: components["schemas"]["Language"];
         };
+        /** RestockEmailsJobResponse */
+        RestockEmailsJobResponse: {
+            /**
+             * Sent
+             * @description Number of e-mails sent, for all the users
+             */
+            sent: number;
+        };
+        /** RestockEmailsResponse */
+        RestockEmailsResponse: {
+            /**
+             * Enabled
+             * @description Whether an e-mail tells you when it is time to buy a supplement again
+             */
+            enabled: boolean;
+            /**
+             * Threshold Days
+             * @description From 8 to 365. A supplement is to buy again when it runs out in this many days, or fewer
+             */
+            threshold_days: number;
+            /** @description Language of these e-mails and of the calendar */
+            language: components["schemas"]["Language"];
+            /**
+             * Next Email Count
+             * @description How many supplements are below the threshold today, if the e-mail of the next morning has something new to say. Otherwise 0
+             */
+            next_email_count: number;
+            /** @description `null` until you turn the e-mails on for the first time */
+            calendar: components["schemas"]["MyCalendarResponse"] | null;
+        };
         /** RestockResponse */
         RestockResponse: {
             /**
@@ -2672,6 +2897,24 @@ export interface components {
              * @description After this set. Always `null` in a group
              */
             rest_seconds: number | null;
+        };
+        /** SharedCalendarResponse */
+        SharedCalendarResponse: {
+            /** @description `connected`: a calendar read the address in the last 14 days, so it updates by itself. `file_added`: the last file downloaded has the right day. `file_outdated`: it does not any more, or there is nothing left to buy. `not_added`: none of these. */
+            status: components["schemas"]["CalendarStatus"];
+            /**
+             * Read At
+             * @description When a calendar last read the address, to the nearest hour
+             */
+            read_at: string | null;
+            /**
+             * File Day
+             * @description Day of the event in the last file downloaded
+             */
+            file_day: string | null;
+            /** @description What the e-mails have already said to buy. `null` without any, or when they are off */
+            event: components["schemas"]["EventResponse"] | null;
+            language: components["schemas"]["Language"];
         };
         /** SupplementAmountRequest */
         SupplementAmountRequest: {
@@ -6553,6 +6796,183 @@ export interface operations {
             };
         };
     };
+    read_restock_emails_api_v1_users_me_restock_emails_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestockEmailsResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    edit_restock_emails_api_v1_users_me_restock_emails_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditRestockEmailsRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestockEmailsResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `email_not_verified` */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `invalid_threshold`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    change_calendar_token_api_v1_users_me_restock_emails_calendar_token_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestockEmailsResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_calendar_api_v1_calendars__token__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The secret of the calendar */
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SharedCalendarResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     create_restock_reminders_api_v1_admin_jobs_restock_reminders_post: {
         parameters: {
             query?: never;
@@ -6582,6 +7002,135 @@ export interface operations {
             };
             /** @description Forbidden */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    send_restock_emails_api_v1_admin_jobs_restock_emails_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RestockEmailsJobResponse"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_calendar_file_calendars__token__ics_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The secret of the calendar */
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description In the iCalendar format */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/calendar": unknown;
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    download_event_calendars__token__event_ics_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The secret of the calendar */
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description In the iCalendar format */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/calendar": unknown;
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
