@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Calendar connected light</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<div class="app cal-page">
+  <header class="cal-top">
+    <span class="wordmark"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M6.6 11.3V7a5.4 5.4 0 0 1 10.8 0v4.3z" style="fill: var(--primary)"></path><path d="M6.6 12.7V17a5.4 5.4 0 0 0 10.8 0v-4.3z" style="fill: var(--pill-soft)"></path></g></svg>WDAWT</span>
+    <span class="cal-tools">
+      <button class="btn btn-ghost" aria-label="Passer en anglais"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="languages"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"></path></svg>FR</button>
+      <button class="icon-btn" aria-label="Changer de thème">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="moon"><path d="M20.99 12.49a9 9 0 1 1-9.48-9.48c.41-.02.62.46.4.8a6 6 0 0 0 8.27 8.27c.35-.21.83 0 .81.41"></path></svg>
+      </button>
+    </span>
+  </header>
+  <main class="cal">
+    <h1>Mon calendrier</h1>
+    <p class="cal-note ok" role="status"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="check"><path d="M20 6 9 17l-5-5"></path></svg><span><b>Ton calendrier est relié.</b> Il a lu ta liste aujourd'hui à 08:12, et il se met à jour tout seul.</span></p>
+    <div class="cal-card cal-event">
+      <time class="cal-day" datetime="2026-12-25"><span>déc.</span><b>25</b><span>ven.</span></time>
+      <div class="cal-what">
+        <b>Réapprovisionnement des compléments alimentaires</b>
+        <p class="muted">Toute la journée</p>
+        <p>Oméga-3, Vitamine D3, Magnésium bisglycinate</p>
+      </div>
+    </div>
+    <div class="cal-card cal-picks">
+      <p class="cal-lead">L'ajouter à un autre calendrier</p>
+      <button class="cal-pick"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="calendar"><path d="M8 2v4M16 2v4M3 10h18"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect></svg><span><b>Apple Calendrier</b><small>iPhone, iPad, Mac</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-right"><path d="m9 18 6-6-6-6"></path></svg></button>
+      <button class="cal-pick"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="calendar"><path d="M8 2v4M16 2v4M3 10h18"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect></svg><span><b>Outlook</b><small>Compte personnel : Outlook.com, Hotmail, Live</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="external-link"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></button>
+      <button class="cal-pick"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="calendar"><path d="M8 2v4M16 2v4M3 10h18"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect></svg><span><b>Outlook, travail ou école</b><small>Microsoft 365</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="external-link"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></button>
+    </div>
+    <div class="cal-more">
+      <button class="link-btn">Ça ne marche pas ?<span class="cal-arrow"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-down"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+    </div>
+  </main>
+</div>
+</body>
+</html>

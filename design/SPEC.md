@@ -2,7 +2,7 @@
 
 What each screen does, what it asks the API and how it behaves. The sizes that are not here are in `html/mockup.css`. The look mixes two directions of the first mockups: the compact layout of B and the emerald colours of C.
 
-It describes v0.5.0: v0.1, then v0.2.0, Full Diet, with the meals, the diet days, the tabs of a profile and the home page, then v0.3.0, with the ideas and the bugs of the members, the forgotten password and the confirmation of an e-mail address, then v0.4.0, with the health entries, then the workouts and the kinds of days, whose screens the maintainer approved on December 26, 2026. It was written for the API at commit [`9276fd3`](https://github.com/WDAWT/back/commit/9276fd3) of `develop`. When the API has changed since, the API is right: say so to the maintainer before building the screen.
+It describes v0.6.0: v0.1, then v0.2.0, Full Diet, with the meals, the diet days, the tabs of a profile and the home page, then v0.3.0, with the ideas and the bugs of the members, the forgotten password and the confirmation of an e-mail address, then v0.4.0, with the health entries, then v0.5.0, with the workouts and the kinds of days, then the restock e-mails and the calendar, whose screens the maintainer approved on December 27, 2026. It was written for the API at commit [`0df2e49`](https://github.com/WDAWT/back/commit/0df2e49) of `develop`. When the API has changed since, the API is right: say so to the maintainer before building the screen.
 
 1. [Screens](#1-screens)
 2. [Addresses](#2-addresses)
@@ -76,8 +76,8 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `day-edit-light` | `/me/days?edit=:id` | « Modifier » in the day, or on the home page | light | 1440 × 1300 |
 | `day-delete-light` | `/me/days` | « Supprimer » in the day | light | 1440 × 900 |
 | `days-reorder-light` | `/me/days?reorder` | « Ranger » | light | 1440 × 900 |
-| `settings-light` | `/settings` | Whole page | light | 1440 × 2145 |
-| `settings-dark` | `/settings` | Whole page | dark | 1440 × 2145 |
+| `settings-light` | `/settings` | Whole page | light | 1440 × 2325 |
+| `settings-dark` | `/settings` | Whole page | dark | 1440 × 2325 |
 | `account-delete-light` | `/settings` | Last button of the page | light | 1440 × 900 |
 | `forgotten-password-light` | `/forgotten-password` | « Mot de passe oublié ? » on the login page | light | 1440 × 900 |
 | `forgotten-password-dark` | `/forgotten-password` | The same | dark | 1440 × 900 |
@@ -91,7 +91,7 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `confirm-email-done-light` | `/confirm-email#token=…` | After « Confirmer mon adresse » | light | 1440 × 900 |
 | `confirm-email-expired-light` | `/confirm-email#token=…` | The same, with a link that no longer works (`invalid_link`) | light | 1440 × 900 |
 | `home-unconfirmed-light` | `/` | A member whose address is not confirmed yet | light | 1440 × 900 |
-| `settings-unconfirmed-light` | `/settings` | The same member. Whole page | light | 1440 × 2228 |
+| `settings-unconfirmed-light` | `/settings` | The same member. Whole page | light | 1440 × 2418 |
 | `email-fix-light` | `/settings?fix-email` | « Corriger l'adresse » | light | 1440 × 900 |
 | `feedback-light` | `/feedback` | The ideas, the most voted first. Whole page | light | 1440 × 1530 |
 | `feedback-dark` | `/feedback` | Whole page | dark | 1440 × 1530 |
@@ -133,7 +133,7 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `public-health-private-light` | `/users/:userId/health` | Sarah does not share hers (`health_private`). Whole page | light | 1440 × 720 |
 | `public-health-visitor-light` | `/users/:userId/health` | Visitor, on Théo's page. Whole page | light | 1440 × 777 |
 | `health-public-light` | `/users/:userId/health?entry=:id` | Click an entry of Théo | light | 1440 × 900 |
-| `settings-health-private-light` | `/settings` | An entry a week, and the sharing is off. Whole page | light | 1440 × 2145 |
+| `settings-health-private-light` | `/settings` | An entry a week, and the sharing is off. Whole page | light | 1440 × 2325 |
 | `health-share-light` | `/settings` | The switch of the sharing, to turn it on again | light | 1440 × 900 |
 | `home-training-light` | `/` | The day that is chosen only holds a workout. Whole page | light | 1440 × 1739 |
 | `my-workouts-light` | `/me/workouts` | Whole page | light | 1440 × 988 |
@@ -169,6 +169,24 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `day-edit-off-light` | `/me/days?edit=:id` | « Modifier » in a day with meals only | light | 1440 × 1100 |
 | `day-edit-training-light` | `/me/days?edit=:id` | « Modifier » in a day that only holds a workout | light | 1440 × 900 |
 | `day-edit-kind-light` | `/me/days?edit=:id` | The same form as `day-edit-light`, after « Entraînement » | light | 1440 × 1000 |
+| `settings-restock-light` | `/settings` | The e-mails are on, and three supplements wait for the first one. Whole page | light | 1440 × 2553 |
+| `settings-restock-dark` | `/settings` | The same | dark | 1440 × 2553 |
+| `settings-restock-english-light` | `/settings` | The same, in English | light | 1440 × 2575 |
+| `settings-restock-other-light` | `/settings` | A threshold of 45 days. Whole page | light | 1440 × 2668 |
+| `settings-restock-error-light` | `/settings` | « Enregistrer » after typing 5. Whole page | light | 1440 × 2610 |
+| `settings-restock-connected-light` | `/settings` | A calendar reads the address. Whole page | light | 1440 × 2499 |
+| `settings-restock-file-light` | `/settings` | Only the file was downloaded. Whole page | light | 1440 × 2515 |
+| `calendar-address-light` | `/settings` | « Changer l'adresse secrète » | light | 1440 × 900 |
+| `calendar-light` | `/calendar#token=…` | What the button of the e-mail opens | light | 1440 × 900 |
+| `calendar-dark` | `/calendar#token=…` | The same | dark | 1440 × 900 |
+| `calendar-english-light` | `/calendar#token=…` | The same, in English | light | 1440 × 900 |
+| `calendar-apple-light` | `/calendar#token=…` | After « Apple Calendrier » | light | 1440 × 900 |
+| `calendar-outlook-light` | `/calendar#token=…` | After « Outlook » | light | 1440 × 900 |
+| `calendar-more-light` | `/calendar#token=…` | « Ça ne marche pas ? » | light | 1440 × 1000 |
+| `calendar-connected-light` | `/calendar#token=…` | A calendar already reads the address | light | 1440 × 900 |
+| `calendar-outdated-light` | `/calendar#token=…` | The file was downloaded, then the day changed | light | 1440 × 900 |
+| `calendar-empty-light` | `/calendar#token=…` | No reminder yet | light | 1440 × 900 |
+| `calendar-gone-light` | `/calendar#token=…` | The address has changed | light | 1440 × 900 |
 | `mobile-login-light` | `/login` | Visitor | light | 390 × 844 |
 | `mobile-home-light` | `/` | Whole page | light | 390 × 3708 |
 | `mobile-home-dark` | `/` | Logged in | dark | 390 × 844 |
@@ -189,7 +207,7 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `mobile-food-add-light` | `/me/meals?add` | « Créer » under a search that found nothing. Shown while typing | light | 390 × 844 |
 | `mobile-day-mine-dark` | `/me/days?day=:id` | Tap one of your days: the sheet comes from the bottom | dark | 390 × 844 |
 | `mobile-day-edit-light` | `/me/days?edit=:id` | The whole form | light | 390 × 1560 |
-| `mobile-settings-light` | `/settings` | Whole page | light | 390 × 2741 |
+| `mobile-settings-light` | `/settings` | Whole page | light | 390 × 2981 |
 | `mobile-forgotten-password-light` | `/forgotten-password` | « Mot de passe oublié ? » on the login page | light | 390 × 844 |
 | `mobile-forgotten-password-sent-light` | `/forgotten-password` | After « Envoyer le lien » | light | 390 × 844 |
 | `mobile-reset-password-dark` | `/reset-password#token=…` | The link of the e-mail | dark | 390 × 844 |
@@ -219,6 +237,12 @@ In the pictures of dialogs and menus, the page behind stops at the bottom of the
 | `mobile-task-top-set-light` | `/me/workouts?edit=:id` | The whole form of a task | light | 390 × 960 |
 | `mobile-task-circuit-light` | `/me/workouts?edit=:id` | The whole form of a task | light | 390 × 1100 |
 | `mobile-day-training-light` | `/me/days?day=:id` | A day that only holds a workout | light | 390 × 1300 |
+| `mobile-settings-restock-light` | `/settings` | The e-mails are on. Whole page | light | 390 × 3371 |
+| `mobile-settings-restock-connected-light` | `/settings` | A calendar reads the address. Whole page | light | 390 × 3312 |
+| `mobile-calendar-light` | `/calendar#token=…` | What the button of the e-mail opens | light | 390 × 844 |
+| `mobile-calendar-apple-light` | `/calendar#token=…` | After « Apple Calendrier » | light | 390 × 844 |
+| `mobile-calendar-more-light` | `/calendar#token=…` | « Ça ne marche pas ? » | light | 390 × 1044 |
+| `mobile-calendar-outdated-dark` | `/calendar#token=…` | The file was downloaded, then the day changed | dark | 390 × 844 |
 
 ## 2. Addresses
 
@@ -228,12 +252,13 @@ In the pictures of dialogs and menus, the page behind stops at the bottom of the
 | `/login`, `/register` | Log in, sign up | visitors. Someone already logged in goes to `/` |
 | `/forgotten-password` | Ask for a link to choose a new password | everyone |
 | `/reset-password#token=…`, `/confirm-email#token=…` | What the links of the e-mails open | everyone, on any device. What follows `#` never leaves the browser |
+| `/calendar#token=…` | The calendar of the restock e-mails, which their button opens | everyone, on any device. Whoever has the address sees what to buy, and nothing else of the account |
 | `/users/:userId` | Public profile, on the supplements | everyone. Your own goes to `/me` |
 | `/users/:userId/meals`, `/users/:userId/workouts`, `/users/:userId/days` | The other tabs of a public profile | everyone. Your own lead to `/me/meals`, `/me/workouts` and `/me/days` |
 | `/users/:userId/health` | The health entries of a member | everyone, but a visitor only reads that they are for members. Your own leads to `/me/health` |
 | `/me` | My profile, on the supplements | logged in |
 | `/me/meals`, `/me/workouts`, `/me/days`, `/me/health` | The other tabs of my profile | logged in |
-| `/settings` | Edit my profile. `?fix-email` opens the correction of an address that is not confirmed yet, and `#health` shows the section of the health entries | logged in |
+| `/settings` | Edit my profile. `?fix-email` opens the correction of an address that is not confirmed yet, `#reminders` shows the section of the stock reminders, and `#health` the one of the health entries | logged in |
 | `/feedback`, `/feedback/bugs` | The ideas and the bugs of the members | logged in |
 | anything else | Page not found | everyone |
 
@@ -734,13 +759,14 @@ When an admin takes the post while its author edits it, the API refuses the chan
 
 ### Confirmations and toasts
 
-- `AlertDialog` before deleting a supplement, a meal, a workout, a day, one of your foods, a health entry, an idea or a bug, an account, or your own account, and before sharing your health entries again. Leaving a form in which something was typed asks for a confirmation too. Nothing else does.
+- `AlertDialog` before deleting a supplement, a meal, a workout, a day, one of your foods, a health entry, an idea or a bug, an account, or your own account, before sharing your health entries again, and before changing the secret address of your calendar. Leaving a form in which something was typed asks for a confirmation too. Nothing else does.
 - The question names what loses it: « Ce repas est dans 3 journées : Journée ON Push, Journée OFF et Dimanche en famille. Il en sera retiré. » `Intl.ListFormat` writes the list. The title is always `supplement.deleteTitle`: « Supprimer Journée ON Push ? ». The days of a workout keep their time: `workout.deleteUsed`, or `workout.deleteUsedAdmin` for an admin. A day says what stays, by its kind: `day.delete_diet`, `day.delete_diet_and_training` or `day.delete_training`. A workout that was deleted does not stay: `day.delete_diet`, or `day.deleteEmpty` without any meal.
 - Toasts stay at the bottom right for 4 seconds, or 6 when they have a button, with a tick on `bg-foreground`.
 - After an action on a meal, a workout or a day: `meal.added`, `workout.added` and `day.added`, with « Voir » which opens it, `meal.deleted`, `workout.deleted`, `day.deleted` and `day.reordered`. A workout that is created from a day says nothing: it is there, already chosen. An edit says `common.saved`.
 - After a health entry: `health.saved`, with « Voir » which opens it, and `health.deleted`. The title of the question is `health.deleteDayTitle` or `health.deleteWeekTitle`.
 - After an idea: `feedback.ideaSent`, with « Voir » which opens it, `feedback.ideaDeleted`. After a bug: `feedback.bugSent` and `feedback.bugDeleted`. An admin gets `feedback.statusSaved`.
 - After a link to confirm the address, sent from the settings: `email.linkSent`, with that address. « Mot de passe actuel oublié ? » says `auth.sentAgain`: the API never says if a link left.
+- After the restock e-mails: `settings.emailsOn` or `settings.emailsOff`, and `common.saved` for the threshold. After the calendar: `calendar.changed` for its address, and `calendar.downloaded` for the file.
 
 ## 5. Pages
 
@@ -822,9 +848,33 @@ The link of the e-mail opens `/confirm-email#token=…`, on any device and witho
 | Photos | Changes or removes the avatar and the cover, as soon as the file is chosen. « Retirer » is only there when there is a picture |
 | Identity | Changes the username. The e-mail address has a chip, confirmed or not. Once confirmed, it cannot change. Before, « Recevoir un lien » sends one, and « Corriger l'adresse » opens a dialog that asks for the right address and the current password |
 | Password | Asks for the current one. The other devices are logged out. « Mot de passe actuel oublié ? » sends a link to the address of the account |
-| Preferences | Reminders, language and theme, applied at once |
+| Preferences | Language and theme, applied at once |
+| Stock reminders | On the site and by e-mail, applied at once. See below |
 | Health | How often you fill in an entry, and whether you share them, applied at once. Both are for all the entries, past and future. Turning the sharing off is immediate. Turning it on again asks first when there are entries, and says how many: some were written in private |
 | Delete my account | After a confirmation, forgets the session and leads to `/`. The ideas and the bugs stay without a name when they are in progress or done, and go away otherwise |
+
+**Stock reminders:**
+
+- « Sur le site » is `restock_reminders_enabled`: the notification of the bell, always one week before.
+- « Par e-mail » needs a confirmed address. Until then its switch cannot be used, and « Recevoir un lien » sends a link, as beside the address.
+- Once it is on, the threshold is the same for all the supplements: 30, 60, 80 days, or « Autre », which shows a field from 8 to 365. The three first apply at once, the field with « Enregistrer ».
+- The notice under the threshold says what the next morning brings, when `next_email_count` is not 0: `settings.firstEmail` while the calendar has no event yet, `settings.nextEmail` afterwards. The e-mails leave at 8:00 in Paris: before that, it says « Ce matin » instead of « Demain matin ».
+- « Calendrier » leads to the page below. When a calendar reads the address, it has a chip and says the day of the next reminder. « Changer l'adresse secrète » asks first, then the former address stops working at once.
+
+### Calendar
+
+What the button of the restock e-mails opens, without logging in, with a bar of its own. The part after `#` is the token of the address: the browser never sends it to the server of the site. The names of the supplements and the day come from the API, for this token only.
+
+| `status` | Title | What it shows |
+|---|---|---|
+| `not_added`, `file_added` | `calendar.add` | the event, then the three calendars |
+| `file_outdated` | `calendar.update` | the same, under a note: the event of the file is on another day, and must be deleted by hand |
+| `connected` | `calendar.mine` | the same, under a note that says when a calendar last read the address: `calendar.dayAt` for today and yesterday, then `time.daysAgo` |
+
+- « Apple Calendrier » is a `webcal://` link to `/calendars/:token.ics` of the API: the device offers to subscribe. Both « Outlook » open `https://outlook.live.com/calendar/0/addfromweb` or `https://outlook.office.com/calendar/0/addfromweb` in a new tab, with `url` and `name` (`calendar.name`). They are links, not calls: the site never talks to Apple or to Microsoft.
+- After a click, the page says how to finish, and offers to open the calendar again or to pick another one. It asks the API every 5 seconds, and when it comes back to the front: once the calendar has read the address, it says so by itself.
+- « Ça ne marche pas ? » shows the address to copy, and the file of this event alone, `/calendars/:token/event.ics`. The API notes the day of the file that was downloaded.
+- The address of someone who has just changed it is not found: the page leads to `/settings#reminders`. So does an address without a token.
 
 ## 6. Rules
 
@@ -945,7 +995,7 @@ Its routes are described at <http://localhost:8000/docs> once `docker compose up
 
 The site always calls `/api/v1/…` on its own address. In development, the Vite proxy sends it to `http://localhost:8000`. On the cluster, the ingress does the same. The image of the front end therefore has no address inside, and the same one serves `dev` and `prod`.
 
-`demo.json` has examples of each shape. `health_frequency` (`daily` or `weekly`) and `health_shared` are new, and only in my profile. An idea or a bug is a post:
+`demo.json` has examples of each shape. `health_frequency` (`daily` or `weekly`) and `health_shared` are only in my profile. An idea or a bug is a post:
 
 | Shape | Fields |
 |---|---|
@@ -959,6 +1009,8 @@ The site always calls `/api/v1/…` on its own address. In development, the Vite
 | Supplement | the fields of its form, its stock, and `nutrition`, or `null` |
 | Post | `id`, `author` (`id`, `username` and `avatar_url`, or `null` once the account is deleted), `category`, `title`, `description`, `status`, `decline_reason`, `votes_count`, `voted`, `created_at` |
 | Health entry | `id`, `owner_id`, `period` (`day` or `week`), `starts_on` (the day, or the Monday of the week), `sleep_minutes`, `sleep_quality`, `digestion_quality`, `stress_level`, `pain_level`, `fatigue_level`, `has_soreness`, `soreness_areas`, `notes`. `null` when there is no answer |
+| Restock e-mails | `enabled`, `threshold_days`, `language`, `next_email_count` (what the e-mail of the next morning will list, or 0), `calendar` (`null` until they are turned on for the first time) |
+| Calendar | `status` (`not_added`, `connected`, `file_added` or `file_outdated`), `read_at`, `file_day`, `event` (`day` and the names of the `supplements`, or `null`), then `token` in my settings, or `language` for its page |
 | User in a list, public profile, my profile | among others, `supplements_count`, `meals_count` and `diet_days_count` |
 
 ### Session
@@ -987,6 +1039,8 @@ The body is always `{"code": "…", "message": "…"}`. Show `errors.<code>`, ne
 | `email_quota_reached` | above the button of the forgotten password. Elsewhere, toast |
 | `too_many_links` | toast |
 | `email_verified` | toast, then refresh |
+| `email_not_verified` | toast, then refresh |
+| `invalid_threshold` | under the threshold |
 | `invalid_link` | the page of the link says that it no longer works |
 | `feedback_locked` | in the form of a post (section 4). Elsewhere, toast, then refresh |
 | `empty_health_entry` | under the notes of the form of a health entry |
@@ -1052,13 +1106,17 @@ Check the same rules in the browser first, when the form is sent, to answer with
 | What I can fill in | `GET /users/me/health-periods`, from the newest to the oldest, each with its entry or `null` | |
 | Fill in, edit or delete one | `POST /health-entries`, `PATCH` with only what changed or `DELETE` on `/health-entries/:id` | my health entries, what I can fill in |
 | How often, and the sharing | `PATCH /users/me` with `health_frequency` or `health_shared` | my profile, what I can fill in |
+| Restock e-mails | `GET /users/me/restock-emails`, `PATCH` with only what changes, which answers with all of them. `language` goes with `enabled` when it becomes `true` | |
+| Change the address of my calendar | `POST /users/me/restock-emails/calendar-token`, which answers like the settings | |
+| The page of the calendar | `GET /calendars/:token`, without logging in | |
+| Language of the site, logged in | `PATCH /users/me/restock-emails` with `language`, without a word if it fails | |
 | Delete a user, as an admin | `DELETE /users/:id` | members |
 
 When the unit of a supplement changes, send its `nutrition` again: the values were for the former unit.
 
 The names in the questions (« Ce repas est dans… ») come from the lists already on the page.
 
-Every request that sends an e-mail (`register`, `forgotten-password`, `reset-password`, `email-verification` and `PUT /users/me/email`) also takes `language`: the one of the site.
+Every request that sends an e-mail (`register`, `forgotten-password`, `reset-password`, `email-verification` and `PUT /users/me/email`) also takes `language`: the one of the site. The restock e-mails and the event of the calendar leave without a click: they are in the last language that was chosen on the site.
 
 An admin is a user whose `roles` contain `admin`. The API checks it again anyway.
 
@@ -1089,6 +1147,12 @@ An admin is a user whose `roles` contain `admin`. The API checks it again anyway
 - **An address to a health entry that does not exist, or that is private:** the tab opens alone, without saying which.
 - **A member who shares, without any entry:** `profile.noHealth`.
 - **Every day that can be filled in is:** the first card of the tab is not there, and `?add` opens the entry of today.
+- **The restock e-mails that fail to load:** their error and « Réessayer » in the place of « Par e-mail ». « Sur le site » stays.
+- **A reminder whose day is past:** nothing was bought since. `calendar.lastReminder` in the settings, instead of `calendar.nextReminder`.
+- **A calendar without a reminder:** there is nothing to buy, or the first e-mail has not left yet. `calendar.noReminder` in the settings when it is connected, `calendar.empty` on its page.
+- **A file that is outdated:** the settings say `calendar.fileOnly`, as for the right one. On the page, without anything to buy, the note is only there until the day of the file is past.
+- **No reminder:** « Ça ne marche pas ? » only shows the address. There is no event to put in a file.
+- **A calendar that cannot load:** its error and « Réessayer », under the bar of the page.
 - **A link asked too often:** `errors.too_many_links`. The band stays as it is.
 
 ### Demo mode
@@ -1148,6 +1212,13 @@ v0.5.0, whose lots all come in one pull request:
 | 2. Days | Kinds, workout of a day, cards, sheet, form | `my-days-*`, `public-days-*`, `day-*`, `days-reorder-*`, `meal-delete-*` |
 | 3. Home | Workout of my day, « Créer », profile menu, text of the account deletion | `home-*`, `notifications-dark`, `profile-menu-*`, `settings-*` |
 
+v0.6.0, whose lots all come in one pull request:
+
+| Lot | Content | Pictures |
+|---|---|---|
+| 1. Settings | Reminders in their own section, e-mails, threshold, calendar, its address | `settings-*`, `calendar-address-*` |
+| 2. Calendar | Page without logging in, Apple, Outlook, address, file | `calendar-*` but not `calendar-address-*` |
+
 The names also stand for their `mobile-` versions.
 
-**Not in this version:** search among the members, a page for `POST /admin/jobs/restock-reminders`, which an admin can call from the documentation of the API, a dated log of what was really eaten or lifted, a list of exercises to choose from, calorie goals, a day planned for each weekday, copying the meal of someone else, a photo of a meal, portions such as « 2 œufs », barcodes and brands, and charts. Comments under an idea or a bug, and a visibility for each health entry, are left out on purpose.
+**Not in this version:** search among the members, a page for `POST /admin/jobs/restock-reminders` and `POST /admin/jobs/restock-emails`, which an admin can call from the documentation of the API, a dated log of what was really eaten or lifted, a list of exercises to choose from, calorie goals, a day planned for each weekday, copying the meal of someone else, a photo of a meal, portions such as « 2 œufs », barcodes and brands, charts, a threshold for each supplement, and Google Calendar. Comments under an idea or a bug, and a visibility for each health entry, are left out on purpose.

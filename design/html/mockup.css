@@ -1087,3 +1087,83 @@ select.input { appearance: none; padding-right: 38px; }
   .work-total .strip { grid-column: 1 / -1; }
   .task-total { grid-template-columns: auto minmax(0, 1fr); gap: 14px; }
 }
+
+/* ==== v0.6.0, restock e-mails and calendar ==== */
+/* ---- Settings ---- */
+.link-btn.flush { min-height: 36px; margin: 2px 0 -8px -10px; }
+.panel .row.remind-days { display: grid; justify-content: stretch; gap: 16px; }
+.remind-line { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.remind-own { display: grid; gap: 7px; }
+.remind-own > div { display: flex; gap: 10px; }
+.remind-own .input-wrap { width: 150px; }
+.remind-own .input-wrap .input { padding-right: 62px; font-variant-numeric: tabular-nums; }
+.panel .remind-own p.error { font-size: 13.5px; }
+.remind-days .notice { align-items: flex-start; padding: 11px 14px; border-radius: 10px; background: var(--accent); color: var(--accent-foreground); }
+.remind-days .notice .i { margin-top: 1px; }
+.switch[disabled] { opacity: 0.45; cursor: default; }
+.cal-row > div:first-child { min-width: 0; }
+.cal-row .status { margin-left: 10px; vertical-align: 1px; }
+.cal-row .cal-links { flex: none; display: grid; justify-items: end; margin: -8px -10px -8px 0; }
+
+/* ---- The page behind the button of the e-mail, without logging in ---- */
+.cal-page { background: var(--background); }
+.cal-top { display: flex; align-items: center; justify-content: space-between; height: 68px; padding: 0 28px; background: var(--card); border-bottom: 1px solid var(--border); }
+.cal-tools { display: flex; gap: 4px; }
+.cal { display: grid; gap: 16px; width: 100%; max-width: 600px; margin: 0 auto; padding: 40px 20px 64px; }
+.cal > h1 { font-size: 30px; letter-spacing: -0.02em; margin-bottom: 4px; }
+.cal-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; }
+.cal-note { display: flex; gap: 12px; padding: 14px 18px; border-radius: 12px; background: var(--warning); color: var(--warning-foreground); }
+.cal-note.ok { background: var(--accent); color: var(--accent-foreground); }
+.cal-note .i { flex: none; margin-top: 2px; }
+.cal-event { display: flex; align-items: center; gap: 18px; padding: 18px 20px; }
+.cal-day { flex: none; display: grid; justify-items: center; width: 76px; padding: 8px 0 9px; border-radius: 12px; background: var(--accent); color: var(--accent-foreground); font-size: 13.5px; line-height: 18px; font-weight: 600; }
+.cal-day b { font-size: 28px; line-height: 32px; font-weight: 700; letter-spacing: -0.02em; }
+.cal-what { display: grid; gap: 2px; min-width: 0; }
+.cal-what > b { font-size: 17px; line-height: 1.35; font-weight: 650; text-wrap: balance; }
+.cal-what p { font-size: 15px; }
+.cal-picks { padding: 8px 8px 10px; }
+.cal-lead { padding: 12px 14px 14px; }
+.cal-pick { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 68px; padding: 10px 14px; text-align: left; border-radius: 12px; }
+.cal-pick + .cal-pick { border-top: 1px solid var(--border); border-radius: 0 0 12px 12px; }
+.cal-pick + .cal-pick:not(:last-child) { border-radius: 0; }
+.cal-pick:hover { background: var(--muted); }
+.cal-pick > .i { flex: none; color: var(--accent-foreground); }
+.cal-pick > .i:last-child { width: 18px; height: 18px; margin-left: auto; color: var(--muted-foreground); }
+.cal-pick span { display: grid; min-width: 0; }
+.cal-pick b { font-weight: 650; }
+.cal-pick small { font-size: 14px; color: var(--muted-foreground); }
+.cal-wait { display: grid; justify-items: start; gap: 12px; padding: 24px; }
+.cal-wait h2 { margin-top: 4px; font-size: 22px; letter-spacing: -0.015em; }
+.cal-again { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 6px; }
+.cal-more { display: grid; justify-items: start; gap: 8px; }
+.cal-more > .link-btn { margin-left: -10px; }
+.cal-arrow { display: inline-flex; }
+.cal-arrow.up { transform: rotate(180deg); }
+.cal-other { display: grid; width: 100%; padding: 20px; gap: 20px; }
+.cal-url { display: flex; gap: 10px; }
+.cal-url .input { flex: 1; text-overflow: ellipsis; }
+.cal-file { display: flex; align-items: center; justify-content: space-between; gap: 14px 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+.cal-file .btn { flex: none; }
+.cal-file p { font-size: 14px; }
+.cal-end { display: grid; justify-items: start; gap: 16px; max-width: 440px; margin: 48px auto 0; padding: 28px; }
+.cal-end h1 { font-size: 26px; letter-spacing: -0.02em; }
+
+@container app (max-width: 720px) {
+  .remind-line { display: grid; justify-content: stretch; }
+  .remind-line .segmented { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .remind-line .segmented button { padding: 0 4px; min-width: 0; }
+  .cal-row { flex-wrap: wrap; }
+  .cal-row > .btn { width: 100%; }
+  .cal-row .cal-links { display: flex; flex-wrap: wrap; width: calc(100% + 20px); margin: -12px -10px -8px; }
+  .cal-top { padding: 0 8px 0 18px; height: 60px; }
+  .cal { padding: 24px 16px 40px; gap: 14px; }
+  .cal > h1 { font-size: 26px; }
+  .cal-event { align-items: flex-start; padding: 16px; gap: 14px; }
+  .cal-day { width: 64px; }
+  .cal-pick { padding: 10px; gap: 12px; }
+  .cal-lead { padding: 10px 10px 12px; }
+  .cal-wait { padding: 20px 18px; }
+  .cal-again .btn { width: 100%; }
+  .cal-file { display: grid; }
+  .cal-other { padding: 16px; }
+}
