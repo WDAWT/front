@@ -1,7 +1,7 @@
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { useRef } from "react"
 
-import { CloseButton } from "@/components/ui/dialog"
+import { CloseButton, focusAbove } from "@/components/ui/dialog"
 import { cn } from "@/lib/utils"
 
 export const Drawer = DrawerPrimitive.Root
@@ -15,6 +15,7 @@ type DrawerContentProps = DrawerPrimitive.Popup.Props & {
 export function DrawerContent({
   hasPhoto = false,
   className,
+  finalFocus,
   children,
   ...props
 }: DrawerContentProps) {
@@ -37,6 +38,7 @@ export function DrawerContent({
             "relative flex max-h-[94%] w-full flex-col overflow-hidden rounded-t-dialog border-t bg-popover text-popover-foreground shadow-lift transition-transform duration-300 outline-none [--card:var(--popover)] data-ending-style:translate-y-full data-starting-style:translate-y-full data-swiping:translate-y-[max(0px,var(--drawer-swipe-movement-y))] data-swiping:duration-0 data-swiping:select-none",
             className
           )}
+          finalFocus={focusAbove(finalFocus)}
           {...props}
         >
           <CloseButton

@@ -57,7 +57,7 @@ export function AlertDialogContent({
   title: string
   text: string
   /** Where the focus goes once it is closed. */
-  finalFocus?: DialogPrimitive.Popup.Props["finalFocus"]
+  finalFocus?: FinalFocus
   children: ComponentProps<"div">["children"]
 }) {
   return (
@@ -73,9 +73,29 @@ export function AlertDialogContent({
   )
 }
 
+type FinalFocus = DialogPrimitive.Popup.Props["finalFocus"]
+
+/**
+ * Where the focus goes once a dialog is closed. When another one is open by then, such as the form
+ * of a sheet, the focus stays there: the page is behind it.
+ */
+export function focusAbove(finalFocus: FinalFocus): FinalFocus {
+  if (typeof finalFocus !== "function") return finalFocus
+  return (type) => {
+    const target = finalFocus(type)
+    const above = [...document.querySelectorAll(OPEN_DIALOG)].at(-1)
+    const isBehind =
+      above && target instanceof HTMLElement && !above.contains(target)
+    return isBehind ? false : target
+  }
+}
+
+const OPEN_DIALOG = "[role=dialog][data-open], [role=alertdialog][data-open]"
+
 function Popup({
   isFull,
   className,
+  finalFocus,
   ...props
 }: Omit<DialogContentProps, "isSmall">) {
   return (
@@ -94,6 +114,7 @@ function Popup({
               "max-md:h-full max-md:max-h-full max-md:rounded-none max-md:border-0",
             className
           )}
+          finalFocus={focusAbove(finalFocus)}
           {...props}
         />
       </DialogPrimitive.Viewport>
