@@ -3,6 +3,7 @@ import {
   ChevronDownIcon,
   DumbbellIcon,
   HeartPulseIcon,
+  HouseIcon,
   LanguagesIcon,
   LightbulbIcon,
   LogOutIcon,
@@ -64,6 +65,10 @@ export function ProfileMenu() {
               </div>
             </DropdownMenuLabel>
           )}
+          <DropdownMenuLink render={<Link to="/" />}>
+            <HouseIcon />
+            {t("nav.home")}
+          </DropdownMenuLink>
           <DropdownMenuLink render={<Link to="/me" />}>
             <UserIcon />
             {t("nav.viewProfile")}

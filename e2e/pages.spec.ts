@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test"
 
-import { members } from "./helpers.ts"
+import { members, menu, signUp } from "./helpers.ts"
 
 test.use({ locale: "fr-FR" })
 
@@ -17,6 +17,23 @@ test("an unknown address shows the page not found, which leads to the members", 
 
   await expect(page).toHaveURL("/")
   await expect(members(page)).toBeVisible()
+})
+
+test("the profile menu leads to the home page from any other one", async ({
+  page,
+}) => {
+  await page.goto("/register")
+  await signUp(page)
+
+  for (const path of ["/me/meals", "/settings"]) {
+    await page.goto(path)
+    await menu(page).click()
+    await page.getByRole("menuitem", { name: "Accueil" }).click()
+
+    await expect(page).toHaveURL("/")
+    await expect(page.getByRole("menu")).toBeHidden()
+    await expect(members(page)).toBeVisible()
+  }
 })
 
 test("when the API does not answer, the page says it and can try again", async ({

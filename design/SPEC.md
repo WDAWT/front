@@ -431,7 +431,7 @@ The picture, or the first letter of the username on `bg-accent`. It measures 40p
 - **Right:** a moon in light mode or a sun in dark mode, which changes the theme.
 - **Visitor:** « Se connecter » and « Créer un compte » on the left, the language button and the theme on the right.
 
-The profile menu holds the avatar, the username and the e-mail address, then: view my profile, edit my profile, add a supplement (« Ajouter un complément »), create a meal (« Créer un repas »), create a workout (« Créer une séance »), create a day (« Créer une journée »), fill in a health entry (« Remplir ma fiche Santé »), the ideas and the bugs (« Idées et bugs »), the language, and log out, which leads to `/login`. Choosing a language keeps the menu open.
+The profile menu holds the avatar, the username and the e-mail address, then: the home page (« Accueil »), view my profile, edit my profile, add a supplement (« Ajouter un complément »), create a meal (« Créer un repas »), create a workout (« Créer une séance »), create a day (« Créer une journée »), fill in a health entry (« Remplir ma fiche Santé »), the ideas and the bugs (« Idées et bugs »), the language, and log out, which leads to `/login`. Choosing a language keeps the menu open.
 
 ### Address to confirm
 

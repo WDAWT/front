@@ -33,6 +33,8 @@ const ALERT = 5
 const MONITOR = 2
 /** User, utensils, calendar, languages and log out. */
 const MENU = 52
+/** The house, and the icons under it: on a computer, the pencil falls between two tiles of Chromium. */
+const HOUSE = 19
 /** Utensils, calendar and pill. */
 const CREATE = 10
 /** The two kinds of a post: a bulb and an insect. */
@@ -499,7 +501,7 @@ const SCREENS: Screen[] = [
     path: "/",
     isMember: true,
     prepare: openMenu,
-    faint: MENU + CORNERS,
+    faint: MENU + HOUSE + CORNERS,
   },
   {
     name: "mobile-profile-menu-light",
@@ -607,7 +609,7 @@ const SCREENS: Screen[] = [
     path: "/me",
     isMember: true,
     prepare: openEnglishMenu,
-    faint: MENU + CORNERS,
+    faint: MENU + HOUSE + CORNERS,
   },
   {
     name: "my-profile-empty-light",
