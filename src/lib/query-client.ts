@@ -1,7 +1,11 @@
-import { QueryClient } from "@tanstack/react-query"
+import { notifyManager, QueryClient } from "@tanstack/react-query"
 
 import { ApiError } from "@/api/client"
 import { onSessionChange } from "@/api/session"
+
+// By default, a page hears of an answer a little after what waited for it: when a setting was just
+// saved, its former value would come back for a moment.
+notifyManager.setScheduler(queueMicrotask)
 
 /** Everything that comes from the API lives here, and nowhere else. */
 export const queryClient = new QueryClient({

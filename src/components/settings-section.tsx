@@ -41,16 +41,22 @@ export function SettingsSection({
 type SettingsLineProps = {
   /** It goes under its name when the phone has no room beside it. */
   isWide?: boolean
+  className?: string
   children: ReactNode
 }
 
 /** A setting that applies at once: its name, then what changes it. */
-export function SettingsLine({ isWide, children }: SettingsLineProps) {
+export function SettingsLine({
+  isWide,
+  className,
+  children,
+}: SettingsLineProps) {
   return (
     <div
       className={cn(
         "flex items-center justify-between gap-5 not-first:border-t not-first:pt-5",
-        isWide && "max-md:flex-wrap"
+        isWide && "max-md:flex-wrap",
+        className
       )}
     >
       {children}

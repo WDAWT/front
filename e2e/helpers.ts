@@ -125,8 +125,13 @@ export async function visitProfile(page: Page, ...supplements: object[]) {
 
 /** The day in Paris, or some days before it, as the API writes it. */
 export function dayInParis(daysAgo = 0): string {
-  const day = new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000)
-  return day.toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" })
+  const today = new Date().toLocaleDateString("sv-SE", {
+    timeZone: "Europe/Paris",
+  })
+  // In UTC, where every day has 24 hours.
+  const day = new Date(today)
+  day.setUTCDate(day.getUTCDate() - daysAgo)
+  return day.toISOString().slice(0, 10)
 }
 
 /** « 1er janvier 2027 »: French does not say « 1 ». */
@@ -206,6 +211,20 @@ export async function emailsOf(page: Page, email: string, count: number) {
   )
 }
 
+/** A new member who has opened the link of their first e-mail, back on the page that was open. */
+export async function signUpAndConfirm(page: Page) {
+  const member = await signUp(page)
+  const url = page.url()
+  const [{ link }] = await emailsOf(page, member.email, 1)
+  await page.goto(link)
+  await page.getByRole("button", { name: "Confirmer mon adresse" }).click()
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Adresse confirmée"
+  )
+  await page.goto(url)
+  return member
+}
+
 /** The band under the bar of a member whose address is not confirmed yet. */
 export const reminder = (page: Page) =>
   page.getByRole("status").filter({ hasText: "ton adresse" })
@@ -237,7 +256,13 @@ function createAdmin(): string {
 }
 
 /** Creates the reminders of everyone at once, as the API does every day at 8:00. */
-export async function sendReminders(page: Page) {
+export const sendReminders = (page: Page) => runJob(page, "restock-reminders")
+
+/** Does for everyone at once what the API does every day. */
+export async function runJob(
+  page: Page,
+  job: "restock-reminders" | "restock-emails"
+) {
   adminEmail ??= createAdmin()
   const apiUrl = await page.evaluate(
     () => (window as unknown as { wdawt: Config }).wdawt.apiUrl
@@ -247,10 +272,9 @@ export async function sendReminders(page: Page) {
     data: { email: adminEmail, password: PASSWORD },
   })
   const { access_token } = await session.json()
-  const answer = await request.post(
-    `${apiUrl}/api/v1/admin/jobs/restock-reminders`,
-    { headers: { Authorization: `Bearer ${access_token}` } }
-  )
+  const answer = await request.post(`${apiUrl}/api/v1/admin/jobs/${job}`, {
+    headers: { Authorization: `Bearer ${access_token}` },
+  })
   expect(answer.ok()).toBe(true)
 }
 

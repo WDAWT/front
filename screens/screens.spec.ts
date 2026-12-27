@@ -147,6 +147,11 @@ const UNCONFIRMED = {
   "/users/me": { json: { ...demo.me, email_verified: false } },
 }
 
+/** The restock e-mails in one of their states. */
+const restock = (state: keyof typeof demo.restockEmails) => ({
+  "/users/me/restock-emails": { json: demo.restockEmails[state] },
+})
+
 /** The links of the e-mails. */
 const RESET = "/reset-password#token=demo"
 const CONFIRM = "/confirm-email#token=demo"
@@ -1147,6 +1152,85 @@ const SCREENS: Screen[] = [
     },
   },
   {
+    name: "settings-restock-light",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Clair"),
+    faint: MONITOR,
+    answers: restock("on"),
+  },
+  {
+    name: "settings-restock-dark",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Sombre"),
+    faint: MONITOR,
+    answers: restock("on"),
+  },
+  {
+    name: "settings-restock-english-light",
+    path: "/settings",
+    isMember: true,
+    prepare: chooseLightInEnglish,
+    faint: MONITOR,
+    answers: restock("on"),
+  },
+  {
+    name: "settings-restock-other-light",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Clair"),
+    faint: MONITOR,
+    answers: restock("otherThreshold"),
+  },
+  {
+    name: "settings-restock-error-light",
+    path: "/settings",
+    isMember: true,
+    prepare: typeWrongThreshold,
+    faint: MONITOR,
+    answers: restock("otherThreshold"),
+  },
+  {
+    name: "settings-restock-connected-light",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Clair"),
+    faint: MONITOR,
+    answers: restock("connected"),
+  },
+  {
+    name: "settings-restock-file-light",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Clair"),
+    faint: MONITOR,
+    answers: restock("file"),
+  },
+  {
+    name: "calendar-address-light",
+    path: "/settings",
+    isMember: true,
+    prepare: changeAddress,
+    answers: restock("connected"),
+  },
+  {
+    name: "mobile-settings-restock-light",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Clair"),
+    faint: MONITOR + PHONE_LOGO + PHONE_NUMBER,
+    answers: restock("on"),
+  },
+  {
+    name: "mobile-settings-restock-connected-light",
+    path: "/settings",
+    isMember: true,
+    prepare: (page) => chooseTheme(page, "Clair"),
+    faint: MONITOR + PHONE_LOGO + PHONE_NUMBER,
+    answers: restock("connected"),
+  },
+  {
     name: "health-share-light",
     path: "/settings",
     isMember: true,
@@ -1615,6 +1699,7 @@ const ANSWERS: Answers = {
   ...Object.fromEntries(
     POSTS.map((json) => [`/feedback/${json.id}`, { json }])
   ),
+  ...restock("off"),
   "/users/me/health-periods": periodsWith(MY_ENTRIES),
   ...Object.fromEntries(
     Object.values(ENTRIES)
@@ -2118,6 +2203,25 @@ async function askToDelete(page: Page, name: string) {
 
 async function chooseTheme(page: Page, theme: string) {
   await page.getByRole("radio", { name: theme }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function chooseLightInEnglish(page: Page) {
+  await speakEnglish(page)
+  await chooseTheme(page, "Light")
+}
+
+async function typeWrongThreshold(page: Page) {
+  await page.getByLabel("Ton seuil").fill("5")
+  await page.getByLabel("Ton seuil").press("Enter")
+  await chooseTheme(page, "Clair")
+}
+
+async function changeAddress(page: Page) {
+  await page.getByRole("button", { name: "Changer l'adresse secrète" }).click()
+  await page.getByRole("alertdialog").waitFor()
+  await page.evaluate(() => window.scrollTo(0, 0))
   await hideFocus(page)
   await page.mouse.move(0, 0)
 }

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next"
 import { Link } from "react-router"
 
 import { useMe } from "@/api/me"
+import { useRestockEmails } from "@/api/restock-emails"
 import { DeleteAccount } from "@/components/delete-account"
 import { EmailForm } from "@/components/email-form"
 import { HealthSettings } from "@/components/health-settings"
@@ -14,6 +15,7 @@ import { PasswordForm } from "@/components/password-form"
 import { Preferences } from "@/components/preferences"
 import { ProfilePhotos } from "@/components/profile-photos"
 import { SettingsSection } from "@/components/settings-section"
+import { StockReminders } from "@/components/stock-reminders"
 import { buttonVariants } from "@/components/ui/button"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -23,11 +25,13 @@ import { useSectionOnceReady } from "@/lib/use-section-once-ready"
 export function SettingsPage() {
   const { t } = useTranslation()
   const { data: me, error, refetch } = useMe()
-  useSectionOnceReady(me !== undefined)
+  const { isPending: isWaitingForEmails } = useRestockEmails()
+  useSectionOnceReady(me !== undefined && !isWaitingForEmails)
   const [hasNewName, setHasNewName] = useState(false)
   const [hasNewPassword, setHasNewPassword] = useState(false)
+  const [hasNewThreshold, setHasNewThreshold] = useState(false)
   const { parameters, close, setHasChanges, question } = useOpened(
-    () => hasNewName || hasNewPassword
+    () => hasNewName || hasNewPassword || hasNewThreshold
   )
   // Once it is confirmed, the address stays. When this happens elsewhere, saving says so: what is
   // being typed does not go away without a word.
@@ -75,7 +79,18 @@ export function SettingsPage() {
         <PasswordForm email={me?.email} onChange={setHasNewPassword} />
       </SettingsSection>
       <SettingsSection title={t("settings.preferences")}>
-        <Preferences me={me} />
+        <Preferences />
+      </SettingsSection>
+      <SettingsSection
+        id="reminders"
+        title={t("settings.reminders")}
+        hint={t("settings.remindersText")}
+      >
+        {me ? (
+          <StockReminders me={me} onChange={setHasNewThreshold} />
+        ) : (
+          <Skeleton className="h-27" />
+        )}
       </SettingsSection>
       <SettingsSection
         id="health"

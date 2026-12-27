@@ -1,9 +1,12 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest"
 
 import {
+  calendarPage,
+  dayInText,
   dayName,
   daysBetween,
   dayTitle,
+  hourIn,
   longDate,
   shortDate,
   shortWeekday,
@@ -86,6 +89,42 @@ test("a line ends after the comma of a date, and nowhere else in it", () => {
   expect(dayName("2026-12-23", "en", "2026-12-24")).toBe(
     "Wednesday, December\u00a023"
   )
+})
+
+test.each([
+  ["2026-12-25", "vendredi 25 décembre", "Friday, December 25"],
+  ["2027-01-01", "vendredi 1er janvier", "Friday, January 1"],
+  ["2027-11-24", "mercredi 24 novembre", "Wednesday, November 24"],
+  ["2027-11-25", "jeudi 25 novembre 2027", "Thursday, November 25, 2027"],
+  ["2026-01-23", "vendredi 23 janvier 2026", "Friday, January 23, 2026"],
+])(
+  "on December 24, 2026, a sentence says %s « %s » or “%s”",
+  (day, french, english) => {
+    const text = (language: string) => dayInText(day, language, "2026-12-24")
+    expect(withoutHardSpaces(text("fr"))).toBe(french)
+    expect(withoutHardSpaces(text("en"))).toBe(english)
+  }
+)
+
+test("a page of a calendar has three lines", () => {
+  expect(calendarPage("2026-12-25", "fr")).toEqual({
+    month: "déc.",
+    date: "25",
+    weekday: "ven.",
+  })
+  expect(calendarPage("2027-01-01", "en")).toEqual({
+    month: "Jan",
+    date: "1",
+    weekday: "Fri",
+  })
+})
+
+test.each([
+  ["2026-12-24T23:00:00Z", 0],
+  ["2026-12-24T22:59:00Z", 23],
+  ["2026-07-01T10:00:00Z", 12],
+])("at %s, the clocks of Paris say %i", (moment, hour) => {
+  expect(hourIn("Europe/Paris", new Date(moment))).toBe(hour)
 })
 
 test("a short weekday has a capital and no dot", () => {

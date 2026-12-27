@@ -15,7 +15,10 @@ export function firstLanguage(): Language {
   return navigator.language.toLowerCase().startsWith("fr") ? "fr" : "en"
 }
 
-/** Only this browser remembers the language: the API does not. */
+/**
+ * This browser remembers it. When someone chooses it, `chooseLanguage` tells the API too, for the
+ * restock e-mails.
+ */
 export function setLanguage(language: Language): void {
   localStorage.setItem(STORAGE_KEY, language)
   void i18next.changeLanguage(language)
