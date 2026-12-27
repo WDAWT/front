@@ -1,5 +1,5 @@
 {
- "about": "Fictional data, on a fictional Christmas Eve, at 14:30 in Paris. People, products and shops are invented. Foods come from the Ciqual table 2025, Anses. What v0.1 already had is a real answer of the API. What came after it has the shapes proposed in SPEC.md, section 7: the real API will be right. Serve images/ as /demo.",
+ "about": "Fictional data, on a fictional Christmas Eve, at 14:30 in Paris. People, products and shops are invented. Foods come from the Ciqual table 2025, Anses. What v0.1 already had is a real answer of the API. What came after it has the shapes proposed in SPEC.md, section 7: the real API will be right. The restock e-mails and the calendar are there in each of their states. Serve images/ as /demo.",
  "today": "2026-12-24",
  "now": "14:30",
  "me": {
@@ -5975,5 +5975,72 @@
   "fb7537e8-61d1-4889-bfad-831b398f3409": [],
   "df782d19-2c31-4e1b-af67-b36ff8ccc25c": [],
   "bfabcd4d-5d94-4bb3-968a-f706685d2d97": []
+ },
+ "restockEmails": {
+  "off": {"enabled": false, "threshold_days": 30, "language": "fr", "next_email_count": 0, "calendar": null},
+  "on": {
+   "enabled": true,
+   "threshold_days": 30,
+   "language": "fr",
+   "next_email_count": 3,
+   "calendar": {"status": "not_added", "read_at": null, "file_day": null, "event": null, "token": "demo-address-of-camille-0000000000000000000"}
+  },
+  "otherThreshold": {
+   "enabled": true,
+   "threshold_days": 45,
+   "language": "fr",
+   "next_email_count": 4,
+   "calendar": {"status": "not_added", "read_at": null, "file_day": null, "event": null, "token": "demo-address-of-camille-0000000000000000000"}
+  },
+  "connected": {
+   "enabled": true,
+   "threshold_days": 30,
+   "language": "fr",
+   "next_email_count": 0,
+   "calendar": {
+    "status": "connected",
+    "read_at": "2026-12-24T07:12:00Z",
+    "file_day": null,
+    "event": {"day": "2026-12-25", "supplements": ["Oméga-3", "Vitamine D3", "Magnésium bisglycinate"]},
+    "token": "demo-address-of-camille-0000000000000000000"
+   }
+  },
+  "file": {
+   "enabled": true,
+   "threshold_days": 30,
+   "language": "fr",
+   "next_email_count": 0,
+   "calendar": {
+    "status": "file_added",
+    "read_at": null,
+    "file_day": "2026-12-25",
+    "event": {"day": "2026-12-25", "supplements": ["Oméga-3", "Vitamine D3", "Magnésium bisglycinate"]},
+    "token": "demo-address-of-camille-0000000000000000000"
+   }
+  }
+ },
+ "calendars": {
+  "notAdded": {
+   "status": "not_added",
+   "read_at": null,
+   "file_day": null,
+   "event": {"day": "2026-12-25", "supplements": ["Oméga-3", "Vitamine D3", "Magnésium bisglycinate"]},
+   "language": "fr"
+  },
+  "connected": {
+   "status": "connected",
+   "read_at": "2026-12-24T07:12:00Z",
+   "file_day": null,
+   "event": {"day": "2026-12-25", "supplements": ["Oméga-3", "Vitamine D3", "Magnésium bisglycinate"]},
+   "language": "fr"
+  },
+  "fileOutdated": {
+   "status": "file_outdated",
+   "read_at": null,
+   "file_day": "2026-12-25",
+   "event": {"day": "2027-01-11", "supplements": ["Magnésium bisglycinate", "Whey native vanille"]},
+   "language": "fr"
+  },
+  "empty": {"status": "not_added", "read_at": null, "file_day": null, "event": null, "language": "fr"}
  }
 }

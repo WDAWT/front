@@ -29,6 +29,11 @@ export function useSession(): Session {
   return useSyncExternalStore(onSessionChange, () => session)
 }
 
+/** For what is not a component: `useSession` follows the changes. */
+export function isMember(): boolean {
+  return session === "member"
+}
+
 /** Tells when someone logs in or out, in any tab. A renewal changes nothing for the site. */
 export function onSessionChange(listener: () => void): () => void {
   listeners.add(listener)

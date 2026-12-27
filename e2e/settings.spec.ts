@@ -30,7 +30,7 @@ const username = (page: Page) => page.getByLabel("Nom d'utilisateur")
 const currentPassword = (page: Page) => page.getByLabel("Mot de passe actuel")
 const newPassword = (page: Page) => page.getByLabel("Nouveau mot de passe")
 const reminders = (page: Page) =>
-  page.getByRole("switch", { name: "Rappels de stock" })
+  page.getByRole("switch", { name: "Rappels de stock sur le site" })
 const avatar = (page: Page) =>
   page.getByRole("group", { name: "Photo de profil" })
 const cover = (page: Page) =>
@@ -191,8 +191,10 @@ test("a username that is taken or not valid is refused under its field", async (
   const { name: taken } = await openSettings(someone)
   await someone.close()
   const { name, email } = await openSettings(page)
-  await expect(page.getByLabel("E-mail")).toHaveValue(email)
-  await expect(page.getByLabel("E-mail")).toHaveAttribute("readonly")
+  await expect(page.getByLabel("E-mail", { exact: true })).toHaveValue(email)
+  await expect(page.getByLabel("E-mail", { exact: true })).toHaveAttribute(
+    "readonly"
+  )
 
   await username(page).fill("ab")
   await button(page, "Enregistrer").click()

@@ -205,7 +205,9 @@ test("a new member confirms their address from another device", async ({
   await expect(toast(page, "Ton adresse est déjà confirmée.")).toBeVisible()
   await expect(reminder(page)).toBeHidden()
   await page.goto("/settings?fix-email")
-  await expect(page.getByLabel("E-mail")).toHaveAccessibleDescription(
+  await expect(
+    page.getByLabel("E-mail", { exact: true })
+  ).toHaveAccessibleDescription(
     "Sert à te connecter. Il ne peut plus être changé."
   )
   await expect(page.getByText("Confirmé", { exact: true })).toBeVisible()
@@ -230,9 +232,11 @@ test("the band sends another link, until there are too many", async ({
   await expect(page.getByText(`Lien envoyé à ${email}.`)).toBeVisible()
   await emailsOf(page, email, 2)
 
+  // Beside the address. The restock e-mails have another one.
   const ask = page
     .getByRole("main")
     .getByRole("button", { name: "Recevoir un lien" })
+    .first()
   await ask.click()
   await emailsOf(page, email, 3)
   await ask.click()
@@ -263,7 +267,7 @@ test("a member who mistyped their address corrects it", async ({ page }) => {
   await expect(toast(page, `Lien envoyé à ${right}`)).toBeVisible()
   await expect(dialog).toBeHidden()
   await expect(page).toHaveURL("/settings")
-  await expect(page.getByLabel("E-mail")).toHaveValue(right)
+  await expect(page.getByLabel("E-mail", { exact: true })).toHaveValue(right)
   await expect(reminder(page)).toContainText(right)
 
   const [{ link }] = await emailsOf(page, right, 1)
@@ -331,7 +335,9 @@ test("an address that comes back does not keep the links it had", async ({
     await dialog.getByLabel("Mot de passe actuel").fill(PASSWORD)
     await dialog.getByRole("button", { name: "Enregistrer" }).click()
     await expect(dialog).toBeHidden()
-    await expect(page.getByLabel("E-mail")).toHaveValue(address)
+    await expect(page.getByLabel("E-mail", { exact: true })).toHaveValue(
+      address
+    )
     await expect(reminder(page)).toContainText(
       `Confirme ton adresse ${address}`
     )

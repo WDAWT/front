@@ -15,22 +15,54 @@ export function dayOf(moment: Date): string {
   return moment.toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" })
 }
 
+/** The hour of the clocks of this place, from 0 to 23. */
+export function hourIn(timeZone: string, moment: Date): number {
+  return Number(
+    moment.toLocaleTimeString("en-US", {
+      hour: "numeric",
+      hourCycle: "h23",
+      timeZone,
+    })
+  )
+}
+
 export function daysBetween(start: string, end: string): number {
   return (Date.parse(end) - Date.parse(start)) / DAY
 }
 
 /** « 18 janv. », with the year when it is more than 11 months away, before or after. */
 export function shortDate(day: string, language: string, now: string): string {
-  const [year, month, date] = now.split("-").map(Number)
-  // Date.UTC puts a thirteenth month in the next year, and a month below zero in the last one.
-  const isFar =
-    Date.parse(day) > Date.UTC(year, month - 1 + 11, date) ||
-    Date.parse(day) < Date.UTC(year, month - 1 - 11, date)
   return write(new Date(day), language, {
     month: "short",
-    year: isFar ? "numeric" : undefined,
+    year: isFar(day, now) ? "numeric" : undefined,
     timeZone: "UTC",
   })
+}
+
+/** « vendredi 25 décembre », inside a sentence. Its year follows the same rule. */
+export function dayInText(day: string, language: string, now: string): string {
+  return inOnePiece(
+    write(new Date(day), language, {
+      weekday: "long",
+      month: "long",
+      year: isFar(day, now) ? "numeric" : undefined,
+      timeZone: "UTC",
+    })
+  )
+}
+
+/** The three lines of a page of a calendar: « déc. », « 25 » and « ven. ». */
+export function calendarPage(day: string, language: string) {
+  const part = (options: Intl.DateTimeFormatOptions) =>
+    new Date(day).toLocaleDateString(localeOf(language), {
+      timeZone: "UTC",
+      ...options,
+    })
+  return {
+    month: part({ month: "short" }),
+    date: part({ day: "numeric" }),
+    weekday: part({ weekday: "short" }),
+  }
 }
 
 /** « 18 janvier 2027 ». With `now`, the current year goes without saying. */
@@ -113,6 +145,16 @@ function write(
     ...options,
   })
   return language === "fr" ? text.replace(/(?<!\d)1(?!\d)/, "1er") : text
+}
+
+/** More than 11 months away, before or after: without its year, nobody would know which one it is. */
+function isFar(day: string, now: string): boolean {
+  const [year, month, date] = now.split("-").map(Number)
+  // Date.UTC puts a thirteenth month in the next year, and a month below zero in the last one.
+  return (
+    Date.parse(day) > Date.UTC(year, month - 1 + 11, date) ||
+    Date.parse(day) < Date.UTC(year, month - 1 - 11, date)
+  )
 }
 
 const isSameYear = (day: string, now: string) =>
