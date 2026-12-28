@@ -28,7 +28,7 @@ test("the profile menu leads to the home page from any other one", async ({
   for (const path of ["/me/meals", "/settings"]) {
     await page.goto(path)
     await menu(page).click()
-    await page.getByRole("menuitem", { name: "Accueil" }).click()
+    await page.getByRole("menuitem", { name: "Accueil", exact: true }).click()
 
     await expect(page).toHaveURL("/")
     await expect(page.getByRole("menu")).toBeHidden()

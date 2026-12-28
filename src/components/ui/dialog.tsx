@@ -18,6 +18,8 @@ type DialogContentProps = DialogPrimitive.Popup.Props & {
   isFull?: boolean
   /** It is narrow, and has no cross: its own buttons close it. */
   isSmall?: boolean
+  /** It takes the place of the one under it: the page is not darker for that. */
+  isAbove?: boolean
 }
 
 export function DialogContent({
@@ -94,6 +96,7 @@ const OPEN_DIALOG = "[role=dialog][data-open], [role=alertdialog][data-open]"
 
 function Popup({
   isFull,
+  isAbove = false,
   className,
   finalFocus,
   ...props
@@ -102,13 +105,15 @@ function Popup({
     <DialogPrimitive.Portal>
       <DialogPrimitive.Backdrop
         // Above another dialog too.
-        forceRender
+        forceRender={!isAbove}
         className="fixed inset-0 z-50 bg-overlay duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0"
       />
       <DialogPrimitive.Viewport className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6">
         <DialogPrimitive.Popup
           data-slot="dialog-content"
           className={cn(
+            // While it closes, a second click does nothing any more.
+            "data-closed:*:pointer-events-none",
             "group/popup relative flex max-h-[94%] w-full flex-col overflow-hidden rounded-t-dialog border-t bg-popover text-popover-foreground shadow-lift duration-100 outline-none [--card:var(--popover)] md:max-h-full md:rounded-dialog md:border data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
             isFull &&
               "max-md:h-full max-md:max-h-full max-md:rounded-none max-md:border-0",
@@ -124,8 +129,8 @@ function Popup({
 
 type DialogHeaderProps = {
   hint?: string
-  /** For a step above another one: how to leave it. */
-  back?: { label: string; onClick: () => void }
+  /** For a step above another one: how to leave it. The cross is gone, unless it closes them all. */
+  back?: { label: string; onClick: () => void; hasCross?: boolean }
   children: string
 }
 
@@ -144,7 +149,7 @@ export function DialogHeader({ hint, back, children }: DialogHeaderProps) {
           autoFocus
           variant="ghost"
           size="icon"
-          data-slot="back"
+          data-slot={back.hasCross ? "back-only" : "back"}
           aria-label={back.label}
           onClick={back.onClick}
         >

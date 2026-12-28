@@ -1,13 +1,18 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest"
 
 import {
+  addDays,
   calendarPage,
+  chartDay,
+  chartMonth,
   dayInText,
   dayName,
   daysBetween,
   dayTitle,
   hourIn,
   longDate,
+  monthName,
+  nearDay,
   shortDate,
   shortWeekday,
   today,
@@ -38,6 +43,16 @@ test.each([
 })
 
 test.each([
+  ["2026-12-24", 7, "2026-12-31"],
+  ["2026-12-24", 8, "2027-01-01"],
+  ["2026-12-24", -24, "2026-11-30"],
+  // The clocks change in between.
+  ["2026-03-28", 2, "2026-03-30"],
+])("%s and %i days is %s", (day, count, end) => {
+  expect(addDays(day, count)).toBe(end)
+})
+
+test.each([
   ["2027-01-18", "18 janv.", "Jan 18"],
   ["2027-11-24", "24 nov.", "Nov 24"],
   ["2027-11-25", "25 nov. 2027", "Nov 25, 2027"],
@@ -47,6 +62,27 @@ test.each([
 ])("on December 24, 2026, %s is « %s » or “%s”", (day, french, english) => {
   expect(shortDate(day, "fr", "2026-12-24")).toBe(french)
   expect(shortDate(day, "en", "2026-12-24")).toBe(english)
+})
+
+test("under a chart, a day is short, and a month too", () => {
+  expect(chartDay("2026-12-01", "fr")).toBe("1er déc.")
+  expect(chartDay("2025-12-24", "fr")).toBe("24 déc.")
+  expect(chartDay("2025-12-24", "en")).toBe("Dec 24")
+  expect(chartMonth("2026-12-01", "fr")).toBe("déc.")
+  expect(chartMonth("2026-12-01", "en")).toBe("Dec")
+  expect(chartMonth("2026-12-01", "fr", true)).toMatch(/^déc\.\s26$/)
+  expect(monthName("2026-12-01", "fr")).toMatch(/^Décembre\s2026$/)
+  expect(monthName("2026-12-01", "en")).toMatch(/^December\s2026$/)
+})
+
+test.each([
+  ["2026-12-22", "mar. 22 déc.", "Tue, Dec 22"],
+  ["2026-01-24", "sam. 24 janv.", "Sat, Jan 24"],
+  ["2026-01-23", "ven. 23 janv. 2026", "Fri, Jan 23, 2026"],
+])("in a table, %s is « %s » or “%s”", (day, french, english) => {
+  const plain = (text: string) => text.replace(/\s/g, " ")
+  expect(plain(nearDay(day, "fr", "2026-12-24"))).toBe(french)
+  expect(plain(nearDay(day, "en", "2026-12-24"))).toBe(english)
 })
 
 test.each([

@@ -13,12 +13,15 @@ type DeleteSupplementProps = {
   deleting?: Deleting<Supplement, Meal>
   /** Shows the page without it. */
   refresh: () => Promise<unknown>
+  /** Closes what showed it. */
+  onDeleted: () => void
   onClose: () => void
 }
 
 export function DeleteSupplement({
   deleting,
   refresh,
+  onDeleted,
   onClose,
 }: DeleteSupplementProps) {
   const { t } = useTranslation()
@@ -42,6 +45,7 @@ export function DeleteSupplement({
         await refresh()
         showToast(t("supplement.deleted"))
         onClose()
+        onDeleted()
       }}
       onOutdated={refresh}
     />

@@ -14,7 +14,7 @@ export function useOpenedEntry(
   ownerId: string | undefined
 ) {
   const { t } = useTranslation()
-  const { entry, error } = useHealthEntry(id, entries)
+  const { entry, error, isGone } = useHealthEntry(id, entries)
 
   // Nothing else says that it could not be read.
   const sayWhy = useEffectEvent((error: Error) => {
@@ -26,5 +26,10 @@ export function useOpenedEntry(
 
   // The address of an entry only opens it on the page of its owner.
   const opened = entry?.owner_id === ownerId ? entry : undefined
-  return { opened, shown: useLatest(opened) }
+  return {
+    opened,
+    shown: useLatest(opened),
+    /** It does not exist any more, or it is not here. */
+    isGone: isGone || (entry !== undefined && !opened),
+  }
 }

@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next"
 import { Link, useLocation } from "react-router"
 
 import { Button, buttonVariants } from "@/components/ui/button"
-import { copyLink, editLink } from "@/lib/opened"
+import { copyLink, editLink, onPage, type OpeningPage } from "@/lib/opened"
 
 type DeleteButtonProps = {
   /** Asks before it deletes. */
@@ -26,31 +26,37 @@ export function DeleteButton(props: DeleteButtonProps) {
 type OwnerButtonsProps = {
   /** What the sheet shows. */
   id: string
+  /** Where its form is. */
+  page: OpeningPage
   onDelete: () => void
   /** Something is needed before the question. */
   isWaiting?: boolean
 }
 
 /** At the bottom of the sheet of a meal, of a workout or of a day of yours. */
-export function OwnerButtons({ id, onDelete, isWaiting }: OwnerButtonsProps) {
+export function OwnerButtons({
+  id,
+  page,
+  onDelete,
+  isWaiting,
+}: OwnerButtonsProps) {
   const { t } = useTranslation()
-  const { state } = useLocation()
+  const { pathname, state } = useLocation()
 
   return (
     <>
       <DeleteButton isPending={isWaiting} onClick={onDelete} />
       <Link
-        {...copyLink(id)}
+        {...onPage(copyLink(id), page, pathname)}
         // In its place: the copy closes on the page, not on the first one.
-        replace
-        state={state}
+        {...(pathname === page && { replace: true, state })}
         className={buttonVariants({ variant: "outline" })}
       >
         <CopyIcon />
         {t("common.duplicate")}
       </Link>
       <Link
-        {...editLink(id)}
+        {...onPage(editLink(id), page, pathname)}
         className={buttonVariants({ variant: "outline" })}
       >
         <PencilIcon />

@@ -54,4 +54,6 @@ test("the name of a copy says so, and is never too long", () => {
   expect([...copyName("🥑".repeat(100), fr)]).toHaveLength(100)
   const en = i18n.getFixedT("en")
   expect(copyName("a".repeat(100), en)).toHaveLength(100)
+  // A chart has its own words.
+  expect(copyName("Mes pecs", fr, "chart.copyName")).toBe("Mes pecs (copie)")
 })

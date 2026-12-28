@@ -10,12 +10,18 @@ type PageTabsProps = {
   /** The name of the group, for a screen reader. */
   label: string
   tabs: { path: string; name: ReactNode; count?: number }[]
-  /** On the right. */
+  /** On the right, unless `isWide`: on a phone, it is then under them. */
   children?: ReactNode
+  isWide?: boolean
 }
 
 /** Tabs that are pages: each one has its address. Its number is only written when there is one. */
-export function PageTabs({ label, tabs, children }: PageTabsProps) {
+export function PageTabs({
+  label,
+  tabs,
+  children,
+  isWide = false,
+}: PageTabsProps) {
   const { i18n } = useTranslation()
   // On a phone, five of them only fit when they are closer, and without their numbers.
   const areMany = tabs.length > 4
@@ -34,13 +40,27 @@ export function PageTabs({ label, tabs, children }: PageTabsProps) {
   }, [pathname, numbers])
 
   return (
-    <div className="-mx-4 mb-4 flex items-end justify-between gap-2 border-b px-4 md:mx-0 md:mb-5 md:gap-6 md:px-0">
-      <nav aria-label={label} className="min-w-0">
+    <div
+      className={cn(
+        "flex justify-between gap-2 md:mb-5 md:items-end md:gap-6 md:border-b",
+        isWide
+          ? "mb-3.5 max-md:flex-col"
+          : "-mx-4 mb-4 items-end border-b px-4 md:mx-0 md:px-0"
+      )}
+    >
+      <nav
+        aria-label={label}
+        className={cn(
+          "min-w-0",
+          isWide && "max-md:-mx-4 max-md:border-b max-md:px-4"
+        )}
+      >
         <ul
           ref={list}
           className={cn(
-            "-mb-px flex [scrollbar-width:none] overflow-x-auto md:gap-7",
-            areMany ? "gap-3.5" : "gap-5.5"
+            "flex [scrollbar-width:none] overflow-x-auto md:gap-7",
+            areMany ? "gap-3.5" : "gap-5.5",
+            isWide ? "md:-mb-px" : "-mb-px"
           )}
         >
           {tabs.map(({ path, name, count = 0 }) => (

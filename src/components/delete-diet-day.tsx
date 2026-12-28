@@ -14,6 +14,8 @@ type DeleteDietDayProps = {
   isOfSomeoneElse?: boolean
   /** Shows the page without it. */
   refresh: () => Promise<unknown>
+  /** Closes what showed it. */
+  onDeleted: () => void
   onClose: () => void
 }
 
@@ -21,6 +23,7 @@ export function DeleteDietDay({
   day,
   isOfSomeoneElse,
   refresh,
+  onDeleted,
   onClose,
 }: DeleteDietDayProps) {
   const { t } = useTranslation()
@@ -43,6 +46,7 @@ export function DeleteDietDay({
         await refresh()
         showToast(t("day.deleted"))
         onClose()
+        onDeleted()
       }}
       onOutdated={refresh}
     />

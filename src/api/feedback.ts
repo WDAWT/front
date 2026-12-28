@@ -79,8 +79,8 @@ export function usePost(id: string | null) {
     gcTime: 0,
   })
   return isNotFound(error)
-    ? { post: undefined, error: null }
-    : { post: data, error }
+    ? { post: undefined, error: null, isGone: true }
+    : { post: data, error, isGone: false }
 }
 
 export function readPost(id: string, signal?: AbortSignal) {

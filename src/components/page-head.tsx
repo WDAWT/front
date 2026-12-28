@@ -10,9 +10,16 @@ type PageHeadProps = {
   hint?: string
   /** Its button. */
   children?: ReactNode
+  className?: string
 }
 
-export function PageHead({ title, count, hint, children }: PageHeadProps) {
+export function PageHead({
+  title,
+  count,
+  hint,
+  children,
+  className,
+}: PageHeadProps) {
   const { i18n } = useTranslation()
 
   return (
@@ -20,7 +27,8 @@ export function PageHead({ title, count, hint, children }: PageHeadProps) {
       className={cn(
         "mb-5 flex flex-wrap justify-between gap-x-6 gap-y-3 md:mb-7",
         // Beside two lines, the button follows the last one.
-        hint ? "items-end" : "items-center"
+        hint ? "items-end" : "items-center",
+        className
       )}
     >
       <div>

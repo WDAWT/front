@@ -219,14 +219,13 @@ test("the offer of a purchase still works on another page", async ({
   await page.getByLabel("Nom").fill("Zinc")
   await button(page, "Ajouter le complément").click()
   await expect(form(page)).toBeHidden()
-  await page.getByRole("link", { name: "Accueil" }).click()
+  await page.getByRole("link", { name: "Accueil", exact: true }).click()
   await expect(page).toHaveURL("/")
 
   await button(page, "Noter un achat").click()
   await expect(sheet(page)).toContainText("Note ton premier achat")
-  // Closing it leads to the profile, and not to the page before.
   await button(page, "Fermer").click()
-  await expect(page).toHaveURL("/me")
+  await expect(page).toHaveURL("/")
 })
 
 test("the reminders can be turned on", async ({ page }) => {

@@ -16,7 +16,11 @@ import {
   type Task,
 } from "./task"
 
-type Line = [weight: number | null, reps: number, rest?: number]
+type Line = [
+  weight: number | null,
+  reps: number | [least: number, most: number],
+  rest?: number,
+]
 
 const of = (method: Method, name: string, ...sets: Line[]): Task => ({
   method,
@@ -25,11 +29,11 @@ const of = (method: Method, name: string, ...sets: Line[]): Task => ({
   exercises: [
     {
       name,
-      sets: sets.map(([weight_kg, reps, rest = 90]) => ({
-        weight_kg,
-        reps,
-        rest_seconds: rest,
-      })),
+      muscle: null,
+      sets: sets.map(([weight_kg, reps, rest = 90]) => {
+        const [least, most = null] = [reps].flat()
+        return { weight_kg, reps: least, reps_max: most, rest_seconds: rest }
+      }),
     },
   ],
 })
@@ -44,7 +48,8 @@ const group = (
   rest_seconds: rest,
   exercises: names.map((name) => ({
     name,
-    sets: [{ weight_kg: 10, reps: 12, rest_seconds: null }],
+    muscle: null,
+    sets: [{ weight_kg: 10, reps: 12, reps_max: null, rest_seconds: null }],
   })),
 })
 
@@ -94,6 +99,16 @@ describe("in French", () => {
       "one set at bodyweight",
       of("classic", "A", [20, 10], [null, 10]),
       "2 × 10, repos 1 min 30",
+    ],
+    [
+      "a range",
+      of("classic", "A", [30, [8, 12]], [30, [8, 12]]),
+      "2 × 8-12 à 30 kg, repos 1 min 30",
+    ],
+    [
+      "ranges that are not the same",
+      of("classic", "A", [30, [8, 12]], [30, 8]),
+      "2 séries à 30 kg, repos 1 min 30",
     ],
     ["a top set and the others", TOP_SET, "1 × 5 à 60 kg, puis 3 × 8 à 50 kg"],
     ["a bi-set", group("bi_set", 3, 90, "A", "B"), "3 séries, repos 1 min 30"],
@@ -145,6 +160,9 @@ describe("in French", () => {
     expect(
       namesOf(of("classic", "A", [30, 10], [30, 10], [40, 10], [30, 10]))
     ).toEqual(["1 à 2", "3", "4"])
+    expect(
+      namesOf(of("classic", "A", [30, [8, 12]], [30, [8, 12]], [30, 8]))
+    ).toEqual(["1 à 2", "3"])
     // A back-off set is never on the line of the top set, even when it says the same.
     expect(namesOf(of("top_set", "A", [30, 10], [30, 10]))).toEqual([
       "Top set",

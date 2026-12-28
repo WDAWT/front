@@ -53,9 +53,9 @@ test("a day needs a meal first", async ({ page }) => {
   await page.getByRole("link", { name: "Créer un repas" }).click()
   await expect(page).toHaveURL("/me/meals?add")
   await expect(page.getByLabel("Nom")).toBeVisible()
-  // Closing it stays on the meals.
   await page.keyboard.press("Escape")
-  await expect(page).toHaveURL("/me/meals")
+  // Its address opened nothing: only the page is left.
+  await expect(page).toHaveURL("/me/days")
 })
 
 test("a day is created, and its total follows its meals", async ({ page }) => {
@@ -335,12 +335,18 @@ test("a link to a meal that left its day opens the day, which closes at once", a
   await expect(page).toHaveURL("/me/days")
   await expect(sheet(page, "Journée ON")).toBeHidden()
 
-  // With a meal that is there, only the meal closes.
+  // With a meal that is there, the arrow only closes the meal.
+  await page.goto(`/me/days?day=${day.id}&meal=${breakfast.id}`)
+  await sheet(page, breakfast.name)
+    .getByRole("button", { name: "Revenir à Journée ON" })
+    .click()
+  await expect(page).toHaveURL(`/me/days?day=${day.id}`)
+  await expect(sheet(page, "Journée ON")).toBeVisible()
+
   await page.goto(`/me/days?day=${day.id}&meal=${breakfast.id}`)
   await expect(sheet(page, breakfast.name)).toBeVisible()
   await page.keyboard.press("Escape")
-  await expect(page).toHaveURL(`/me/days?day=${day.id}`)
-  await expect(sheet(page, "Journée ON")).toBeVisible()
+  await expect(page).toHaveURL("/me/days")
 })
 
 test("a meal deleted elsewhere leaves the day being typed", async ({

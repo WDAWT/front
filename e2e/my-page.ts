@@ -2,7 +2,7 @@ import { expect, type Page } from "@playwright/test"
 
 import type { components } from "../src/api/schema.d.ts"
 
-import { callApi, signUp, SUPPLEMENT } from "./helpers.ts"
+import { callApi, dayInParis, signUp, SUPPLEMENT } from "./helpers.ts"
 
 // What the tests of `/me` look for.
 
@@ -82,3 +82,25 @@ export const addWorkout = (page: Page, workout: object) =>
 
 export const addDay = (page: Page, day: object) =>
   callApi<DietDay>(page, "POST", "/diet-days", day)
+
+export type WorkoutLog = Schemas["WorkoutLogResponse"]
+
+/** It was done as planned, or with this weight everywhere. */
+export const addLog = (
+  page: Page,
+  { id, tasks }: Workout,
+  done_on = dayInParis(),
+  weight?: number
+) =>
+  callApi<WorkoutLog>(page, "POST", `/workouts/${id}/logs`, {
+    done_on,
+    tasks: tasks.map(({ method, rounds, exercises }) => ({
+      method,
+      exercises: exercises.map(({ exercise_id, sets }) => ({
+        exercise_id,
+        sets: (rounds ? Array(rounds).fill(sets[0]) : sets).map(
+          ({ weight_kg, reps }) => ({ weight_kg: weight ?? weight_kg, reps })
+        ),
+      })),
+    })),
+  })

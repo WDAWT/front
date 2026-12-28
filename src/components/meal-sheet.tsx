@@ -10,6 +10,7 @@ import {
   NutritionHeads,
 } from "@/components/nutrition-table"
 import { SupplementMini } from "@/components/supplement-mini"
+import type { SheetBack } from "@/components/ui/sheet"
 import { Table, TableBody, TableHead } from "@/components/ui/table"
 import { amountOf } from "@/lib/dose"
 import { foodName } from "@/lib/foods"
@@ -20,12 +21,19 @@ type MealSheetProps = {
   isOpen: boolean
   /** Still there while the sheet closes. */
   meal?: Meal
+  back?: SheetBack
   onClose: (reason: string) => void
   /** At the bottom, for its owner or an admin. */
   buttons?: ReactNode
 }
 
-export function MealSheet({ isOpen, meal, onClose, buttons }: MealSheetProps) {
+export function MealSheet({
+  isOpen,
+  meal,
+  back,
+  onClose,
+  buttons,
+}: MealSheetProps) {
   const { t, i18n } = useTranslation()
 
   return (
@@ -33,6 +41,7 @@ export function MealSheet({ isOpen, meal, onClose, buttons }: MealSheetProps) {
       isOpen={isOpen}
       onClose={onClose}
       item={meal}
+      back={back}
       text={
         meal && meal.foods.length > 0
           ? t("meal.foodWeight", {

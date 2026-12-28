@@ -73,6 +73,13 @@
   --color-carbs: var(--carbs);
   --color-protein: var(--protein);
   --color-fat: var(--fat);
+  /* The curves of a chart, checked for colour-blind readers. Each one also has its own mark. */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-6: var(--chart-6);
   --color-segment: var(--segment);
   --color-knob: var(--knob);
   --color-knob-on: var(--knob-on);
@@ -135,6 +142,12 @@
   --carbs: #93dcc0;
   --protein: #10a877;
   --fat: #0b3b2e;
+  --chart-1: #10a877;
+  --chart-2: #f47230;
+  --chart-3: #257de0;
+  --chart-4: #f2a600;
+  --chart-5: #6a4ce2;
+  --chart-6: #ee7fac;
   --segment: #ffffff;
   --knob: #ffffff;
   --knob-on: #ffffff;
@@ -180,6 +193,12 @@
   --carbs: #1f6b51;
   --protein: #34d399;
   --fat: #d7f7ea;
+  --chart-1: #1fb981;
+  --chart-2: #e76624;
+  --chart-3: #338ced;
+  --chart-4: #d28e05;
+  --chart-5: #9887ef;
+  --chart-6: #e24d8b;
   --segment: #3a3a42;
   --knob-on: #0c1210;
   --warning: #2f2512;

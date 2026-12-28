@@ -31,10 +31,14 @@ export function listText(names: string[], language: string): string {
 }
 
 /** « Poulet et riz (copie) ». A long name is cut: the copy must fit too. */
-export function copyName(name: string, t: TFunction): string {
-  const room = LONGEST_NAME - t("meal.copyName", { name: "" }).length
+export function copyName(
+  name: string,
+  t: TFunction,
+  text: "meal.copyName" | "chart.copyName" = "meal.copyName"
+): string {
+  const room = LONGEST_NAME - t(text, { name: "" }).length
   const letters = [...name]
   const start =
     letters.length > room ? letters.slice(0, room).join("").trimEnd() : name
-  return t("meal.copyName", { name: start })
+  return t(text, { name: start })
 }

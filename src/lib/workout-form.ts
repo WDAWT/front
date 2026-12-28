@@ -30,7 +30,15 @@ export function workoutOf(fields: WorkoutFields): NewWorkout {
   return {
     name: fields.name.trim(),
     description: fields.description.trim() || null,
-    tasks: fields.tasks,
+    tasks: fields.tasks.map(({ exercises, ...task }) => ({
+      ...task,
+      // The API knows them by their name, and does not expect the rest.
+      exercises: exercises.map(({ name, muscle, sets }) => ({
+        name,
+        muscle,
+        sets,
+      })),
+    })),
   }
 }
 

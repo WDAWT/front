@@ -4,6 +4,7 @@ import { Link } from "react-router"
 
 import { useMe } from "@/api/me"
 import { useRestockEmails } from "@/api/restock-emails"
+import { BackLink } from "@/components/back-link"
 import { DeleteAccount } from "@/components/delete-account"
 import { EmailForm } from "@/components/email-form"
 import { HealthSettings } from "@/components/health-settings"
@@ -19,20 +20,20 @@ import { StockReminders } from "@/components/stock-reminders"
 import { buttonVariants } from "@/components/ui/button"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { Skeleton } from "@/components/ui/skeleton"
-import { useOpened } from "@/lib/opened"
+import { isUpToDate, useNothingOpened, useOpened } from "@/lib/opened"
 import { useSectionOnceReady } from "@/lib/use-section-once-ready"
 
 export function SettingsPage() {
   const { t } = useTranslation()
-  const { data: me, error, refetch } = useMe()
+  const mine = useMe()
+  const { data: me, error, refetch } = mine
   const { isPending: isWaitingForEmails } = useRestockEmails()
   useSectionOnceReady(me !== undefined && !isWaitingForEmails)
   const [hasNewName, setHasNewName] = useState(false)
   const [hasNewPassword, setHasNewPassword] = useState(false)
   const [hasNewThreshold, setHasNewThreshold] = useState(false)
-  const { parameters, close, setHasChanges, question } = useOpened(
-    () => hasNewName || hasNewPassword || hasNewThreshold
-  )
+  const { parameters, close, goBack, closeSaved, setHasChanges, question } =
+    useOpened(() => hasNewName || hasNewPassword || hasNewThreshold)
   // Once it is confirmed, the address stays. When this happens elsewhere, saving says so: what is
   // being typed does not go away without a word.
   const [wasFixingEmail, setWasFixingEmail] = useState(false)
@@ -41,9 +42,14 @@ export function SettingsPage() {
     !!me &&
     (wasFixingEmail || !me.email_verified)
   if (wasFixingEmail !== isFixingEmail) setWasFixingEmail(isFixingEmail)
+  useNothingOpened(
+    isUpToDate(mine) && parameters.has("fix-email") && !isFixingEmail,
+    closeSaved
+  )
 
   return (
     <div className="mx-auto max-w-233">
+      <BackLink parent="/me" />
       <PageHead title={t("settings.title")}>
         <Link to="/me" className={buttonVariants({ variant: "outline" })}>
           {t("nav.viewProfile")}
@@ -111,7 +117,8 @@ export function SettingsPage() {
             <EmailForm
               email={me.email}
               onChange={setHasChanges}
-              onClose={close}
+              onClose={goBack}
+              onSaved={closeSaved}
             />
           )}
           <LeaveQuestion question={question} />

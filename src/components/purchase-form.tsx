@@ -31,6 +31,9 @@ type PurchaseFormProps = {
   supplement: MySupplement
   /** What was bought the last time. People often buy the same again. */
   lastQuantity?: number
+  /** Only what is typed: the rest follows the last purchase. */
+  typed: Partial<PurchaseFields>
+  onType: (typed: Partial<PurchaseFields>) => void
   /** Says if something would be lost by leaving. Must stay the same function. */
   onChange: (hasChanges: boolean) => void
 }
@@ -38,6 +41,8 @@ type PurchaseFormProps = {
 export function PurchaseForm({
   supplement,
   lastQuantity,
+  typed,
+  onType,
   onChange,
 }: PurchaseFormProps) {
   const { t, i18n } = useTranslation()
@@ -49,8 +54,6 @@ export function PurchaseForm({
         ? ""
         : formatNumber(lastQuantity, i18n.language, { useGrouping: false }),
   }
-  /** Only what is typed: the rest follows the last purchase. */
-  const [typed, setTyped] = useState<Partial<PurchaseFields>>({})
   const fields = { ...suggested, ...typed }
   const [error, setError] = useState<PurchaseError>()
   const [isPending, setIsPending] = useState(false)
@@ -63,7 +66,7 @@ export function PurchaseForm({
   )
 
   function type(changes: Partial<PurchaseFields>) {
-    setTyped({ ...typed, ...changes })
+    onType({ ...typed, ...changes })
     setError(undefined)
   }
 
@@ -78,7 +81,7 @@ export function PurchaseForm({
         purchased_on: fields.purchased_on,
         quantity: parseAmount(fields.quantity)!,
       })
-      setTyped({})
+      onType({})
     } catch (failure) {
       const message = errorKey(failure)
       const code = failure instanceof ApiError ? failure.code : ""

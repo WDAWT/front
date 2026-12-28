@@ -1,16 +1,21 @@
 import type { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 
+import { ExerciseInput } from "@/components/exercise-input"
 import { Field } from "@/components/ui/field"
 import { Input, UnitInput } from "@/components/ui/input"
 import { NumberField } from "@/components/ui/number-field"
+import type { Exercise } from "@/lib/exercise"
 import {
   countLimits,
   countOf,
+  isNameMissing,
   repsError,
   restError,
   weightError,
   withCount,
+  withDash,
+  withNewName,
   withSet,
   type SetFields,
   type TaskFields,
@@ -25,6 +30,10 @@ export type TaskFieldsProps = {
   fields: TaskFields
   onChange: (fields: TaskFields) => void
   isTried: boolean
+  /** The exercises of the member, once they are known. */
+  known?: Exercise[]
+  /** While a name has the focus. */
+  onNaming: (isNaming: boolean) => void
 }
 
 type SetInputProps = TaskFieldsProps & {
@@ -34,12 +43,43 @@ type SetInputProps = TaskFieldsProps & {
   name: string
 }
 
+type ExerciseNameProps = TaskFieldsProps & {
+  exercise: number
+  autoFocus: boolean
+  placeholder: string
+  "aria-label"?: string
+}
+
+export function ExerciseName({
+  fields,
+  onChange,
+  isTried,
+  known = [],
+  onNaming,
+  exercise,
+  ...props
+}: ExerciseNameProps) {
+  const names = fields.exercises.map(({ name }) => name)
+  return (
+    <ExerciseInput
+      value={names[exercise]}
+      onChange={(name) => onChange(withNewName(fields, exercise, name))}
+      exercises={known}
+      others={names.toSpliced(exercise, 1)}
+      aria-invalid={isTried && isNameMissing(fields.exercises[exercise])}
+      onFocus={() => onNaming(true)}
+      onBlur={() => onNaming(false)}
+      {...props}
+    />
+  )
+}
+
 /** How many sets, back-off sets or rounds. */
 export function CountField({
   label,
   fields,
   onChange,
-}: Omit<TaskFieldsProps, "isTried"> & { label: string }) {
+}: Pick<TaskFieldsProps, "fields" | "onChange"> & { label: string }) {
   const { t } = useTranslation()
   const replace = useReplaced(fields, onChange)
 
@@ -92,8 +132,10 @@ export function RepsInput(props: SetInputProps) {
   return (
     <Input
       aria-label={t("task.repsOf", { name: props.name })}
-      inputMode="numeric"
+      // With a comma or a point, which write the dash of a range.
+      inputMode="decimal"
       {...field}
+      onValueChange={(text) => field.onValueChange(withDash(text))}
       className={numberClassName}
     />
   )

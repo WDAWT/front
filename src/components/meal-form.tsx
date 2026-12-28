@@ -62,6 +62,7 @@ type MealFormProps = {
   /** Says if something would be lost by leaving. Must stay the same function. */
   onChange: (hasChanges: boolean) => void
   onClose: () => void
+  onSaved: () => void
 }
 
 /** The inside of a dialog. */
@@ -71,6 +72,7 @@ export function MealForm({
   setBack,
   onChange,
   onClose,
+  onSaved,
 }: MealFormProps) {
   const { t, i18n } = useTranslation()
   const { language } = i18n
@@ -190,7 +192,7 @@ export function MealForm({
       }
       if (isShown.current) {
         onChange(false)
-        onClose()
+        onSaved()
       }
     } catch (error) {
       const code = error instanceof ApiError ? error.code : ""

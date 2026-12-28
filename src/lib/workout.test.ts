@@ -63,7 +63,15 @@ test("a workout goes to the form and back to the API", () => {
   expect(workoutOf(workoutFieldsOf(PUSH))).toEqual({
     name: PUSH.name,
     description: PUSH.description,
-    tasks: PUSH.tasks,
+    // The API finds each exercise by its name.
+    tasks: PUSH.tasks.map((task) => ({
+      ...task,
+      exercises: task.exercises.map(({ name, muscle, sets }) => ({
+        name,
+        muscle,
+        sets,
+      })),
+    })),
   })
   expect(
     workoutOf({ name: " Push ", description: " ", tasks: PUSH.tasks })

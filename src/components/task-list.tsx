@@ -7,35 +7,70 @@ import { Table, TableBody, TableHead } from "@/components/ui/table"
 import {
   capsOf,
   isGroup,
+  repsText,
   restText,
   setRows,
   taskHead,
   weightText,
+  type Cap,
+  type Method,
   type Task,
 } from "@/lib/task"
 import { cn } from "@/lib/utils"
 
+type TaskHeadProps = {
+  rank: number
+  method: Method
+  caps: Cap[]
+  className?: string
+  children: string
+}
+
+/** The title of a task: its place, its name, its capsules and its method. */
+export function TaskHead({
+  rank,
+  method,
+  caps,
+  className,
+  children,
+}: TaskHeadProps) {
+  const { t } = useTranslation()
+
+  return (
+    <div
+      className={cn(
+        "flex items-center gap-x-2.5 gap-y-1.5 max-md:flex-wrap md:gap-x-3",
+        className
+      )}
+    >
+      <span className="min-w-3 shrink-0 font-strong text-muted-foreground tabular-nums">
+        {rank}
+      </span>
+      <h3 className="min-w-0 flex-1 text-heading font-strong wrap-anywhere max-md:basis-[calc(100%-30px)]">
+        {children}
+      </h3>
+      <TaskGlyph caps={caps} className="max-md:ml-5.5 max-md:h-5.5" />
+      <Badge>{t(`task.${method}`)}</Badge>
+    </div>
+  )
+}
+
 /** The tasks of a workout, to read: each one with its sets, or with its exercises. */
 export function TaskList({ tasks }: { tasks: Task[] }) {
-  const { t, i18n } = useTranslation()
+  const { i18n } = useTranslation()
 
   return (
     <ol className="grid gap-7">
       {tasks.map((task, index) => (
         <li key={index} className="min-w-0">
-          <div className="mb-2 flex items-center gap-x-2.5 gap-y-1.5 max-md:flex-wrap md:gap-x-3">
-            <span className="min-w-3 shrink-0 font-strong text-muted-foreground tabular-nums">
-              {index + 1}
-            </span>
-            <h3 className="min-w-0 flex-1 text-heading font-strong wrap-anywhere max-md:basis-[calc(100%-30px)]">
-              {taskHead(task, i18n)}
-            </h3>
-            <TaskGlyph
-              caps={capsOf(task)}
-              className="max-md:ml-5.5 max-md:h-5.5"
-            />
-            <Badge>{t(`task.${task.method}`)}</Badge>
-          </div>
+          <TaskHead
+            rank={index + 1}
+            method={task.method}
+            caps={capsOf(task)}
+            className="mb-2"
+          >
+            {taskHead(task, i18n)}
+          </TaskHead>
           {isGroup(task.method) ? (
             <Exercises task={task} />
           ) : (
@@ -74,7 +109,7 @@ function Sets({ task }: { task: Task }) {
             <NumberCell className="max-[360px]:whitespace-normal">
               {weightText(set.weight_kg, i18n)}
             </NumberCell>
-            <NumberCell>{set.reps}</NumberCell>
+            <NumberCell>{repsText(set, i18n)}</NumberCell>
             <NumberCell>
               {set.rest_seconds ? restText(set.rest_seconds, i18n) : "–"}
             </NumberCell>
@@ -109,7 +144,7 @@ function Exercises({ task }: { task: Task }) {
             <NumberCell className="max-[360px]:whitespace-normal">
               {weightText(set.weight_kg, i18n)}
             </NumberCell>
-            <NumberCell>{set.reps}</NumberCell>
+            <NumberCell>{repsText(set, i18n)}</NumberCell>
           </tr>
         ))}
       </TableBody>
@@ -117,7 +152,8 @@ function Exercises({ task }: { task: Task }) {
   )
 }
 
-function Reps() {
+/** The head of their column. */
+export function Reps() {
   const { t } = useTranslation()
 
   return (
@@ -128,5 +164,5 @@ function Reps() {
   )
 }
 
-const bodyClassName = "[&_td,&_th]:h-10.5"
-const nameClassName = "py-2 pr-2.5 leading-[1.4] wrap-anywhere"
+export const bodyClassName = "[&_td,&_th]:h-10.5"
+export const nameClassName = "py-2 pr-2.5 leading-[1.4] wrap-anywhere"

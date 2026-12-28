@@ -362,7 +362,7 @@ test("the form of a day waits for what was just created elsewhere", async ({
     workout: { time: "07:00", workout_id: workout.id },
   })
   // The home page only asks for the days again.
-  await page.getByRole("link", { name: "Accueil" }).click()
+  await page.getByRole("link", { name: "Accueil", exact: true }).click()
   await expect(page).toHaveURL("/")
   const arms = await addWorkout(page, ARMS)
   const [{ meals }] = await listMine(page)
@@ -423,7 +423,9 @@ test("a visitor reads the workout of a day, and cannot choose another one", asyn
   await link(visitor, "Jambes").click()
   await expect(sheet(visitor, "Jambes")).toContainText("2 tâches")
   await expect(sheet(visitor, "Jambes").getByRole("link")).toHaveCount(0)
-  await visitor.keyboard.press("Escape")
+  await sheet(visitor, "Jambes")
+    .getByRole("button", { name: "Revenir à Lundi", exact: true })
+    .click()
   await expect(sheet(visitor, "Jambes")).toBeHidden()
   await expect(sheet(visitor, "Lundi ON")).toBeVisible()
 

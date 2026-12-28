@@ -12,7 +12,7 @@ import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { showErrorToast } from "@/components/ui/toast"
 import { errorKey } from "@/lib/errors"
 import { ADD_POST_ID, cardId, PAGES, rightsOn } from "@/lib/feedback"
-import { useOpened, useOpenedForm } from "@/lib/opened"
+import { useNothingOpened, useOpened, useOpenedForm } from "@/lib/opened"
 import { useLatest } from "@/lib/use-latest"
 import { useStatusForm } from "@/lib/use-status-form"
 
@@ -29,10 +29,11 @@ type OpenedPostProps = {
 export function OpenedPost({ category, me, today, onAdded }: OpenedPostProps) {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { parameters, close, closeSaved, setHasChanges, question } = useOpened()
+  const { parameters, close, goBack, closeSaved, setHasChanges, question } =
+    useOpened()
   const id = parameters.get("post")
   // It may be on another page of the list, or in the other tab.
-  const { post, error } = usePost(id ?? parameters.get("edit"))
+  const { post, error, isGone } = usePost(id ?? parameters.get("edit"))
   const shownPost = useLatest(post)
 
   // Nothing else says that it could not be read.
@@ -60,9 +61,15 @@ export function OpenedPost({ category, me, today, onAdded }: OpenedPostProps) {
     parameters,
     post && rightsOn(post, me).canEdit ? [post] : []
   )
+  // Without the right to edit it, nothing opens either.
+  const isKnown = isGone || (post !== undefined && me !== undefined)
+  useNothingOpened(
+    (isGone && id !== null) || (form.isMissing && isKnown),
+    closeSaved
+  )
 
-  function closeForm(saved = category) {
-    if (saved === category) close()
+  function closeForm(saved: Category) {
+    if (saved === category) closeSaved()
     else void navigate(PAGES[saved], { replace: true })
   }
 
@@ -99,7 +106,8 @@ export function OpenedPost({ category, me, today, onAdded }: OpenedPostProps) {
             category={category}
             onChange={setHasChanges}
             onAdded={onAdded}
-            onClose={closeForm}
+            onClose={goBack}
+            onSaved={closeForm}
           />
           <LeaveQuestion question={question} />
         </DialogContent>

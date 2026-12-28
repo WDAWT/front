@@ -14,15 +14,21 @@ type DeleteWorkoutProps = {
   deleting?: Deleting<Workout, DietDay>
   /** An admin deletes the one of someone else, and cannot pick another one for its days. */
   isOfSomeoneElse?: boolean
+  /** It was already validated: what was done of it stays. */
+  wasDone?: boolean
   /** Shows the page without it. */
   refresh: () => Promise<unknown>
+  /** Closes what showed it. */
+  onDeleted: () => void
   onClose: () => void
 }
 
 export function DeleteWorkout({
   deleting,
   isOfSomeoneElse,
+  wasDone,
   refresh,
+  onDeleted,
   onClose,
 }: DeleteWorkoutProps) {
   const { t, i18n } = useTranslation()
@@ -31,6 +37,13 @@ export function DeleteWorkout({
   const { item: workout, holders } = shown
   const days = daysWithWorkout(holders, workout.id).map(({ name }) => name)
 
+  const keeps = wasDone ? ` ${t("workout.deleteKeeps")}` : ""
+  const text = {
+    count: days.length,
+    days: listText(days, i18n.language),
+    keeps,
+  }
+
   return (
     <DeleteQuestion
       isOpen={deleting !== undefined}
@@ -38,22 +51,17 @@ export function DeleteWorkout({
       title={t("supplement.deleteTitle", { name: workout.name })}
       text={
         days.length === 0
-          ? t("workout.deleteUnused")
-          : t(
-              isOfSomeoneElse
-                ? "workout.deleteUsedAdmin"
-                : "workout.deleteUsed",
-              {
-                count: days.length,
-                days: listText(days, i18n.language),
-              }
-            )
+          ? t("workout.deleteUnused", { keeps })
+          : isOfSomeoneElse
+            ? t("workout.deleteUsedAdmin", text)
+            : t("workout.deleteUsed", text)
       }
       onConfirm={async () => {
         await deleteWorkout(workout.id)
         await refresh()
         showToast(t("workout.deleted"))
         onClose()
+        onDeleted()
       }}
       onOutdated={refresh}
     />

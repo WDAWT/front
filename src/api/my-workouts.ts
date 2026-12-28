@@ -4,6 +4,7 @@ import { queryClient } from "@/lib/query-client"
 
 import { api, dataOf } from "./client"
 import { refreshMyDietDays } from "./my-diet-days"
+import { refreshMyTraining } from "./my-training"
 import type { components } from "./schema"
 
 const QUERY_KEY = ["my-workouts"]
@@ -24,7 +25,7 @@ export function useMyWorkouts({ subscribed = true } = {}) {
 }
 
 /**
- * To call when a workout changes. Its days change with it.
+ * To call when a workout changes, or one of its exercises. The days that hold it change with it.
  *
  * Never fails: without an answer, the page keeps what it shows.
  */
@@ -36,6 +37,7 @@ export async function refreshMyWorkouts(): Promise<void> {
       refetchType: "all",
     }),
     refreshMyDietDays(),
+    refreshMyTraining(),
   ])
 }
 

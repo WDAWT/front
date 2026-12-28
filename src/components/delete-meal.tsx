@@ -14,10 +14,17 @@ type DeleteMealProps = {
   deleting?: Deleting<Meal, DietDay>
   /** Shows the page without it. */
   refresh: () => Promise<unknown>
+  /** Closes what showed it. */
+  onDeleted: () => void
   onClose: () => void
 }
 
-export function DeleteMeal({ deleting, refresh, onClose }: DeleteMealProps) {
+export function DeleteMeal({
+  deleting,
+  refresh,
+  onDeleted,
+  onClose,
+}: DeleteMealProps) {
   const { t, i18n } = useTranslation()
   const shown = useLatest(deleting)
   if (!shown) return null
@@ -42,6 +49,7 @@ export function DeleteMeal({ deleting, refresh, onClose }: DeleteMealProps) {
         await refresh()
         showToast(t("meal.deleted"))
         onClose()
+        onDeleted()
       }}
       onOutdated={refresh}
     />

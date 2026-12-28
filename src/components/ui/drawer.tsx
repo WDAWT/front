@@ -9,11 +9,14 @@ export const Drawer = DrawerPrimitive.Root
 type DrawerContentProps = DrawerPrimitive.Popup.Props & {
   /** The button that closes it is above a picture: it is quieter above a text. */
   hasPhoto?: boolean
+  /** It takes the place of the one under it: the page is not darker for that. */
+  isAbove?: boolean
 }
 
 /** Comes from the bottom of a phone, and goes away with the finger. */
 export function DrawerContent({
   hasPhoto = false,
+  isAbove = false,
   className,
   finalFocus,
   children,
@@ -24,8 +27,8 @@ export function DrawerContent({
   return (
     <DrawerPrimitive.Portal>
       <DrawerPrimitive.Backdrop
-        // Above another drawer too: a meal above its day.
-        forceRender
+        // The one under it already has one.
+        forceRender={!isAbove}
         className="fixed inset-0 z-50 bg-overlay opacity-[calc(1-var(--drawer-swipe-progress))] transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0"
       />
       <DrawerPrimitive.Viewport className="fixed inset-0 z-50 flex items-end">

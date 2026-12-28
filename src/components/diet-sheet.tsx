@@ -5,7 +5,13 @@ import { EnergySplit } from "@/components/energy-split"
 import { Nutrients } from "@/components/nutrients"
 import { DialogTitle } from "@/components/ui/dialog"
 import { Figure } from "@/components/ui/figure"
-import { Sheet, SheetBody, SheetFooter } from "@/components/ui/sheet"
+import {
+  Sheet,
+  SheetBody,
+  SheetFooter,
+  SheetHead,
+  type SheetBack,
+} from "@/components/ui/sheet"
 import { energyText, hasEnergy, type Totals } from "@/lib/nutrition"
 
 type DietSheetProps = {
@@ -15,6 +21,7 @@ type DietSheetProps = {
   item?: { name: string; description: string | null; totals: Totals }
   /** After its name. */
   chip?: ReactNode
+  back?: SheetBack
   /** Under the energy. */
   text?: string
   /** At the bottom, for its owner or an admin. */
@@ -31,6 +38,7 @@ export function DietSheet({
   onClose,
   item,
   chip,
+  back,
   text,
   buttons,
   children,
@@ -41,7 +49,7 @@ export function DietSheet({
       {item && (
         <>
           <SheetBody>
-            <DietSheetHead item={item} chip={chip} />
+            <DietSheetHead item={item} chip={chip} back={back} />
             {hasEnergy(item.totals) && (
               <Band totals={item.totals} text={text} />
             )}
@@ -58,11 +66,12 @@ export function DietSheet({
 type DietSheetHeadProps = {
   item: { name: string; description: string | null }
   chip?: ReactNode
+  back?: SheetBack
 }
 
-export function DietSheetHead({ item, chip }: DietSheetHeadProps) {
+export function DietSheetHead({ item, chip, back }: DietSheetHeadProps) {
   return (
-    <div className="pr-12 wrap-anywhere">
+    <SheetHead back={back}>
       <DialogTitle className="text-2xl font-bold max-md:text-[22px]">
         {item.name}
         {chip}
@@ -72,7 +81,7 @@ export function DietSheetHead({ item, chip }: DietSheetHeadProps) {
           {item.description}
         </p>
       )}
-    </div>
+    </SheetHead>
   )
 }
 

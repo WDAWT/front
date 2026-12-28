@@ -33,7 +33,13 @@ export function isNotFound(error: unknown): boolean {
   )
 }
 
-const OUTDATED = ["not_found", "forbidden", "feedback_locked", "votes_closed"]
+const OUTDATED = [
+  "not_found",
+  "forbidden",
+  "feedback_locked",
+  "votes_closed",
+  "exercise_in_use",
+]
 
 /** The page shows something that is not there any more, or not like this: it must be refreshed. */
 export function isOutdated(error: unknown): boolean {

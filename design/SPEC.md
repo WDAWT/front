@@ -2,7 +2,7 @@
 
 What each screen does, what it asks the API and how it behaves. The sizes that are not here are in `html/mockup.css`. The look mixes two directions of the first mockups: the compact layout of B and the emerald colours of C.
 
-It describes v0.6.0: v0.1, then v0.2.0, Full Diet, with the meals, the diet days, the tabs of a profile and the home page, then v0.3.0, with the ideas and the bugs of the members, the forgotten password and the confirmation of an e-mail address, then v0.4.0, with the health entries, then v0.5.0, with the workouts and the kinds of days, then the restock e-mails and the calendar, whose screens the maintainer approved on December 27, 2026. It was written for the API at commit [`0df2e49`](https://github.com/WDAWT/back/commit/0df2e49) of `develop`. When the API has changed since, the API is right: say so to the maintainer before building the screen.
+It describes v0.7.0: v0.1, then v0.2.0, Full Diet, with the meals, the diet days, the tabs of a profile and the home page, then v0.3.0, with the ideas and the bugs of the members, the forgotten password and the confirmation of an e-mail address, then v0.4.0, with the health entries, then v0.5.0, with the workouts and the kinds of days, then v0.6.0, with the restock e-mails and the calendar, then the exercises, the validated workouts, the charts and the way back, whose screens the maintainer approved on December 28, 2026. It was written for the API at commit [`de5502e`](https://github.com/WDAWT/back/commit/de5502e) of `develop`. When the API has changed since, the API is right: say so to the maintainer before building the screen.
 
 1. [Screens](#1-screens)
 2. [Addresses](#2-addresses)
@@ -25,8 +25,8 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `login-dark` | `/login` | Visitor | dark | 1440 × 900 |
 | `register-errors-light` | `/register` | After a refused registration (`username_taken`) and a password that is too short | light | 1440 × 900 |
 | `register-dark` | `/register` | Visitor | dark | 1440 × 900 |
-| `home-light` | `/` | Camille, who has four days. Whole page | light | 1440 × 1997 |
-| `home-dark` | `/` | Whole page | dark | 1440 × 1997 |
+| `home-light` | `/` | Camille, who has four days. Whole page | light | 1440 × 2030 |
+| `home-dark` | `/` | Whole page | dark | 1440 × 2030 |
 | `home-first-light` | `/` | A member who has no day yet. Whole page | light | 1440 × 1540 |
 | `home-visitor-light` | `/` | Visitor: no day of their own, no profile menu, no bell. Whole page | light | 1440 × 1108 |
 | `home-create-light` | `/` | Click « Créer » | light | 1440 × 900 |
@@ -37,7 +37,7 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `public-profile-admin-light` | `/users/:userId` | Théo's page, as an admin: adds the button that deletes the account | light | 1440 × 900 |
 | `public-meals-light` | `/users/:userId/meals` | Whole page | light | 1440 × 1090 |
 | `public-meals-dark` | `/users/:userId/meals` | Whole page | dark | 1440 × 1090 |
-| `public-days-light` | `/users/:userId/days` | Whole page | light | 1440 × 911 |
+| `public-days-light` | `/users/:userId/days` | Whole page | light | 1440 × 915 |
 | `supplement-public-light` | `/users/:userId?supplement=:id` | Click a card of Théo's page | light | 1440 × 900 |
 | `supplement-public-dark` | `/users/:userId?supplement=:id` | Click a card of Théo's page | dark | 1440 × 900 |
 | `meal-public-light` | `/users/:userId/meals?meal=:id` | Click a meal of Théo | light | 1440 × 900 |
@@ -46,7 +46,7 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `my-profile-dark` | `/me` | Camille's own page. Whole page | dark | 1440 × 1030 |
 | `my-profile-english-light` | `/me` | In English, with the profile menu open | light | 1440 × 900 |
 | `my-profile-empty-light` | `/me` | New account: no picture, no cover, no supplement, reminders off, bell open | light | 1440 × 900 |
-| `my-meals-light` | `/me/meals` | Whole page | light | 1440 × 1120 |
+| `my-meals-light` | `/me/meals` | Whole page | light | 1440 × 1123 |
 | `my-meals-empty-light` | `/me/meals` | New account, without a meal | light | 1440 × 700 |
 | `my-days-light` | `/me/days` | Whole page | light | 1440 × 1240 |
 | `my-days-dark` | `/me/days` | Whole page | dark | 1440 × 1240 |
@@ -76,8 +76,8 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `day-edit-light` | `/me/days?edit=:id` | « Modifier » in the day, or on the home page | light | 1440 × 1300 |
 | `day-delete-light` | `/me/days` | « Supprimer » in the day | light | 1440 × 900 |
 | `days-reorder-light` | `/me/days?reorder` | « Ranger » | light | 1440 × 900 |
-| `settings-light` | `/settings` | Whole page | light | 1440 × 2325 |
-| `settings-dark` | `/settings` | Whole page | dark | 1440 × 2325 |
+| `settings-light` | `/settings` | Whole page | light | 1440 × 2350 |
+| `settings-dark` | `/settings` | Whole page | dark | 1440 × 2350 |
 | `account-delete-light` | `/settings` | Last button of the page | light | 1440 × 900 |
 | `forgotten-password-light` | `/forgotten-password` | « Mot de passe oublié ? » on the login page | light | 1440 × 900 |
 | `forgotten-password-dark` | `/forgotten-password` | The same | dark | 1440 × 900 |
@@ -91,12 +91,12 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `confirm-email-done-light` | `/confirm-email#token=…` | After « Confirmer mon adresse » | light | 1440 × 900 |
 | `confirm-email-expired-light` | `/confirm-email#token=…` | The same, with a link that no longer works (`invalid_link`) | light | 1440 × 900 |
 | `home-unconfirmed-light` | `/` | A member whose address is not confirmed yet | light | 1440 × 900 |
-| `settings-unconfirmed-light` | `/settings` | The same member. Whole page | light | 1440 × 2418 |
+| `settings-unconfirmed-light` | `/settings` | The same member. Whole page | light | 1440 × 2443 |
 | `email-fix-light` | `/settings?fix-email` | « Corriger l'adresse » | light | 1440 × 900 |
-| `feedback-light` | `/feedback` | The ideas, the most voted first. Whole page | light | 1440 × 1530 |
-| `feedback-dark` | `/feedback` | Whole page | dark | 1440 × 1530 |
-| `feedback-english-light` | `/feedback` | In English. Whole page | light | 1440 × 1530 |
-| `feedback-bugs-light` | `/feedback/bugs` | Whole page | light | 1440 × 1022 |
+| `feedback-light` | `/feedback` | The ideas, the most voted first. Whole page | light | 1440 × 1533 |
+| `feedback-dark` | `/feedback` | Whole page | dark | 1440 × 1533 |
+| `feedback-english-light` | `/feedback` | In English. Whole page | light | 1440 × 1533 |
+| `feedback-bugs-light` | `/feedback/bugs` | Whole page | light | 1440 × 1026 |
 | `feedback-mine-light` | `/feedback` | « À moi » | light | 1440 × 700 |
 | `feedback-empty-light` | `/feedback` | Nobody has written anything yet | light | 1440 × 700 |
 | `post-voted-light` | `/feedback?post=:id` | The idea of someone else, with my vote | light | 1440 × 900 |
@@ -116,7 +116,7 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `home-health-light` | `/` | My entry of the day is filled in | light | 1440 × 1010 |
 | `home-health-dark` | `/` | The same | dark | 1440 × 1010 |
 | `home-health-weekly-light` | `/` | A member who fills in an entry a week, and has not yet | light | 1440 × 1010 |
-| `my-health-light` | `/me/health` | Camille fills in an entry a day, and shares them. Whole page | light | 1440 × 2024 |
+| `my-health-light` | `/me/health` | Camille fills in an entry a day, and shares them. Whole page | light | 1440 × 2028 |
 | `my-health-english-light` | `/me/health` | In English | light | 1440 × 900 |
 | `my-health-private-light` | `/me/health` | The sharing is off | light | 1440 × 900 |
 | `my-health-empty-light` | `/me/health` | No entry yet. Whole page | light | 1440 × 700 |
@@ -129,16 +129,16 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `health-edit-light` | `/me/health?edit=:id` | « Modifier » in my entry | light | 1440 × 1300 |
 | `health-edit-dark` | `/me/health?edit=:id` | The same | dark | 1440 × 1300 |
 | `health-edit-english-light` | `/me/health?edit=:id` | The same, in English | light | 1440 × 1300 |
-| `public-health-light` | `/users/:userId/health` | Théo fills in an entry a week, and shares them. Whole page | light | 1440 × 1070 |
+| `public-health-light` | `/users/:userId/health` | Théo fills in an entry a week, and shares them. Whole page | light | 1440 × 1074 |
 | `public-health-private-light` | `/users/:userId/health` | Sarah does not share hers (`health_private`). Whole page | light | 1440 × 720 |
-| `public-health-visitor-light` | `/users/:userId/health` | Visitor, on Théo's page. Whole page | light | 1440 × 777 |
+| `public-health-visitor-light` | `/users/:userId/health` | Visitor, on Théo's page. Whole page | light | 1440 × 781 |
 | `health-public-light` | `/users/:userId/health?entry=:id` | Click an entry of Théo | light | 1440 × 900 |
-| `settings-health-private-light` | `/settings` | An entry a week, and the sharing is off. Whole page | light | 1440 × 2325 |
+| `settings-health-private-light` | `/settings` | An entry a week, and the sharing is off. Whole page | light | 1440 × 2350 |
 | `health-share-light` | `/settings` | The switch of the sharing, to turn it on again | light | 1440 × 900 |
 | `home-training-light` | `/` | The day that is chosen only holds a workout. Whole page | light | 1440 × 1739 |
-| `my-workouts-light` | `/me/workouts` | Whole page | light | 1440 × 988 |
-| `my-workouts-dark` | `/me/workouts` | Whole page | dark | 1440 × 988 |
-| `my-workouts-english-light` | `/me/workouts` | In English. Whole page | light | 1440 × 988 |
+| `my-workouts-light` | `/me/workouts` | Whole page | light | 1440 × 992 |
+| `my-workouts-dark` | `/me/workouts` | Whole page | dark | 1440 × 992 |
+| `my-workouts-english-light` | `/me/workouts` | In English. Whole page | light | 1440 × 992 |
 | `my-workouts-empty-light` | `/me/workouts` | New account, without a workout. Whole page | light | 1440 × 640 |
 | `public-workouts-light` | `/users/:userId/workouts` | Whole page | light | 1440 × 900 |
 | `workout-mine-light` | `/me/workouts?workout=:id` | Click one of your workouts | light | 1440 × 1400 |
@@ -169,13 +169,13 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `day-edit-off-light` | `/me/days?edit=:id` | « Modifier » in a day with meals only | light | 1440 × 1100 |
 | `day-edit-training-light` | `/me/days?edit=:id` | « Modifier » in a day that only holds a workout | light | 1440 × 900 |
 | `day-edit-kind-light` | `/me/days?edit=:id` | The same form as `day-edit-light`, after « Entraînement » | light | 1440 × 1000 |
-| `settings-restock-light` | `/settings` | The e-mails are on, and three supplements wait for the first one. Whole page | light | 1440 × 2553 |
-| `settings-restock-dark` | `/settings` | The same | dark | 1440 × 2553 |
-| `settings-restock-english-light` | `/settings` | The same, in English | light | 1440 × 2575 |
-| `settings-restock-other-light` | `/settings` | A threshold of 45 days. Whole page | light | 1440 × 2668 |
-| `settings-restock-error-light` | `/settings` | « Enregistrer » after typing 5. Whole page | light | 1440 × 2610 |
-| `settings-restock-connected-light` | `/settings` | A calendar reads the address. Whole page | light | 1440 × 2499 |
-| `settings-restock-file-light` | `/settings` | Only the file was downloaded. Whole page | light | 1440 × 2515 |
+| `settings-restock-light` | `/settings` | The e-mails are on, and three supplements wait for the first one. Whole page | light | 1440 × 2578 |
+| `settings-restock-dark` | `/settings` | The same | dark | 1440 × 2578 |
+| `settings-restock-english-light` | `/settings` | The same, in English | light | 1440 × 2579 |
+| `settings-restock-other-light` | `/settings` | A threshold of 45 days. Whole page | light | 1440 × 2693 |
+| `settings-restock-error-light` | `/settings` | « Enregistrer » after typing 5. Whole page | light | 1440 × 2634 |
+| `settings-restock-connected-light` | `/settings` | A calendar reads the address. Whole page | light | 1440 × 2524 |
+| `settings-restock-file-light` | `/settings` | Only the file was downloaded. Whole page | light | 1440 × 2540 |
 | `calendar-address-light` | `/settings` | « Changer l'adresse secrète » | light | 1440 × 900 |
 | `calendar-light` | `/calendar#token=…` | What the button of the e-mail opens | light | 1440 × 900 |
 | `calendar-dark` | `/calendar#token=…` | The same | dark | 1440 × 900 |
@@ -187,19 +187,62 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `calendar-outdated-light` | `/calendar#token=…` | The file was downloaded, then the day changed | light | 1440 × 900 |
 | `calendar-empty-light` | `/calendar#token=…` | No reminder yet | light | 1440 × 900 |
 | `calendar-gone-light` | `/calendar#token=…` | The address has changed | light | 1440 × 900 |
+| `progress-light` | `/me/progress` | Four charts on the screen: each number is one that the page remembers | light | 1440 × 900 |
+| `progress-two-light` | `/me/progress` | Two charts | light | 1440 × 900 |
+| `progress-one-light` | `/me/progress` | One chart, with the pointer over a day | light | 1440 × 900 |
+| `progress-six-light` | `/me/progress` | Six charts | light | 1440 × 900 |
+| `progress-dark` | `/me/progress` | Four charts, with the pointer over a week | dark | 1440 × 900 |
+| `progress-english-light` | `/me/progress` | In English, with the pointer over a day | light | 1440 × 900 |
+| `progress-six-months-light` | `/me/progress` | « 6 mois »: the period of all the charts that have none of their own | light | 1440 × 900 |
+| `chart-menu-light` | `/me/progress` | « Plus » on the first chart | light | 1440 × 900 |
+| `chart-table-light` | `/me/progress` | « Voir les chiffres » in this menu | light | 1440 × 900 |
+| `chart-week-light` | `/me/progress` | The volume of the week, with the pointer over a muscle | light | 1440 × 900 |
+| `chart-last-week-light` | `/me/progress` | « Semaine précédente » on the volume of the week | light | 1440 × 900 |
+| `charts-reorder-light` | `/me/progress?reorder` | « Ranger » | light | 1440 × 900 |
+| `chart-delete-light` | `/me/progress` | « Supprimer » in the menu of a chart | light | 1440 × 900 |
+| `progress-empty-light` | `/me/progress` | No validated workout yet | light | 1440 × 900 |
+| `progress-no-chart-light` | `/me/progress` | Every chart is deleted | light | 1440 × 900 |
+| `progress-no-muscle-light` | `/me/progress` | Just after the update: no exercise has a muscle yet | light | 1440 × 900 |
+| `chart-add-light` | `/me/progress?add` | « Ajouter un graphique »: the templates | light | 1440 × 900 |
+| `chart-form-methods-light` | `/me/progress?add` | The first template | light | 1440 × 1000 |
+| `chart-form-compare-light` | `/me/progress?add` | The second one | light | 1440 × 1000 |
+| `chart-form-two-light` | `/me/progress?add` | The third one | light | 1440 × 1000 |
+| `chart-form-week-light` | `/me/progress?add` | The fourth one | light | 1440 × 1000 |
+| `chart-form-errors-light` | `/me/progress?add` | The last one, then « Ajouter le graphique » | light | 1440 × 1000 |
+| `chart-form-options-light` | `/me/progress?chart=:id` | « Configurer », then « Plus d'options » | light | 1440 × 1420 |
+| `chart-form-dark` | `/me/progress?chart=:id` | « Configurer » | dark | 1440 × 1000 |
+| `home-workout-done-light` | `/` | The workout of the day on screen was validated today | light | 1440 × 1000 |
+| `workout-validate-light` | `/me/workouts?validate=:id` | « Valider la séance » in the sheet of a workout | light | 1440 × 1820 |
+| `workout-validate-errors-light` | `/me/workouts?validate=:id` | A range instead of a number, then « Valider la séance » | light | 1440 × 1000 |
+| `history-light` | `/me/progress/history` | Whole page | light | 1440 × 1354 |
+| `log-light` | `/me/progress/history?log=:id` | Click a workout of the history | light | 1440 × 1500 |
+| `log-edit-light` | `/me/progress/history?edit=:id` | « Modifier » in this sheet | light | 1440 × 1800 |
+| `log-delete-light` | `/me/progress/history?log=:id` | « Supprimer » in this sheet | light | 1440 × 900 |
+| `log-from-workout-light` | `/me/workouts?workout=:id&log=:id` | « Voir » in the sheet of a workout: the arrow comes back to it | light | 1440 × 1300 |
+| `exercises-light` | `/me/workouts?exercises` | « Mes exercices » | light | 1440 × 1300 |
+| `exercises-no-muscle-light` | `/me/progress?exercises` | « Choisir les muscles », when no exercise has one | light | 1440 × 1300 |
+| `exercise-add-light` | `/me/workouts?exercises` | « Créer un exercice » | light | 1440 × 900 |
+| `exercise-merge-light` | `/me/workouts?exercises` | The pencil of an exercise, then the name of another one | light | 1440 × 900 |
+| `exercise-used-light` | `/me/workouts?exercises` | The bin of an exercise that a workout uses | light | 1440 × 900 |
+| `task-suggestions-light` | `/me/workouts?add` | « Classique », while typing the name of an exercise | light | 1440 × 900 |
+| `task-range-light` | `/me/workouts?edit=:id` | A task with a range of repetitions | light | 1440 × 1000 |
+| `back-progress-light` | `/me/progress` | « Ma progression » on the home page: the arrow says where one comes from | light | 1440 × 900 |
+| `back-login-light` | `/login` | « Se connecter » on the page of Théo | light | 1440 × 900 |
+| `back-calendar-light` | `/calendar#token=…` | « Ajouter à mon calendrier » in the settings | light | 1440 × 900 |
+| `back-meal-light` | `/me/days?day=:id&meal=:id` | A meal opened from a day: the arrow comes back to it | light | 1440 × 960 |
 | `mobile-login-light` | `/login` | Visitor | light | 390 × 844 |
-| `mobile-home-light` | `/` | Whole page | light | 390 × 3708 |
+| `mobile-home-light` | `/` | Whole page | light | 390 × 3892 |
 | `mobile-home-dark` | `/` | Logged in | dark | 390 × 844 |
 | `mobile-profile-menu-light` | `/` | Tap the avatar | light | 390 × 844 |
 | `mobile-notifications-light` | `/` | Tap the bell | light | 390 × 844 |
 | `mobile-public-profile-light` | `/users/:userId` | Théo's page | light | 390 × 844 |
-| `mobile-public-days-light` | `/users/:userId/days` | Whole page | light | 390 × 1175 |
+| `mobile-public-days-light` | `/users/:userId/days` | Whole page | light | 390 × 1223 |
 | `mobile-supplement-public-dark` | `/users/:userId?supplement=:id` | Tap a card: the sheet comes from the bottom | dark | 390 × 844 |
 | `mobile-meal-public-light` | `/users/:userId/meals?meal=:id` | Tap a meal: the sheet comes from the bottom | light | 390 × 844 |
-| `mobile-my-profile-light` | `/me` | Whole page | light | 390 × 1840 |
-| `mobile-my-profile-dark` | `/me` | Whole page | dark | 390 × 1840 |
-| `mobile-my-meals-light` | `/me/meals` | Whole page | light | 390 × 2170 |
-| `mobile-my-days-dark` | `/me/days` | Whole page | dark | 390 × 2100 |
+| `mobile-my-profile-light` | `/me` | Whole page | light | 390 × 1882 |
+| `mobile-my-profile-dark` | `/me` | Whole page | dark | 390 × 1882 |
+| `mobile-my-meals-light` | `/me/meals` | Whole page | light | 390 × 2205 |
+| `mobile-my-days-dark` | `/me/days` | Whole page | dark | 390 × 2148 |
 | `mobile-supplement-stock-low-light` | `/me?supplement=:id&tab=stock` | A supplement that runs out within 7 days | light | 390 × 844 |
 | `mobile-supplement-add-dark` | `/me?add` | The form takes the whole screen | dark | 390 × 844 |
 | `mobile-meal-search-dark` | `/me/meals?add` | The form takes the whole screen, while looking for a food | dark | 390 × 844 |
@@ -207,21 +250,19 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `mobile-food-add-light` | `/me/meals?add` | « Créer » under a search that found nothing. Shown while typing | light | 390 × 844 |
 | `mobile-day-mine-dark` | `/me/days?day=:id` | Tap one of your days: the sheet comes from the bottom | dark | 390 × 844 |
 | `mobile-day-edit-light` | `/me/days?edit=:id` | The whole form | light | 390 × 1560 |
-| `mobile-settings-light` | `/settings` | Whole page | light | 390 × 2981 |
+| `mobile-settings-light` | `/settings` | Whole page | light | 390 × 3003 |
 | `mobile-forgotten-password-light` | `/forgotten-password` | « Mot de passe oublié ? » on the login page | light | 390 × 844 |
 | `mobile-forgotten-password-sent-light` | `/forgotten-password` | After « Envoyer le lien » | light | 390 × 844 |
 | `mobile-reset-password-dark` | `/reset-password#token=…` | The link of the e-mail | dark | 390 × 844 |
 | `mobile-home-unconfirmed-light` | `/` | A member whose address is not confirmed yet | light | 390 × 844 |
 | `mobile-email-fix-light` | `/settings?fix-email` | « Corriger l'adresse » | light | 390 × 844 |
-| `mobile-feedback-light` | `/feedback` | Whole page | light | 390 × 2034 |
+| `mobile-feedback-light` | `/feedback` | Whole page | light | 390 × 2055 |
 | `mobile-feedback-bugs-dark` | `/feedback/bugs` | The bugs | dark | 390 × 844 |
 | `mobile-post-mine-light` | `/feedback?post=:id` | Tap one of my ideas: the sheet comes from the bottom | light | 390 × 844 |
 | `mobile-post-add-light` | `/feedback?add` | The form takes the whole screen | light | 390 × 844 |
 | `mobile-post-locked-light` | `/feedback?edit=:id` | After « Enregistrer », when an admin has just taken it | light | 390 × 844 |
 | `mobile-post-decline-light` | `/feedback?post=:id` | An admin, after « Abandonné » | light | 390 × 844 |
-
-In the pictures of dialogs and menus, the page behind stops at the bottom of the window. The site scrolls normally.
-| `mobile-home-health-light` | `/` | My entry of the day is filled in. Whole page | light | 390 × 3823 |
+| `mobile-home-health-light` | `/` | My entry of the day is filled in. Whole page | light | 390 × 4006 |
 | `mobile-my-health-light` | `/me/health` | The first of my entries | light | 390 × 1600 |
 | `mobile-health-add-light` | `/me/health?add` | The form takes the whole screen | light | 390 × 1200 |
 | `mobile-health-add-week-light` | `/me/health?add` | The same, for a member who fills in an entry a week | light | 390 × 1200 |
@@ -230,19 +271,36 @@ In the pictures of dialogs and menus, the page behind stops at the bottom of the
 | `mobile-public-health-private-light` | `/users/:userId/health` | Sarah does not share hers | light | 390 × 844 |
 | `mobile-health-share-light` | `/settings` | The switch of the sharing, to turn it on again | light | 390 × 844 |
 | `mobile-home-training-dark` | `/` | The day that is chosen only holds a workout | dark | 390 × 1500 |
-| `mobile-my-workouts-light` | `/me/workouts` | Whole page | light | 390 × 1574 |
+| `mobile-my-workouts-light` | `/me/workouts` | Whole page | light | 390 × 1680 |
 | `mobile-workout-mine-dark` | `/me/workouts?workout=:id` | Tap one of your workouts: the sheet comes from the bottom | dark | 390 × 2100 |
 | `mobile-workout-methods-light` | `/me/workouts?add` | « Ajouter une tâche »: the method first | light | 390 × 844 |
 | `mobile-workout-edit-light` | `/me/workouts?edit=:id` | The whole form | light | 390 × 1200 |
 | `mobile-task-top-set-light` | `/me/workouts?edit=:id` | The whole form of a task | light | 390 × 960 |
 | `mobile-task-circuit-light` | `/me/workouts?edit=:id` | The whole form of a task | light | 390 × 1100 |
 | `mobile-day-training-light` | `/me/days?day=:id` | A day that only holds a workout | light | 390 × 1300 |
-| `mobile-settings-restock-light` | `/settings` | The e-mails are on. Whole page | light | 390 × 3371 |
-| `mobile-settings-restock-connected-light` | `/settings` | A calendar reads the address. Whole page | light | 390 × 3312 |
+| `mobile-settings-restock-light` | `/settings` | The e-mails are on. Whole page | light | 390 × 3393 |
+| `mobile-settings-restock-connected-light` | `/settings` | A calendar reads the address. Whole page | light | 390 × 3334 |
 | `mobile-calendar-light` | `/calendar#token=…` | What the button of the e-mail opens | light | 390 × 844 |
 | `mobile-calendar-apple-light` | `/calendar#token=…` | After « Apple Calendrier » | light | 390 × 844 |
 | `mobile-calendar-more-light` | `/calendar#token=…` | « Ça ne marche pas ? » | light | 390 × 1044 |
 | `mobile-calendar-outdated-dark` | `/calendar#token=…` | The file was downloaded, then the day changed | dark | 390 × 844 |
+| `mobile-progress-light` | `/me/progress` | Two charts on the screen, among 1, 2 and 3. Whole page | light | 390 × 2144 |
+| `mobile-progress-one-light` | `/me/progress` | One chart | light | 390 × 844 |
+| `mobile-progress-three-light` | `/me/progress` | Three charts | light | 390 × 844 |
+| `mobile-progress-dark` | `/me/progress` | Two charts, after touching a day | dark | 390 × 844 |
+| `mobile-chart-menu-light` | `/me/progress` | « Plus » on the first chart | light | 390 × 844 |
+| `mobile-chart-add-light` | `/me/progress?add` | The templates | light | 390 × 844 |
+| `mobile-chart-form-light` | `/me/progress?add` | The first template: the chart is at the top | light | 390 × 1500 |
+| `mobile-chart-form-options-light` | `/me/progress?chart=:id` | « Configurer », then « Plus d'options » | light | 390 × 2300 |
+| `mobile-progress-empty-light` | `/me/progress` | No validated workout yet | light | 390 × 844 |
+| `mobile-history-light` | `/me/progress/history` | Whole page | light | 390 × 1676 |
+| `mobile-log-light` | `/me/progress/history?log=:id` | Tap a workout of the history | light | 390 × 1500 |
+| `mobile-workout-validate-light` | `/me/workouts?validate=:id` | « Valider la séance » in the sheet of a workout | light | 390 × 1500 |
+| `mobile-exercises-light` | `/me/workouts?exercises` | « Exercices » above the workouts | light | 390 × 844 |
+| `mobile-task-suggestions-light` | `/me/workouts?add` | « Bi-set », while typing the name of an exercise | light | 390 × 844 |
+| `mobile-back-meal-light` | `/me/days?day=:id&meal=:id` | A meal opened from a day | light | 390 × 844 |
+
+In the pictures of dialogs and menus, the page behind stops at the bottom of the window. The site scrolls normally.
 
 ## 2. Addresses
 
@@ -258,6 +316,7 @@ In the pictures of dialogs and menus, the page behind stops at the bottom of the
 | `/users/:userId/health` | The health entries of a member | everyone, but a visitor only reads that they are for members. Your own leads to `/me/health` |
 | `/me` | My profile, on the supplements | logged in |
 | `/me/meals`, `/me/workouts`, `/me/days`, `/me/health` | The other tabs of my profile | logged in |
+| `/me/progress`, `/me/progress/history` | My progress: my charts, then every workout that I validated. Nobody else can see them | logged in |
 | `/settings` | Edit my profile. `?fix-email` opens the correction of an address that is not confirmed yet, `#reminders` shows the section of the stock reminders, and `#health` the one of the health entries | logged in |
 | `/feedback`, `/feedback/bugs` | The ideas and the bugs of the members | logged in |
 | anything else | Page not found | everyone |
@@ -273,16 +332,30 @@ What is open on a profile is in the address, so that a link can be shared and th
 | | `?foods` | my foods (`/me/meals` only) |
 | Workouts | `?workout=:id` | a workout |
 | | `?add`, `?edit=:id`, `?copy=:id` | the form of a workout: empty, filled, or filled as a new one (`/me/workouts` only) |
+| | `?validate=:id` | the form that validates a workout (`/me/workouts` only) |
+| | `?log=:id`, `?workout=:id&log=:id` | a validated workout, alone or above its workout (`/me/workouts` only) |
+| | `?edit-log=:id` | its form (`/me/workouts` only, where `?edit=:id` is the form of a workout) |
+| | `?exercises` | my exercises (`/me/workouts` only) |
 | Days | `?day=:id` | a day |
-| | `?day=:id&meal=:id`, `?day=:id&workout=:id` | a meal or the workout of that day. Closing it goes back to the day |
+| | `?day=:id&meal=:id`, `?day=:id&workout=:id` | a meal or the workout of that day. The arrow goes back to the day |
 | | `?add`, `?edit=:id`, `?copy=:id` | the form of a day (`/me/days` only) |
 | | `?reorder` | the order of my days (`/me/days` only) |
 | Health | `?entry=:id` | a health entry |
 | | `?add`, `?edit=:id` | the form of a health entry: empty or filled (`/me/health` only). The day that is chosen in it is not in the address |
 
+« Ma progression » does the same:
+
+| Tab | Address | What it opens |
+|---|---|---|
+| Charts | `?add`, `?chart=:id` | the form of a chart: from a template, or filled |
+| | `?reorder` | the order of my charts |
+| | `?exercises` | my exercises, to pick their muscles |
+| History | `?log=:id` | a validated workout |
+| | `?edit=:id` | its form |
+
 An idea or a bug works the same way, on both tabs of its page: `?post=:id` opens it, `?add` the empty form and `?edit=:id` the filled one, for its author and only while it is pending. The order and the filter are not in the address.
 
-The form of a food is a step of the form of a meal, or of my foods. It has no address: opening it must never lose the meal being typed. So are a task, a step of the form of a workout, and a new workout, a step of the form of a day.
+The form of a food is a step of the form of a meal, or of my foods. It has no address: opening it must never lose the meal being typed. So are the settings of a chart that starts from a template, a task, a step of the form of a workout, and a new workout, a step of the form of a day.
 
 A visitor who opens a page for members goes to `/login?next=…`, then comes back.
 
@@ -290,7 +363,7 @@ A visitor who opens a page for members goes to `/login?next=…`, then comes bac
 
 ### Colours
 
-They are the tokens of `theme.css`. Three of them, `--carbs`, `--protein` and `--fat`, come from the capsules and only say what brings the calories.
+They are the tokens of `theme.css`. The six colours of the curves, `chart-1` to `chart-6`, and `--c1` to `--c6` in `mockup.css`, are only for the charts. They were checked for colour-blind readers in both themes, and each curve also has its own mark. Three others, `--carbs`, `--protein` and `--fat`, come from the capsules and only say what brings the calories.
 
 ### Text
 
@@ -325,6 +398,9 @@ Figtree everywhere, except « ≥ », which its package does not have: this sign
 | Foods of a meal, tasks of a workout, times and meals of a day on a card, numbers of a member | `text-sm leading-[1.45]` | |
 | « Glucides, Protéines, Fibres, Lipides », source of the values | `text-hint` | |
 | Hours under the rack | `text-xs font-normal` | |
+| Way back, above the title | `text-sm font-semibold text-muted-foreground` | |
+| Name of a chart, name of a validated workout in the history | `text-name font-strong`, `text-base font-strong` | |
+| Figures of a scale, days under a chart | 12.5px, `font-medium` for the figures | |
 | Name of a health entry on a card, hours of sleep in its sheet | `text-name font-strong`, 26px `font-bold` | |
 | Scores of a health entry, on a card and in the form | `text-sm`, `font-strong` or `font-semibold` for the figure | |
 | Scores in the sheet of a health entry | `text-base`, `font-strong` for the figure | `text-sm` |
@@ -345,7 +421,7 @@ Figures that line up use `tabular-nums`. The other sizes are in `html/mockup.css
 
 ### Icons
 
-The sizes are above. The ones that always mean the same thing: `utensils` for a meal, `dumbbell` for a workout, `calendar-days` for a day, `pill` for a supplement, `apple` for my foods, `arrow-up-down` to reorder, `arrow-up` and `arrow-down` to move a day, a task or an exercise, `search`, and `copy` to duplicate. For the ideas and the bugs: `lightbulb` for an idea and for their page, `bug` for a bug, `arrow-up` to vote, and for each status `clock`, `hammer`, `check` and `ban`, in the order of section 6. `mail` for what arrives by e-mail and `lock` for what no longer changes. `heart-pulse` for the health entries, `eye` when they are shared and `lock` when they are private.
+The sizes are above. The ones that always mean the same thing: `utensils` for a meal, `dumbbell` for a workout, `calendar-days` for a day, `pill` for a supplement, `apple` for my foods, `arrow-up-down` to reorder, `arrow-up` and `arrow-down` to move a day, a task or an exercise, `search`, and `copy` to duplicate. For the ideas and the bugs: `lightbulb` for an idea and for their page, `bug` for a bug, `arrow-up` to vote, and for each status `clock`, `hammer`, `check` and `ban`, in the order of section 6. `mail` for what arrives by e-mail and `lock` for what no longer changes. `heart-pulse` for the health entries, `eye` when they are shared and `lock` when they are private. `chart-line` for my progress, `trophy` for a record, `list-checks` for my exercises, `sliders-horizontal` to set up a chart, `ellipsis` for its menu, `table-2` for its figures, `merge` for two exercises that become one, `arrow-left` for the way back and `house` for the home page.
 
 ### Phone
 
@@ -355,10 +431,12 @@ The phone layout applies below 768px (`md`). What changes, besides the sizes:
 - members are in two columns, with the avatar above the name; supplements are in one;
 - the cover touches the edges of the screen;
 - the sheets come from the bottom, and every form takes the whole screen;
-- the tabs of a profile have short names and no number, so that the five of them fit. « Mes aliments » and « Ranger mes journées » become wide buttons under them;
+- the tabs of a profile have short names and no number, so that the five of them fit. « Mes aliments » and « Ranger mes journées » become wide buttons under them. So do « Exercices » and « Progression »;
 - the latest days scroll sideways, 306px each, and stop on a card;
 - tables only keep three columns: the name, the amount or the time, and the calories;
 - in the forms of a meal, of a workout and of a day, each line takes two rows;
+- the charts are in one column, 1, 2 or 3 on the screen. The bubble of a chart stays in the middle, and the vertical line says which day it is about;
+- a line of the history has no glyphs;
 - in the login pages, the strip of capsules replaces the left half;
 - the filters of the ideas scroll sideways, up to the edges of the screen. The status of a post goes above its title;
 - the four statuses that an admin chooses from are in two rows;
@@ -431,11 +509,28 @@ The picture, or the first letter of the username on `bg-accent`. It measures 40p
 - **Right:** a moon in light mode or a sun in dark mode, which changes the theme.
 - **Visitor:** « Se connecter » and « Créer un compte » on the left, the language button and the theme on the right.
 
-The profile menu holds the avatar, the username and the e-mail address, then: the home page (« Accueil »), view my profile, edit my profile, add a supplement (« Ajouter un complément »), create a meal (« Créer un repas »), create a workout (« Créer une séance »), create a day (« Créer une journée »), fill in a health entry (« Remplir ma fiche Santé »), the ideas and the bugs (« Idées et bugs »), the language, and log out, which leads to `/login`. Choosing a language keeps the menu open.
+The profile menu holds the avatar, the username and the e-mail address, then: the home page (« Accueil »), view my profile, edit my profile, my progress (« Ma progression »), add a supplement (« Ajouter un complément »), create a meal (« Créer un repas »), create a workout (« Créer une séance »), create a day (« Créer une journée »), fill in a health entry (« Remplir ma fiche Santé »), the ideas and the bugs (« Idées et bugs »), the language, and log out, which leads to `/login`. Choosing a language keeps the menu open.
 
 ### Address to confirm
 
 A band under the bar, on every page, as long as `email_verified` is `false`. « Recevoir un lien » sends one, and the band then says where: `email.reminded`. « Corriger l'adresse » opens `/settings?fix-email`.
+
+### Way back
+
+An arrow and the name of a page, just above the title, the same on every page: « Mon profil ». Screen readers hear `back.to`. It is a link.
+
+- **Where it leads:** the page one comes from on the site, as it was: its tab, its filters, the day that was chosen and the place in the page. It is a step back in the history of the browser, so that both agree. A profile gives its username, and the others `back.home`, `back.me`, `back.progress`, `back.settings` or `back.feedback`.
+- **Without any,** such as a shared link: a public profile, my profile and the ideas lead to the home page, my progress and the settings to my profile.
+- The home page has none: everything starts there. The login pages and the page of the calendar only have one when one comes from a page of the site.
+- The tabs of a page, and what opens above it, are the same page. Going again to a page forgets the ones that came after it: the way back never goes round in circles. Logging out forgets them all.
+- **A window that another page opens on my profile,** such as a meal of the home page: closing it goes back to that page, which keeps its place. Once something was saved or deleted, my profile stays, with its toast. It does not count as a page one came from.
+
+**Windows, one above another:**
+
+- « Annuler » goes back to the window under it: from the form of a meal to its sheet. The cross, the background and the Escape key close them all.
+- A sheet that opens above another one, such as a meal of a day, has the same arrow before its name, `back.step`. So does the form of a chart, `chartForm.backToTemplates`.
+- The Back button of the browser always goes one step back.
+- An address that opens nothing, because what it asks for was deleted or cannot be done yet, gives its place to its page.
 
 ### Notifications
 
@@ -537,6 +632,8 @@ The glyphs of a workout, 8 at most, follow each other on a line: its strip.
 - A rest of 0 is « sans repos ». The rest is only written when all the sets have the same one. In a line of a form, « après les deux » is left out.
 - The exercises of a bi-set or of a superset are joined: « Curl + Dips ». Those of a circuit, and of a whole workout, are a list that keeps their first words, like the foods of a meal.
 
+- A range is « 8-12 »: « 4 × 8-12 à 30 kg ».
+
 ### Workout card
 
 Same grid, padding and hover as a meal card. The whole card is one link.
@@ -554,6 +651,7 @@ Same grid, padding and hover as a meal card. The whole card is one link.
 - A `bg-muted` band: « 5 tâches », « 8 exercices » and the strip.
 - Each task: its rank, its exercise or its rounds, its glyph, a chip with its method, then a table. One row for each set, or for the same set several times in a row: « 1 à 4 », « Top set », « Back-off 1 à 3 ». For a bi-set, a superset or a circuit, one row for each exercise, without a rest.
 - The days that hold it: « Dans 1 journée : Journée ON Push, à 18:00 ».
+- For its owner, in the band: « Valider la séance », or `workout.validateAgain` on the same day. Under it, when it was last validated, with « Voir » which opens it above: `workout.lastDone`, `workout.doneToday` or `workout.neverDone`.
 - **For its owner:** delete, duplicate, edit. **For an admin,** on someone else's: delete. Nothing for the others.
 
 ### Workout form
@@ -583,8 +681,68 @@ It takes the place of the form of the workout, whose content waits behind. « Re
 - One more set copies the last one. One less takes it away.
 - « Changer » goes back to the choice of the method. What was typed stays, as far as the new method has a place for it.
 - **A drop set whose weight does not go down** gets a warning, `task.notLighter`. It is saved all the same.
-- The name of an exercise is a free text of 100 characters at most. There is no list to choose from.
+- **The name of an exercise,** 100 characters at most, is looked for in my exercises while it is typed: 6 at most, the most often done first, each with its best set or its workout. The case does not count, nor do the accents to find one. A name that is not there adds an exercise to the list. A block says so, and asks for its muscle, already suggested from the name (section 6).
+- **Repetitions** are a number, or a range such as « 8-12 ». A comma, a point or a space becomes a dash, because a phone keypad has none.
 - At the bottom, the glyph and the words of the task follow what is typed.
+
+### My exercises
+
+`Dialog` of 880px at most, the whole screen on a phone. An exercise belongs to one member, and lives longer than the workouts that use it.
+
+- A line for each exercise: its name, its workouts or `exercise.inNoWorkout`, its muscle, which is saved at once, the last time it was done and its record. A phone only keeps the name and the muscle. The pencil renames it, and the bin deletes it. The search ignores the case and the accents.
+- **Without a muscle,** its sets count for nobody. A note says how many there are, and « Les remplir d'après les noms » fills in the ones that the site can guess.
+- « Créer un exercice » asks for a name and a muscle. With the name of another one, the site says so and creates nothing.
+- **Renaming** changes the name everywhere: in the workouts, in the history and in the charts. With the name of another exercise, the two become one, after `exercise.mergeText`. One that left the list is only known by the API: then the site offers it after its answer.
+- **Deleting:** an exercise that a workout uses stays, and the window names its workouts. One that was done leaves the list, and its history stays. One that was never done is deleted.
+
+### Validate a workout
+
+`Dialog` of 720px at most, the whole screen on a phone.
+
+- The day, today at first, and never a day to come. Then the tasks of the workout, with as many sets as planned, or as many as there are rounds.
+- **The fields start from the last time** the exercise was done with this method, up to that day. Otherwise, from the workout, with the least of a range. Above them, `log.last`, `log.lastAs` when it was done with another method, or `log.firstTime`. Beside each set, what was planned.
+- A set has a weight in kg, or none at bodyweight, and **a whole number of times**, never a range. The first line fills the next ones, like in the form of a task.
+- A set that was not done is removed, and one more can be added. Without its top set, a task becomes a classic one: its first back-off set is no heavy set. An exercise without any set is not saved: `log.skipped`.
+- At the bottom, the number of sets, then the sets of each muscle.
+- **The workout never changes:** what was done is something else. Saving opens the validated workout, with « Séance validée ».
+- The same form edits a validated workout, from its sheet.
+
+### Validated workout
+
+`Dialog` of 720px at most, `Drawer` from the bottom on a phone.
+
+- The name of the workout on that day, and the day in words. Renaming or deleting the workout later changes nothing here.
+- The band: « 26 séries », `log.improved` for the exercises whose best set is better than the last time, the strip, then the sets of each muscle.
+- The records of that day, 3 at most, then `log.moreRecords`. A record is a set heavier than ever for this exercise with this method, or longer than ever without a weight.
+- Each task, with a table for each exercise: the set, its weight, its repetitions, and what was done at the same place the last time.
+- Delete and edit. Right after validating: edit, and « Voir ma progression ».
+
+### Chart
+
+A card that only draws: every number comes from the API.
+
+- Its name, or one written from its settings (section 6), then one line in words: the indicator, the methods, the workouts and the step.
+- **The legend:** one button for each curve, which hides it or shows it: its mark, its name, its last value and the change since the first one. Not for the bars of a single curve.
+- **Curves:** 2px, with a mark at each point when there are few of them, and always on the last one. The marks tell the curves apart without the colours. **Bars:** 24px at most, the current week or month in half tone.
+- **The scale** has round steps, 4 at most, or 2 on a small chart, and only starts at 0 for bars, for a change in % and when it is asked. Under it, 7 days at most.
+- **The goal** is a dashed line with its value.
+- **Two indicators** are one above the other, over the same days, each with its scale. Never two scales on the same drawing.
+- **The pointer,** a finger or the arrow keys pick a day: a line and a bubble with the value of each curve.
+- « Configurer » opens its form. Its menu shows the figures in a table, duplicates it or deletes it.
+- **The week by muscle:** a capsule for the sets of each muscle, and a mark for the usual week of the period, or for the goal. Two buttons go to the other weeks. The bubble gives the exercises behind a number.
+- **Nothing to draw:** `chart.needsChoice`, `chart.sayMuscles` with a button that opens my exercises, `chart.nothingInPeriod`, `chart.noWeight` when every set was done at bodyweight, or `chart.nothingYet`. Under a chart: the exercises without a muscle, the curves that are not shown, a single point, or the week that is not over.
+
+### Form of a chart
+
+`Dialog` of 1120px at most: the choices on the left, the chart on the right, which follows them at once. On a phone, the whole screen, with the chart at the top.
+
+- « Ajouter un graphique » starts with six templates. The arrow comes back to them.
+- **Muscles or exercises,** in one search: 20 exercises at most. A weight or repetitions need one of them, because 100 kg at the squat and 8 kg at the curl make nothing. The volume, the intensity and the number of workouts add up without any.
+- **Methods:** those that were used. **What is compared:** one or two indicators. A third one replaces the second. **Display:** curves, bars, or the week by muscle for a volume without any exercise. **Period:** the one of the page, or its own.
+- « Plus d'options »: real values or the change in %, one point per workout, week or month, one curve per method, exercise, muscle, workout or for everything, only some workouts, a goal, which a change in % does not have, the marks, the trend, and a scale that starts at 0.
+- **The name** is optional, and its placeholder is the one that the site writes.
+- **The colours:** six, one for each curve. Two curves never share one: they swap. A curve keeps its colour when the others change.
+- The API draws what is typed 300 ms after the last change. What it does not keep any more, such as a split that makes no sense, is what it answers.
 
 ### Kind of a day
 
@@ -671,7 +829,7 @@ Same frame as the form of a meal.
 
 ### Order of my days
 
-`Dialog` of 480px at most: one line for each day, with buttons to move it up and down. « Enregistrer » sends the order. The first day is the one that opens on the home page.
+`Dialog` of 480px at most: one line for each day, with buttons to move it up and down. « Enregistrer » sends the order. The first day is the one that opens on the home page. The charts have the same one, with `chart.reorderTitle` and `chart.reorderHint`.
 
 ### Scores
 
@@ -759,10 +917,12 @@ When an admin takes the post while its author edits it, the API refuses the chan
 
 ### Confirmations and toasts
 
-- `AlertDialog` before deleting a supplement, a meal, a workout, a day, one of your foods, a health entry, an idea or a bug, an account, or your own account, before sharing your health entries again, and before changing the secret address of your calendar. Leaving a form in which something was typed asks for a confirmation too. Nothing else does.
+- `AlertDialog` before deleting a supplement, a meal, a workout, a day, one of your foods, a health entry, an idea or a bug, an exercise, a validated workout, a chart, an account, or your own account, before sharing your health entries again, and before changing the secret address of your calendar. Leaving a form in which something was typed asks for a confirmation too. Nothing else does.
 - The question names what loses it: « Ce repas est dans 3 journées : Journée ON Push, Journée OFF et Dimanche en famille. Il en sera retiré. » `Intl.ListFormat` writes the list. The title is always `supplement.deleteTitle`: « Supprimer Journée ON Push ? ». The days of a workout keep their time: `workout.deleteUsed`, or `workout.deleteUsedAdmin` for an admin. A day says what stays, by its kind: `day.delete_diet`, `day.delete_diet_and_training` or `day.delete_training`. A workout that was deleted does not stay: `day.delete_diet`, or `day.deleteEmpty` without any meal.
 - Toasts stay at the bottom right for 4 seconds, or 6 when they have a button, with a tick on `bg-foreground`.
 - After an action on a meal, a workout or a day: `meal.added`, `workout.added` and `day.added`, with « Voir » which opens it, `meal.deleted`, `workout.deleted`, `day.deleted` and `day.reordered`. A workout that is created from a day says nothing: it is there, already chosen. An edit says `common.saved`.
+- A workout that was already validated adds `workout.deleteKeeps` to its question.
+- After an exercise: `exercise.created`, `exercise.renamed`, `exercise.merged`, `exercise.hidden` or `exercise.deleted`. After a chart: `chart.added`, `chart.duplicated` with « Configurer », `chart.deleted` and `chart.reordered`. After deleting a validated workout: `log.deleted`. Validating or editing one says it beside its name, in its sheet.
 - After a health entry: `health.saved`, with « Voir » which opens it, and `health.deleted`. The title of the question is `health.deleteDayTitle` or `health.deleteWeekTitle`.
 - After an idea: `feedback.ideaSent`, with « Voir » which opens it, `feedback.ideaDeleted`. After a bug: `feedback.bugSent` and `feedback.bugDeleted`. An admin gets `feedback.statusSaved`.
 - After a link to confirm the address, sent from the settings: `email.linkSent`, with that address. « Mot de passe actuel oublié ? » says `auth.sentAgain`: the API never says if a link left.
@@ -805,6 +965,7 @@ The link of the e-mail opens `/confirm-email#token=…`, on any device and witho
 - A day that only holds a workout lists its tasks under it, with their glyphs, their words and their methods. A phone leaves the methods out.
 - On the right, or below on a phone: the total of that day, « À racheter », then « Santé ». A day that only holds a workout has no total.
 - « Santé », under « À racheter »: your entry of today, or of this week, as on a card but without the soreness and the notes. A click opens its sheet on your profile. When it is not filled in, one sentence says so and a button opens the form: `health.intro` and `health.fillFirst` until the first entry, then `health.missingToday` or `health.missingThisWeek` and `health.fill`. « Mes fiches » leads to `/me/health`, from the first entry.
+- « Ma séance », above « Santé »: the workout of the day on screen, when it was last validated, its strip, and « Valider la séance ». Once it is validated today, « Validée, 26 séries, 5 records » opens it. « Ma progression » leads to `/me/progress`. It is not there without a workout, or when it was deleted.
 - « À racheter » lists your supplements that are out of stock or run out within 7 days, the most urgent first, with the words and the colours of the stock line. Each one opens its stock tab.
 
 **Latest days of the members:** the 3 latest ones of the others, from the newest. A card opens `/users/:userId/days?day=:id`.
@@ -823,12 +984,21 @@ The link of the e-mail opens `/confirm-email#token=…`, on any device and witho
 - Five tabs, each with its number, and none at 0: « Compléments alimentaires », « Repas », « Séances », « Journées » and « Santé ». They are links to their addresses, in a `nav`. More tabs may come: nothing may assume that there are five. The number of the workouts is the length of their list: a profile does not have it.
 - The first card of your own tabs, with a « + », opens the form. The one of the workouts says `workout.addFirst` until the first one. A day needs a meal or a workout first: without any, the tab shows the empty rack, `day.needsTitle` and a button for each.
 - Meals and workouts go from the first created to the last, like supplements. Your days follow your order, on your public profile too.
-- « Mes aliments » is on the right of the tabs, on « Repas ». « Ranger » is there on « Journées », from 2 days.
+- « Mes aliments » is on the right of the tabs, on « Repas ». « Ranger » is there on « Journées », from 2 days. « Mes exercices » and « Ma progression » are there on « Séances ».
 - On your own supplements, the cards show your stock. After adding one, a toast offers to add a purchase: it opens the stock tab of the new supplement.
 - **« Santé », on yours:** a line says how often you fill in an entry and who reads them, with « Réglages » which leads to `/settings#health`. The first card opens the form. Its words say what is missing: `health.fillFirst`, `health.fillToday` or `health.fillThisWeek`, then `health.catchUpDay` or `health.catchUpWeek`. It goes away once every day that can be filled is.
 - **« Santé », on the others:** their entries, when they share them. Otherwise `health.privateTitle`, and nothing says how many there are, or if there are any. A visitor reads `health.membersTitle` on every profile, with « Se connecter » which comes back: the site does not say who shares.
 - Health entries go from the newest to the oldest, 12 at a time, then « Voir les fiches plus anciennes » while `total` is larger. The number of the tab is that `total`. It is not there when they are private, and for a visitor.
 - An admin can delete the account of someone else, and then goes back to `/` with the toast `profile.accountDeleted`.
+
+### My progress
+
+- The title, one sentence that says that nobody else sees it, and « Ajouter un graphique ».
+- Two tabs, each with its number: « Graphiques » and « Historique ». They are links to their addresses, in a `nav`.
+- **Charts:** on the right of the tabs, « Ranger » from 2 charts, the period of all the charts that have none of their own, 12 weeks at first, and how many fit on the screen: 1, 2, 4 or 6, and 1, 2 or 3 on a phone. The height of a chart follows the window. Both stay from one visit to the next, on this device. When the last line has a hole, a « + » card fills it.
+- Everyone starts with the charts of the pictures: the API creates none, and an empty page offers to add the first one with `chart.addFirstTitle`.
+- **History:** the validated workouts from the newest to the oldest, month by month: the day, the name with its records, the sets of each muscle, the strip and the number of sets. Load 14, then « Voir les séances plus anciennes » while `total` is larger. A filter keeps one workout, by its name.
+- **Nothing validated yet:** `progress.emptyTitle`, with a button to `/me/workouts`. The tabs stay, without their numbers.
 
 ### Ideas and bugs
 
@@ -893,11 +1063,37 @@ What the button of the restock e-mails opens, without logging in, with a bar of 
 
 ### Workouts and days
 
-- **A workout is a programme,** not a log of what was done. It belongs to one member, and several of their days can hold it.
+- **A workout is a programme.** What was done is a validated workout, which is something else. It belongs to one member, and several of their days can hold it.
 - Everyone can see a workout, visitors included, like a meal. Only its owner can change it. An admin can delete it.
 - A bi-set and a superset work the same way. The first one is for two exercises of the same muscle, the second one for opposite muscles: the site cannot check it, and only says it.
 - Deleting a workout does not delete its days, and does not change their kind. They ask for another one.
 - Weights are in kilograms, with the comma or the point of the language: « 42,5 kg ». A rest is « 45 s », « 1 min » or « 1 min 30 ».
+
+### Exercises and charts
+
+- **An exercise belongs to one member,** and has one main muscle, or none. The 13 names are in `muscle`, in the order to show them. Its performances are only for its owner: neither the members, nor the visitors, nor an admin can see them.
+- **The muscle is suggested from the name,** without its case and its accents, by the first line that matches. The member keeps the last word.
+
+| Words | Muscle |
+|---|---|
+| mollet, calf, calves | `calves` |
+| leg curl, ischio, roumain, romanian, hamstring, good morning | `hamstrings` |
+| hip thrust, swing, fente, lunge, fessier, glute, pont | `glutes` |
+| militaire, epaule, lateral, frontal, shoulder, face pull, oiseau, overhead, arnold | `shoulders` |
+| squat, leg extension, presse, leg press, quadri | `quads` |
+| triceps, dips sur banc, barre au front, skull | `triceps` |
+| avant bras, poignet, wrist, forearm | `forearms` |
+| curl, biceps | `biceps` |
+| shrug, trapeze | `traps` |
+| gainage, crunch, abdo, releve, plank, sit up | `abs` |
+| traction, rowing, tirage, pull up, pulldown, souleve de terre, deadlift, pullover | `back` |
+| couche, bench, pompe, push up, ecarte, pec, dips, incline, decline, fly | `chest` |
+
+- **The volume is a number of sets,** by muscle and by week. Adding up kilos says nothing.
+- **A weight is only compared with the same method:** 100 kg as a top set and 80 kg as back-off sets are two curves. A curve that covers a whole exercise follows its heaviest method, and says which one.
+- **The name of a chart** without one: « Développé couché : charge la plus lourde ». Two choices are joined, and more are counted: `chart.nameOfMore`, `chart.exerciseCount` or `chart.muscleCount`. The week by muscle is `chart.nameOfWeek`.
+- **The name of a curve** is its method when the chart has one exercise, « Développé couché, top set » when it has several, or its exercise, its muscle or its workout.
+- A value is « 62,5 kg », « 12 séries », « 66 % », and « +8 % (62,5 kg) » for a change. The heaviest weight also gives its repetitions: « 62,5 kg × 4 ».
 
 ### Health entries
 
@@ -1003,8 +1199,11 @@ The site always calls `/api/v1/…` on its own address. In development, the Vite
 | Food | `id`, `owner_id` (`null` in the catalogue), `name`, `name_en`, `unit`, `nutrition` |
 | Meal | `id`, `owner_id`, `name`, `description`, `foods` (each with `quantity` and `food`), `supplements` (each with `quantity` and `supplement`: `id`, `name`, `image_url`, `dose_unit`, `nutrition`), `totals` |
 | Diet day | `id`, `owner_id`, `name`, `description`, `created_at`, `kind` (`diet`, `diet_and_training` or `training`), `meals` (each with `time` as `"08:00"` and `meal`), `workout` (`null` for a `diet` day, otherwise `time` and `workout`, which is `null` once it is deleted), `totals` |
-| Workout | `id`, `owner_id`, `name`, `description`, `tasks`, each with `method` (`classic`, `top_set`, `drop_set`, `bi_set`, `superset` or `circuit`), `rounds`, `rest_seconds` and `exercises`, each with `name` and `sets`, each with `weight_kg` (`null` at bodyweight), `reps` and `rest_seconds` |
+| Workout | `id`, `owner_id`, `name`, `description`, `tasks`, each with `method` (`classic`, `top_set`, `drop_set`, `bi_set`, `superset` or `circuit`), `rounds`, `rest_seconds` and `exercises`, each with `exercise_id`, `name`, `muscle` and `sets`, each with `weight_kg` (`null` at bodyweight), `reps`, `reps_max` (the end of a range, or `null`) and `rest_seconds` |
 | Bi-set, superset, circuit | `rounds` and `rest_seconds` are on the task, and each exercise has one set, without a rest. For the other methods they are `null`, there is one exercise, and each set has its rest. The first set of a top set is the heavy one |
+| Exercise in my list | `id`, `name`, `muscle`, `workouts` (their names), `times_done`, `last_done_on`, `best_set` |
+| Validated workout | `id`, `workout_id` (`null` once it is deleted), `workout_name`, `done_on`, `set_count`, `muscles`, `improved_exercises`, `records`, `tasks`, each with `method` and `exercises`, each with its `sets` and `previous`, what was done the last time |
+| Chart | `id`, `name`, its settings, `exercises`, and `data`: the numbers to draw, with `split`, `form`, `by` and `period` once they are settled, `curves` (6 at most) with one series for each indicator, or `week` |
 | Totals | the five values, not rounded, and `has_unknown_fiber` |
 | Supplement | the fields of its form, its stock, and `nutrition`, or `null` |
 | Post | `id`, `author` (`id`, `username` and `avatar_url`, or `null` once the account is deleted), `category`, `title`, `description`, `status`, `decline_reason`, `votes_count`, `voted`, `created_at` |
@@ -1058,13 +1257,16 @@ The body is always `{"code": "…", "message": "…"}`. Show `errors.<code>`, ne
 | `empty_day`, `repeated_meal` | under the meals of the day form |
 | `missing_workout` | under the workout of the day form |
 | `empty_workout`, `invalid_task` | under the tasks of the workout form |
+| `empty_workout_log`, `future_workout` | under the tasks and under the day of the form that validates a workout |
+| `exercise_exists`, `exercise_in_use` | toast, then refresh: another tab has changed the list |
+| `nothing_to_draw` | under the muscles and the exercises of the form of a chart |
 | `invalid_image`, `image_too_large` | under the photo |
 | `invalid_input`, `validation_error` | toast |
 | `forbidden`, `not_found` | toast, then refresh |
 | any other code | toast with `errors.unknown` |
 | no answer at all | toast with `errors.network` |
 
-Check the same rules in the browser first, when the form is sent, to answer without waiting. Its texts are more precise: `errors.nutrition_incomplete`, `errors.nutrition_all_or_none`, `errors.energy_too_high`, `errors.nutrient_out_of_range`, `errors.invalid_amount`, `errors.time_missing`, `errors.title_missing`, `errors.idea_missing`, `errors.bug_missing`, `errors.sleep_too_long`, `errors.workout_time_missing`, `errors.exercise_missing`, `errors.exercises_missing`, `errors.reps_missing`, `errors.too_many_reps`, `errors.invalid_weight` and `errors.invalid_rest`.
+Check the same rules in the browser first, when the form is sent, to answer without waiting. Its texts are more precise: `errors.nutrition_incomplete`, `errors.nutrition_all_or_none`, `errors.energy_too_high`, `errors.nutrient_out_of_range`, `errors.invalid_amount`, `errors.time_missing`, `errors.title_missing`, `errors.idea_missing`, `errors.bug_missing`, `errors.sleep_too_long`, `errors.workout_time_missing`, `errors.exercise_missing`, `errors.exercises_missing`, `errors.reps_missing`, `errors.invalid_reps`, `errors.invalid_goal`, `errors.too_many_reps`, `errors.invalid_weight` and `errors.invalid_rest`.
 
 ### Who calls what
 
@@ -1082,7 +1284,17 @@ Check the same rules in the browser first, when the form is sent, to answer with
 | Find a food | `GET /foods?search=…&limit=10`, logged in. Show the first 5 that are not in the meal | |
 | My foods | `GET /users/me/foods`, `POST /foods`, `PATCH` or `DELETE` on `/foods/:id` | my foods, my meals, my days |
 | Create, edit or delete a meal | `POST /meals`, `PATCH` or `DELETE` on `/meals/:id`. `foods` and `supplements` are sent whole, with `food_id` or `supplement_id` and `quantity` | my meals, my days, my profile |
-| Create, edit or delete a workout | `POST /workouts`, `PATCH` or `DELETE` on `/workouts/:id`. `tasks` is sent whole | my workouts, my days, the latest days |
+| Create, edit or delete a workout | `POST /workouts`, `PATCH` or `DELETE` on `/workouts/:id`. `tasks` is sent whole, each exercise by its name, with its `muscle` when it is a new one | my workouts, my days, the latest days, my exercises |
+| My exercises | `GET /users/me/exercises` | |
+| Create, rename, merge or delete one | `POST /exercises`, `PATCH` or `DELETE` on `/exercises/:id`, `POST /exercises/:id/merge` | my exercises, my workouts, my days, my validated workouts, my charts |
+| Their muscles | `PUT /users/me/exercises/muscles`, with one or several | my exercises, my workouts, my days, my validated workouts, my charts |
+| What to start from when validating | `GET /workouts/:id/last-performances`, or `GET /workout-logs/:id/last-performances` to edit, with `until` for another day | |
+| My validated workouts | `GET /users/me/workout-logs?limit=14&offset=…`, with `workout_name` for a filter, or `workout_id&limit=1` for the last one of a workout | |
+| Validate, edit or delete one | `POST /workouts/:id/logs`, `PATCH` or `DELETE` on `/workout-logs/:id`. `tasks` is sent whole | my validated workouts, my exercises, my charts |
+| Open one that is not in the list | `GET /workout-logs/:id` | |
+| My charts | `GET /users/me/charts?period=…`: one request for the whole page | |
+| Draw what is typed, or another week | `POST /users/me/charts/preview?period=…&week=…` with the settings | |
+| Add, edit, delete or reorder them | `POST /charts`, `PATCH` or `DELETE` on `/charts/:id`, `PUT /users/me/charts/order` | my charts |
 | Create, edit or delete a day | `POST /diet-days`, `PATCH` or `DELETE` on `/diet-days/:id`, with `kind`. `meals` is sent whole, with `time` and `meal_id`, and `[]` when the kind has none. `workout` has `time` and `workout_id`, or is `null` | my days, my profile, the latest days |
 | Reorder my days | `PUT /users/me/diet-days/order`, with all their identifiers | my days |
 | Notifications | `GET /notifications?limit=20&offset=…` | |
@@ -1151,6 +1363,11 @@ An admin is a user whose `roles` contain `admin`. The API checks it again anyway
 - **A reminder whose day is past:** nothing was bought since. `calendar.lastReminder` in the settings, instead of `calendar.nextReminder`.
 - **A calendar without a reminder:** there is nothing to buy, or the first e-mail has not left yet. `calendar.noReminder` in the settings when it is connected, `calendar.empty` on its page.
 - **A file that is outdated:** the settings say `calendar.fileOnly`, as for the right one. On the page, without anything to buy, the note is only there until the day of the file is past.
+- **A name of exercise that another workout already has:** the API keeps the one of the list, with its accents.
+- **An address to a validated workout or to a chart that does not exist,** or that belongs to someone else: the page opens alone.
+- **The workout that is validated has no tasks any more,** or was deleted in another tab: `errors.not_found`.
+- **A chart that cannot load:** the page says so, with « Réessayer ». In the form, the last drawing stays, and the error takes its place under it.
+- **50 charts:** the API refuses another one with `invalid_input`.
 - **No reminder:** « Ça ne marche pas ? » only shows the address. There is no event to put in a file.
 - **A calendar that cannot load:** its error and « Réessayer », under the bar of the page.
 - **A link asked too often:** `errors.too_many_links`. The band stays as it is.
@@ -1159,7 +1376,7 @@ An admin is a user whose `roles` contain `admin`. The API checks it again anyway
 
 `npm run demo` starts the site without a backend, to compare it with the pictures. MSW answers with `design/demo.json`, keeps the changes in memory until the page is reloaded, and serves `design/images` as `/demo`. Camille is logged in, and today is always December 24, 2026. None of it goes into the production build.
 
-`demo.json` holds real answers of the API: `me`, `users`, `mySupplements`, `myFoods`, `foodSearch`, `latestDietDays` and `notifications`, then `profiles`, `supplements`, `meals`, `workouts` and `dietDays` for each user, `restocks` for each supplement of Camille, `feedback` for each category, and `healthEntries` for each user, or `null` when they are private.
+`demo.json` holds real answers of the API: `me`, `users`, `mySupplements`, `myFoods`, `foodSearch`, `latestDietDays` and `notifications`, then `profiles`, `supplements`, `meals`, `workouts` and `dietDays` for each user, `exercises`, `workoutLogs`, `lastPerformances`, `charts` and `chartPreviews` of Camille, `restocks` for each supplement, `feedback` for each category, and `healthEntries` for each user, or `null` when they are private.
 
 ## 9. Order of work
 
@@ -1219,6 +1436,15 @@ v0.6.0, whose lots all come in one pull request:
 | 1. Settings | Reminders in their own section, e-mails, threshold, calendar, its address | `settings-*`, `calendar-address-*` |
 | 2. Calendar | Page without logging in, Apple, Outlook, address, file | `calendar-*` but not `calendar-address-*` |
 
+v0.7.0, whose lots all come in one pull request:
+
+| Lot | Content | Pictures |
+|---|---|---|
+| 1. Way back | Arrow of every page, windows one above another, profile menu | `back-*`, `profile-menu-*`, and every picture of a page that has the arrow |
+| 2. Exercises | List, muscles, merging, suggestions while typing, ranges | `exercises-*`, `exercise-*`, `task-*`, and every picture that shows a range |
+| 3. Validated workouts | Form, sheet, records, history, workout of the day on the home page | `workout-validate-*`, `workout-mine-*`, `log-*`, `history-*`, `home-*` |
+| 4. Charts | Page, cards, templates, form, order | `progress-*`, `chart-*`, `charts-reorder-*` |
+
 The names also stand for their `mobile-` versions.
 
-**Not in this version:** search among the members, a page for `POST /admin/jobs/restock-reminders` and `POST /admin/jobs/restock-emails`, which an admin can call from the documentation of the API, a dated log of what was really eaten or lifted, a list of exercises to choose from, calorie goals, a day planned for each weekday, copying the meal of someone else, a photo of a meal, portions such as « 2 œufs », barcodes and brands, charts, a threshold for each supplement, and Google Calendar. Comments under an idea or a bug, and a visibility for each health entry, are left out on purpose.
+**Not in this version:** search among the members, a page for `POST /admin/jobs/restock-reminders` and `POST /admin/jobs/restock-emails`, which an admin can call from the documentation of the API, a dated log of what was really eaten, calorie goals, a day planned for each weekday, copying the meal of someone else, a photo of a meal, portions such as « 2 œufs », barcodes and brands, a shared list of exercises, several muscles for one exercise, the older versions of a workout, a threshold for each supplement, and Google Calendar. Comments under an idea or a bug, and a visibility for each health entry, are left out on purpose.
