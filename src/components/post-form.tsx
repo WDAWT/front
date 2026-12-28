@@ -57,8 +57,9 @@ type PostFormProps = {
   /** Says if something would be lost by leaving. Must stay the same function. */
   onChange: (hasChanges: boolean) => void
   onAdded: () => void
-  /** With the category of the post, once it is saved. */
-  onClose: (saved?: Category) => void
+  onClose: () => void
+  /** With the category of the post. */
+  onSaved: (category: Category) => void
 }
 
 /** The inside of a dialog. */
@@ -68,6 +69,7 @@ export function PostForm({
   onChange,
   onAdded,
   onClose,
+  onSaved,
 }: PostFormProps) {
   const { t } = useTranslation()
   const open = useOpenOnPage()
@@ -112,7 +114,7 @@ export function PostForm({
       if (isShown.current) {
         if (!post) onAdded()
         onChange(false)
-        onClose(category)
+        onSaved(category)
       }
     } catch (error) {
       const isLocked =
@@ -194,7 +196,7 @@ export function PostForm({
       </DialogBody>
       <DialogFooter>
         {!lockedAs && (
-          <Button variant="outline" onClick={() => onClose()}>
+          <Button variant="outline" onClick={onClose}>
             {t("common.cancel")}
           </Button>
         )}
@@ -203,7 +205,7 @@ export function PostForm({
           type={lockedAs ? "button" : "submit"}
           // Closing does not wait for the list.
           isPending={isSubmitting && !lockedAs}
-          onClick={lockedAs && (() => onClose())}
+          onClick={lockedAs && onClose}
         >
           {t(lockedAs ? "common.close" : submitKey)}
         </Button>

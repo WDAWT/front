@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Log from workout light</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<div class="app shell">
+  <div class="scroll">
+    <header class="nav">
+      <div class="nav-side">
+        <div class="nav-pop">
+          <button class="nav-user" aria-haspopup="menu" aria-label="Ouvrir le menu du profil">
+            <img class="avatar" src="../images/avatar-camille.webp" alt="">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </div>
+        <div class="nav-pop">
+          <button class="icon-btn" aria-haspopup="dialog" aria-label="Notifications, 2 non lues">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="bell"><path d="M10.27 21a2 2 0 0 0 3.46 0"></path><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"></path></svg>
+            <span class="badge-count">2</span>
+          </button>
+        </div>
+      </div>
+      <button class="wordmark" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M6.6 11.3V7a5.4 5.4 0 0 1 10.8 0v4.3z" style="fill: var(--primary)"></path><path d="M6.6 12.7V17a5.4 5.4 0 0 0 10.8 0v-4.3z" style="fill: var(--pill-soft)"></path></g></svg><span class="long">What Drugs Are We Taking</span><span class="short">WDAWT</span></button>
+      <div class="nav-side end">
+        <button class="icon-btn" aria-label="Passer en mode sombre">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="moon"><path d="M20.99 12.49a9 9 0 1 1-9.48-9.48c.41-.02.62.46.4.8a6 6 0 0 0 8.27 8.27c.35-.21.83 0 .81.41"></path></svg>
+        </button>
+      </div>
+    </header>
+    <main class="wrap profile">
+      <button class="back-link" aria-label="Retour&nbsp;: Accueil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="arrow-left"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg><span>Accueil</span></button>
+      <header class="profile-head">
+        <img class="cover" src="../images/couverture-collines.webp" alt="">
+        <div class="profile-id">
+          <img class="avatar" src="../images/avatar-camille.webp" alt="">
+          <div class="profile-name alone"><h1>Camille</h1></div>
+          <div class="profile-actions"><button class="btn btn-outline"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="pencil"><path d="M21.17 6.81a2.82 2.82 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4"></path></svg>Modifier mon profil</button></div>
+        </div>
+      </header>
+      <div class="profile-tabs">
+        <div class="tabs" role="tablist" aria-label="Rubriques du profil">
+          <button role="tab" class=""><span class="long">Compléments alimentaires</span><span class="short">Compléments</span><span class="n">&nbsp;7</span></button><button role="tab" class=""><span class="long">Repas</span><span class="short">Repas</span><span class="n">&nbsp;7</span></button><button role="tab" aria-selected="" class="on"><span class="long">Séances</span><span class="short">Séances</span><span class="n">&nbsp;4</span></button><button role="tab" class=""><span class="long">Journées</span><span class="short">Journées</span><span class="n">&nbsp;4</span></button><button role="tab" class=""><span class="long">Santé</span><span class="short">Santé</span><span class="n">&nbsp;16</span></button>
+        </div>
+        <div class="tab-tools"><button class="link-btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="list-checks"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path></svg>Mes exercices</button><button class="link-btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chart-line"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>Ma progression</button></div>
+      </div>
+      <div class="phone"><div class="phone-tools"><button class="btn btn-outline"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="list-checks"><path d="M13 5h8"></path><path d="M13 12h8"></path><path d="M13 19h8"></path><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path></svg>Exercices</button><button class="btn btn-outline"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chart-line"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>Progression</button></div></div>
+      <section class="supps">
+        <button class="supp supp-add"><span class="plus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="plus"><path d="M5 12h14M12 5v14"></path></svg></span><span>Créer une séance</span></button>
+        <button class="eat">
+          <span class="eat-top"><span class="eat-name">Push</span><span class="eat-kcal">5&nbsp;tâches</span><span class="eat-sub">Pectoraux, épaules et triceps. Dix minutes d'échauffement avant.</span></span>
+          <span class="strip" aria-hidden="true"><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i></span><span class="cap soft" style="height: 68%"><i></i></span><span class="cap soft" style="height: 68%"><i></i></span><span class="cap soft" style="height: 68%"><i></i></span></span><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span></span><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i></span></span><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 70%"><i></i></span><span class="cap" style="height: 40%"><i></i></span></span><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i><i></i></span></span></span>
+          <span class="day-rows task-rows"><span class="day-row"><span>Développé couché</span><span>1 + 3</span></span><span class="day-row"><span>Développé militaire</span><span>4&nbsp;×&nbsp;8-12</span></span><span class="day-row"><span>Élévations latérales + Élévations frontales</span><span>3&nbsp;séries</span></span><span class="day-row"><span>Extension triceps à la poulie</span><span>3&nbsp;séries</span></span><span class="day-row"><span>Pompes, dips sur banc, gainage dynamique</span><span>3&nbsp;tours</span></span></span>
+          <span class="eat-foot"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="calendar-days"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg><span>Journée ON Push</span></span>
+        </button><button class="eat">
+          <span class="eat-top"><span class="eat-name">Jambes</span><span class="eat-kcal">4&nbsp;tâches</span><span class="eat-sub">Squat, soulevé de terre roumain, leg extension, leg curl, mollets debout</span></span>
+          <span class="strip" aria-hidden="true"><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i></span><span class="cap soft" style="height: 68%"><i></i></span><span class="cap soft" style="height: 68%"><i></i></span><span class="cap soft" style="height: 68%"><i></i></span></span><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span></span><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i></span></span><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span></span></span>
+          <span class="day-rows task-rows"><span class="day-row"><span>Squat</span><span>1 + 3</span></span><span class="day-row"><span>Soulevé de terre roumain</span><span>3&nbsp;séries</span></span><span class="day-row"><span>Leg extension + Leg curl</span><span>4&nbsp;séries</span></span><span class="day-row"><span>Mollets debout</span><span>4&nbsp;×&nbsp;15</span></span></span>
+          <span class="eat-foot"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="calendar-days"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M8 13h.01"></path><path d="M12 13h.01"></path><path d="M16 13h.01"></path><path d="M8 17h.01"></path><path d="M12 17h.01"></path><path d="M16 17h.01"></path></svg><span>Samedi jambes</span></span>
+        </button><button class="eat">
+          <span class="eat-top"><span class="eat-name">Pull</span><span class="eat-kcal">3&nbsp;tâches</span><span class="eat-sub">Dos et biceps.</span></span>
+          <span class="strip" aria-hidden="true"><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span></span><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span></span><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i></span></span></span>
+          <span class="day-rows task-rows"><span class="day-row"><span>Tractions</span><span>4&nbsp;×&nbsp;8</span></span><span class="day-row"><span>Rowing barre</span><span>4&nbsp;×&nbsp;10</span></span><span class="day-row"><span>Curl haltères + Extension triceps</span><span>3&nbsp;séries</span></span></span>
+        </button><button class="eat">
+          <span class="eat-top"><span class="eat-name">Circuit express</span><span class="eat-kcal">1&nbsp;tâche</span><span class="eat-sub">Quand je n'ai que vingt minutes.</span></span>
+          <span class="strip" aria-hidden="true"><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i><i></i><i></i><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i><i></i><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i><i></i><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i><i></i><i></i><i></i></span></span></span>
+          <span class="day-rows task-rows"><span class="day-row"><span>Squat sauté, pompes, kettlebell swing, fentes, relevés de jambes</span><span>4&nbsp;tours</span></span></span>
+        </button>
+      </section>
+    </main>
+  </div>
+  <div class="overlay">
+    <button class="scrim" aria-label="Fermer"></button>
+    <div class="dialog" role="dialog" aria-modal="true" aria-label="Push" style="max-width: 720px">
+      <button class="icon-btn dialog-close" aria-label="Fermer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="x"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+      <div class="view">
+        <div class="view-head stepped"><button class="icon-btn step-back" title="Revenir à Push" aria-label="Revenir à Push"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="arrow-left"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg></button><h2>Push</h2><p class="muted">Jeudi 29 octobre</p></div>
+        <div class="band work-band"><div class="band-kcal"><b>26&nbsp;séries</b><span class="muted">En progrès sur 1 exercice</span></div><span class="strip" aria-hidden="true"><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i></span><span class="cap soft" style="height: 68%"><i></i></span><span class="cap soft" style="height: 68%"><i></i></span><span class="cap soft" style="height: 68%"><i></i></span></span><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span></span><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i></span></span><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 70%"><i></i></span><span class="cap" style="height: 40%"><i></i></span></span><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i><i></i></span></span></span><div class="tally" aria-label="Séries par muscle"><span><b>10</b>Épaules</span><span><b>7</b>Pectoraux</span><span><b>6</b>Triceps</span><span><b>3</b>Abdominaux</span></div></div>
+        <div class="records"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="trophy"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"></path><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"></path><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"></path><path d="M4 22h16"></path><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"></path><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"></path></svg><div><b>Un record ce jour-là</b><p><span>Développé couché, back-off</span><b>47,5&nbsp;kg&nbsp;×&nbsp;8</b></p></div></div>
+        <div class="tasks"><section class="task">
+            <div class="task-head"><span class="task-n">1</span><h3>Développé couché</h3><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i></span><span class="cap soft" style="height: 68%"><i></i></span><span class="cap soft" style="height: 68%"><i></i></span><span class="cap soft" style="height: 68%"><i></i></span></span><span class="chip">Top set / Back-off</span></div>
+            <table class="table sets-table did-table">
+              <thead><tr><th scope="col">Série</th><th scope="col" class="num">Poids</th><th scope="col" class="num"><span class="long">Répétitions</span><span class="short">Rép.</span></th><th scope="col" class="num">Avant</th></tr></thead>
+              <tbody><tr class="strong"><th scope="row">Top set</th><td class="num">57,5&nbsp;kg</td><td class="num">5</td><td class="num muted">57,5&nbsp;kg&nbsp;×&nbsp;4</td></tr><tr class=""><th scope="row">Back-off 1<span class="best" title="Record"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="trophy"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"></path><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"></path><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"></path><path d="M4 22h16"></path><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"></path><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"></path></svg><span class="sr">Record</span></span></th><td class="num">47,5&nbsp;kg</td><td class="num">8</td><td class="num muted">45&nbsp;kg&nbsp;×&nbsp;8</td></tr><tr class=""><th scope="row">Back-off 2</th><td class="num">47,5&nbsp;kg</td><td class="num">8</td><td class="num muted">45&nbsp;kg&nbsp;×&nbsp;8</td></tr><tr class=""><th scope="row">Back-off 3</th><td class="num">47,5&nbsp;kg</td><td class="num">8</td><td class="num muted">45&nbsp;kg&nbsp;×&nbsp;8</td></tr></tbody>
+            </table>
+          </section><section class="task">
+            <div class="task-head"><span class="task-n">2</span><h3>Développé militaire</h3><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 100%"><i></i></span></span><span class="chip">Classique</span></div>
+            <table class="table sets-table did-table">
+              <thead><tr><th scope="col">Série</th><th scope="col" class="num">Poids</th><th scope="col" class="num"><span class="long">Répétitions</span><span class="short">Rép.</span></th><th scope="col" class="num">Avant</th></tr></thead>
+              <tbody><tr class=""><th scope="row">Série 1</th><td class="num">27,5&nbsp;kg</td><td class="num">8</td><td class="num muted">27,5&nbsp;kg&nbsp;×&nbsp;8</td></tr><tr class=""><th scope="row">Série 2</th><td class="num">27,5&nbsp;kg</td><td class="num">8</td><td class="num muted">27,5&nbsp;kg&nbsp;×&nbsp;8</td></tr><tr class=""><th scope="row">Série 3</th><td class="num">27,5&nbsp;kg</td><td class="num">8</td><td class="num muted">27,5&nbsp;kg&nbsp;×&nbsp;8</td></tr><tr class=""><th scope="row">Série 4</th><td class="num">27,5&nbsp;kg</td><td class="num">7</td><td class="num muted">27,5&nbsp;kg&nbsp;×&nbsp;7</td></tr></tbody>
+            </table>
+          </section><section class="task">
+            <div class="task-head"><span class="task-n">3</span><h3>Élévations latérales + Élévations frontales</h3><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i></span></span><span class="chip">Bi-set</span></div>
+            <table class="table sets-table did-table">
+              <thead><tr><th scope="col"><b>Élévations latérales</b></th><th scope="col" class="num">Poids</th><th scope="col" class="num"><span class="long">Répétitions</span><span class="short">Rép.</span></th><th scope="col" class="num">Avant</th></tr></thead>
+              <tbody><tr class=""><th scope="row">Tour 1</th><td class="num">7&nbsp;kg</td><td class="num">15</td><td class="num muted">7&nbsp;kg&nbsp;×&nbsp;15</td></tr><tr class=""><th scope="row">Tour 2</th><td class="num">7&nbsp;kg</td><td class="num">14</td><td class="num muted">7&nbsp;kg&nbsp;×&nbsp;14</td></tr><tr class=""><th scope="row">Tour 3</th><td class="num">7&nbsp;kg</td><td class="num">13</td><td class="num muted">7&nbsp;kg&nbsp;×&nbsp;13</td></tr></tbody>
+            </table><table class="table sets-table did-table">
+              <thead><tr><th scope="col"><b>Élévations frontales</b></th><th scope="col" class="num">Poids</th><th scope="col" class="num"><span class="long">Répétitions</span><span class="short">Rép.</span></th><th scope="col" class="num">Avant</th></tr></thead>
+              <tbody><tr class=""><th scope="row">Tour 1</th><td class="num">6&nbsp;kg</td><td class="num">12</td><td class="num muted">6&nbsp;kg&nbsp;×&nbsp;12</td></tr><tr class=""><th scope="row">Tour 2</th><td class="num">6&nbsp;kg</td><td class="num">12</td><td class="num muted">6&nbsp;kg&nbsp;×&nbsp;12</td></tr><tr class=""><th scope="row">Tour 3</th><td class="num">6&nbsp;kg</td><td class="num">12</td><td class="num muted">6&nbsp;kg&nbsp;×&nbsp;12</td></tr></tbody>
+            </table>
+          </section><section class="task">
+            <div class="task-head"><span class="task-n">4</span><h3>Extension triceps à la poulie</h3><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i></span><span class="cap" style="height: 70%"><i></i></span><span class="cap" style="height: 40%"><i></i></span></span><span class="chip">Drop set</span></div>
+            <table class="table sets-table did-table">
+              <thead><tr><th scope="col">Série</th><th scope="col" class="num">Poids</th><th scope="col" class="num"><span class="long">Répétitions</span><span class="short">Rép.</span></th><th scope="col" class="num">Avant</th></tr></thead>
+              <tbody><tr class=""><th scope="row">Série 1</th><td class="num">22,5&nbsp;kg</td><td class="num">10</td><td class="num muted">22,5&nbsp;kg&nbsp;×&nbsp;10</td></tr><tr class=""><th scope="row">Série 2</th><td class="num">17,5&nbsp;kg</td><td class="num">10</td><td class="num muted">17,5&nbsp;kg&nbsp;×&nbsp;10</td></tr><tr class=""><th scope="row">Série 3</th><td class="num">12,5&nbsp;kg</td><td class="num">12</td><td class="num muted">12,5&nbsp;kg&nbsp;×&nbsp;12</td></tr></tbody>
+            </table>
+          </section><section class="task">
+            <div class="task-head"><span class="task-n">5</span><h3>Pompes + Dips sur banc + Gainage dynamique</h3><span class="sets" aria-hidden="true"><span class="cap" style="height: 100%"><i></i><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i><i></i></span><span class="cap" style="height: 100%"><i></i><i></i><i></i></span></span><span class="chip">Circuit</span></div>
+            <table class="table sets-table did-table">
+              <thead><tr><th scope="col"><b>Pompes</b></th><th scope="col" class="num">Poids</th><th scope="col" class="num"><span class="long">Répétitions</span><span class="short">Rép.</span></th><th scope="col" class="num">Avant</th></tr></thead>
+              <tbody><tr class=""><th scope="row">Tour 1</th><td class="num">Poids du corps</td><td class="num">14</td><td class="num muted">14&nbsp;rép.</td></tr><tr class=""><th scope="row">Tour 2</th><td class="num">Poids du corps</td><td class="num">13</td><td class="num muted">13&nbsp;rép.</td></tr><tr class=""><th scope="row">Tour 3</th><td class="num">Poids du corps</td><td class="num">12</td><td class="num muted">12&nbsp;rép.</td></tr></tbody>
+            </table><table class="table sets-table did-table">
+              <thead><tr><th scope="col"><b>Dips sur banc</b></th><th scope="col" class="num">Poids</th><th scope="col" class="num"><span class="long">Répétitions</span><span class="short">Rép.</span></th><th scope="col" class="num">Avant</th></tr></thead>
+              <tbody><tr class=""><th scope="row">Tour 1</th><td class="num">Poids du corps</td><td class="num">11</td><td class="num muted">11&nbsp;rép.</td></tr><tr class=""><th scope="row">Tour 2</th><td class="num">Poids du corps</td><td class="num">10</td><td class="num muted">10&nbsp;rép.</td></tr><tr class=""><th scope="row">Tour 3</th><td class="num">Poids du corps</td><td class="num">9</td><td class="num muted">9&nbsp;rép.</td></tr></tbody>
+            </table><table class="table sets-table did-table">
+              <thead><tr><th scope="col"><b>Gainage dynamique</b></th><th scope="col" class="num">Poids</th><th scope="col" class="num"><span class="long">Répétitions</span><span class="short">Rép.</span></th><th scope="col" class="num">Avant</th></tr></thead>
+              <tbody><tr class=""><th scope="row">Tour 1</th><td class="num">Poids du corps</td><td class="num">18</td><td class="num muted">18&nbsp;rép.</td></tr><tr class=""><th scope="row">Tour 2</th><td class="num">Poids du corps</td><td class="num">18</td><td class="num muted">18&nbsp;rép.</td></tr><tr class=""><th scope="row">Tour 3</th><td class="num">Poids du corps</td><td class="num">18</td><td class="num muted">18&nbsp;rép.</td></tr></tbody>
+            </table>
+        </section></div>
+      </div>
+      <div class="dialog-foot three">
+        <button class="btn btn-danger left"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="trash-2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"></path></svg>Supprimer</button>
+        <button class="btn btn-outline"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="pencil"><path d="M21.17 6.81a2.82 2.82 0 0 0-3.98-3.98L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5zM15 5l4 4"></path></svg>Modifier</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

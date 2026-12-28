@@ -1,4 +1,5 @@
 import { PencilIcon, Trash2Icon } from "lucide-react"
+import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router"
 
@@ -26,7 +27,8 @@ import { SupplementSheet } from "@/components/supplement-sheet"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { today } from "@/lib/dates"
-import { editLink, useOpened } from "@/lib/opened"
+import { editLink, isUpToDate, useNothingOpened, useOpened } from "@/lib/opened"
+import type { PurchaseFields } from "@/lib/purchase"
 import { stockLevel } from "@/lib/stock"
 import { useDeleting } from "@/lib/use-deleting"
 import { useLatest } from "@/lib/use-latest"
@@ -53,16 +55,35 @@ export function MySupplementsPage() {
           />
         )}
       </ProfileGrid>
-      {supplements.data && <Opened supplements={supplements.data} />}
+      {supplements.data && (
+        <Opened
+          supplements={supplements.data}
+          isUpToDate={isUpToDate(supplements)}
+        />
+      )}
     </>
   )
 }
 
 /** What the address opens above the page: a sheet, a form, and what they ask. */
-function Opened({ supplements }: { supplements: MySupplement[] }) {
+function Opened({
+  supplements,
+  isUpToDate,
+}: {
+  supplements: MySupplement[]
+  isUpToDate: boolean
+}) {
   const { t } = useTranslation()
-  const { parameters, tab, showTab, close, setHasChanges, question } =
-    useOpened()
+  const {
+    parameters,
+    tab,
+    showTab,
+    close,
+    goBack,
+    closeSaved,
+    setHasChanges,
+    question,
+  } = useOpened()
   const find = (id: string | null | undefined) =>
     supplements.find((supplement) => supplement.id === id)
 
@@ -72,6 +93,20 @@ function Opened({ supplements }: { supplements: MySupplement[] }) {
   const editing = find(parameters.get("edit"))
   const formKey = parameters.has("add") ? "add" : editing?.id
   const shownFormKey = useLatest(formKey)
+  useNothingOpened(
+    isUpToDate &&
+      ((parameters.has("supplement") && !sheet) ||
+        (parameters.has("edit") && !editing)),
+    closeSaved
+  )
+
+  // What is typed for a purchase is still there when nothing was deleted.
+  const [purchase, setPurchase] = useState<Partial<PurchaseFields>>({})
+  const [openedId, setOpenedId] = useState(sheet?.id)
+  if (openedId !== sheet?.id) {
+    setOpenedId(sheet?.id)
+    if (sheet) setPurchase({})
+  }
 
   const meals = useMyMeals()
   const { deleting, ask, cancel, isWaiting } = useDeleting<MySupplement, Meal>(
@@ -81,7 +116,8 @@ function Opened({ supplements }: { supplements: MySupplement[] }) {
   return (
     <>
       <SupplementSheet
-        isOpen={sheet !== undefined}
+        // The question takes its place, and it comes back without an answer.
+        isOpen={sheet !== undefined && !deleting}
         supplement={shownSheet}
         meals={meals.data}
         onClose={close}
@@ -93,6 +129,8 @@ function Opened({ supplements }: { supplements: MySupplement[] }) {
               <StockTab
                 key={shownSheet.id}
                 supplement={shownSheet}
+                typed={purchase}
+                onType={setPurchase}
                 onChange={setHasChanges}
               />
             ),
@@ -104,12 +142,7 @@ function Opened({ supplements }: { supplements: MySupplement[] }) {
               <Button
                 variant="outline-destructive"
                 isPending={isWaiting}
-                onClick={() => {
-                  // A purchase that was typed goes with it.
-                  setHasChanges(false)
-                  close()
-                  void ask(shownSheet)
-                }}
+                onClick={() => void ask(shownSheet)}
                 className="md:mr-auto"
               >
                 <Trash2Icon />
@@ -137,7 +170,8 @@ function Opened({ supplements }: { supplements: MySupplement[] }) {
             key={shownFormKey}
             supplement={find(shownFormKey)}
             onChange={setHasChanges}
-            onClose={close}
+            onClose={goBack}
+            onSaved={closeSaved}
           />
           <LeaveQuestion question={question} />
         </DialogContent>
@@ -153,6 +187,7 @@ function Opened({ supplements }: { supplements: MySupplement[] }) {
             refreshMyCard(),
           ])
         }
+        onDeleted={closeSaved}
         onClose={cancel}
       />
     </>

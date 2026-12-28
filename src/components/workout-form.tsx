@@ -46,6 +46,7 @@ type WorkoutFormProps = {
   /** Says if something would be lost by leaving. Must stay the same function. */
   onChange: (hasChanges: boolean) => void
   onClose: () => void
+  onSaved?: () => void
   /** As a step of the form of a day, which waits behind: it takes the new workout. */
   onAdded?: (workout: Workout) => void
 }
@@ -57,6 +58,7 @@ export function WorkoutForm({
   setBack,
   onChange,
   onClose,
+  onSaved,
   onAdded,
 }: WorkoutFormProps) {
   const { t } = useTranslation()
@@ -150,7 +152,7 @@ export function WorkoutForm({
       }
       if (isShown.current) {
         onChange(false)
-        onClose()
+        onSaved?.()
       }
     } catch (error) {
       const message = errorKey(error)

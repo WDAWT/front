@@ -1,5 +1,5 @@
 import { BellIcon, Trash2Icon } from "lucide-react"
-import { useState, type ReactNode } from "react"
+import { useState, type ComponentProps, type ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 
 import { isOutdated } from "@/api/client"
@@ -25,14 +25,17 @@ import { errorKey } from "@/lib/errors"
 import { stockAmount, stockCountdown, stockLevel } from "@/lib/stock"
 import { cn } from "@/lib/utils"
 
-type StockTabProps = {
+type StockTabProps = Pick<
+  ComponentProps<typeof PurchaseForm>,
+  "typed" | "onType"
+> & {
   supplement: MySupplement
   /** Says if a purchase that was typed would be lost by leaving. Must stay the same function. */
   onChange: (hasChanges: boolean) => void
 }
 
 /** What is left, until when, and the purchases that it comes from. */
-export function StockTab({ supplement, onChange }: StockTabProps) {
+export function StockTab({ supplement, onChange, ...purchase }: StockTabProps) {
   const { t } = useTranslation()
   const restocks = useRestocks(supplement.id)
 
@@ -47,6 +50,7 @@ export function StockTab({ supplement, onChange }: StockTabProps) {
         supplement={supplement}
         lastQuantity={restocks.data?.[0]?.quantity}
         onChange={onChange}
+        {...purchase}
       />
       {restocks.error && (
         <LoadError

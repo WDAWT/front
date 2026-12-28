@@ -6,9 +6,11 @@ import {
   type Location,
 } from "react-router"
 
+import { isMember, onSessionChange } from "@/api/session"
 import { AccountLayout, VISITORS_ONLY } from "@/components/account-layout"
 import { Layout, MEMBERS_ONLY } from "@/components/layout"
 import { LoadError } from "@/components/load-error"
+import { forgetVisits, rememberVisit, startVisits } from "@/lib/use-visits"
 import { CalendarPage } from "@/pages/calendar"
 import { ConfirmEmailPage } from "@/pages/confirm-email"
 import { FeedbackPage } from "@/pages/feedback"
@@ -98,6 +100,18 @@ export const router = createBrowserRouter([
     ],
   },
 ])
+
+// Before the page is drawn: the way back needs them.
+startVisits(router.state.location)
+let shown = router.state.location
+router.subscribe(({ location, historyAction }) => {
+  if (location === shown) return
+  shown = location
+  rememberVisit(location, historyAction === "PUSH")
+})
+onSessionChange(() => {
+  if (!isMember()) forgetVisits()
+})
 
 function Root() {
   return (

@@ -15,7 +15,12 @@ import { MyFoods } from "@/components/my-foods"
 import { OwnerButtons } from "@/components/owner-buttons"
 import { ProfileGrid } from "@/components/profile-grid"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
-import { useOpened, useOpenedForm } from "@/lib/opened"
+import {
+  isUpToDate,
+  useNothingOpened,
+  useOpened,
+  useOpenedForm,
+} from "@/lib/opened"
 import { useDeleting } from "@/lib/use-deleting"
 import { useLatest } from "@/lib/use-latest"
 
@@ -33,19 +38,31 @@ export function MyMealsPage() {
       >
         {(meal) => <MealCard meal={meal} />}
       </ProfileGrid>
-      {meals.data && <Opened meals={meals.data} />}
+      {meals.data && (
+        <Opened meals={meals.data} isUpToDate={isUpToDate(meals)} />
+      )}
     </>
   )
 }
 
 /** What the address opens above the page: a sheet, a form, and what they ask. */
-function Opened({ meals }: { meals: Meal[] }) {
-  const { parameters, close, setBack, setHasChanges, question } = useOpened()
+function Opened({ meals, isUpToDate }: { meals: Meal[]; isUpToDate: boolean }) {
+  const {
+    parameters,
+    close,
+    goBack,
+    closeSaved,
+    setBack,
+    setHasChanges,
+    question,
+  } = useOpened()
 
   const sheet = meals.find(({ id }) => id === parameters.get("meal"))
   const shownSheet = useLatest(sheet)
 
   const form = useOpenedForm(parameters, meals)
+  const isMissing = parameters.has("meal") && !sheet
+  useNothingOpened(isUpToDate && (isMissing || form.isMissing), closeSaved)
 
   const { deleting, ask, cancel, isWaiting } = useDeleting<Meal, DietDay>(
     useMyDietDays()
@@ -54,18 +71,17 @@ function Opened({ meals }: { meals: Meal[] }) {
   return (
     <>
       <MealSheet
-        isOpen={sheet !== undefined}
+        // The question takes its place, and it comes back without an answer.
+        isOpen={sheet !== undefined && !deleting}
         meal={shownSheet}
         onClose={close}
         buttons={
           shownSheet && (
             <OwnerButtons
               id={shownSheet.id}
+              page="/me/meals"
               isWaiting={isWaiting}
-              onDelete={() => {
-                close()
-                void ask(shownSheet)
-              }}
+              onDelete={() => void ask(shownSheet)}
             />
           )
         }
@@ -81,7 +97,8 @@ function Opened({ meals }: { meals: Meal[] }) {
             isCopy={form.isCopy}
             setBack={setBack}
             onChange={setHasChanges}
-            onClose={close}
+            onClose={goBack}
+            onSaved={closeSaved}
           />
           <LeaveQuestion question={question} />
         </DialogContent>
@@ -98,6 +115,7 @@ function Opened({ meals }: { meals: Meal[] }) {
         deleting={deleting}
         // Its days lose it.
         refresh={() => Promise.all([refreshMyMeals(), refreshMyCard()])}
+        onDeleted={closeSaved}
         onClose={cancel}
       />
     </>

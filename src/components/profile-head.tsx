@@ -14,7 +14,7 @@ type ProfileHeadProps = {
 
 export function ProfileHead({ user, children }: ProfileHeadProps) {
   return (
-    <header className="-mx-4 -mt-6.5 mb-6 md:mx-0 md:mt-0 md:mb-7">
+    <header className="-mx-4 mb-6 md:mx-0 md:mb-7">
       <Cover user={user} className="h-30 md:h-37 md:rounded-cover" />
       <div className="-mt-9 flex flex-wrap gap-4 px-5">
         <Avatar

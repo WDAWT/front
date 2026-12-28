@@ -13,6 +13,8 @@ type DeleteQuestionProps = {
   onClose: () => void
   title: string
   text: string
+  /** Instead of « Supprimer ». */
+  action?: string
   /** Deletes it, and says so. */
   onConfirm: () => Promise<void>
   /** It is not there any more, or not yours to delete: the page must be refreshed. */
@@ -27,6 +29,7 @@ export function DeleteQuestion({
   onClose,
   title,
   text,
+  action,
   onConfirm,
   onOutdated,
   finalFocus,
@@ -61,7 +64,7 @@ export function DeleteQuestion({
           onClick={() => void confirm()}
         >
           <Trash2Icon />
-          {t("common.delete")}
+          {action ?? t("common.delete")}
         </Button>
       </AlertDialogContent>
     </AlertDialog>

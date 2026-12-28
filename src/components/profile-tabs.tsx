@@ -43,6 +43,14 @@ const TABS = [
 
 type CountName = (typeof TABS)[number]["count"]
 
+type Tool = {
+  link: LinkProps
+  Icon: LucideIcon
+  name: string
+  /** For the button of a phone. */
+  phoneName: string
+}
+
 type ProfileTabsProps = {
   /** The address of the profile. */
   path: string
@@ -56,7 +64,7 @@ type ProfileTabsProps = {
   /** Nothing when nobody else can know it. */
   healthCount?: number
   /** For its owner: on the right, or under the tabs of a phone. */
-  tool?: { link: LinkProps; Icon: LucideIcon; name: string; longName: string }
+  tools?: Tool[]
 }
 
 export function ProfileTabs({
@@ -64,7 +72,7 @@ export function ProfileTabs({
   user,
   workoutsCount,
   healthCount,
-  tool,
+  tools = [],
 }: ProfileTabsProps) {
   const { t } = useTranslation()
   const counts = user && {
@@ -88,30 +96,34 @@ export function ProfileTabs({
           ),
         }))}
       >
-        {tool && (
-          <Link
-            {...tool.link}
-            className={cn(
-              buttonVariants({ variant: "link", size: "sm" }),
-              "-mr-2.5 mb-0.5 max-md:hidden"
-            )}
-          >
-            <tool.Icon className="size-3.75" />
-            {tool.name}
-          </Link>
+        {tools.length > 0 && (
+          <div className="-mr-2.5 mb-0.5 flex gap-1 max-md:hidden">
+            {tools.map(({ link, Icon, name }) => (
+              <Link
+                key={name}
+                {...link}
+                className={cn(buttonVariants({ variant: "link", size: "sm" }))}
+              >
+                <Icon className="size-3.75" />
+                {name}
+              </Link>
+            ))}
+          </div>
         )}
       </PageTabs>
-      {tool && (
-        <Link
-          {...tool.link}
-          className={cn(
-            buttonVariants({ variant: "outline" }),
-            "mb-3.5 flex md:hidden"
-          )}
-        >
-          <tool.Icon />
-          {tool.longName}
-        </Link>
+      {tools.length > 0 && (
+        <div className="mb-3.5 flex gap-2.5 *:flex-1 md:hidden">
+          {tools.map(({ link, Icon, phoneName }) => (
+            <Link
+              key={phoneName}
+              {...link}
+              className={buttonVariants({ variant: "outline" })}
+            >
+              <Icon />
+              {phoneName}
+            </Link>
+          ))}
+        </div>
       )}
     </>
   )

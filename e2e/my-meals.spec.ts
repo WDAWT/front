@@ -300,7 +300,7 @@ test("what was just created elsewhere stays in the meal", async ({ page }) => {
   await card(page, "Goûter").click()
   await link(page, "Modifier").click()
   await expect(page.getByLabel("Quantité de Skyr nature")).toBeVisible()
-  await page.keyboard.press("Escape")
+  await waitForOpening(page)
   await page.keyboard.press("Escape")
   await expect(page).toHaveURL("/me/meals")
 
@@ -483,7 +483,7 @@ test("a meal is edited, copied, then deleted after a question", async ({
   await question(page).getByRole("button", { name: "Annuler" }).click()
   expect(await listMine(page)).toHaveLength(2)
 
-  await card(page, "Poulet seul").first().click()
+  // The sheet comes back.
   await sheet(page, "Poulet seul")
     .getByRole("button", { name: "Supprimer" })
     .click()
@@ -516,7 +516,6 @@ test("deleting a meal waits until its days are known", async ({ page }) => {
   await expect(question(page)).toBeHidden()
 
   await page.unroute(`${API}/users/me/diet-days`)
-  await card(page, "Skyr").click()
   await sheet(page, "Skyr").getByRole("button", { name: "Supprimer" }).click()
   await expect(question(page)).toContainText("Ce repas est dans 1 journée")
 })

@@ -15,7 +15,7 @@ import { Card } from "@/components/ui/card"
 import { dayOf } from "@/lib/dates"
 import { entryCardId } from "@/lib/health"
 import { logInAddress } from "@/lib/log-in-address"
-import { useOpened } from "@/lib/opened"
+import { useNothingOpened, useOpened } from "@/lib/opened"
 import { usePublicTab } from "@/lib/public-tab"
 import { useNow } from "@/lib/use-now"
 import { useOpenedEntry } from "@/lib/use-opened-entry"
@@ -86,12 +86,13 @@ type OpenedProps = {
 }
 
 function Opened({ userId, entries, today }: OpenedProps) {
-  const { parameters, close } = useOpened()
-  const { opened, shown } = useOpenedEntry(
+  const { parameters, close, closeSaved } = useOpened()
+  const { opened, shown, isGone } = useOpenedEntry(
     parameters.get("entry"),
     entries,
     userId
   )
+  useNothingOpened(isGone, closeSaved)
 
   return (
     <HealthSheet

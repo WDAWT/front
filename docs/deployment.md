@@ -56,7 +56,7 @@ The API must accept the address of the site: add it to its `CORS_ORIGINS`.
 
 ## Version of the API
 
-Deploy the API first, then the site: a version of the site needs an API of the same version or later. The site 0.6.0 asks for the restock e-mails and for the calendar, which the API 0.5.0 does not know: a part of the settings would show an error, and every calendar would seem to have a new address. The other way round is fine, the site 0.5.0 works with the API 0.6.0. Until the site follows, nobody can turn the restock e-mails on.
+Deploy the API first, then the site: a version of the site needs an API of the same version or later. The site 0.7.0 asks for the exercises, the validated workouts and the charts, which the API 0.6.0 does not know: « Ma progression » and « Mes exercices » would show an error, and so would the sheet of every workout of its owner. The other way round is fine, the site 0.6.0 works with the API 0.7.0. Do not keep it for long: editing a workout there loses the ranges of repetitions, such as « 8-12 ».
 
 ## Links of the e-mails
 

@@ -161,7 +161,7 @@ test("a new username is shown everywhere at once", async ({ page }) => {
   await page.route(members, (route) =>
     route.fulfill({ json: { items: [me], total: 1 } })
   )
-  await page.getByRole("link", { name: "Accueil" }).click()
+  await page.getByRole("link", { name: "Accueil", exact: true }).click()
   await expect(page.getByRole("link", { name: me.username })).toBeVisible()
   await page.goBack()
 
@@ -179,7 +179,7 @@ test("a new username is shown everywhere at once", async ({ page }) => {
   // The list does not need another answer.
   await page.unroute(members)
   await page.route(members, (route) => route.abort())
-  await page.getByRole("link", { name: "Accueil" }).click()
+  await page.getByRole("link", { name: "Accueil", exact: true }).click()
   await expect(page.getByRole("link", { name: me.username })).toBeVisible()
 })
 
@@ -372,7 +372,7 @@ test("leaving asks first when something was typed", async ({ page }) => {
   })
   const title = page.getByRole("heading", { level: 1 })
   // So that there is a page before this one.
-  await page.getByRole("link", { name: "Accueil" }).click()
+  await page.getByRole("link", { name: "Accueil", exact: true }).click()
   await menu(page).click()
   await page.getByRole("menuitem", { name: "Modifier mon profil" }).click()
 

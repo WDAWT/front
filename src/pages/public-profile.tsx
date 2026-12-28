@@ -7,6 +7,7 @@ import { useHealthEntries } from "@/api/health"
 import { refreshProfile, useProfile, useWorkouts } from "@/api/members"
 import { useSession } from "@/api/session"
 import { DeleteMember } from "@/components/delete-member"
+import { BackLink } from "@/components/back-link"
 import { LoadError } from "@/components/load-error"
 import { NotFound } from "@/components/not-found"
 import { ProfileHead } from "@/components/profile-head"
@@ -57,6 +58,7 @@ export function PublicProfilePage() {
   const shown = me.isLoading ? undefined : profile
   return (
     <>
+      <BackLink parent="/" />
       <ProfileHead user={shown}>
         {shown && canDelete && (
           <DeleteMember member={shown} refresh={refresh} />

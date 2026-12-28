@@ -18,7 +18,12 @@ import { WorkoutCard } from "@/components/workout-card"
 import { WorkoutForm } from "@/components/workout-form"
 import { WorkoutSheet } from "@/components/workout-sheet"
 import { daysWithWorkout } from "@/lib/diet-day"
-import { useOpened, useOpenedForm } from "@/lib/opened"
+import {
+  isUpToDate,
+  useNothingOpened,
+  useOpened,
+  useOpenedForm,
+} from "@/lib/opened"
 import { useDeleting } from "@/lib/use-deleting"
 import { useLatest } from "@/lib/use-latest"
 
@@ -47,19 +52,32 @@ export function MyWorkoutsPage() {
           />
         )}
       </ProfileGrid>
-      {workouts.data && <Opened workouts={workouts.data} />}
+      {workouts.data && (
+        <Opened workouts={workouts.data} isUpToDate={isUpToDate(workouts)} />
+      )}
     </>
   )
 }
 
 /** What the address opens above the page: a sheet, a form, and what they ask. */
-function Opened({ workouts }: { workouts: Workout[] }) {
-  const { parameters, close, setBack, setHasChanges, question } = useOpened()
+function Opened({
+  workouts,
+  isUpToDate,
+}: {
+  workouts: Workout[]
+  isUpToDate: boolean
+}) {
+  const opened = useOpened()
+  const { parameters, close, goBack, closeSaved, setBack } = opened
+  const { setHasChanges, question } = opened
 
   const sheet = workouts.find(({ id }) => id === parameters.get("workout"))
   const shownSheet = useLatest(sheet)
 
   const form = useOpenedForm(parameters, workouts)
+
+  const isMissing = parameters.has("workout") && !sheet
+  useNothingOpened(isUpToDate && (isMissing || form.isMissing), closeSaved)
 
   const days = useMyDietDays()
   const { deleting, ask, cancel, isWaiting } = useDeleting<Workout, DietDay>(
@@ -69,7 +87,8 @@ function Opened({ workouts }: { workouts: Workout[] }) {
   return (
     <>
       <WorkoutSheet
-        isOpen={sheet !== undefined}
+        // The question takes its place, and it comes back without an answer.
+        isOpen={sheet !== undefined && !deleting}
         workout={shownSheet}
         days={daysWithWorkout(days.data ?? [], shownSheet?.id)}
         onClose={close}
@@ -77,11 +96,9 @@ function Opened({ workouts }: { workouts: Workout[] }) {
           shownSheet && (
             <OwnerButtons
               id={shownSheet.id}
+              page="/me/workouts"
               isWaiting={isWaiting}
-              onDelete={() => {
-                close()
-                void ask(shownSheet)
-              }}
+              onDelete={() => void ask(shownSheet)}
             />
           )
         }
@@ -97,7 +114,8 @@ function Opened({ workouts }: { workouts: Workout[] }) {
             isCopy={form.isCopy}
             setBack={setBack}
             onChange={setHasChanges}
-            onClose={close}
+            onClose={goBack}
+            onSaved={closeSaved}
           />
           <LeaveQuestion question={question} />
         </DialogContent>
@@ -108,6 +126,7 @@ function Opened({ workouts }: { workouts: Workout[] }) {
           refreshLatestDietDays()
           await refreshMyWorkouts()
         }}
+        onDeleted={closeSaved}
         onClose={cancel}
       />
     </>

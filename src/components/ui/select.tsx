@@ -8,10 +8,17 @@ import { cn } from "@/lib/utils"
 type SelectProps = Omit<InputPrimitive.Props, "size" | "render"> & {
   /** Some `<option>`. */
   children: ReactNode
+  /** Its arrow is smaller, and closer to the edge. */
+  isCompact?: boolean
 }
 
 /** The one of the browser: phones show it at its best. */
-export function Select({ className, children, ...props }: SelectProps) {
+export function Select({
+  isCompact,
+  className,
+  children,
+  ...props
+}: SelectProps) {
   return (
     <div className="relative">
       <InputPrimitive
@@ -19,27 +26,43 @@ export function Select({ className, children, ...props }: SelectProps) {
         render={<select>{children}</select>}
         className={cn(
           inputVariants(),
-          "appearance-none pr-9.5 disabled:opacity-70",
+          "appearance-none text-ellipsis disabled:opacity-70",
+          isCompact ? "pr-8.5" : "pr-9.5",
           className
         )}
         {...props}
       />
-      <ChevronDownIcon className="pointer-events-none absolute inset-y-0 right-3.25 my-auto text-muted-foreground" />
+      <ChevronDownIcon
+        className={cn(
+          "pointer-events-none absolute inset-y-0 my-auto text-muted-foreground",
+          isCompact ? "right-2.75 size-4" : "right-3.25"
+        )}
+      />
     </div>
   )
 }
 
-type QuietSelectProps = SelectProps & { icon: LucideIcon }
+type QuietSelectProps = Omit<SelectProps, "isCompact"> & {
+  icon: LucideIcon
+  /** Where it is, instead of the end of a line of tabs. */
+  place?: string
+}
 
 /** It looks like a small link, for what is not a field of a form. */
 export function QuietSelect({
   icon: Icon,
+  place = "-mr-1 pb-0.5",
   className,
   children,
   ...props
 }: QuietSelectProps) {
   return (
-    <div className="relative -mr-1 inline-flex shrink-0 items-center pb-0.5 text-accent-foreground *:[svg]:pointer-events-none *:[svg]:absolute *:[svg]:size-3.75">
+    <div
+      className={cn(
+        "relative inline-flex shrink-0 items-center text-accent-foreground *:[svg]:pointer-events-none *:[svg]:absolute *:[svg]:size-3.75",
+        place
+      )}
+    >
       <Icon className="left-2.25" />
       <InputPrimitive
         data-slot="quiet-select"

@@ -85,11 +85,11 @@ test("an admin deletes the supplement of someone else", async ({ page }) => {
   await expect(question(page)).toContainText("Supprimer Zinc ?")
   await expect(button(page, "Annuler")).toBeFocused()
   await expect(sheet(page)).toBeHidden()
-  await expect(page).toHaveURL(`/users/${id}`)
 
   await button(page, "Supprimer").click()
   await expect(toast(page, "Complément supprimé")).toBeVisible()
   await expect(question(page)).toBeHidden()
+  await expect(page).toHaveURL(`/users/${id}`)
   await expect(card(page, "Zinc")).toHaveCount(0)
   await expect(card(page, "Fer")).toBeVisible()
   await expect(tab(page, "Compléments")).toHaveText(/1$/)
