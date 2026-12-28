@@ -454,6 +454,15 @@ The phone layout applies below 768px (`md`). What changes, besides the sizes:
 - What users write, such as names or descriptions, is never translated.
 - English times are longer (« 8:00 AM »): their column is 60px wide on a card and 70px on the home page, instead of 40px and 44px.
 
+### Another name for the site
+
+A private joke between friends, which the API knows nothing about.
+
+- It is for the member whose username is exactly `Warrashy`, with this case. For everybody else, the option does not exist and the name never changes, even in a browser that remembers the choice.
+- « SPERM » is a switch at the end of the preferences, in « Edit my profile ». The browser keeps it, as `true` or `false`, in the `wdawt-sperm` key of `localStorage`: it survives a refresh, and does not follow the member on another device.
+- When it is on, the navigation bar says « Support Physiologique Éthique Réalisé Manuellement » instead of « What Drugs Are We Taking », and « SPERM » instead of « WDAWT » on a phone. When it is off, the names come back at once.
+- The title of the browser tab, the e-mails and the pages of the visitors keep the name of the site. These two names are the same in both languages, so they are in `src/lib/site-name.ts` and not in `locales/`.
+
 ### Motion
 
 Only the opening and closing that shadcn/ui components already have. Nothing moves by itself, and nothing moves at all with `prefers-reduced-motion`.
@@ -509,7 +518,7 @@ The picture, or the first letter of the username on `bg-accent`. It measures 40p
 `DropdownMenu`, `Popover`, `Button`, `ToggleGroup`. It scrolls with the page.
 
 - **Left:** the avatar, which opens the profile menu, then the bell, which opens the notifications.
-- **Centre:** the logo (`images/logo.svg`, drawn with `--primary` and `--pill-soft`) and the name of the site, which lead to `/`.
+- **Centre:** the logo (`images/logo.svg`, drawn with `--primary` and `--pill-soft`) and the name of the site, which lead to `/`. A phone shows « WDAWT ». One member can read another name there: see [Another name for the site](#another-name-for-the-site).
 - **Right:** a moon in light mode or a sun in dark mode, which changes the theme.
 - **Visitor:** « Se connecter » and « Créer un compte » on the left, the language button and the theme on the right.
 
@@ -1027,7 +1036,7 @@ The link of the e-mail opens `/confirm-email#token=…`, on any device and witho
 | Photos | Changes or removes the avatar and the cover, as soon as the file is chosen. « Retirer » is only there when there is a picture |
 | Identity | Changes the username. The e-mail address has a chip, confirmed or not. Once confirmed, it cannot change. Before, « Recevoir un lien » sends one, and « Corriger l'adresse » opens a dialog that asks for the right address and the current password |
 | Password | Asks for the current one. The other devices are logged out. « Mot de passe actuel oublié ? » sends a link to the address of the account |
-| Preferences | Language and theme, applied at once |
+| Preferences | Language and theme, applied at once. One member has a third line: see [Another name for the site](#another-name-for-the-site) |
 | Stock reminders | On the site and by e-mail, applied at once. See below |
 | Health | How often you fill in an entry, and whether you share them, applied at once. Both are for all the entries, past and future. Turning the sharing off is immediate. Turning it on again asks first when there are entries, and says how many: some were written in private |
 | Delete my account | After a confirmation, forgets the session and leads to `/`. The ideas and the bugs stay without a name when they are in progress or done, and go away otherwise |
@@ -1455,6 +1464,14 @@ v0.7.0, whose lots all come in one pull request:
 | 2. Exercises | List, muscles, merging, suggestions while typing, ranges | `exercises-*`, `exercise-*`, `task-*`, and every picture that shows a range |
 | 3. Validated workouts | Form, sheet, records, history, workout of the day on the home page | `workout-validate-*`, `workout-mine-*`, `log-*`, `history-*`, `home-*` |
 | 4. Charts | Page, cards, templates, form, order | `progress-*`, `chart-*`, `charts-reorder-*` |
+
+v0.7.2, whose lots all come in one pull request:
+
+| Lot | Content | Pictures |
+|---|---|---|
+| 1. Foods in pieces | Lines of the meal form, sheet of a meal, weight of a piece of your own foods | `meal-pieces-*`, `meal-edit-*`, `food-add-*` |
+| 2. Exercises with the same name | Muscle after the name in the charts, text of the deletion | none |
+| 3. Another name for the site | Option of one member, navigation bar | none |
 
 The names also stand for their `mobile-` versions.
 
