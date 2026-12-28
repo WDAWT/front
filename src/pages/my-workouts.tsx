@@ -6,18 +6,22 @@ import {
   type Workout,
 } from "@/api/members"
 import { useMyDietDays } from "@/api/my-diet-days"
+import { useLastLog } from "@/api/my-workout-logs"
 import { refreshMyWorkouts, useMyWorkouts } from "@/api/my-workouts"
 import { AddCard } from "@/components/add-card"
 import { DeleteWorkout } from "@/components/delete-workout"
 import { DietCardSkeleton } from "@/components/diet-card"
 import { LeaveQuestion } from "@/components/leave-question"
 import { MyExercises } from "@/components/my-exercises"
+import { OpenedLog, OpenedLogForm } from "@/components/opened-log"
 import { OwnerButtons } from "@/components/owner-buttons"
 import { ProfileGrid } from "@/components/profile-grid"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
+import { ValidateWorkout } from "@/components/validate-workout"
 import { WorkoutCard } from "@/components/workout-card"
 import { WorkoutForm } from "@/components/workout-form"
 import { WorkoutSheet } from "@/components/workout-sheet"
+import { dayOf } from "@/lib/dates"
 import { daysWithWorkout } from "@/lib/diet-day"
 import {
   isUpToDate,
@@ -27,6 +31,8 @@ import {
 } from "@/lib/opened"
 import { useDeleting } from "@/lib/use-deleting"
 import { useLatest } from "@/lib/use-latest"
+import { useNow } from "@/lib/use-now"
+import { useSavedLog } from "@/lib/use-opened-log"
 
 /** The third tab of your own profile. */
 export function MyWorkoutsPage() {
@@ -71,14 +77,26 @@ function Opened({
   const opened = useOpened()
   const { parameters, close, goBack, closeSaved, setBack } = opened
   const { setHasChanges, question } = opened
+  const today = dayOf(useNow())
 
   const sheet = workouts.find(({ id }) => id === parameters.get("workout"))
   const shownSheet = useLatest(sheet)
 
   const form = useOpenedForm(parameters, workouts)
 
-  const isMissing = parameters.has("workout") && !sheet
+  const logId = parameters.get("log")
+  // What was validated stays without its workout.
+  const isMissing = parameters.has("workout") && !sheet && !logId
   useNothingOpened(isUpToDate && (isMissing || form.isMissing), closeSaved)
+
+  const last = useLastLog(shownSheet?.id)
+  const { saved, say } = useSavedLog(logId)
+  const logs = {
+    known: last.data ? [last.data] : [],
+    today,
+    editName: "edit-log",
+  } as const
+  const log = { ...logs, saved, onClose: close, onDeleted: closeSaved }
 
   const days = useMyDietDays()
   const { deleting, ask, cancel, isWaiting } = useDeleting<Workout, DietDay>(
@@ -93,6 +111,15 @@ function Opened({
         workout={shownSheet}
         days={daysWithWorkout(days.data ?? [], shownSheet?.id)}
         onClose={close}
+        progress={
+          shownSheet && (
+            <ValidateWorkout
+              workout={shownSheet}
+              last={last.data}
+              today={today}
+            />
+          )
+        }
         buttons={
           shownSheet && (
             <OwnerButtons
@@ -103,7 +130,15 @@ function Opened({
             />
           )
         }
-      />
+      >
+        <OpenedLog
+          {...log}
+          id={sheet ? logId : null}
+          back={shownSheet && { to: shownSheet.name, onClick: goBack }}
+        />
+      </WorkoutSheet>
+      <OpenedLog {...log} id={sheet ? null : logId} />
+      <OpenedLogForm {...logs} opened={opened} onSaved={say} />
       <Dialog
         open={form.isOpen}
         onOpenChange={(_, { reason }) => close(reason)}
@@ -130,6 +165,7 @@ function Opened({
       </MyExercises>
       <DeleteWorkout
         deleting={deleting}
+        wasDone={Boolean(last.data)}
         refresh={async () => {
           refreshLatestDietDays()
           await refreshMyWorkouts()

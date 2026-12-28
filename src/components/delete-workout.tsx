@@ -14,6 +14,8 @@ type DeleteWorkoutProps = {
   deleting?: Deleting<Workout, DietDay>
   /** An admin deletes the one of someone else, and cannot pick another one for its days. */
   isOfSomeoneElse?: boolean
+  /** It was already validated: what was done of it stays. */
+  wasDone?: boolean
   /** Shows the page without it. */
   refresh: () => Promise<unknown>
   /** Closes what showed it. */
@@ -24,6 +26,7 @@ type DeleteWorkoutProps = {
 export function DeleteWorkout({
   deleting,
   isOfSomeoneElse,
+  wasDone,
   refresh,
   onDeleted,
   onClose,
@@ -34,7 +37,7 @@ export function DeleteWorkout({
   const { item: workout, holders } = shown
   const days = daysWithWorkout(holders, workout.id).map(({ name }) => name)
 
-  const keeps = ""
+  const keeps = wasDone ? ` ${t("workout.deleteKeeps")}` : ""
   const text = {
     count: days.length,
     days: listText(days, i18n.language),

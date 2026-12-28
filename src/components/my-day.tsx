@@ -15,6 +15,7 @@ import { EnergySplit } from "@/components/energy-split"
 import { LargeHoursRack } from "@/components/hours-rack"
 import { LoadError } from "@/components/load-error"
 import { MyHealthNow } from "@/components/my-health-now"
+import { MyWorkoutNow } from "@/components/my-workout-now"
 import { Nutrients } from "@/components/nutrients"
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardTitle } from "@/components/ui/card"
@@ -100,6 +101,13 @@ export function MyDay({
             </div>
             <Nutrients totals={day.totals} layout="rows" />
           </Card>
+        )}
+        {day?.workout?.workout && (
+          <MyWorkoutNow
+            key={day.workout.workout.id}
+            workout={day.workout.workout}
+            today={today}
+          />
         )}
         {(missing.length > 0 || supplements.isError) && (
           <Card>

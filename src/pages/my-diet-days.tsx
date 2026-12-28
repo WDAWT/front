@@ -10,6 +10,7 @@ import {
 } from "@/api/members"
 import { refreshMyDietDays, useMyDietDays } from "@/api/my-diet-days"
 import { refreshMyMeals, useMyMeals } from "@/api/my-meals"
+import { useLastLog } from "@/api/my-workout-logs"
 import { refreshMyWorkouts, useMyWorkouts } from "@/api/my-workouts"
 import { AddCard } from "@/components/add-card"
 import { DayContentSheets } from "@/components/day-content-sheets"
@@ -27,6 +28,8 @@ import { ProfileGrid } from "@/components/profile-grid"
 import { ReorderDays } from "@/components/reorder-days"
 import { Card } from "@/components/ui/card"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
+import { ValidateWorkout } from "@/components/validate-workout"
+import { dayOf } from "@/lib/dates"
 import {
   ADD_LINK,
   editLink,
@@ -38,6 +41,7 @@ import {
 } from "@/lib/opened"
 import type { Deleting } from "@/lib/use-deleting"
 import { useLatest } from "@/lib/use-latest"
+import { useNow } from "@/lib/use-now"
 
 /** The fourth tab of your own profile. */
 export function MyDietDaysPage() {
@@ -141,6 +145,9 @@ function Opened({
   const [workout, setWorkout] = useState<Deleting<Workout, DietDay>>()
   const isAsking = Boolean(deleting ?? meal ?? workout)
 
+  const today = dayOf(useNow())
+  const { data: last } = useLastLog(parameters.get("workout") ?? undefined)
+
   return (
     <>
       <DietDaySheet
@@ -178,6 +185,9 @@ function Opened({
               page="/me/workouts"
               onDelete={() => setWorkout({ item, holders: days })}
             />
+          )}
+          progress={(workout) => (
+            <ValidateWorkout workout={workout} last={last} today={today} />
           )}
         />
       </DietDaySheet>
@@ -232,6 +242,7 @@ function Opened({
       />
       <DeleteWorkout
         deleting={workout}
+        wasDone={Boolean(last)}
         refresh={async () => {
           refreshLatestDietDays()
           await refreshMyWorkouts()

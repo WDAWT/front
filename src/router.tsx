@@ -19,6 +19,7 @@ import { HomePage } from "@/pages/home"
 import { LogInPage } from "@/pages/log-in"
 import { MyDietDaysPage } from "@/pages/my-diet-days"
 import { MyHealthPage } from "@/pages/my-health"
+import { MyHistoryPage } from "@/pages/my-history"
 import { MyMealsPage } from "@/pages/my-meals"
 import { MyProfilePage } from "@/pages/my-profile"
 import { MySupplementsPage } from "@/pages/my-supplements"
@@ -80,6 +81,16 @@ export const router = createBrowserRouter([
                   { path: "days", Component: MyDietDaysPage },
                   { path: "health", Component: MyHealthPage },
                 ],
+              },
+              {
+                path: "/me/progress",
+                Component: MyHistoryPage,
+                handle: MEMBERS_ONLY,
+              },
+              {
+                path: "/me/progress/history",
+                Component: MyHistoryPage,
+                handle: MEMBERS_ONLY,
               },
               {
                 path: "/settings",

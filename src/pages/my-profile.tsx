@@ -1,6 +1,7 @@
 import {
   AppleIcon,
   ArrowUpDownIcon,
+  ChartLineIcon,
   ListChecksIcon,
   PencilIcon,
 } from "lucide-react"
@@ -79,6 +80,12 @@ function useTools() {
         Icon: ListChecksIcon,
         name: t("exercise.title"),
         phoneName: t("exercise.titleShort"),
+      },
+      {
+        link: { to: "/me/progress" },
+        Icon: ChartLineIcon,
+        name: t("progress.title"),
+        phoneName: t("progress.titleShort"),
       },
     ]
   }

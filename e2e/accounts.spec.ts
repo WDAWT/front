@@ -175,7 +175,7 @@ test("nobody sees the profile of the member who was there before", async ({
 
   await menu(page).click()
   await expect(page.getByRole("menu")).toHaveText(
-    "AccueilVoir mon profilModifier mon profilAjouter un complémentCréer un repasCréer une séanceCréer une journéeRemplir ma fiche SantéIdées et bugsLangueFRENSe déconnecter"
+    "AccueilVoir mon profilModifier mon profilMa progressionAjouter un complémentCréer un repasCréer une séanceCréer une journéeRemplir ma fiche SantéIdées et bugsLangueFRENSe déconnecter"
   )
 })
 
@@ -243,7 +243,9 @@ test("the menu works with the keyboard, and stays open when the language changes
 
   await menu(page).focus()
   await page.keyboard.press("Enter")
-  await expect(page.getByRole("menuitem", { name: "Accueil" })).toBeFocused()
+  await expect(
+    page.getByRole("menuitem", { name: "Accueil", exact: true })
+  ).toBeFocused()
   await page.getByRole("menuitemradio", { name: "EN" }).press("Enter")
   await expect(page.locator("html")).toHaveAttribute("lang", "en")
   await expect(page.getByRole("menuitemradio", { name: "EN" })).toBeChecked()

@@ -1,5 +1,6 @@
 import {
   CalendarDaysIcon,
+  ChartLineIcon,
   ChevronDownIcon,
   DumbbellIcon,
   HeartPulseIcon,
@@ -76,6 +77,10 @@ export function ProfileMenu() {
           <DropdownMenuLink render={<Link to="/settings" />}>
             <PencilIcon />
             {t("nav.editProfile")}
+          </DropdownMenuLink>
+          <DropdownMenuLink render={<Link to="/me/progress" />}>
+            <ChartLineIcon />
+            {t("nav.myProgress")}
           </DropdownMenuLink>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
