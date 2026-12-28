@@ -11,6 +11,7 @@ import { AddCard } from "@/components/add-card"
 import { DeleteWorkout } from "@/components/delete-workout"
 import { DietCardSkeleton } from "@/components/diet-card"
 import { LeaveQuestion } from "@/components/leave-question"
+import { MyExercises } from "@/components/my-exercises"
 import { OwnerButtons } from "@/components/owner-buttons"
 import { ProfileGrid } from "@/components/profile-grid"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
@@ -120,6 +121,13 @@ function Opened({
           <LeaveQuestion question={question} />
         </DialogContent>
       </Dialog>
+      <MyExercises
+        isOpen={parameters.has("exercises")}
+        onClose={close}
+        onChange={setHasChanges}
+      >
+        <LeaveQuestion question={question} />
+      </MyExercises>
       <DeleteWorkout
         deleting={deleting}
         refresh={async () => {

@@ -495,6 +495,9 @@ test("a workout is edited, copied, then deleted, and its day keeps its time", as
   await button(page, "Supprimer").click()
   await expect(question(page)).toContainText("dans aucune journée")
   await question(page).getByRole("button", { name: "Annuler" }).click()
+  await sheet(page, "Bras lourds (copie)")
+    .getByRole("button", { name: "Fermer" })
+    .click()
 
   await card(page, "Bras lourds").first().click()
   await button(page, "Supprimer").click()

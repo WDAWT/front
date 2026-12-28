@@ -2,27 +2,26 @@ import type { i18n as I18n } from "i18next"
 
 import type { components } from "@/api/schema"
 
-import { taskName, taskShort } from "./task"
+import { taskName, taskShort, type Task } from "./task"
 import { shortList } from "./text"
 import { timeText } from "./times"
 
-type Workout = components["schemas"]["WorkoutResponse"]
 type DietDay = components["schemas"]["DietDayResponse"]
 
 /** « Développé couché, développé militaire, élévations latérales » */
-export function exercisesText({ tasks }: Pick<Workout, "tasks">): string {
+export function exercisesText({ tasks }: { tasks: Task[] }): string {
   return shortList(
     tasks.flatMap(({ exercises }) => exercises.map(({ name }) => name))
   )
 }
 
 /** « 5 tâches » */
-export function taskCount(tasks: Workout["tasks"], { t }: I18n): string {
+export function taskCount(tasks: Task[], { t }: I18n): string {
   return t("workout.taskCount", { count: tasks.length })
 }
 
 /** « 8 exercices ». One that comes back in another task counts again. */
-export function exerciseCount(tasks: Workout["tasks"], { t }: I18n): string {
+export function exerciseCount(tasks: Task[], { t }: I18n): string {
   return t("workout.exerciseCount", {
     count: tasks.reduce((total, { exercises }) => total + exercises.length, 0),
   })
@@ -31,7 +30,7 @@ export function exerciseCount(tasks: Workout["tasks"], { t }: I18n): string {
 const MOST_ROWS = 5
 
 /** The first tasks, on a card. */
-export function taskRows(tasks: Workout["tasks"], i18n: I18n) {
+export function taskRows(tasks: Task[], i18n: I18n) {
   return {
     rows: tasks.slice(0, MOST_ROWS).map((task) => ({
       name: taskName(task),

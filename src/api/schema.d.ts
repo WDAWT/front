@@ -659,6 +659,118 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/users/me/exercises": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read your own exercises
+         * @description In alphabetical order, with what you did of each.
+         */
+        get: operations["read_my_exercises_api_v1_users_me_exercises_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/me/exercises/muscles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Set the muscles of several exercises
+         * @description All at once, or none if one of them is refused. Returns all your exercises.
+         */
+        put: operations["set_muscles_api_v1_users_me_exercises_muscles_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exercises": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Add an exercise
+         * @description A workout also adds the exercises that it names and that you do not have.
+         *
+         *     An exercise that you had deleted comes back with its history.
+         */
+        post: operations["create_exercise_api_v1_exercises_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exercises/{exercise_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete one of your exercises
+         * @description Refused while a workout contains it. If you already did it, it only leaves the list: the
+         *     workouts already validated do not change.
+         */
+        delete: operations["delete_exercise_api_v1_exercises__exercise_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Edit one of your exercises
+         * @description Send only what changes. It shows everywhere, in the workouts already validated too.
+         *
+         *     `exercise_exists` means that another one has this name: merge them if they are the same.
+         */
+        patch: operations["edit_exercise_api_v1_exercises__exercise_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/exercises/{exercise_id}/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Merge an exercise into another one
+         * @description For two names of the same exercise. The one in the path disappears: the other one takes its
+         *     place in your workouts, in those already validated and in your charts. It cannot be undone.
+         *
+         *     Returns the one that stays. It keeps its name, and its muscle if it has one.
+         */
+        post: operations["merge_exercise_api_v1_exercises__exercise_id__merge_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/users/me/workouts": {
         parameters: {
             query?: never;
@@ -754,6 +866,219 @@ export interface paths {
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/me/workout-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read your own validated workouts
+         * @description From the newest to the oldest.
+         */
+        get: operations["read_my_workout_logs_api_v1_users_me_workout_logs_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workouts/{workout_id}/last-performances": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read what to start from when validating a workout
+         * @description The last time you did each exercise of one of your workouts, in this workout or in another
+         *     one.
+         */
+        get: operations["read_last_performances_api_v1_workouts__workout_id__last_performances_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workouts/{workout_id}/logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Validate one of your workouts
+         * @description Whatever you lifted, the workout itself does not change. `invalid_task` gives the number of
+         *     the task to correct.
+         */
+        post: operations["validate_workout_api_v1_workouts__workout_id__logs_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/workout-logs/{log_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read one of your validated workouts
+         * @description The one of someone else answers as if it did not exist.
+         */
+        get: operations["read_workout_log_api_v1_workout_logs__log_id__get"];
+        put?: never;
+        post?: never;
+        /**
+         * Delete one of your validated workouts
+         * @description Neither the workout nor its exercises change.
+         */
+        delete: operations["delete_workout_log_api_v1_workout_logs__log_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Correct one of your validated workouts
+         * @description Send only what changes. `tasks` is sent whole. The records of the workouts that follow are
+         *     those of the corrected one.
+         */
+        patch: operations["edit_workout_log_api_v1_workout_logs__log_id__patch"];
+        trace?: never;
+    };
+    "/api/v1/workout-logs/{log_id}/last-performances": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read what to compare with when correcting a validated workout
+         * @description The last time before it that you did each of its exercises, even if you have deleted the
+         *     workout.
+         */
+        get: operations["read_last_performances_before_api_v1_workout_logs__log_id__last_performances_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/me/charts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read your own charts
+         * @description In the order you chose, with everything to draw them: the page needs no other request.
+         */
+        get: operations["read_my_charts_api_v1_users_me_charts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/me/charts/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Reorder your charts */
+        put: operations["reorder_charts_api_v1_users_me_charts_order_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/me/charts/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Draw a chart without saving it
+         * @description While its owner sets it up, or to go back to an earlier week.
+         */
+        post: operations["preview_chart_api_v1_users_me_charts_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/charts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create a chart
+         * @description After your other charts. You can have at most 50 of them.
+         */
+        post: operations["create_chart_api_v1_charts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/charts/{chart_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete one of your charts
+         * @description Your validated workouts do not change.
+         */
+        delete: operations["delete_chart_api_v1_charts__chart_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Edit one of your charts
+         * @description Send only what changes. Each list is sent whole.
+         */
+        patch: operations["edit_chart_api_v1_charts__chart_id__patch"];
         trace?: never;
     };
     "/api/v1/users/me/diet-days": {
@@ -1315,6 +1640,221 @@ export interface components {
              */
             new_password: string;
         };
+        /**
+         * ChartDataResponse
+         * @description The numbers to draw, with what the settings that you left open have become.
+         */
+        ChartDataResponse: {
+            period: components["schemas"]["Period"];
+            /**
+             * Starts On
+             * Format: date
+             */
+            starts_on: string;
+            /**
+             * Ends On
+             * Format: date
+             * @description Today
+             */
+            ends_on: string;
+            split: components["schemas"]["Split"];
+            form: components["schemas"]["ChartForm"];
+            by: components["schemas"]["Step"];
+            /**
+             * Splits
+             * @description Those that make sense here. Any other is ignored
+             */
+            splits: components["schemas"]["Split"][];
+            /**
+             * Forms
+             * @description Those that make sense here. Any other is ignored
+             */
+            forms: components["schemas"]["ChartForm"][];
+            /**
+             * Methods
+             * @description Those you have used for these exercises and muscles, to choose from
+             */
+            methods: components["schemas"]["LiftMethod"][];
+            /**
+             * Workouts
+             * @description Those you have done with these exercises and muscles, to choose from
+             */
+            workouts: components["schemas"]["ChartWorkoutResponse"][];
+            /**
+             * Needs Choice
+             * @description Whether an exercise or a muscle is missing
+             */
+            needs_choice: boolean;
+            /**
+             * Has History
+             * @description Whether anything matches the settings, even before the period
+             */
+            has_history: boolean;
+            /**
+             * Exercises Without Muscle
+             * @description Their sets are not counted, until you say their muscle with `PUT /users/me/exercises/muscles`. Can contain some that have left your list
+             */
+            exercises_without_muscle: components["schemas"]["ExerciseResponse"][];
+            /**
+             * Curves
+             * @description At most 6, in the order to show them. Empty for a week
+             */
+            curves: components["schemas"]["CurveResponse"][];
+            /**
+             * Hidden Curves
+             * @description How many there are besides these
+             */
+            hidden_curves: number;
+            /** @description Only when `form` is `week` */
+            week: components["schemas"]["WeekResponse"] | null;
+        };
+        /**
+         * ChartForm
+         * @enum {string}
+         */
+        ChartForm: "line" | "bar" | "week";
+        /** ChartResponse */
+        ChartResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Name
+             * @description `null` when you gave none
+             */
+            name: string | null;
+            /**
+             * Exercises
+             * @description In the order you chose
+             */
+            exercises: components["schemas"]["ExerciseResponse"][];
+            /** Muscles */
+            muscles: components["schemas"]["Muscle"][];
+            /**
+             * Methods
+             * @description Empty for all
+             */
+            methods: components["schemas"]["LiftMethod"][];
+            /**
+             * Workouts
+             * @description Empty for all
+             */
+            workouts: string[];
+            /** Indicators */
+            indicators: components["schemas"]["Indicator"][];
+            split: components["schemas"]["Split"] | null;
+            form: components["schemas"]["ChartForm"] | null;
+            by: components["schemas"]["Step"] | null;
+            unit: components["schemas"]["ChartUnit"];
+            /** @description `null` when it follows the page */
+            period: components["schemas"]["Period"] | null;
+            /** Goal */
+            goal: number | null;
+            /** Points */
+            points: boolean;
+            /** Trend */
+            trend: boolean;
+            /** Zero */
+            zero: boolean;
+            /** Colors */
+            colors: {
+                [key: string]: number;
+            };
+            data: components["schemas"]["ChartDataResponse"];
+        };
+        /** ChartSettingsRequest */
+        ChartSettingsRequest: {
+            /**
+             * Exercise Ids
+             * @description In the order to show them, each one once
+             * @default []
+             */
+            exercise_ids: string[];
+            /**
+             * Muscles
+             * @description Every exercise of these muscles, besides `exercise_ids`. Empty for none
+             * @default []
+             */
+            muscles: components["schemas"]["Muscle"][];
+            /**
+             * Methods
+             * @description Empty for all. The top set and its back-off sets are two different things
+             * @default []
+             */
+            methods: components["schemas"]["LiftMethod"][];
+            /**
+             * Workouts
+             * @description By their name, even if you have deleted them. Empty for all
+             * @default []
+             */
+            workouts: string[];
+            /**
+             * Indicators
+             * @description One, or two that are read one above the other. Without any exercise nor muscle, only `volume`, `intensity` and `workouts` can be saved: they are the ones that add up
+             * @default [
+             *       "heaviest_weight"
+             *     ]
+             */
+            indicators: components["schemas"]["Indicator"][];
+            /** @description What each curve stands for. `null` lets the other settings decide */
+            split?: components["schemas"]["Split"] | null;
+            /** @description `null` lets the other settings decide */
+            form?: components["schemas"]["ChartForm"] | null;
+            /** @description What each point stands for. `null` lets the other settings decide */
+            by?: components["schemas"]["Step"] | null;
+            /**
+             * @description The real values, or the change since the first point: the answer always has both
+             * @default real
+             */
+            unit: components["schemas"]["ChartUnit"];
+            /** @description `null` follows the page */
+            period?: components["schemas"]["Period"] | null;
+            /**
+             * Goal
+             * @description For the first indicator, in its own unit. More than 0, with at most 3 decimals
+             */
+            goal?: number | string | null;
+            /**
+             * Points
+             * @description A mark at each point
+             * @default true
+             */
+            points: boolean;
+            /**
+             * Trend
+             * @description A smoothed curve
+             * @default false
+             */
+            trend: boolean;
+            /**
+             * Zero
+             * @description A scale that starts at 0
+             * @default false
+             */
+            zero: boolean;
+            /**
+             * Colors
+             * @description For the `key` of a curve, its place in the palette, from 1 to 6. The key is `week` for the bars of a week
+             * @default {}
+             */
+            colors: {
+                [key: string]: number;
+            };
+        };
+        /**
+         * ChartUnit
+         * @enum {string}
+         */
+        ChartUnit: "real" | "percent";
+        /** ChartWorkoutResponse */
+        ChartWorkoutResponse: {
+            /** Name */
+            name: string;
+            /** Is Deleted */
+            is_deleted: boolean;
+        };
         /** CorrectEmailRequest */
         CorrectEmailRequest: {
             /**
@@ -1344,6 +1884,102 @@ export interface components {
              * @description `false` when the limits allow no more links for now: the address has changed, and another link can be requested later
              */
             link_sent: boolean;
+        };
+        /**
+         * CreateChartRequest
+         * @example {
+         *       "exercise_ids": [
+         *         "6f1c1c0e-6f5e-4f43-9d0a-2f6f2a1f7f10"
+         *       ],
+         *       "goal": 65,
+         *       "indicators": [
+         *         "heaviest_weight"
+         *       ],
+         *       "name": "Développé couché"
+         *     }
+         */
+        CreateChartRequest: {
+            /**
+             * Exercise Ids
+             * @description In the order to show them, each one once
+             * @default []
+             */
+            exercise_ids: string[];
+            /**
+             * Muscles
+             * @description Every exercise of these muscles, besides `exercise_ids`. Empty for none
+             * @default []
+             */
+            muscles: components["schemas"]["Muscle"][];
+            /**
+             * Methods
+             * @description Empty for all. The top set and its back-off sets are two different things
+             * @default []
+             */
+            methods: components["schemas"]["LiftMethod"][];
+            /**
+             * Workouts
+             * @description By their name, even if you have deleted them. Empty for all
+             * @default []
+             */
+            workouts: string[];
+            /**
+             * Indicators
+             * @description One, or two that are read one above the other. Without any exercise nor muscle, only `volume`, `intensity` and `workouts` can be saved: they are the ones that add up
+             * @default [
+             *       "heaviest_weight"
+             *     ]
+             */
+            indicators: components["schemas"]["Indicator"][];
+            /** @description What each curve stands for. `null` lets the other settings decide */
+            split?: components["schemas"]["Split"] | null;
+            /** @description `null` lets the other settings decide */
+            form?: components["schemas"]["ChartForm"] | null;
+            /** @description What each point stands for. `null` lets the other settings decide */
+            by?: components["schemas"]["Step"] | null;
+            /**
+             * @description The real values, or the change since the first point: the answer always has both
+             * @default real
+             */
+            unit: components["schemas"]["ChartUnit"];
+            /** @description `null` follows the page */
+            period?: components["schemas"]["Period"] | null;
+            /**
+             * Goal
+             * @description For the first indicator, in its own unit. More than 0, with at most 3 decimals
+             */
+            goal?: number | string | null;
+            /**
+             * Points
+             * @description A mark at each point
+             * @default true
+             */
+            points: boolean;
+            /**
+             * Trend
+             * @description A smoothed curve
+             * @default false
+             */
+            trend: boolean;
+            /**
+             * Zero
+             * @description A scale that starts at 0
+             * @default false
+             */
+            zero: boolean;
+            /**
+             * Colors
+             * @description For the `key` of a curve, its place in the palette, from 1 to 6. The key is `week` for the bars of a week
+             * @default {}
+             */
+            colors: {
+                [key: string]: number;
+            };
+            /**
+             * Name
+             * @description At most 100 characters. `null` to let the application write one from the settings
+             */
+            name?: string | null;
         };
         /**
          * CreateDietDayRequest
@@ -1386,6 +2022,22 @@ export interface components {
             meals: components["schemas"]["MealTimeRequest"][];
             /** @description One of your own workouts. Required unless the day is a `diet` one, which has none. */
             workout?: components["schemas"]["WorkoutTimeRequest"] | null;
+        };
+        /**
+         * CreateExerciseRequest
+         * @example {
+         *       "muscle": "chest",
+         *       "name": "Développé couché"
+         *     }
+         */
+        CreateExerciseRequest: {
+            /**
+             * Name
+             * @description 1 to 100 characters. You have only one exercise with this name, whatever its case
+             */
+            name: string;
+            /** @description `null` to say it later */
+            muscle?: components["schemas"]["Muscle"] | null;
         };
         /**
          * CreateFeedbackRequest
@@ -1627,6 +2279,7 @@ export interface components {
          *         {
          *           "exercises": [
          *             {
+         *               "muscle": "chest",
          *               "name": "Développé couché",
          *               "sets": [
          *                 {
@@ -1636,12 +2289,12 @@ export interface components {
          *                 },
          *                 {
          *                   "reps": 8,
-         *                   "rest_seconds": 120,
+         *                   "reps_max": 12,
          *                   "weight_kg": 50
          *                 },
          *                 {
          *                   "reps": 8,
-         *                   "rest_seconds": 120,
+         *                   "reps_max": 12,
          *                   "weight_kg": 50
          *                 }
          *               ]
@@ -1693,6 +2346,33 @@ export interface components {
              * @default []
              */
             tasks: components["schemas"]["TaskRequest"][];
+        };
+        /** CurveResponse */
+        CurveResponse: {
+            /**
+             * Key
+             * @description Always the same for the same curve: see `colors`
+             */
+            key: string;
+            muscle: components["schemas"]["Muscle"] | null;
+            exercise: components["schemas"]["ExerciseResponse"] | null;
+            /** @description `null` when the curve brings several together */
+            method: components["schemas"]["LiftMethod"] | null;
+            /**
+             * Has Other Methods
+             * @description Whether the exercise was also done with other methods. The curve then follows the heaviest one only, because a weight only compares with the same method
+             */
+            has_other_methods: boolean;
+            /**
+             * Workout
+             * @description The name of the workout
+             */
+            workout: string | null;
+            /**
+             * Series
+             * @description One for each indicator, in the same order
+             */
+            series: components["schemas"]["SeriesResponse"][];
         };
         /**
          * DayKind
@@ -1768,12 +2448,130 @@ export interface components {
             workout: components["schemas"]["DayWorkoutResponse"] | null;
             totals: components["schemas"]["TotalsResponse"];
         };
+        /** DoneExerciseResponse */
+        DoneExerciseResponse: {
+            /**
+             * Exercise Id
+             * Format: uuid
+             */
+            exercise_id: string;
+            /**
+             * Name
+             * @description What you call it now
+             */
+            name: string;
+            muscle: components["schemas"]["Muscle"] | null;
+            /**
+             * Sets
+             * @description In order
+             */
+            sets: components["schemas"]["DoneSetResponse"][];
+            /** @description The last time before this workout, with the same method. `null` if there is none */
+            previous: components["schemas"]["PerformanceResponse"] | null;
+        };
+        /** DoneSetResponse */
+        DoneSetResponse: {
+            /**
+             * Weight Kg
+             * @description `null` at bodyweight
+             */
+            weight_kg: number | null;
+            /** Reps */
+            reps: number;
+            /** Is Record */
+            is_record: boolean;
+        };
+        /** DoneTaskResponse */
+        DoneTaskResponse: {
+            method: components["schemas"]["TrainingMethod"];
+            /**
+             * Exercises
+             * @description In order
+             */
+            exercises: components["schemas"]["DoneExerciseResponse"][];
+        };
         /**
          * DoseUnit
          * @description What the doses are counted in, and the stock too.
          * @enum {string}
          */
         DoseUnit: "capsule" | "tablet" | "gram" | "milliliter" | "scoop" | "drop" | "sachet";
+        /**
+         * EditChartRequest
+         * @example {
+         *       "period": "6m",
+         *       "trend": true
+         *     }
+         */
+        EditChartRequest: {
+            /**
+             * Name
+             * @description At most 100 characters. `null` to let the application write one from the settings
+             */
+            name?: string | null;
+            /**
+             * Exercise Ids
+             * @description In the order to show them, each one once
+             */
+            exercise_ids?: string[];
+            /**
+             * Muscles
+             * @description Every exercise of these muscles, besides `exercise_ids`. Empty for none
+             */
+            muscles?: components["schemas"]["Muscle"][];
+            /**
+             * Methods
+             * @description Empty for all. The top set and its back-off sets are two different things
+             */
+            methods?: components["schemas"]["LiftMethod"][];
+            /**
+             * Workouts
+             * @description By their name, even if you have deleted them. Empty for all
+             */
+            workouts?: string[];
+            /**
+             * Indicators
+             * @description One, or two that are read one above the other. Without any exercise nor muscle, only `volume`, `intensity` and `workouts` can be saved: they are the ones that add up
+             */
+            indicators?: components["schemas"]["Indicator"][];
+            /** @description What each curve stands for. `null` lets the other settings decide */
+            split?: components["schemas"]["Split"] | null;
+            /** @description `null` lets the other settings decide */
+            form?: components["schemas"]["ChartForm"] | null;
+            /** @description What each point stands for. `null` lets the other settings decide */
+            by?: components["schemas"]["Step"] | null;
+            /** @description The real values, or the change since the first point: the answer always has both */
+            unit?: components["schemas"]["ChartUnit"];
+            /** @description `null` follows the page */
+            period?: components["schemas"]["Period"] | null;
+            /**
+             * Goal
+             * @description For the first indicator, in its own unit. More than 0, with at most 3 decimals
+             */
+            goal?: number | string | null;
+            /**
+             * Points
+             * @description A mark at each point
+             */
+            points?: boolean;
+            /**
+             * Trend
+             * @description A smoothed curve
+             */
+            trend?: boolean;
+            /**
+             * Zero
+             * @description A scale that starts at 0
+             */
+            zero?: boolean;
+            /**
+             * Colors
+             * @description Replaces them all. For the `key` of a curve, its place in the palette, from 1 to 6. The key is `week` for the bars of a week
+             */
+            colors?: {
+                [key: string]: number;
+            };
+        };
         /**
          * EditDietDayRequest
          * @example {
@@ -1800,6 +2598,21 @@ export interface components {
             meals?: components["schemas"]["MealTimeRequest"][];
             /** @description One of your own workouts. Required unless the day is a `diet` one, which has none. */
             workout?: components["schemas"]["WorkoutTimeRequest"] | null;
+        };
+        /**
+         * EditExerciseRequest
+         * @example {
+         *       "muscle": "chest"
+         *     }
+         */
+        EditExerciseRequest: {
+            /**
+             * Name
+             * @description 1 to 100 characters. You have only one exercise with this name, whatever its case
+             */
+            name?: string;
+            /** @description `null` to say it later */
+            muscle?: components["schemas"]["Muscle"] | null;
         };
         /**
          * EditFeedbackRequest
@@ -2017,6 +2830,25 @@ export interface components {
             nutrition?: components["schemas"]["NutritionRequest"] | null;
         };
         /**
+         * EditWorkoutLogRequest
+         * @example {
+         *       "done_on": "2026-12-27"
+         *     }
+         */
+        EditWorkoutLogRequest: {
+            /**
+             * Done On
+             * Format: date
+             * @description From January 1, 2000 to today. Several workouts can have the same day
+             */
+            done_on?: string;
+            /**
+             * Tasks
+             * @description Replaces the whole list. In the order of the workout, without what was skipped. From 1 to 50
+             */
+            tasks?: components["schemas"]["LoggedTaskRequest"][];
+        };
+        /**
          * EditWorkoutRequest
          * @example {
          *       "name": "Push, light"
@@ -2072,10 +2904,12 @@ export interface components {
         ExerciseRequest: {
             /**
              * Name
-             * @description Free text. 1 to 100 characters
+             * @description 1 to 100 characters. Whatever its case, that of one of your exercises. Any other name adds an exercise to your list
              * @example Développé couché
              */
             name: string;
+            /** @description Given to the exercise when it has none, such as a new one. Ignored otherwise */
+            muscle?: components["schemas"]["Muscle"] | null;
             /**
              * Sets
              * @description For a group, only one: it is done again at each round. Otherwise, at most 50, and at least 2 for a top set, which comes first, and for a drop set
@@ -2084,13 +2918,51 @@ export interface components {
         };
         /** ExerciseResponse */
         ExerciseResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
             /** Name */
             name: string;
+            /** @description The main one, which the sets count for. `null` until you say it */
+            muscle: components["schemas"]["Muscle"] | null;
+        };
+        /** ExerciseSetsResponse */
+        ExerciseSetsResponse: {
+            /** Name */
+            name: string;
+            /** Sets */
+            sets: number;
+        };
+        /** ExerciseSummaryResponse */
+        ExerciseSummaryResponse: {
             /**
-             * Sets
-             * @description In order. For a group, only one: it is done again at each round
+             * Id
+             * Format: uuid
              */
-            sets: components["schemas"]["SetResponse"][];
+            id: string;
+            /** Name */
+            name: string;
+            /** @description The main one, which the sets count for. `null` until you say it */
+            muscle: components["schemas"]["Muscle"] | null;
+            /**
+             * Workouts
+             * @description The names of your workouts that contain it, from the first created to the last
+             */
+            workouts: string[];
+            /**
+             * Times Done
+             * @description In how many validated workouts
+             */
+            times_done: number;
+            /**
+             * Last Done On
+             * @description `null` if you never did it
+             */
+            last_done_on: string | null;
+            /** @description The heaviest set, then the one with the most repetitions, whatever the method */
+            best_set: components["schemas"]["LoggedSetResponse"] | null;
         };
         /**
          * FeedbackAuthor
@@ -2344,10 +3216,41 @@ export interface components {
             url: string;
         };
         /**
+         * Indicator
+         * @enum {string}
+         */
+        Indicator: "heaviest_weight" | "estimated_strength" | "intensity" | "volume" | "best_set_reps" | "total_reps" | "workouts";
+        /**
          * Language
          * @enum {string}
          */
         Language: "fr" | "en";
+        /** LastExerciseResponse */
+        LastExerciseResponse: {
+            /**
+             * Exercise Id
+             * Format: uuid
+             */
+            exercise_id: string;
+            /** Name */
+            name: string;
+            /** @description With the method of the task or, if you never did it this way, with another one. `null` the first time */
+            last: components["schemas"]["PerformanceResponse"] | null;
+        };
+        /** LastPerformancesResponse */
+        LastPerformancesResponse: {
+            /**
+             * Tasks
+             * @description Those of the workout, in the same order
+             */
+            tasks: components["schemas"]["LastTaskResponse"][];
+        };
+        /** LastTaskResponse */
+        LastTaskResponse: {
+            method: components["schemas"]["TrainingMethod"];
+            /** Exercises */
+            exercises: components["schemas"]["LastExerciseResponse"][];
+        };
         /** LatestDietDay */
         LatestDietDay: {
             /**
@@ -2381,6 +3284,14 @@ export interface components {
             totals: components["schemas"]["TotalsResponse"];
             owner: components["schemas"]["DietDayOwner"];
         };
+        /**
+         * LiftMethod
+         * @description The training method, where the top set and its back-off sets are two different things.
+         *
+         *     100 kg then 80 kg on the same curve would look like a loss of strength.
+         * @enum {string}
+         */
+        LiftMethod: "top_set" | "back_off" | "classic" | "drop_set" | "bi_set" | "superset" | "circuit";
         /** LiveResponse */
         LiveResponse: {
             /**
@@ -2391,6 +3302,52 @@ export interface components {
             status: "ok";
             /** Version */
             version: string;
+        };
+        /** LoggedExerciseRequest */
+        LoggedExerciseRequest: {
+            /**
+             * Exercise Id
+             * Format: uuid
+             * @description One of your exercises
+             */
+            exercise_id: string;
+            /**
+             * Sets
+             * @description Each one that was done, from 1 to 50. For a group, one for each round. For a top set, the first one is the top set and the others are the back-off sets
+             */
+            sets: components["schemas"]["LoggedSetRequest"][];
+        };
+        /** LoggedSetRequest */
+        LoggedSetRequest: {
+            /**
+             * Weight Kg
+             * @description `null` at bodyweight. Otherwise more than 0, with at most 3 decimals
+             */
+            weight_kg?: number | string | null;
+            /**
+             * Reps
+             * @description What was really done, from 1 to 1000: never a range
+             */
+            reps: number;
+        };
+        /** LoggedSetResponse */
+        LoggedSetResponse: {
+            /**
+             * Weight Kg
+             * @description `null` at bodyweight
+             */
+            weight_kg: number | null;
+            /** Reps */
+            reps: number;
+        };
+        /** LoggedTaskRequest */
+        LoggedTaskRequest: {
+            method: components["schemas"]["TrainingMethod"];
+            /**
+             * Exercises
+             * @description One, or up to two for a bi-set or a superset and 20 for a circuit, without what was skipped
+             */
+            exercises: components["schemas"]["LoggedExerciseRequest"][];
         };
         /** LoginRequest */
         LoginRequest: {
@@ -2459,6 +3416,59 @@ export interface components {
              * Format: uuid
              */
             meal_id: string;
+        };
+        /**
+         * MergeExerciseRequest
+         * @example {
+         *       "name": "Développé couché"
+         *     }
+         */
+        MergeExerciseRequest: {
+            /**
+             * Name
+             * @description The one of your exercises that stays, whatever its case
+             */
+            name: string;
+        };
+        /**
+         * Muscle
+         * @description In the order to show them.
+         * @enum {string}
+         */
+        Muscle: "chest" | "back" | "shoulders" | "traps" | "biceps" | "triceps" | "forearms" | "abs" | "quads" | "hamstrings" | "glutes" | "calves" | "other";
+        /** MuscleOfExercise */
+        MuscleOfExercise: {
+            /**
+             * Exercise Id
+             * Format: uuid
+             */
+            exercise_id: string;
+            muscle: components["schemas"]["Muscle"];
+        };
+        /** MuscleSets */
+        MuscleSets: {
+            muscle: components["schemas"]["Muscle"];
+            /** Sets */
+            sets: number;
+        };
+        /** MuscleWeekResponse */
+        MuscleWeekResponse: {
+            muscle: components["schemas"]["Muscle"];
+            /**
+             * Sets
+             * @description Every set counts as one, whatever its weight. Can be 0
+             */
+            sets: number;
+            /**
+             * Usual Sets
+             * @description The average week of the period, without the one that has just started. `null` until a first week is over
+             */
+            usual_sets: number | null;
+            /**
+             * Exercises
+             * @description From the most sets to the least
+             */
+            exercises: components["schemas"]["ExerciseSetsResponse"][];
         };
         /** MyCalendarResponse */
         MyCalendarResponse: {
@@ -2710,6 +3720,71 @@ export interface components {
             /** @description `null` until you fill it in */
             entry: components["schemas"]["HealthEntryResponse"] | null;
         };
+        /** PerformanceResponse */
+        PerformanceResponse: {
+            /**
+             * Done On
+             * Format: date
+             */
+            done_on: string;
+            method: components["schemas"]["TrainingMethod"];
+            /**
+             * Sets
+             * @description In order
+             */
+            sets: components["schemas"]["LoggedSetResponse"][];
+        };
+        /**
+         * Period
+         * @enum {string}
+         */
+        Period: "4w" | "12w" | "6m" | "1y" | "all";
+        /** PlannedExerciseResponse */
+        PlannedExerciseResponse: {
+            /**
+             * Exercise Id
+             * Format: uuid
+             */
+            exercise_id: string;
+            /** Name */
+            name: string;
+            /** @description `null` until the owner says it */
+            muscle: components["schemas"]["Muscle"] | null;
+            /**
+             * Sets
+             * @description In order. For a group, only one: it is done again at each round
+             */
+            sets: components["schemas"]["SetResponse"][];
+        };
+        /** PointResponse */
+        PointResponse: {
+            /**
+             * Day
+             * Format: date
+             * @description The first one of the week or of the month
+             */
+            day: string;
+            /**
+             * Value
+             * @description In kilograms, in sets, in repetitions, in workouts, or in % for `intensity`
+             */
+            value: number;
+            /**
+             * Change
+             * @description In %, since the first point that is not 0. `null` before it
+             */
+            change: number | null;
+            /**
+             * Weight Kg
+             * @description Of the set behind the value, if there is one
+             */
+            weight_kg: number | null;
+            /**
+             * Reps
+             * @description Of the set behind the value, if there is one
+             */
+            reps: number | null;
+        };
         /** PublicProfile */
         PublicProfile: {
             /**
@@ -2738,6 +3813,25 @@ export interface components {
              * @constant
              */
             status: "ok";
+        };
+        /** RecordResponse */
+        RecordResponse: {
+            /**
+             * Weight Kg
+             * @description `null` at bodyweight
+             */
+            weight_kg: number | null;
+            /** Reps */
+            reps: number;
+            /**
+             * Exercise Id
+             * Format: uuid
+             */
+            exercise_id: string;
+            /** Name */
+            name: string;
+            /** @description The top set and its back-off sets have their own ones */
+            method: components["schemas"]["LiftMethod"];
         };
         /** RefreshTokenRequest */
         RefreshTokenRequest: {
@@ -2781,6 +3875,14 @@ export interface components {
              * @description Number of notifications created, for all the users
              */
             created: number;
+        };
+        /** ReorderChartsRequest */
+        ReorderChartsRequest: {
+            /**
+             * Chart Ids
+             * @description All your charts, each one once, in the order you want
+             */
+            chart_ids: string[];
         };
         /** ReorderDietDaysRequest */
         ReorderDietDaysRequest: {
@@ -2865,6 +3967,23 @@ export interface components {
          * @enum {string}
          */
         Role: "user" | "admin";
+        /** SeriesResponse */
+        SeriesResponse: {
+            indicator: components["schemas"]["Indicator"];
+            /**
+             * Points
+             * @description From the oldest to the newest. Empty when the indicator needs a weight and there is none
+             */
+            points: components["schemas"]["PointResponse"][];
+        };
+        /** SetMusclesRequest */
+        SetMusclesRequest: {
+            /**
+             * Muscles
+             * @description Each one once. The others do not change
+             */
+            muscles: components["schemas"]["MuscleOfExercise"][];
+        };
         /** SetRequest */
         SetRequest: {
             /**
@@ -2874,9 +3993,14 @@ export interface components {
             weight_kg?: number | string | null;
             /**
              * Reps
-             * @description From 1 to 1000
+             * @description From 1 to 1000. The least of them, for a range
              */
             reps: number;
+            /**
+             * Reps Max
+             * @description For a range such as 8-12, its end: more than `reps`, and at most 1000
+             */
+            reps_max?: number | null;
             /**
              * Rest Seconds
              * @description After this set, from 0 to 3600. Always `null` in a group
@@ -2890,8 +4014,16 @@ export interface components {
              * @description `null` at bodyweight
              */
             weight_kg: number | null;
-            /** Reps */
+            /**
+             * Reps
+             * @description The least of them, for a range
+             */
             reps: number;
+            /**
+             * Reps Max
+             * @description The end of the range. `null` for a single number
+             */
+            reps_max: number | null;
             /**
              * Rest Seconds
              * @description After this set. Always `null` in a group
@@ -2916,6 +4048,18 @@ export interface components {
             event: components["schemas"]["EventResponse"] | null;
             language: components["schemas"]["Language"];
         };
+        /**
+         * Split
+         * @description What each curve stands for.
+         * @enum {string}
+         */
+        Split: "method" | "exercise" | "muscle" | "workout" | "all";
+        /**
+         * Step
+         * @description What each point stands for.
+         * @enum {string}
+         */
+        Step: "session" | "week" | "month";
         /** SupplementAmountRequest */
         SupplementAmountRequest: {
             /**
@@ -3028,7 +4172,7 @@ export interface components {
              * Exercises
              * @description In order
              */
-            exercises: components["schemas"]["ExerciseResponse"][];
+            exercises: components["schemas"]["PlannedExerciseResponse"][];
         };
         /** TokensResponse */
         TokensResponse: {
@@ -3123,6 +4267,49 @@ export interface components {
              */
             total: number;
         };
+        /**
+         * ValidateWorkoutRequest
+         * @example {
+         *       "done_on": "2026-12-28",
+         *       "tasks": [
+         *         {
+         *           "exercises": [
+         *             {
+         *               "exercise_id": "6f1c1c0e-6f5e-4f43-9d0a-2f6f2a1f7f10",
+         *               "sets": [
+         *                 {
+         *                   "reps": 5,
+         *                   "weight_kg": 62.5
+         *                 },
+         *                 {
+         *                   "reps": 9,
+         *                   "weight_kg": 50
+         *                 },
+         *                 {
+         *                   "reps": 8,
+         *                   "weight_kg": 50
+         *                 }
+         *               ]
+         *             }
+         *           ],
+         *           "method": "top_set"
+         *         }
+         *       ]
+         *     }
+         */
+        ValidateWorkoutRequest: {
+            /**
+             * Done On
+             * Format: date
+             * @description From January 1, 2000 to today. Several workouts can have the same day
+             */
+            done_on: string;
+            /**
+             * Tasks
+             * @description In the order of the workout, without what was skipped. From 1 to 50
+             */
+            tasks: components["schemas"]["LoggedTaskRequest"][];
+        };
         /** VerifyEmailRequest */
         VerifyEmailRequest: {
             /**
@@ -3131,6 +4318,85 @@ export interface components {
              * @description What follows `#token=` in the link
              */
             token: string;
+        };
+        /** WeekResponse */
+        WeekResponse: {
+            /**
+             * Starts On
+             * Format: date
+             * @description A Monday
+             */
+            starts_on: string;
+            /**
+             * Has Earlier
+             * @description Whether there is something to see in the weeks before
+             */
+            has_earlier: boolean;
+            /**
+             * Muscles
+             * @description In the order to show them
+             */
+            muscles: components["schemas"]["MuscleWeekResponse"][];
+        };
+        /** WorkoutLogResponse */
+        WorkoutLogResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Workout Id
+             * @description `null` once you have deleted the workout
+             */
+            workout_id: string | null;
+            /**
+             * Workout Name
+             * @description That of the workout when you validated it
+             */
+            workout_name: string;
+            /**
+             * Done On
+             * Format: date
+             */
+            done_on: string;
+            /** Set Count */
+            set_count: number;
+            /**
+             * Muscles
+             * @description The number of sets of each muscle, from the most to the least. The exercises without a muscle are left out
+             */
+            muscles: components["schemas"]["MuscleSets"][];
+            /**
+             * Improved Exercises
+             * @description How many had a better best set than the last time with the same method
+             */
+            improved_exercises: number;
+            /**
+             * Records
+             * @description The sets that beat everything you had done before with the same exercise and the same method: heavier or, if you never used any weight, longer. In the order of the workout
+             */
+            records: components["schemas"]["RecordResponse"][];
+            /**
+             * Tasks
+             * @description In order
+             */
+            tasks: components["schemas"]["DoneTaskResponse"][];
+        };
+        /** WorkoutLogsPage */
+        WorkoutLogsPage: {
+            /** Items */
+            items: components["schemas"]["WorkoutLogResponse"][];
+            /**
+             * Total
+             * @description Number of validated workouts, all pages included. With a filter, only those that match
+             */
+            total: number;
+            /**
+             * Workout Names
+             * @description Of all your validated workouts, whatever the filter, in alphabetical order
+             */
+            workout_names: string[];
         };
         /** WorkoutResponse */
         WorkoutResponse: {
@@ -5171,6 +6437,308 @@ export interface operations {
             };
         };
     };
+    read_my_exercises_api_v1_users_me_exercises_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExerciseSummaryResponse"][];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    set_muscles_api_v1_users_me_exercises_muscles_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetMusclesRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExerciseSummaryResponse"][];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `invalid_input`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_exercise_api_v1_exercises_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateExerciseRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExerciseResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `exercise_exists` */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `invalid_input`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    delete_exercise_api_v1_exercises__exercise_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exercise_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `exercise_in_use` */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    edit_exercise_api_v1_exercises__exercise_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exercise_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditExerciseRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExerciseResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `exercise_exists` */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `invalid_input`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    merge_exercise_api_v1_exercises__exercise_id__merge_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                exercise_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MergeExerciseRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExerciseResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `invalid_input`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     read_my_workouts_api_v1_users_me_workouts_get: {
         parameters: {
             query?: never;
@@ -5439,6 +7007,658 @@ export interface operations {
                 };
             };
             /** @description `empty_workout`, `invalid_task`, `invalid_input`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_my_workout_logs_api_v1_users_me_workout_logs_get: {
+        parameters: {
+            query?: {
+                /** @description Only those of this workout, whatever its name was */
+                workout_id?: string | null;
+                /** @description Only those that have this name, even if you have deleted the workout */
+                workout_name?: string | null;
+                /** @description Number of items to return */
+                limit?: number;
+                /** @description Number of items to skip */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkoutLogsPage"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_last_performances_api_v1_workouts__workout_id__last_performances_get: {
+        parameters: {
+            query?: {
+                /** @description Up to this day included. By default, up to today */
+                until?: string | null;
+            };
+            header?: never;
+            path: {
+                workout_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LastPerformancesResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `forbidden` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    validate_workout_api_v1_workouts__workout_id__logs_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                workout_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ValidateWorkoutRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkoutLogResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `forbidden` */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `empty_workout_log`, `future_workout`, `invalid_task`, `invalid_input`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_workout_log_api_v1_workout_logs__log_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                log_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkoutLogResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    delete_workout_log_api_v1_workout_logs__log_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                log_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    edit_workout_log_api_v1_workout_logs__log_id__patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                log_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditWorkoutLogRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorkoutLogResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `empty_workout_log`, `future_workout`, `invalid_task`, `invalid_input`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_last_performances_before_api_v1_workout_logs__log_id__last_performances_get: {
+        parameters: {
+            query?: {
+                /** @description As if you had done it on this day. By default, on the one it has */
+                until?: string | null;
+            };
+            header?: never;
+            path: {
+                log_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LastPerformancesResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_my_charts_api_v1_users_me_charts_get: {
+        parameters: {
+            query?: {
+                /** @description That of the page, for the charts that have none of their own */
+                period?: components["schemas"]["Period"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChartResponse"][];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    reorder_charts_api_v1_users_me_charts_order_put: {
+        parameters: {
+            query?: {
+                /** @description That of the page, for the charts that have none of their own */
+                period?: components["schemas"]["Period"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderChartsRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChartResponse"][];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `invalid_input`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    preview_chart_api_v1_users_me_charts_preview_post: {
+        parameters: {
+            query?: {
+                /** @description That of the page, for the charts that have none of their own */
+                period?: components["schemas"]["Period"];
+                /** @description Any day of the week to show, for a chart of the week. By default, this */
+                week?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChartSettingsRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChartDataResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `invalid_input`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_chart_api_v1_charts_post: {
+        parameters: {
+            query?: {
+                /** @description That of the page, for the charts that have none of their own */
+                period?: components["schemas"]["Period"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateChartRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChartResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `nothing_to_draw`, `invalid_input`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    delete_chart_api_v1_charts__chart_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                chart_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    edit_chart_api_v1_charts__chart_id__patch: {
+        parameters: {
+            query?: {
+                /** @description That of the page, for the charts that have none of their own */
+                period?: components["schemas"]["Period"];
+            };
+            header?: never;
+            path: {
+                chart_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditChartRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChartResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `nothing_to_draw`, `invalid_input`, `validation_error` */
             422: {
                 headers: {
                     [name: string]: unknown;

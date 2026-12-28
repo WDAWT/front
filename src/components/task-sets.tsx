@@ -3,14 +3,14 @@ import { useTranslation } from "react-i18next"
 import {
   ColumnNames,
   CountField,
+  ExerciseName,
   RepsInput,
   RestInput,
   WeightInput,
   type TaskFieldsProps,
 } from "@/components/task-fields"
 import { Field } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
-import { isNameMissing, withExercise } from "@/lib/task-form"
+import { isNameMissing } from "@/lib/task-form"
 import { cn } from "@/lib/utils"
 
 /** One exercise and its sets: each one has its weight, its number of times and its rest. */
@@ -31,16 +31,12 @@ export function TaskSets(props: TaskFieldsProps) {
               : undefined
           }
         >
-          <Input
+          <ExerciseName
+            {...props}
+            exercise={0}
             // For a new one.
             autoFocus={!exercise.name}
-            maxLength={100}
-            autoComplete="off"
             placeholder={t("task.exerciseExample")}
-            value={exercise.name}
-            onValueChange={(name) =>
-              onChange(withExercise(fields, 0, { name }))
-            }
           />
         </Field>
         <CountField

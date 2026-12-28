@@ -105,6 +105,7 @@ export function MoveButtons({ name, index, count, onMove }: MoveButtonsProps) {
 
 type RemoveButtonProps = {
   "aria-label": string
+  title?: string
   onRemove: () => void
   disabled?: boolean
   className?: string

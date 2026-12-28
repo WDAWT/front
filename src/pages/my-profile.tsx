@@ -1,4 +1,9 @@
-import { AppleIcon, ArrowUpDownIcon, PencilIcon } from "lucide-react"
+import {
+  AppleIcon,
+  ArrowUpDownIcon,
+  ListChecksIcon,
+  PencilIcon,
+} from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { Link, Outlet, useMatch } from "react-router"
 
@@ -6,6 +11,7 @@ import { useMyFoods } from "@/api/foods"
 import { useMyHealthEntries } from "@/api/health"
 import { useMe } from "@/api/me"
 import { useMyDietDays } from "@/api/my-diet-days"
+import { useMyExercises } from "@/api/my-exercises"
 import { useMyMeals } from "@/api/my-meals"
 import { useMyWorkouts } from "@/api/my-workouts"
 import { BackLink } from "@/components/back-link"
@@ -13,7 +19,7 @@ import { LoadError } from "@/components/load-error"
 import { ProfileHead } from "@/components/profile-head"
 import { ProfileTabs } from "@/components/profile-tabs"
 import { buttonVariants } from "@/components/ui/button"
-import { FOODS_LINK, REORDER_LINK } from "@/lib/opened"
+import { EXERCISES_LINK, FOODS_LINK, REORDER_LINK } from "@/lib/opened"
 
 /** Your own profile, around its tabs. */
 export function MyProfilePage() {
@@ -53,15 +59,28 @@ export function MyProfilePage() {
 function useTools() {
   const { t } = useTranslation()
   const isOnMeals = useMatch("/me/meals") !== null
+  const isOnWorkouts = useMatch("/me/workouts") !== null
   const isOnDays = useMatch("/me/days") !== null
 
   const { data: meals = [] } = useMyMeals({ subscribed: isOnMeals })
   const { data: foods = [] } = useMyFoods({ subscribed: isOnMeals })
+  const { data: workouts = [] } = useMyWorkouts({ subscribed: isOnWorkouts })
+  const { data: exercises = [] } = useMyExercises({ subscribed: isOnWorkouts })
   const { data: days = [] } = useMyDietDays({ subscribed: isOnDays })
 
   if (isOnMeals && meals.length + foods.length > 0) {
     const name = t("food.listTitle")
     return [{ link: FOODS_LINK, Icon: AppleIcon, name, phoneName: name }]
+  }
+  if (isOnWorkouts && workouts.length + exercises.length > 0) {
+    return [
+      {
+        link: EXERCISES_LINK,
+        Icon: ListChecksIcon,
+        name: t("exercise.title"),
+        phoneName: t("exercise.titleShort"),
+      },
+    ]
   }
   // One day has no order.
   if (isOnDays && days.length > 1) {

@@ -10,14 +10,19 @@ import {
   lineErrors,
   newTask,
   repsError,
+  newExercises,
   restError,
   taskFieldsOf,
   taskOf,
   weightError,
   withCount,
+  withDash,
   withExercise,
+  withKnown,
   withMethod,
   withMoved,
+  withMuscle,
+  withNewName,
   withOneMore,
   withoutExercise,
   withSet,
@@ -40,9 +45,20 @@ const named = (method: Method, ...names: string[]) =>
 
 test("a task goes to the form and back to the API", () => {
   expect(new Set(TASKS.map(({ method }) => method)).size).toBe(METHODS.length)
+  // Some of them have a range.
+  expect(TASKS.some(({ exercises }) => exercises[0].sets[0].reps_max)).toBe(
+    true
+  )
   for (const task of TASKS) {
-    expect(taskOf(taskFieldsOf(task, "fr"))).toEqual(task)
-    expect(taskOf(taskFieldsOf(task, "en"))).toEqual(task)
+    // The API gives them an identifier.
+    const exercises = task.exercises.map(({ name, muscle, sets }) => ({
+      name,
+      muscle,
+      sets,
+    }))
+    const saved = { ...task, exercises }
+    expect(taskOf(taskFieldsOf(task, "fr"))).toEqual(saved)
+    expect(taskOf(taskFieldsOf(task, "en"))).toEqual(saved)
     expect(isTaskValid(taskFieldsOf(task, "fr"))).toBe(true)
   }
 })
@@ -228,6 +244,15 @@ describe("what the API refuses", () => {
     ["0", "errors.reps_missing"],
     ["", "errors.reps_missing"],
     ["8,5", "errors.reps_missing"],
+    ["8-12", undefined],
+    [" 8-12 ", undefined],
+    ["8-1000", undefined],
+    ["8-1001", "errors.too_many_reps"],
+    ["12-8", "errors.reps_missing"],
+    ["8-8", "errors.reps_missing"],
+    ["0-8", "errors.reps_missing"],
+    ["8-", "errors.reps_missing"],
+    ["8-10-12", "errors.reps_missing"],
   ])("« %s » times (%s)", (text, error) => {
     expect(repsError(text)).toBe(error)
   })
@@ -284,5 +309,62 @@ test("what is typed is already a task", () => {
       { name: "Exercice", sets: [{ weight_kg: null, reps: 0 }] },
       { name: "Exercice", sets: [{ weight_kg: null, reps: 12 }] },
     ],
+  })
+})
+
+test.each([
+  ["8", "8"],
+  ["8-12", "8-12"],
+  ["8,", "8-"],
+  ["8.12", "8-12"],
+  ["8 – 12", "8-12"],
+  ["8 / 12", "8-12"],
+  [" 8", "8"],
+])("a phone keypad writes « %s » as « %s »", (typed, text) => {
+  expect(withDash(typed)).toBe(text)
+})
+
+describe("the exercises of the member", () => {
+  const KNOWN = [
+    { name: "Développé couché", muscle: "chest" },
+    { name: "Fentes", muscle: null },
+  ] as const
+  const fields = named("circuit", "developpe couche", "Curl", "fentes ")
+
+  test("are not new, whatever their accents and their case", () => {
+    expect(newExercises(fields, [...KNOWN])).toEqual([
+      { name: "Curl", muscle: "biceps" },
+    ])
+  })
+
+  test("keep their name and their muscle, and a new one gets its own", () => {
+    const { exercises } = taskOf(withKnown(fields, [...KNOWN]))
+    expect(exercises.map(({ name, muscle }) => [name, muscle])).toEqual([
+      ["Développé couché", "chest"],
+      ["Curl", "biceps"],
+      // The site does not say it for them.
+      ["Fentes", null],
+    ])
+  })
+
+  test("are asked once when they come back, and the answer is for both", () => {
+    const twice = named("superset", "Curl", "curl")
+    expect(newExercises(twice, [])).toEqual([
+      { name: "Curl", muscle: "biceps" },
+    ])
+    const said = withMuscle(twice, "Curl", "forearms")
+    expect(said.exercises.map(({ muscle }) => muscle)).toEqual([
+      "forearms",
+      "forearms",
+    ])
+    const none = withMuscle(twice, "Curl", null)
+    expect(newExercises(none, [])).toEqual([{ name: "Curl", muscle: null }])
+  })
+
+  test("lose what was said of the muscle with their name", () => {
+    const said = withMuscle(named("classic", "Curl"), "Curl", "forearms")
+    expect(newExercises(withNewName(said, 0, "Squat"), [])).toEqual([
+      { name: "Squat", muscle: "quads" },
+    ])
   })
 })

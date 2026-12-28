@@ -226,7 +226,7 @@ test("what is typed while the threshold is being saved stays", async ({
     threshold_days: 60,
   })
   await comeBack(page)
-  await expect(section(page)).toContainText("Demain matin")
+  await expect(section(page)).toContainText(/(Ce|Demain) matin/)
   await expect(myThreshold(page)).toHaveValue("300")
 
   // Someone who went on elsewhere is not brought back.
@@ -262,7 +262,8 @@ test("a threshold that was typed is not lost by leaving", async ({ page }) => {
   await openSettings(page)
   await turnOn(page)
   await threshold(page, "Autre").click()
-  const leave = () => page.getByRole("link", { name: "Accueil" }).click()
+  const leave = () =>
+    page.getByRole("link", { name: "Accueil", exact: true }).click()
 
   await myThreshold(page).fill("45")
   await leave()

@@ -1,4 +1,5 @@
 import type { ErrorKey } from "./errors"
+import { guessMuscle, withName, type Muscle } from "./exercise"
 import { numberField } from "./numbers"
 import { move } from "./order"
 import { parseAmount } from "./supplement-form"
@@ -6,7 +7,12 @@ import { isGroup, type Method, type Task } from "./task"
 
 /** Written as people do. An empty weight means bodyweight, and an empty rest none. */
 export type SetFields = { weight: string; reps: string; rest: string }
-export type ExerciseFields = { name: string; sets: SetFields[] }
+export type ExerciseFields = {
+  name: string
+  /** What was said of a new one. Until then, its name suggests it. */
+  muscle?: Muscle | null
+  sets: SetFields[]
+}
 
 /**
  * What the form holds. In a group, each exercise only has one set, without a rest: `rounds` says how
@@ -23,7 +29,7 @@ export type TaskFields = {
 export const MOST_SETS = 50
 export const MOST_EXERCISES = 20
 export const LEAST_EXERCISES = 2
-const MOST_REPS = 1000
+export const MOST_REPS = 1000
 const MOST_REST = 3600
 
 /** How a new circuit starts. The API takes two exercises, but that is what a superset is for. */
@@ -59,11 +65,12 @@ export function taskFieldsOf(task: Task, language: string): TaskFields {
   const { rounds: firstRounds, rest: firstRest } = newTask(method)
   return {
     method,
-    exercises: task.exercises.map(({ name, sets }) => ({
+    exercises: task.exercises.map(({ name, muscle, sets }) => ({
       name,
-      sets: sets.map(({ weight_kg, reps, rest_seconds }) => ({
+      muscle,
+      sets: sets.map(({ weight_kg, reps, reps_max, rest_seconds }) => ({
         weight: weight_kg === null ? "" : numberField(weight_kg, language),
-        reps: `${reps}`,
+        reps: reps_max === null ? `${reps}` : `${reps}-${reps_max}`,
         rest: `${rest_seconds ?? ""}`,
       })),
     })),
@@ -87,14 +94,17 @@ function exercisesFor(
 ): ExerciseFields[] {
   const first = FIRST_SETS[method]
   if (!isGroup(method)) {
-    const { name, sets } = typed[0] ?? { name: "", sets: [] }
-    if (sets.length > 1) return [{ name, sets }]
-    return [{ name, sets: sets[0] ? spread(sets[0], method) : first }]
+    const { sets, ...exercise } = typed[0] ?? { name: "", sets: [] }
+    if (sets.length > 1) return [{ ...exercise, sets }]
+    return [{ ...exercise, sets: sets[0] ? spread(sets[0], method) : first }]
   }
   const isCircuit = method === "circuit"
   const kept = typed
     .slice(0, isCircuit ? MOST_EXERCISES : LEAST_EXERCISES)
-    .map(({ name, sets }) => ({ name, sets: [{ ...sets[0], rest: "" }] }))
+    .map(({ sets, ...exercise }) => ({
+      ...exercise,
+      sets: [{ ...sets[0], rest: "" }],
+    }))
   const least = isCircuit ? EXERCISES_OF_CIRCUIT : LEAST_EXERCISES
   const missing = Math.max(least - kept.length, 0)
   return [
@@ -136,13 +146,16 @@ const setsBefore = (method: Method) => (method === "top_set" ? 1 : 0)
 /** One more set copies the last one. */
 export function withCount(fields: TaskFields, count: number): TaskFields {
   if (isGroup(fields.method)) return { ...fields, rounds: count }
-  const [{ name, sets }] = fields.exercises
+  const [{ sets, ...exercise }] = fields.exercises
   const length = count + setsBefore(fields.method)
   const last = sets.at(-1)!
   return {
     ...fields,
     exercises: [
-      { name, sets: Array.from({ length }, (_, k) => sets[k] ?? last) },
+      {
+        ...exercise,
+        sets: Array.from({ length }, (_, k) => sets[k] ?? last),
+      },
     ],
   }
 }
@@ -190,6 +203,13 @@ export function withExercise(
   }
 }
 
+/** Another name is another exercise: what was said of its muscle goes away. */
+export const withNewName = (
+  fields: TaskFields,
+  index: number,
+  name: string
+): TaskFields => withExercise(fields, index, { name, muscle: undefined })
+
 /** One more in a circuit, done as many times as the last one. */
 export function withOneMore(fields: TaskFields): TaskFields {
   const { reps } = fields.exercises.at(-1)!.sets[0]
@@ -219,9 +239,9 @@ export function weightError(text: string): ErrorKey | undefined {
 }
 
 export function repsError(text: string): ErrorKey | undefined {
-  const reps = parseWhole(text)
-  if (!reps) return "errors.reps_missing"
-  if (reps > MOST_REPS) return "errors.too_many_reps"
+  const range = parseReps(text)
+  if (!range) return "errors.reps_missing"
+  if ((range.reps_max ?? range.reps) > MOST_REPS) return "errors.too_many_reps"
 }
 
 export function restError(text: string): ErrorKey | undefined {
@@ -268,6 +288,59 @@ export function heavierSet(fields: TaskFields): number | undefined {
   return index === -1 ? undefined : index + 1
 }
 
+type Known = { name: string; muscle: Muscle | null }
+
+/** Those that the member does not have yet, once each, with the muscle to give them. */
+export function newExercises(fields: TaskFields, known: Known[]): Known[] {
+  const found: Known[] = []
+  for (const exercise of fields.exercises) {
+    const name = exercise.name.trim()
+    if (!name || withName(known, name) || withName(found, name)) continue
+    found.push({ name, muscle: muscleOf(exercise) })
+  }
+  return found
+}
+
+/** All those that have this name in the task. */
+export function withMuscle(
+  fields: TaskFields,
+  name: string,
+  muscle: Muscle | null
+): TaskFields {
+  return {
+    ...fields,
+    exercises: fields.exercises.map((exercise) =>
+      withName([exercise], name) ? { ...exercise, muscle } : exercise
+    ),
+  }
+}
+
+const muscleOf = ({ name, muscle }: ExerciseFields) =>
+  muscle === undefined ? (guessMuscle(name) ?? null) : muscle
+
+/**
+ * Once typed: « developpe couche » is the exercise of the member that is written with its accents,
+ * and has its muscle. A new one gets its own.
+ */
+export function withKnown(fields: TaskFields, known: Known[]): TaskFields {
+  return {
+    ...fields,
+    exercises: fields.exercises.map((exercise) => {
+      const mine = withName(known, exercise.name)
+      return {
+        ...exercise,
+        name: mine?.name ?? exercise.name,
+        muscle: mine ? mine.muscle : muscleOf(exercise),
+      }
+    }),
+  }
+}
+
+/** While a range is typed: a phone keypad has no dash, so what it has instead writes one. */
+export function withDash(text: string): string {
+  return text.replace(/[\s.,;/\u2013-]+/g, "-").replace(/^-/, "")
+}
+
 /**
  * The task that the fields hold.
  *
@@ -281,15 +354,27 @@ export function taskOf(fields: TaskFields, noName = ""): Task {
     method,
     rounds: inGroup ? rounds : null,
     rest_seconds: inGroup ? (parseWhole(rest) ?? 0) : null,
-    exercises: fields.exercises.map(({ name, sets }) => ({
-      name: name.trim() || noName,
-      sets: sets.map(({ weight, reps, rest }) => ({
+    exercises: fields.exercises.map((exercise) => ({
+      name: exercise.name.trim() || noName,
+      muscle: exercise.muscle ?? null,
+      sets: exercise.sets.map(({ weight, reps, rest }) => ({
         weight_kg: parseAmount(weight) ?? null,
-        reps: parseWhole(reps) ?? 0,
+        ...(parseReps(reps) ?? { reps: 0, reps_max: null }),
         rest_seconds: inGroup ? null : (parseWhole(rest) ?? 0),
       })),
     })),
   }
+}
+
+/** « 8 », or « 8-12 »: the second number is always larger. */
+export function parseReps(
+  text: string
+): { reps: number; reps_max: number | null } | undefined {
+  const [, least, most] = /^(\d{1,9})(?:-(\d{1,9}))?$/.exec(text.trim()) ?? []
+  const reps = Number(least)
+  if (!reps) return undefined
+  if (most === undefined) return { reps, reps_max: null }
+  return Number(most) > reps ? { reps, reps_max: Number(most) } : undefined
 }
 
 function parseWhole(text: string): number | undefined {
