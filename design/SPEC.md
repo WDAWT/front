@@ -2,7 +2,7 @@
 
 What each screen does, what it asks the API and how it behaves. The sizes that are not here are in `html/mockup.css`. The look mixes two directions of the first mockups: the compact layout of B and the emerald colours of C.
 
-It describes v0.7.0: v0.1, then v0.2.0, Full Diet, with the meals, the diet days, the tabs of a profile and the home page, then v0.3.0, with the ideas and the bugs of the members, the forgotten password and the confirmation of an e-mail address, then v0.4.0, with the health entries, then v0.5.0, with the workouts and the kinds of days, then v0.6.0, with the restock e-mails and the calendar, then the exercises, the validated workouts, the charts and the way back, whose screens the maintainer approved on December 28, 2026. It was written for the API at commit [`de5502e`](https://github.com/WDAWT/back/commit/de5502e) of `develop`. When the API has changed since, the API is right: say so to the maintainer before building the screen.
+It describes v0.7.2: v0.1, then v0.2.0, Full Diet, with the meals, the diet days, the tabs of a profile and the home page, then v0.3.0, with the ideas and the bugs of the members, the forgotten password and the confirmation of an e-mail address, then v0.4.0, with the health entries, then v0.5.0, with the workouts and the kinds of days, then v0.6.0, with the restock e-mails and the calendar, then v0.7.0, with the exercises, the validated workouts, the charts and the way back, whose screens the maintainer approved on December 28, 2026, then v0.7.2, with the foods that are counted in pieces. It was written for the API at commit [`824a0c8`](https://github.com/WDAWT/back/commit/824a0c8) of `develop`. When the API has changed since, the API is right: say so to the maintainer before building the screen.
 
 1. [Screens](#1-screens)
 2. [Addresses](#2-addresses)
@@ -66,6 +66,8 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `meal-search-light` | `/me/meals?add` | « Créer un repas », while looking for a food | light | 1440 × 900 |
 | `meal-errors-light` | `/me/meals?add` | After « Créer le repas » on an empty form | light | 1440 × 900 |
 | `meal-edit-light` | `/me/meals?edit=:id` | « Modifier » in the meal | light | 1440 × 1040 |
+| `meal-pieces-light` | `/me/meals?meal=:id` | A meal with foods that are counted: their pieces, then their weight | light | 1440 × 900 |
+| `meal-edit-pieces-light` | `/me/meals?edit=:id` | « Modifier » in this meal: 2 eggs, and half an avocado | light | 1440 × 1040 |
 | `meal-delete-light` | `/me/meals` | « Supprimer » in a meal that days use | light | 1440 × 900 |
 | `meal-added-toast-light` | `/me/meals` | Just after duplicating a meal | light | 1440 × 900 |
 | `food-add-light` | `/me/meals?add` | « Créer » under a search that found nothing. Shown while typing | light | 1440 × 900 |
@@ -247,6 +249,8 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `mobile-supplement-add-dark` | `/me?add` | The form takes the whole screen | dark | 390 × 844 |
 | `mobile-meal-search-dark` | `/me/meals?add` | The form takes the whole screen, while looking for a food | dark | 390 × 844 |
 | `mobile-meal-edit-light` | `/me/meals?edit=:id` | The whole form | light | 390 × 1230 |
+| `mobile-meal-pieces-light` | `/me/meals?meal=:id` | The meal with foods that are counted | light | 390 × 844 |
+| `mobile-meal-edit-pieces-light` | `/me/meals?edit=:id` | The same form, whole | light | 390 × 1230 |
 | `mobile-food-add-light` | `/me/meals?add` | « Créer » under a search that found nothing. Shown while typing | light | 390 × 844 |
 | `mobile-day-mine-dark` | `/me/days?day=:id` | Tap one of your days: the sheet comes from the bottom | dark | 390 × 844 |
 | `mobile-day-edit-light` | `/me/days?edit=:id` | The whole form | light | 390 × 1560 |
@@ -450,6 +454,15 @@ The phone layout applies below 768px (`md`). What changes, besides the sizes:
 - What users write, such as names or descriptions, is never translated.
 - English times are longer (« 8:00 AM »): their column is 60px wide on a card and 70px on the home page, instead of 40px and 44px.
 
+### Another name for the site
+
+A private joke between friends, which the API knows nothing about.
+
+- It is for the member whose username is exactly `Warrashy`, with this case. For everybody else, the option does not exist and the name never changes, even in a browser that remembers the choice.
+- « SPERM » is a switch at the end of the preferences, in « Edit my profile ». The browser keeps it, as `true` or `false`, in the `wdawt-sperm` key of `localStorage`: it survives a refresh, and does not follow the member on another device.
+- When it is on, the navigation bar says « Support Physiologique Éthique Réalisé Manuellement » instead of « What Drugs Are We Taking », and « SPERM » instead of « WDAWT » on a phone. When it is off, the names come back at once.
+- The title of the browser tab, the e-mails and the pages of the visitors keep the name of the site. These two names are the same in both languages, so they are in `src/lib/site-name.ts` and not in `locales/`.
+
 ### Motion
 
 Only the opening and closing that shadcn/ui components already have. Nothing moves by itself, and nothing moves at all with `prefers-reduced-motion`.
@@ -505,7 +518,7 @@ The picture, or the first letter of the username on `bg-accent`. It measures 40p
 `DropdownMenu`, `Popover`, `Button`, `ToggleGroup`. It scrolls with the page.
 
 - **Left:** the avatar, which opens the profile menu, then the bell, which opens the notifications.
-- **Centre:** the logo (`images/logo.svg`, drawn with `--primary` and `--pill-soft`) and the name of the site, which lead to `/`.
+- **Centre:** the logo (`images/logo.svg`, drawn with `--primary` and `--pill-soft`) and the name of the site, which lead to `/`. A phone shows « WDAWT ». One member can read another name there: see [Another name for the site](#another-name-for-the-site).
 - **Right:** a moon in light mode or a sun in dark mode, which changes the theme.
 - **Visitor:** « Se connecter » and « Créer un compte » on the left, the language button and the theme on the right.
 
@@ -693,7 +706,7 @@ It takes the place of the form of the workout, whose content waits behind. « Re
 - **Without a muscle,** its sets count for nobody. A note says how many there are, and « Les remplir d'après les noms » fills in the ones that the site can guess.
 - « Créer un exercice » asks for a name and a muscle. With the name of another one, the site says so and creates nothing.
 - **Renaming** changes the name everywhere: in the workouts, in the history and in the charts. With the name of another exercise, the two become one, after `exercise.mergeText`. One that left the list is only known by the API: then the site offers it after its answer.
-- **Deleting:** an exercise that a workout uses stays, and the window names its workouts. One that was done leaves the list, and its history stays. One that was never done is deleted.
+- **Deleting:** an exercise that a workout uses stays, and the window names its workouts. One that was done leaves the list, and its history stays. One that was never done is deleted. **Created again** with the same name and the same muscle, or without a muscle, it comes back with its history. With another muscle, it is another exercise, which starts from nothing: `exercise.hideText` says so.
 
 ### Validate a workout
 
@@ -767,7 +780,7 @@ Among the latest days, the avatar (28px), the name of the member and the age com
 
 - The name, then `description` with its line breaks.
 - A `bg-muted` band: the energy, the weight of its foods (« 335 g d'aliments », where a milliliter counts as a gram), the split capsule and the figures. It is not there when nothing brings calories.
-- A table of its foods, then one of its supplements. The second only has values for the supplements that have a nutrition, and no other column than the amount when none has.
+- A table of its foods, then one of its supplements. A food that is counted shows its pieces, then its weight under them, smaller: « 2 pièces » and « 120 g ». The second only has values for the supplements that have a nutrition, and no other column than the amount when none has.
 - « Valeurs des aliments : table Ciqual 2025, Anses. » when a food comes from the catalogue. This line must stay: it names the source of the values.
 - **For its owner:** delete, duplicate, edit. **For an admin,** on someone else's: delete. Nothing for the others.
 
@@ -786,12 +799,16 @@ A day that only holds a workout has no band and no table: a `bg-muted` line open
 | Field | Sent as | Rule |
 |---|---|---|
 | Name | `name` | required, 100 characters at most |
-| Foods | `foods` | an amount in grams or in milliliters, more than 0, 3 decimals at most. Accept both the comma and the point |
+| Foods | `foods` | an amount in grams or in milliliters, more than 0, 3 decimals at most. Accept both the comma and the point. For a food that is counted, a number of pieces and the weight of one, same rule: `pieces` is that number, and `quantity` what they weigh in all |
 | Supplements | `supplements` | an amount in the unit of the supplement, same rule |
 | Notes | `description` | 2000 characters at most |
 
 - **Search.** A `combobox` whose results open under the field and push the rest down. It starts at 2 letters and shows 5 foods at most, with their calories for 100 g and « Perso » on your own. Foods already in the meal are left out. The last line creates a food: « Créer un aliment », or « Créer « kéfir » » when nothing was found, and the name is then filled in: « Kéfir ».
-- **Choosing a food** adds a line with 100 and empties the search. The line shows « 155 kcal pour 100 g », the amount, the calories of that amount and a cross.
+- **Choosing a food** adds a line with 100 and empties the search. The line shows « 155 kcal pour 100 g », the amount, its unit, the calories of that amount and a cross.
+- **The unit** is « g » or « ml », as the food says, or « pièces ». With « pièces », a second row asks what one weighs, and says what they weigh in all: « 1 pièce pèse 50 g, soit 150 g en tout ». Half a piece is « 0,5 pièce ».
+  - The weight of a piece starts from `piece_weight` of the food. A food without one leaves the field empty, with `meal.pieceHint` beside it. It can always be changed: what is typed only counts for this meal.
+  - Choosing « pièces » right after typing a number keeps this number: « 3 », then « pièces », is 3 pieces. Otherwise, the weight that was there becomes the nearest whole number of pieces, and 1 at least.
+  - Going back to « g » keeps the weight in all. When nothing was typed in between, both units give back exactly what was there: 140 g are 3 eggs, then 140 g again.
 - **Choosing a supplement** adds it with the amount of its dose. When it has a nutrition, « 113 kcal, 24 g de protéines » follows the amount. The button goes away when there is nothing left to add.
 - **The total** follows what is typed. It is one of the few figures that the browser computes.
 - A meal needs a food or a supplement. Its order is the one of the lines.
@@ -808,6 +825,7 @@ It takes the place of the form of the meal, whose content waits behind. « Retou
 | Calories | `energy_kcal` | required, from 0 to 900. Above, `errors.energy_too_high` appears while typing: the label probably gave kJ |
 | Carbs, protein, fat | `carbs`, `protein`, `fat` | required, from 0 to 100 |
 | Fibre | `fiber` | from 0 to 100, or empty: many labels do not give it |
+| Weight of a piece | `piece_weight` | in the unit of the food, more than 0, or empty. The meals start from it, and those that already count this food do not change |
 
 ### My foods
 
@@ -1018,7 +1036,7 @@ The link of the e-mail opens `/confirm-email#token=…`, on any device and witho
 | Photos | Changes or removes the avatar and the cover, as soon as the file is chosen. « Retirer » is only there when there is a picture |
 | Identity | Changes the username. The e-mail address has a chip, confirmed or not. Once confirmed, it cannot change. Before, « Recevoir un lien » sends one, and « Corriger l'adresse » opens a dialog that asks for the right address and the current password |
 | Password | Asks for the current one. The other devices are logged out. « Mot de passe actuel oublié ? » sends a link to the address of the account |
-| Preferences | Language and theme, applied at once |
+| Preferences | Language and theme, applied at once. One member has a third line: see [Another name for the site](#another-name-for-the-site) |
 | Stock reminders | On the site and by e-mail, applied at once. See below |
 | Health | How often you fill in an entry, and whether you share them, applied at once. Both are for all the entries, past and future. Turning the sharing off is immediate. Turning it on again asks first when there are entries, and says how many: some were written in private |
 | Delete my account | After a confirmation, forgets the session and leads to `/`. The ideas and the bugs stay without a name when they are in progress or done, and go away otherwise |
@@ -1093,6 +1111,7 @@ What the button of the restock e-mails opens, without logging in, with a bar of 
 - **A weight is only compared with the same method:** 100 kg as a top set and 80 kg as back-off sets are two curves. A curve that covers a whole exercise follows its heaviest method, and says which one.
 - **The name of a chart** without one: « Développé couché : charge la plus lourde ». Two choices are joined, and more are counted: `chart.nameOfMore`, `chart.exerciseCount` or `chart.muscleCount`. The week by muscle is `chart.nameOfWeek`.
 - **The name of a curve** is its method when the chart has one exercise, « Développé couché, top set » when it has several, or its exercise, its muscle or its workout.
+- **Two exercises can have the same name:** one that was deleted keeps its name, its muscle and its history, and the one created again for another muscle starts from nothing. Where both can be read, among the charts of the page, or in the form of one and its search, the muscle follows the name: « Tirage (Dos) » and « Tirage (Biceps) » (`exercise.withMuscle`).
 - A value is « 62,5 kg », « 12 séries », « 66 % », and « +8 % (62,5 kg) » for a change. The heaviest weight also gives its repetitions: « 62,5 kg × 4 ».
 
 ### Health entries
@@ -1143,6 +1162,7 @@ The API computes everything: never compute a stock in the browser. `days` is `ru
 ### Nutrition
 
 - **Food:** `value × quantity ÷ 100`.
+- **Food that is counted:** `pieces × weight of a piece` is the quantity, rounded to 3 decimals. The API keeps the quantity and the pieces, and computes the values from the quantity.
 - **Supplement** counted in grams or in milliliters: the same. In capsules, tablets, scoops, drops or sachets: `value × quantity`.
 - **Meal:** the sum of its foods and of the supplements that have a nutrition. **Day:** the sum of its meals.
 - **Round once,** at the end, to show a figure. Never add rounded figures.
@@ -1196,8 +1216,8 @@ The site always calls `/api/v1/…` on its own address. In development, the Vite
 | Shape | Fields |
 |---|---|
 | Nutrition | `energy_kcal`, `carbs`, `protein`, `fiber` (or `null`), `fat`. For 100 g or 100 ml of a food, and for one unit of a supplement as section 6 says |
-| Food | `id`, `owner_id` (`null` in the catalogue), `name`, `name_en`, `unit`, `nutrition` |
-| Meal | `id`, `owner_id`, `name`, `description`, `foods` (each with `quantity` and `food`), `supplements` (each with `quantity` and `supplement`: `id`, `name`, `image_url`, `dose_unit`, `nutrition`), `totals` |
+| Food | `id`, `owner_id` (`null` in the catalogue), `name`, `name_en`, `unit`, `piece_weight` (what one weighs, or `null`), `nutrition` |
+| Meal | `id`, `owner_id`, `name`, `description`, `foods` (each with `quantity`, always in the unit of the food, `pieces`, or `null` when it is weighed, and `food`), `supplements` (each with `quantity` and `supplement`: `id`, `name`, `image_url`, `dose_unit`, `nutrition`), `totals` |
 | Diet day | `id`, `owner_id`, `name`, `description`, `created_at`, `kind` (`diet`, `diet_and_training` or `training`), `meals` (each with `time` as `"08:00"` and `meal`), `workout` (`null` for a `diet` day, otherwise `time` and `workout`, which is `null` once it is deleted), `totals` |
 | Workout | `id`, `owner_id`, `name`, `description`, `tasks`, each with `method` (`classic`, `top_set`, `drop_set`, `bi_set`, `superset` or `circuit`), `rounds`, `rest_seconds` and `exercises`, each with `exercise_id`, `name`, `muscle` and `sets`, each with `weight_kg` (`null` at bodyweight), `reps`, `reps_max` (the end of a range, or `null`) and `rest_seconds` |
 | Bi-set, superset, circuit | `rounds` and `rest_seconds` are on the task, and each exercise has one set, without a rest. For the other methods they are `null`, there is one exercise, and each set has its rest. The first set of a top set is the heavy one |
@@ -1283,7 +1303,7 @@ Check the same rules in the browser first, when the form is sent, to answer with
 | Add or delete one | `POST /supplements/:id/restocks`, `DELETE /restocks/:id` | its purchases, my supplements |
 | Find a food | `GET /foods?search=…&limit=10`, logged in. Show the first 5 that are not in the meal | |
 | My foods | `GET /users/me/foods`, `POST /foods`, `PATCH` or `DELETE` on `/foods/:id` | my foods, my meals, my days |
-| Create, edit or delete a meal | `POST /meals`, `PATCH` or `DELETE` on `/meals/:id`. `foods` and `supplements` are sent whole, with `food_id` or `supplement_id` and `quantity` | my meals, my days, my profile |
+| Create, edit or delete a meal | `POST /meals`, `PATCH` or `DELETE` on `/meals/:id`. `foods` and `supplements` are sent whole, with `food_id` or `supplement_id` and `quantity`, and `pieces` for a food that is counted | my meals, my days, my profile |
 | Create, edit or delete a workout | `POST /workouts`, `PATCH` or `DELETE` on `/workouts/:id`. `tasks` is sent whole, each exercise by its name, with its `muscle` when it is a new one | my workouts, my days, the latest days, my exercises |
 | My exercises | `GET /users/me/exercises` | |
 | Create, rename, merge or delete one | `POST /exercises`, `PATCH` or `DELETE` on `/exercises/:id`, `POST /exercises/:id/merge` | my exercises, my workouts, my days, my validated workouts, my charts |
@@ -1445,6 +1465,14 @@ v0.7.0, whose lots all come in one pull request:
 | 3. Validated workouts | Form, sheet, records, history, workout of the day on the home page | `workout-validate-*`, `workout-mine-*`, `log-*`, `history-*`, `home-*` |
 | 4. Charts | Page, cards, templates, form, order | `progress-*`, `chart-*`, `charts-reorder-*` |
 
+v0.7.2, whose lots all come in one pull request:
+
+| Lot | Content | Pictures |
+|---|---|---|
+| 1. Foods in pieces | Lines of the meal form, sheet of a meal, weight of a piece of your own foods | `meal-pieces-*`, `meal-edit-*`, `food-add-*` |
+| 2. Exercises with the same name | Muscle after the name in the charts, text of the deletion | none |
+| 3. Another name for the site | Option of one member, navigation bar | none |
+
 The names also stand for their `mobile-` versions.
 
-**Not in this version:** search among the members, a page for `POST /admin/jobs/restock-reminders` and `POST /admin/jobs/restock-emails`, which an admin can call from the documentation of the API, a dated log of what was really eaten, calorie goals, a day planned for each weekday, copying the meal of someone else, a photo of a meal, portions such as « 2 œufs », barcodes and brands, a shared list of exercises, several muscles for one exercise, the older versions of a workout, a threshold for each supplement, and Google Calendar. Comments under an idea or a bug, and a visibility for each health entry, are left out on purpose.
+**Not in this version:** search among the members, a page for `POST /admin/jobs/restock-reminders` and `POST /admin/jobs/restock-emails`, which an admin can call from the documentation of the API, a dated log of what was really eaten, calorie goals, a day planned for each weekday, copying the meal of someone else, a photo of a meal, barcodes and brands, a shared list of exercises, several muscles for one exercise, the older versions of a workout, a threshold for each supplement, and Google Calendar. Comments under an idea or a bug, and a visibility for each health entry, are left out on purpose.

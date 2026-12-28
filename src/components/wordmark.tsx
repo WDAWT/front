@@ -1,15 +1,17 @@
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router"
 
+import { SITE_NAME } from "@/lib/site-name"
 import { cn } from "@/lib/utils"
 
 type WordmarkProps = {
   /** Only « WDAWT », on a computer too. */
   isShort?: boolean
+  name?: typeof SITE_NAME
 }
 
 /** The logo and the name of the site, which lead to the home page. */
-export function Wordmark({ isShort = false }: WordmarkProps) {
+export function Wordmark({ isShort = false, name = SITE_NAME }: WordmarkProps) {
   const { t } = useTranslation()
 
   return (
@@ -19,12 +21,10 @@ export function Wordmark({ isShort = false }: WordmarkProps) {
       className="inline-flex min-h-11 items-center gap-2 text-lg font-bold tracking-[-0.015em] whitespace-nowrap md:gap-2.5"
     >
       <Logo />
-      {!isShort && (
-        <span className="max-md:hidden">What Drugs Are We Taking</span>
-      )}
+      {!isShort && <span className="max-md:hidden">{name.long}</span>}
       {/* The smallest phones only have room for the logo. */}
       <span className={cn("max-[359px]:hidden", !isShort && "md:hidden")}>
-        WDAWT
+        {name.short}
       </span>
     </Link>
   )

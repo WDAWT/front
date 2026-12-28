@@ -31,6 +31,7 @@ import {
   chartName,
   PERIODS,
   settingsOf,
+  withNames,
   type Chart,
   type Period,
 } from "@/lib/chart"
@@ -200,7 +201,7 @@ function Charts({ charts, period }: { charts: Chart[]; period: Period }) {
   return (
     <>
       <Grid>
-        {charts.map((chart) => (
+        {withNames(charts, i18n).map((chart) => (
           <MyChart
             key={chart.id}
             chart={chart}
@@ -349,7 +350,7 @@ function Opened({
             title={t("chart.reorderTitle")}
             hint={t("chart.reorderHint")}
             done={t("chart.reordered")}
-            items={charts.map((chart) => ({
+            items={withNames(charts, i18n).map((chart) => ({
               id: chart.id,
               name: chartName(chart, chart.data.form, i18n),
             }))}

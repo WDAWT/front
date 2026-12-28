@@ -16,7 +16,7 @@ The maintainer made these choices after the specification was written. They repl
 - **Leaving a form** in which something was typed asks for a confirmation, with the Back button too.
 - **Search engines** must not index the site.
 - **Order of work.** The lots of the issues replace section 9: delivery comes first, and accounts before browsing.
-- **Versions.** One version for each feature: v0.1.0 for the supplements, v0.2.0, _Full Diet_, for the meals and the diet days, v0.3.0 for the ideas and the bugs, the forgotten password and the confirmation of an address, v0.4.0 for the health entries, v0.5.0 for the workouts and the kinds of days, v0.6.0 for the restock e-mails and the calendar, v0.7.0 for the exercises, the validated workouts and the charts.
+- **Versions.** One version for each feature: v0.1.0 for the supplements, v0.2.0, _Full Diet_, for the meals and the diet days, v0.3.0 for the ideas and the bugs, the forgotten password and the confirmation of an address, v0.4.0 for the health entries, v0.5.0 for the workouts and the kinds of days, v0.6.0 for the restock e-mails and the calendar, v0.7.0 for the exercises, the validated workouts and the charts. v0.7.2 corrects it, and lets a meal count its foods in pieces.
 - **Pull requests.** Each version is delivered in a single pull request per repository, with one commit for each issue.
 
 Do not change the repository of the API from here: tell the maintainer what is missing.

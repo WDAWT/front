@@ -238,6 +238,8 @@ test("what is already deleted goes away from the page", async ({
   await card(owner, "Zinc").click()
   await sheet(owner).getByRole("button", { name: "Supprimer" }).click()
   await button(owner, "Supprimer").click()
+  // The question hides the page: without its card, the answer may still be on its way.
+  await expect(toast(owner, "Complément supprimé")).toBeVisible()
   await expect(card(owner, "Zinc")).toHaveCount(0)
   await button(page, "Supprimer").click()
   await expect(toast(page, "Ça n'existe plus. Recharge la page.")).toBeVisible()

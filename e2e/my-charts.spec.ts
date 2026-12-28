@@ -369,6 +369,51 @@ test("each curve keeps its colour when others come and go", async ({
   await expect(color(/Squat/)).toHaveAccessibleName("Bleu")
 })
 
+test("two exercises with the same name have their muscle", async ({ page }) => {
+  await openMyProfile(page)
+  const ids = []
+  for (const muscle of ["back", "biceps"]) {
+    const { id, ...workout } = await addWorkout(page, {
+      name: "Pull",
+      tasks: [
+        {
+          method: "classic",
+          exercises: [{ name: "Tirage", muscle, sets: [set(40, 10)] }],
+        },
+      ],
+    })
+    await addLog(page, { id, ...workout }, dayInParis(7))
+    const exercise = exerciseOf({ id, ...workout }, "Tirage")
+    await addChart(page, {
+      exercise_ids: [exercise],
+      indicators: ["heaviest_weight"],
+      form: "line",
+    })
+    ids.push(exercise)
+    if (muscle === "back") {
+      await callApi(page, "DELETE", `/workouts/${id}`)
+      await callApi(page, "DELETE", `/exercises/${exercise}`)
+    }
+  }
+  expect(ids[0]).not.toBe(ids[1])
+  const back = "Tirage (Dos) : charge la plus lourde"
+  const biceps = "Tirage (Biceps) : charge la plus lourde"
+  await page.goto(CHARTS)
+  await expect(names(page)).toHaveText([back, biceps])
+
+  // The former one left the list: only its chart still has it, beside the other one.
+  await page.getByRole("link", { name: `Configurer ${back}` }).click()
+  await expect(button(page, "Retirer Tirage (Dos)")).toBeVisible()
+  await search(page).fill("tirage")
+  await page.getByRole("option", { name: "Tirage (Biceps)" }).click()
+  await expect(button(page, "Retirer Tirage (Biceps)")).toBeVisible()
+  for (const name of ["Tirage (Dos)", "Tirage (Biceps)"]) {
+    await expect(
+      form(page).getByRole("radiogroup", { name: `Couleur de ${name}` })
+    ).toBeVisible()
+  }
+})
+
 test("saving at once keeps nothing of the exercise before", async ({
   page,
 }) => {

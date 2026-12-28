@@ -14,6 +14,7 @@ import {
   type MySupplement,
 } from "@/api/my-supplements"
 import { FoodForm } from "@/components/food-form"
+import { FoodLine } from "@/components/food-line"
 import { FoodSearch } from "@/components/food-search"
 import { Line, LineName, Lines, RemoveButton } from "@/components/form-lines"
 import { FormTotal } from "@/components/form-total"
@@ -28,21 +29,20 @@ import { Textarea } from "@/components/ui/textarea"
 import { showErrorToast, showToast } from "@/components/ui/toast"
 import { unitOf } from "@/lib/dose"
 import { errorKey, textOf } from "@/lib/errors"
-import { foodName } from "@/lib/foods"
 import {
   deletedFoods,
   deletedSupplements,
-  FIRST_QUANTITY,
-  foodLineValues,
+  foodLineOf,
   mealFieldsOf,
   mealOf,
   mealProblem,
   mealTotals,
   supplementLineValues,
+  withUnit,
   type MealFields,
 } from "@/lib/meal-form"
 import { numberField } from "@/lib/numbers"
-import { energyText, gramsText, isWeighed, valuesAmount } from "@/lib/nutrition"
+import { energyText, gramsText, isWeighed } from "@/lib/nutrition"
 import { mealLink, useOpenOnPage, type SetBack } from "@/lib/opened"
 import { amountError, nameError, parseAmount } from "@/lib/supplement-form"
 import { copyName } from "@/lib/text"
@@ -84,6 +84,7 @@ export function MealForm({
     register,
     control,
     getValues,
+    setValue,
     handleSubmit,
     setError,
     setFocus,
@@ -145,7 +146,7 @@ export function MealForm({
     flushSync(() => {
       setNewFood(undefined)
       setQuery("")
-      foods.append({ food, quantity: FIRST_QUANTITY }, { shouldFocus: false })
+      foods.append(foodLineOf(food, language), { shouldFocus: false })
     })
     setFocus(`foods.${foods.fields.length}.quantity`, { shouldSelect: true })
   }
@@ -271,47 +272,41 @@ export function MealForm({
           />
           {foods.fields.length > 0 && (
             <Lines>
-              {foods.fields.map(({ id, food }, index) => {
-                const name = foodName(food, language)
-                const values =
-                  content.foods[index] && foodLineValues(content.foods[index])
+              {foods.fields.map(({ id }, index) => {
+                const line = content.foods[index]
+                const wrong = errors.foods?.[index]
                 return (
-                  <Line
-                    key={id}
-                    className="grid-cols-[minmax(0,1fr)_76px_44px] md:grid-cols-[minmax(0,1fr)_112px_76px_44px]"
-                  >
-                    <div className="col-span-2 min-w-0 md:col-span-1">
-                      <LineName
-                        text={t("meal.energyFor", {
-                          energy: energyText(food.nutrition.energy_kcal, i18n),
-                          amount: valuesAmount(food.unit, i18n),
-                        })}
-                      >
-                        {name}
-                      </LineName>
-                    </div>
-                    <div className="col-start-1 max-w-33 md:col-start-auto">
-                      <UnitInput
-                        unit={unitOf(undefined, food.unit, i18n)}
-                        aria-label={t("meal.amountOf", { name })}
-                        aria-invalid={!!errors.foods?.[index]?.quantity}
-                        inputMode="decimal"
-                        autoComplete="off"
-                        className="pr-8 text-right tabular-nums"
-                        {...register(`foods.${index}.quantity`, {
+                  line && (
+                    <FoodLine
+                      key={id}
+                      line={line}
+                      quantity={{
+                        "aria-invalid": !!wrong?.quantity,
+                        ...register(`foods.${index}.quantity`, {
                           validate: amountError,
-                        })}
-                      />
-                    </div>
-                    <span className="col-span-2 pr-3 text-right whitespace-nowrap text-muted-foreground tabular-nums md:col-span-1 md:pr-0">
-                      {values && energyText(values.energy_kcal, i18n)}
-                    </span>
-                    <RemoveButton
-                      aria-label={t("meal.removeItem", { name })}
+                        }),
+                      }}
+                      // Once the form knows a field, it checks it.
+                      pieceWeight={
+                        line.isCounted
+                          ? {
+                              "aria-invalid": !!wrong?.pieceWeight,
+                              ...register(`foods.${index}.pieceWeight`, {
+                                validate: amountError,
+                              }),
+                            }
+                          : undefined
+                      }
+                      onUnitChange={(isCounted) =>
+                        setValue(
+                          `foods.${index}`,
+                          withUnit(line, isCounted, language),
+                          { shouldDirty: true, shouldValidate: isSubmitted }
+                        )
+                      }
                       onRemove={() => foods.remove(index)}
-                      className="max-md:col-start-3 max-md:row-start-1"
                     />
-                  </Line>
+                  )
                 )
               })}
             </Lines>

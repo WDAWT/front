@@ -1146,7 +1146,8 @@
     "name": "Poulet, filet sans peau cru",
     "name_en": "Chicken, breast, without skin, raw",
     "unit": "gram",
-    "nutrition": {"energy_kcal": 110.0, "carbs": 0.0, "protein": 23.4, "fiber": 0.0, "fat": 1.5}
+    "nutrition": {"energy_kcal": 110.0, "carbs": 0.0, "protein": 23.4, "fiber": 0.0, "fat": 1.5},
+    "piece_weight": null
    },
    {
     "id": "7fe7ec21-e719-4b20-899f-21b0c542ba87",
@@ -1154,7 +1155,8 @@
     "name": "Poulet, filet sans peau cru, bio",
     "name_en": "Chicken, breast, without skin, raw, organic",
     "unit": "gram",
-    "nutrition": {"energy_kcal": 118.0, "carbs": 0.0, "protein": 24.6, "fiber": 0.0, "fat": 1.8}
+    "nutrition": {"energy_kcal": 118.0, "carbs": 0.0, "protein": 24.6, "fiber": 0.0, "fat": 1.8},
+    "piece_weight": null
    },
    {
     "id": "b163fe8d-4d90-4e98-88de-ac07d97514a0",
@@ -1162,7 +1164,8 @@
     "name": "Poulet, filet sans peau grillé/poêlé",
     "name_en": "Chicken, breast, without skin, grilled/pan-fried",
     "unit": "gram",
-    "nutrition": {"energy_kcal": 141.0, "carbs": 0.0, "protein": 30.1, "fiber": 0.0, "fat": 2.0}
+    "nutrition": {"energy_kcal": 141.0, "carbs": 0.0, "protein": 30.1, "fiber": 0.0, "fat": 2.0},
+    "piece_weight": null
    },
    {
     "id": "4f9903a4-9245-4565-9acf-777106aab1fb",
@@ -1170,7 +1173,8 @@
     "name": "Poulet, filet sans peau cru, label rouge",
     "name_en": "Chicken, breast, without skin, raw, label rouge",
     "unit": "gram",
-    "nutrition": {"energy_kcal": 113.0, "carbs": 0.0, "protein": 25.2, "fiber": 0.0, "fat": 1.0}
+    "nutrition": {"energy_kcal": 113.0, "carbs": 0.0, "protein": 25.2, "fiber": 0.0, "fat": 1.0},
+    "piece_weight": null
    },
    {
     "id": "7fab1de4-8d07-41c1-986c-33bba07ed893",
@@ -1178,7 +1182,8 @@
     "name": "Poulet, filet sans peau grillé/poêlé, bio",
     "name_en": "Chicken, breast, without skin, grilled/pan-fried, organic",
     "unit": "gram",
-    "nutrition": {"energy_kcal": 144.0, "carbs": 0.0, "protein": 31.1, "fiber": 0.0, "fat": 1.8}
+    "nutrition": {"energy_kcal": 144.0, "carbs": 0.0, "protein": 31.1, "fiber": 0.0, "fat": 1.8},
+    "piece_weight": null
    }
   ],
   "kéfir": []
@@ -1190,7 +1195,8 @@
    "name": "Skyr nature",
    "name_en": null,
    "unit": "gram",
-   "nutrition": {"energy_kcal": 62.0, "carbs": 4.0, "protein": 11.0, "fiber": 0.0, "fat": 0.2}
+   "nutrition": {"energy_kcal": 62.0, "carbs": 4.0, "protein": 11.0, "fiber": 0.0, "fat": 0.2},
+   "piece_weight": null
   },
   {
    "id": "cab53763-950f-4e79-b98c-88ae2b36c945",
@@ -1198,7 +1204,8 @@
    "name": "Sauce tomate maison",
    "name_en": null,
    "unit": "gram",
-   "nutrition": {"energy_kcal": 43.0, "carbs": 6.0, "protein": 1.3, "fiber": null, "fat": 1.5}
+   "nutrition": {"energy_kcal": 43.0, "carbs": 6.0, "protein": 1.3, "fiber": null, "fat": 1.5},
+   "piece_weight": null
   },
   {
    "id": "6a0da9ea-f2db-4490-985d-afe43cc0f24b",
@@ -1206,7 +1213,8 @@
    "name": "Pancake protéiné",
    "name_en": null,
    "unit": "gram",
-   "nutrition": {"energy_kcal": 214.0, "carbs": 24.0, "protein": 18.0, "fiber": 2.5, "fat": 5.0}
+   "nutrition": {"energy_kcal": 214.0, "carbs": 24.0, "protein": 18.0, "fiber": 2.5, "fat": 5.0},
+   "piece_weight": null
   }
  ],
  "meals": {
@@ -1226,8 +1234,10 @@
        "name": "Flocons d'avoine",
        "name_en": "Oat flakes",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 369.0, "carbs": 57.7, "protein": 11.4, "fiber": 11.2, "fat": 7.82}
-      }
+       "nutrition": {"energy_kcal": 369.0, "carbs": 57.7, "protein": 11.4, "fiber": 11.2, "fat": 7.82},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 200.0,
@@ -1237,8 +1247,10 @@
        "name": "Lait demi-écrémé, UHT",
        "name_en": "Milk, semi-skimmed, UHT",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 47.7, "carbs": 5.0, "protein": 3.41, "fiber": 0.0, "fat": 1.56}
-      }
+       "nutrition": {"energy_kcal": 47.7, "carbs": 5.0, "protein": 3.41, "fiber": 0.0, "fat": 1.56},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 100.0,
@@ -1248,8 +1260,10 @@
        "name": "Banane, chair sans peau, crue",
        "name_en": "Banana, flesh without skin, raw",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25}
-      }
+       "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25},
+       "piece_weight": 118.0
+      },
+      "pieces": null
      },
      {
       "quantity": 50.0,
@@ -1259,8 +1273,10 @@
        "name": "Myrtille, crue",
        "name_en": "Blueberry, raw",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 57.7, "carbs": 10.6, "protein": 0.87, "fiber": 2.4, "fat": 0.33}
-      }
+       "nutrition": {"energy_kcal": 57.7, "carbs": 10.6, "protein": 0.87, "fiber": 2.4, "fat": 0.33},
+       "piece_weight": null
+      },
+      "pieces": null
      }
     ],
     "supplements": [
@@ -1291,8 +1307,10 @@
        "name": "Riz blanc, cuit, sans sel ajouté",
        "name_en": "Rice, white, cooked, no added salt",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 155.0, "carbs": 33.2, "protein": 3.31, "fiber": 1.4, "fat": 0.7}
-      }
+       "nutrition": {"energy_kcal": 155.0, "carbs": 33.2, "protein": 3.31, "fiber": 1.4, "fat": 0.7},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 150.0,
@@ -1302,8 +1320,10 @@
        "name": "Poulet, filet sans peau grillé/poêlé, bio",
        "name_en": "Chicken, breast, without skin, grilled/pan-fried, organic",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 144.0, "carbs": 0.0, "protein": 31.1, "fiber": 0.0, "fat": 1.8}
-      }
+       "nutrition": {"energy_kcal": 144.0, "carbs": 0.0, "protein": 31.1, "fiber": 0.0, "fat": 1.8},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 350.0,
@@ -1313,8 +1333,10 @@
        "name": "Haricot vert, cuit",
        "name_en": "French bean, cooked",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 29.4, "carbs": 3.0, "protein": 2.0, "fiber": 4.0, "fat": 0.17}
-      }
+       "nutrition": {"energy_kcal": 29.4, "carbs": 3.0, "protein": 2.0, "fiber": 4.0, "fat": 0.17},
+       "piece_weight": null
+      },
+      "pieces": null
      }
     ],
     "supplements": [
@@ -1355,8 +1377,10 @@
        "name": "Skyr nature",
        "name_en": null,
        "unit": "gram",
-       "nutrition": {"energy_kcal": 62.0, "carbs": 4.0, "protein": 11.0, "fiber": 0.0, "fat": 0.2}
-      }
+       "nutrition": {"energy_kcal": 62.0, "carbs": 4.0, "protein": 11.0, "fiber": 0.0, "fat": 0.2},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 20.0,
@@ -1366,8 +1390,10 @@
        "name": "Amande, avec peau, sans sel ajouté",
        "name_en": "Almond, with peel, no added salt",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 615.0, "carbs": 9.51, "protein": 22.6, "fiber": 12.5, "fat": 51.3}
-      }
+       "nutrition": {"energy_kcal": 615.0, "carbs": 9.51, "protein": 22.6, "fiber": 12.5, "fat": 51.3},
+       "piece_weight": null
+      },
+      "pieces": null
      }
     ],
     "supplements": [
@@ -1398,8 +1424,10 @@
        "name": "Saumon, grillé/poêlé",
        "name_en": "Salmon, grilled/pan-fried without added fat",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 223.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 13.5}
-      }
+       "nutrition": {"energy_kcal": 223.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 13.5},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 250.0,
@@ -1409,8 +1437,10 @@
        "name": "Patate douce, cuite",
        "name_en": "Sweet potato, cooked",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 79.1, "carbs": 16.3, "protein": 1.69, "fiber": 2.9, "fat": 0.15}
-      }
+       "nutrition": {"energy_kcal": 79.1, "carbs": 16.3, "protein": 1.69, "fiber": 2.9, "fat": 0.15},
+       "piece_weight": 114.0
+      },
+      "pieces": null
      },
      {
       "quantity": 200.0,
@@ -1420,8 +1450,10 @@
        "name": "Brocoli, cuit à la vapeur",
        "name_en": "Broccoli, steamed",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 38.0, "carbs": 2.53, "protein": 4.13, "fiber": 2.2, "fat": 0.7}
-      }
+       "nutrition": {"energy_kcal": 38.0, "carbs": 2.53, "protein": 4.13, "fiber": 2.2, "fat": 0.7},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 10.0,
@@ -1431,8 +1463,10 @@
        "name": "Huile d'olive vierge extra",
        "name_en": "Olive oil, extra virgin",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
-      }
+       "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9},
+       "piece_weight": null
+      },
+      "pieces": null
      }
     ],
     "supplements": [
@@ -1487,8 +1521,10 @@
        "name": "Œuf dur",
        "name_en": "Egg, hard-boiled",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 134.0, "carbs": 0.52, "protein": 13.5, "fiber": 0.0, "fat": 8.62}
-      }
+       "nutrition": {"energy_kcal": 134.0, "carbs": 0.52, "protein": 13.5, "fiber": 0.0, "fat": 8.62},
+       "piece_weight": 50.0
+      },
+      "pieces": 2.0
      },
      {
       "quantity": 80.0,
@@ -1498,8 +1534,10 @@
        "name": "Pain complet ou intégral (à la farine T150)",
        "name_en": "Bread, French bread, wholemeal or integral bread (made with flour type 150)",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 234.0, "carbs": 41.2, "protein": 9.5, "fiber": 7.3, "fat": 1.7}
-      }
+       "nutrition": {"energy_kcal": 234.0, "carbs": 41.2, "protein": 9.5, "fiber": 7.3, "fat": 1.7},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 70.0,
@@ -1509,8 +1547,10 @@
        "name": "Avocat, chair sans peau, sans noyau, cru",
        "name_en": "Avocado, flesh without skin, pitted, raw",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 203.0, "carbs": 0.0, "protein": 1.56, "fiber": 3.6, "fat": 20.6}
-      }
+       "nutrition": {"energy_kcal": 203.0, "carbs": 0.0, "protein": 1.56, "fiber": 3.6, "fat": 20.6},
+       "piece_weight": 136.0
+      },
+      "pieces": 0.5
      }
     ],
     "supplements": [
@@ -1541,8 +1581,10 @@
        "name": "Pâtes sèches, standard, cuites, sans sel ajouté",
        "name_en": "Pasta, dry, regular, cooked, no added salt",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1}
-      }
+       "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 120.0,
@@ -1552,8 +1594,10 @@
        "name": "Bœuf, steak haché 5% MG cuit",
        "name_en": "Beef, minced steak, 5% fat, cooked",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 155.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 5.85}
-      }
+       "nutrition": {"energy_kcal": 155.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 5.85},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 100.0,
@@ -1563,8 +1607,10 @@
        "name": "Sauce tomate maison",
        "name_en": null,
        "unit": "gram",
-       "nutrition": {"energy_kcal": 43.0, "carbs": 6.0, "protein": 1.3, "fiber": null, "fat": 1.5}
-      }
+       "nutrition": {"energy_kcal": 43.0, "carbs": 6.0, "protein": 1.3, "fiber": null, "fat": 1.5},
+       "piece_weight": null
+      },
+      "pieces": null
      }
     ],
     "supplements": [
@@ -1602,8 +1648,10 @@
        "name": "Tofu nature, préemballé",
        "name_en": "Tofu, plain, prepacked",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 147.0, "carbs": 2.87, "protein": 14.7, "fiber": 0.25, "fat": 8.5}
-      }
+       "nutrition": {"energy_kcal": 147.0, "carbs": 2.87, "protein": 14.7, "fiber": 0.25, "fat": 8.5},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 200.0,
@@ -1613,8 +1661,10 @@
        "name": "Boulgour de blé, cuit, sans sel ajouté",
        "name_en": "Wheat bulgur, cooked, no added salt",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 131.0, "carbs": 24.1, "protein": 4.63, "fiber": 3.7, "fat": 1.0}
-      }
+       "nutrition": {"energy_kcal": 131.0, "carbs": 24.1, "protein": 4.63, "fiber": 3.7, "fat": 1.0},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 200.0,
@@ -1624,8 +1674,10 @@
        "name": "Courgette, chair et peau, rôtie/cuite au four",
        "name_en": "Courgette or zucchini, flesh and skin, roasted/baked",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 20.3, "carbs": 3.13, "protein": 1.5, "fiber": 1.7, "fat": 0.15}
-      }
+       "nutrition": {"energy_kcal": 20.3, "carbs": 3.13, "protein": 1.5, "fiber": 1.7, "fat": 0.15},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 10.0,
@@ -1635,8 +1687,10 @@
        "name": "Huile d'olive vierge extra",
        "name_en": "Olive oil, extra virgin",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
-      }
+       "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9},
+       "piece_weight": null
+      },
+      "pieces": null
      }
     ],
     "supplements": [
@@ -1667,8 +1721,10 @@
        "name": "Pain complet ou intégral (à la farine T150)",
        "name_en": "Bread, French bread, wholemeal or integral bread (made with flour type 150)",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 234.0, "carbs": 41.2, "protein": 9.5, "fiber": 7.3, "fat": 1.7}
-      }
+       "nutrition": {"energy_kcal": 234.0, "carbs": 41.2, "protein": 9.5, "fiber": 7.3, "fat": 1.7},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 60.0,
@@ -1678,8 +1734,10 @@
        "name": "Houmous, préemballé",
        "name_en": "Hummus, prepacked",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 258.0, "carbs": 9.0, "protein": 8.06, "fiber": 5.18, "fat": 19.9}
-      }
+       "nutrition": {"energy_kcal": 258.0, "carbs": 9.0, "protein": 8.06, "fiber": 5.18, "fat": 19.9},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 150.0,
@@ -1689,8 +1747,10 @@
        "name": "Orange, chair sans peau, sans pépins, crue",
        "name_en": "Orange, flesh without skin, without seeds, raw",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 42.0, "carbs": 8.03, "protein": 0.75, "fiber": 2.7, "fat": 0.25}
-      }
+       "nutrition": {"energy_kcal": 42.0, "carbs": 8.03, "protein": 0.75, "fiber": 2.7, "fat": 0.25},
+       "piece_weight": 131.0
+      },
+      "pieces": null
      }
     ],
     "supplements": [
@@ -1731,8 +1791,10 @@
        "name": "Pois chiche, bouilli/cuit à l'eau",
        "name_en": "Chick pea, boiled/cooked in water",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 148.0, "carbs": 17.7, "protein": 8.31, "fiber": 8.2, "fat": 3.0}
-      }
+       "nutrition": {"energy_kcal": 148.0, "carbs": 17.7, "protein": 8.31, "fiber": 8.2, "fat": 3.0},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 180.0,
@@ -1742,8 +1804,10 @@
        "name": "Semoule ou graine de couscous, cuite, sans sel ajouté",
        "name_en": "Couscous grain, cooked, no added salt",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 164.0, "carbs": 31.0, "protein": 6.38, "fiber": 2.8, "fat": 0.9}
-      }
+       "nutrition": {"energy_kcal": 164.0, "carbs": 31.0, "protein": 6.38, "fiber": 2.8, "fat": 0.9},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 150.0,
@@ -1753,8 +1817,10 @@
        "name": "Carotte, crue",
        "name_en": "Carrot, raw",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 30.2, "carbs": 5.16, "protein": 0.78, "fiber": 2.9, "fat": 0.25}
-      }
+       "nutrition": {"energy_kcal": 30.2, "carbs": 5.16, "protein": 0.78, "fiber": 2.9, "fat": 0.25},
+       "piece_weight": 61.0
+      },
+      "pieces": null
      },
      {
       "quantity": 10.0,
@@ -1764,8 +1830,10 @@
        "name": "Huile d'olive vierge extra",
        "name_en": "Olive oil, extra virgin",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
-      }
+       "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9},
+       "piece_weight": null
+      },
+      "pieces": null
      }
     ],
     "supplements": [
@@ -1793,8 +1861,10 @@
        "name": "Pain blanc (par ex. : baguette, boule…)",
        "name_en": "Bread, French bread, baguette",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 287.0, "carbs": 58.3, "protein": 9.06, "fiber": 2.7, "fat": 1.4}
-      }
+       "nutrition": {"energy_kcal": 287.0, "carbs": 58.3, "protein": 9.06, "fiber": 2.7, "fat": 1.4},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 15.0,
@@ -1804,8 +1874,10 @@
        "name": "Beurre à 80% MG minimum, doux",
        "name_en": "Butter, 80% fat minimum, unsalted",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 753.0, "carbs": 0.71, "protein": 0.63, "fiber": 0.0, "fat": 83.0}
-      }
+       "nutrition": {"energy_kcal": 753.0, "carbs": 0.71, "protein": 0.63, "fiber": 0.0, "fat": 83.0},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 25.0,
@@ -1815,8 +1887,10 @@
        "name": "Miel",
        "name_en": "Honey",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0}
-      }
+       "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0},
+       "piece_weight": null
+      },
+      "pieces": null
      }
     ],
     "supplements": [
@@ -1847,8 +1921,10 @@
        "name": "Cabillaud, rôti/cuit au four",
        "name_en": "Cod, roasted/baked",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 94.6, "carbs": 0.0, "protein": 22.3, "fiber": 0.0, "fat": 0.6}
-      }
+       "nutrition": {"energy_kcal": 94.6, "carbs": 0.0, "protein": 22.3, "fiber": 0.0, "fat": 0.6},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 300.0,
@@ -1858,8 +1934,10 @@
        "name": "Pomme de terre, bouillie/cuite à l'eau",
        "name_en": "Potato, boiled/cooked in water",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 81.0, "carbs": 16.8, "protein": 1.8, "fiber": 1.8, "fat": 0.34}
-      }
+       "nutrition": {"energy_kcal": 81.0, "carbs": 16.8, "protein": 1.8, "fiber": 1.8, "fat": 0.34},
+       "piece_weight": 167.0
+      },
+      "pieces": null
      },
      {
       "quantity": 10.0,
@@ -1869,8 +1947,10 @@
        "name": "Huile d'olive vierge extra",
        "name_en": "Olive oil, extra virgin",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
-      }
+       "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9},
+       "piece_weight": null
+      },
+      "pieces": null
      }
     ],
     "supplements": [],
@@ -1890,8 +1970,10 @@
        "name": "Banane, chair sans peau, crue",
        "name_en": "Banana, flesh without skin, raw",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25}
-      }
+       "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25},
+       "piece_weight": 118.0
+      },
+      "pieces": null
      },
      {
       "quantity": 20.0,
@@ -1901,8 +1983,10 @@
        "name": "Amande, avec peau, sans sel ajouté",
        "name_en": "Almond, with peel, no added salt",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 615.0, "carbs": 9.51, "protein": 22.6, "fiber": 12.5, "fat": 51.3}
-      }
+       "nutrition": {"energy_kcal": 615.0, "carbs": 9.51, "protein": 22.6, "fiber": 12.5, "fat": 51.3},
+       "piece_weight": null
+      },
+      "pieces": null
      }
     ],
     "supplements": [
@@ -1927,8 +2011,10 @@
        "name": "Pâtes sèches, standard, cuites, sans sel ajouté",
        "name_en": "Pasta, dry, regular, cooked, no added salt",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1}
-      }
+       "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 80.0,
@@ -1938,8 +2024,10 @@
        "name": "Jambon cuit, choix",
        "name_en": "Cooked ham, choice",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 125.0, "carbs": 1.7, "protein": 19.5, "fiber": 0.08, "fat": 4.5}
-      }
+       "nutrition": {"energy_kcal": 125.0, "carbs": 1.7, "protein": 19.5, "fiber": 0.08, "fat": 4.5},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 30.0,
@@ -1949,8 +2037,10 @@
        "name": "Emmental ou emmenthal",
        "name_en": "Emmental cheese, from cow's milk",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 373.0, "carbs": 0.0, "protein": 27.3, "fiber": 0.0, "fat": 28.8}
-      }
+       "nutrition": {"energy_kcal": 373.0, "carbs": 0.0, "protein": 27.3, "fiber": 0.0, "fat": 28.8},
+       "piece_weight": null
+      },
+      "pieces": null
      }
     ],
     "supplements": [
@@ -2013,8 +2103,10 @@
        "name": "Flocons d'avoine",
        "name_en": "Oat flakes",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 369.0, "carbs": 57.7, "protein": 11.4, "fiber": 11.2, "fat": 7.82}
-      }
+       "nutrition": {"energy_kcal": 369.0, "carbs": 57.7, "protein": 11.4, "fiber": 11.2, "fat": 7.82},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 140.0,
@@ -2024,8 +2116,10 @@
        "name": "Yaourt à la grecque nature",
        "name_en": "Yogurt, Greek-style, plain",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 103.0, "carbs": 3.73, "protein": 2.96, "fiber": 0.071, "fat": 8.16}
-      }
+       "nutrition": {"energy_kcal": 103.0, "carbs": 3.73, "protein": 2.96, "fiber": 0.071, "fat": 8.16},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 100.0,
@@ -2035,8 +2129,10 @@
        "name": "Fraise, crue",
        "name_en": "Strawberry, raw",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 35.1, "carbs": 6.03, "protein": 0.63, "fiber": 3.8, "fat": 0.25}
-      }
+       "nutrition": {"energy_kcal": 35.1, "carbs": 6.03, "protein": 0.63, "fiber": 3.8, "fat": 0.25},
+       "piece_weight": 12.0
+      },
+      "pieces": null
      },
      {
       "quantity": 15.0,
@@ -2046,8 +2142,10 @@
        "name": "Miel",
        "name_en": "Honey",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0}
-      }
+       "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0},
+       "piece_weight": null
+      },
+      "pieces": null
      }
     ],
     "supplements": [
@@ -2088,8 +2186,10 @@
        "name": "Quinoa, bouilli/cuit à l'eau, sans sel ajouté",
        "name_en": "Quinoa, boiled/cooked in water, no added salt",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 149.0, "carbs": 27.9, "protein": 5.0, "fiber": 3.8, "fat": 1.1}
-      }
+       "nutrition": {"energy_kcal": 149.0, "carbs": 27.9, "protein": 5.0, "fiber": 3.8, "fat": 1.1},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 140.0,
@@ -2099,8 +2199,10 @@
        "name": "Bœuf, steak haché 5% MG cuit",
        "name_en": "Beef, minced steak, 5% fat, cooked",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 155.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 5.85}
-      }
+       "nutrition": {"energy_kcal": 155.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 5.85},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 80.0,
@@ -2110,8 +2212,10 @@
        "name": "Avocat, chair sans peau, sans noyau, cru",
        "name_en": "Avocado, flesh without skin, pitted, raw",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 203.0, "carbs": 0.0, "protein": 1.56, "fiber": 3.6, "fat": 20.6}
-      }
+       "nutrition": {"energy_kcal": 203.0, "carbs": 0.0, "protein": 1.56, "fiber": 3.6, "fat": 20.6},
+       "piece_weight": 136.0
+      },
+      "pieces": null
      },
      {
       "quantity": 60.0,
@@ -2121,8 +2225,10 @@
        "name": "Épinard, cru",
        "name_en": "Spinach, raw",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 33.3, "carbs": 3.06, "protein": 2.68, "fiber": 2.6, "fat": 0.39}
-      }
+       "nutrition": {"energy_kcal": 33.3, "carbs": 3.06, "protein": 2.68, "fiber": 2.6, "fat": 0.39},
+       "piece_weight": null
+      },
+      "pieces": null
      }
     ],
     "supplements": [],
@@ -2142,8 +2248,10 @@
        "name": "Lait demi-écrémé, UHT",
        "name_en": "Milk, semi-skimmed, UHT",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 47.7, "carbs": 5.0, "protein": 3.41, "fiber": 0.0, "fat": 1.56}
-      }
+       "nutrition": {"energy_kcal": 47.7, "carbs": 5.0, "protein": 3.41, "fiber": 0.0, "fat": 1.56},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 100.0,
@@ -2153,8 +2261,10 @@
        "name": "Banane, chair sans peau, crue",
        "name_en": "Banana, flesh without skin, raw",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25}
-      }
+       "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25},
+       "piece_weight": 118.0
+      },
+      "pieces": null
      }
     ],
     "supplements": [
@@ -2195,8 +2305,10 @@
        "name": "Dinde, escalope grillée/poêlée",
        "name_en": "Turkey, escalope, grilled/pan-fried",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 124.0, "carbs": 0.0, "protein": 28.5, "fiber": 0.0, "fat": 1.09}
-      }
+       "nutrition": {"energy_kcal": 124.0, "carbs": 0.0, "protein": 28.5, "fiber": 0.0, "fat": 1.09},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 200.0,
@@ -2206,8 +2318,10 @@
        "name": "Lentille verte, bouillie/cuite à l'eau",
        "name_en": "Lentil, green, boiled/cooked in water",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 125.0, "carbs": 16.2, "protein": 10.1, "fiber": 8.45, "fat": 0.58}
-      }
+       "nutrition": {"energy_kcal": 125.0, "carbs": 16.2, "protein": 10.1, "fiber": 8.45, "fat": 0.58},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 150.0,
@@ -2217,8 +2331,10 @@
        "name": "Épinard, cuit",
        "name_en": "Spinach, cooked",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 19.6, "carbs": 0.25, "protein": 3.2, "fiber": 2.7, "fat": 0.14}
-      }
+       "nutrition": {"energy_kcal": 19.6, "carbs": 0.25, "protein": 3.2, "fiber": 2.7, "fat": 0.14},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 10.0,
@@ -2228,8 +2344,10 @@
        "name": "Huile d'olive vierge extra",
        "name_en": "Olive oil, extra virgin",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
-      }
+       "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9},
+       "piece_weight": null
+      },
+      "pieces": null
      }
     ],
     "supplements": [
@@ -2260,8 +2378,10 @@
        "name": "Pâtes sèches, standard, cuites, sans sel ajouté",
        "name_en": "Pasta, dry, regular, cooked, no added salt",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1}
-      }
+       "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 120.0,
@@ -2271,8 +2391,10 @@
        "name": "Thon, au naturel, appertisé, égoutté",
        "name_en": "Tuna, canned in brine, drained",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 143.0, "carbs": 0.0, "protein": 26.8, "fiber": 0.0, "fat": 3.94}
-      }
+       "nutrition": {"energy_kcal": 143.0, "carbs": 0.0, "protein": 26.8, "fiber": 0.0, "fat": 3.94},
+       "piece_weight": null
+      },
+      "pieces": null
      },
      {
       "quantity": 150.0,
@@ -2282,8 +2404,10 @@
        "name": "Tomate ronde, crue",
        "name_en": "Tomato, round, raw",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 17.5, "carbs": 3.42, "protein": 0.5, "fiber": 1.0, "fat": 0.25}
-      }
+       "nutrition": {"energy_kcal": 17.5, "carbs": 3.42, "protein": 0.5, "fiber": 1.0, "fat": 0.25},
+       "piece_weight": 123.0
+      },
+      "pieces": null
      },
      {
       "quantity": 10.0,
@@ -2293,8 +2417,10 @@
        "name": "Huile d'olive vierge extra",
        "name_en": "Olive oil, extra virgin",
        "unit": "gram",
-       "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
-      }
+       "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9},
+       "piece_weight": null
+      },
+      "pieces": null
      }
     ],
     "supplements": [],
@@ -2782,8 +2908,10 @@
           "name": "Flocons d'avoine",
           "name_en": "Oat flakes",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 369.0, "carbs": 57.7, "protein": 11.4, "fiber": 11.2, "fat": 7.82}
-         }
+          "nutrition": {"energy_kcal": 369.0, "carbs": 57.7, "protein": 11.4, "fiber": 11.2, "fat": 7.82},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 200.0,
@@ -2793,8 +2921,10 @@
           "name": "Lait demi-écrémé, UHT",
           "name_en": "Milk, semi-skimmed, UHT",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 47.7, "carbs": 5.0, "protein": 3.41, "fiber": 0.0, "fat": 1.56}
-         }
+          "nutrition": {"energy_kcal": 47.7, "carbs": 5.0, "protein": 3.41, "fiber": 0.0, "fat": 1.56},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 100.0,
@@ -2804,8 +2934,10 @@
           "name": "Banane, chair sans peau, crue",
           "name_en": "Banana, flesh without skin, raw",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25}
-         }
+          "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25},
+          "piece_weight": 118.0
+         },
+         "pieces": null
         },
         {
          "quantity": 50.0,
@@ -2815,8 +2947,10 @@
           "name": "Myrtille, crue",
           "name_en": "Blueberry, raw",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 57.7, "carbs": 10.6, "protein": 0.87, "fiber": 2.4, "fat": 0.33}
-         }
+          "nutrition": {"energy_kcal": 57.7, "carbs": 10.6, "protein": 0.87, "fiber": 2.4, "fat": 0.33},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -2850,8 +2984,10 @@
           "name": "Riz blanc, cuit, sans sel ajouté",
           "name_en": "Rice, white, cooked, no added salt",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 155.0, "carbs": 33.2, "protein": 3.31, "fiber": 1.4, "fat": 0.7}
-         }
+          "nutrition": {"energy_kcal": 155.0, "carbs": 33.2, "protein": 3.31, "fiber": 1.4, "fat": 0.7},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 150.0,
@@ -2861,8 +2997,10 @@
           "name": "Poulet, filet sans peau grillé/poêlé, bio",
           "name_en": "Chicken, breast, without skin, grilled/pan-fried, organic",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 144.0, "carbs": 0.0, "protein": 31.1, "fiber": 0.0, "fat": 1.8}
-         }
+          "nutrition": {"energy_kcal": 144.0, "carbs": 0.0, "protein": 31.1, "fiber": 0.0, "fat": 1.8},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 350.0,
@@ -2872,8 +3010,10 @@
           "name": "Haricot vert, cuit",
           "name_en": "French bean, cooked",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 29.4, "carbs": 3.0, "protein": 2.0, "fiber": 4.0, "fat": 0.17}
-         }
+          "nutrition": {"energy_kcal": 29.4, "carbs": 3.0, "protein": 2.0, "fiber": 4.0, "fat": 0.17},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -2917,8 +3057,10 @@
           "name": "Skyr nature",
           "name_en": null,
           "unit": "gram",
-          "nutrition": {"energy_kcal": 62.0, "carbs": 4.0, "protein": 11.0, "fiber": 0.0, "fat": 0.2}
-         }
+          "nutrition": {"energy_kcal": 62.0, "carbs": 4.0, "protein": 11.0, "fiber": 0.0, "fat": 0.2},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 20.0,
@@ -2928,8 +3070,10 @@
           "name": "Amande, avec peau, sans sel ajouté",
           "name_en": "Almond, with peel, no added salt",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 615.0, "carbs": 9.51, "protein": 22.6, "fiber": 12.5, "fat": 51.3}
-         }
+          "nutrition": {"energy_kcal": 615.0, "carbs": 9.51, "protein": 22.6, "fiber": 12.5, "fat": 51.3},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -2963,8 +3107,10 @@
           "name": "Saumon, grillé/poêlé",
           "name_en": "Salmon, grilled/pan-fried without added fat",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 223.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 13.5}
-         }
+          "nutrition": {"energy_kcal": 223.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 13.5},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 250.0,
@@ -2974,8 +3120,10 @@
           "name": "Patate douce, cuite",
           "name_en": "Sweet potato, cooked",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 79.1, "carbs": 16.3, "protein": 1.69, "fiber": 2.9, "fat": 0.15}
-         }
+          "nutrition": {"energy_kcal": 79.1, "carbs": 16.3, "protein": 1.69, "fiber": 2.9, "fat": 0.15},
+          "piece_weight": 114.0
+         },
+         "pieces": null
         },
         {
          "quantity": 200.0,
@@ -2985,8 +3133,10 @@
           "name": "Brocoli, cuit à la vapeur",
           "name_en": "Broccoli, steamed",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 38.0, "carbs": 2.53, "protein": 4.13, "fiber": 2.2, "fat": 0.7}
-         }
+          "nutrition": {"energy_kcal": 38.0, "carbs": 2.53, "protein": 4.13, "fiber": 2.2, "fat": 0.7},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 10.0,
@@ -2996,8 +3146,10 @@
           "name": "Huile d'olive vierge extra",
           "name_en": "Olive oil, extra virgin",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
-         }
+          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -3183,8 +3335,10 @@
           "name": "Œuf dur",
           "name_en": "Egg, hard-boiled",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 134.0, "carbs": 0.52, "protein": 13.5, "fiber": 0.0, "fat": 8.62}
-         }
+          "nutrition": {"energy_kcal": 134.0, "carbs": 0.52, "protein": 13.5, "fiber": 0.0, "fat": 8.62},
+          "piece_weight": 50.0
+         },
+         "pieces": 2.0
         },
         {
          "quantity": 80.0,
@@ -3194,8 +3348,10 @@
           "name": "Pain complet ou intégral (à la farine T150)",
           "name_en": "Bread, French bread, wholemeal or integral bread (made with flour type 150)",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 234.0, "carbs": 41.2, "protein": 9.5, "fiber": 7.3, "fat": 1.7}
-         }
+          "nutrition": {"energy_kcal": 234.0, "carbs": 41.2, "protein": 9.5, "fiber": 7.3, "fat": 1.7},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 70.0,
@@ -3205,8 +3361,10 @@
           "name": "Avocat, chair sans peau, sans noyau, cru",
           "name_en": "Avocado, flesh without skin, pitted, raw",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 203.0, "carbs": 0.0, "protein": 1.56, "fiber": 3.6, "fat": 20.6}
-         }
+          "nutrition": {"energy_kcal": 203.0, "carbs": 0.0, "protein": 1.56, "fiber": 3.6, "fat": 20.6},
+          "piece_weight": 136.0
+         },
+         "pieces": 0.5
         }
        ],
        "supplements": [
@@ -3240,8 +3398,10 @@
           "name": "Riz blanc, cuit, sans sel ajouté",
           "name_en": "Rice, white, cooked, no added salt",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 155.0, "carbs": 33.2, "protein": 3.31, "fiber": 1.4, "fat": 0.7}
-         }
+          "nutrition": {"energy_kcal": 155.0, "carbs": 33.2, "protein": 3.31, "fiber": 1.4, "fat": 0.7},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 150.0,
@@ -3251,8 +3411,10 @@
           "name": "Poulet, filet sans peau grillé/poêlé, bio",
           "name_en": "Chicken, breast, without skin, grilled/pan-fried, organic",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 144.0, "carbs": 0.0, "protein": 31.1, "fiber": 0.0, "fat": 1.8}
-         }
+          "nutrition": {"energy_kcal": 144.0, "carbs": 0.0, "protein": 31.1, "fiber": 0.0, "fat": 1.8},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 350.0,
@@ -3262,8 +3424,10 @@
           "name": "Haricot vert, cuit",
           "name_en": "French bean, cooked",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 29.4, "carbs": 3.0, "protein": 2.0, "fiber": 4.0, "fat": 0.17}
-         }
+          "nutrition": {"energy_kcal": 29.4, "carbs": 3.0, "protein": 2.0, "fiber": 4.0, "fat": 0.17},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -3307,8 +3471,10 @@
           "name": "Saumon, grillé/poêlé",
           "name_en": "Salmon, grilled/pan-fried without added fat",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 223.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 13.5}
-         }
+          "nutrition": {"energy_kcal": 223.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 13.5},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 250.0,
@@ -3318,8 +3484,10 @@
           "name": "Patate douce, cuite",
           "name_en": "Sweet potato, cooked",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 79.1, "carbs": 16.3, "protein": 1.69, "fiber": 2.9, "fat": 0.15}
-         }
+          "nutrition": {"energy_kcal": 79.1, "carbs": 16.3, "protein": 1.69, "fiber": 2.9, "fat": 0.15},
+          "piece_weight": 114.0
+         },
+         "pieces": null
         },
         {
          "quantity": 200.0,
@@ -3329,8 +3497,10 @@
           "name": "Brocoli, cuit à la vapeur",
           "name_en": "Broccoli, steamed",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 38.0, "carbs": 2.53, "protein": 4.13, "fiber": 2.2, "fat": 0.7}
-         }
+          "nutrition": {"energy_kcal": 38.0, "carbs": 2.53, "protein": 4.13, "fiber": 2.2, "fat": 0.7},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 10.0,
@@ -3340,8 +3510,10 @@
           "name": "Huile d'olive vierge extra",
           "name_en": "Olive oil, extra virgin",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
-         }
+          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -3420,8 +3592,10 @@
           "name": "Œuf dur",
           "name_en": "Egg, hard-boiled",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 134.0, "carbs": 0.52, "protein": 13.5, "fiber": 0.0, "fat": 8.62}
-         }
+          "nutrition": {"energy_kcal": 134.0, "carbs": 0.52, "protein": 13.5, "fiber": 0.0, "fat": 8.62},
+          "piece_weight": 50.0
+         },
+         "pieces": 2.0
         },
         {
          "quantity": 80.0,
@@ -3431,8 +3605,10 @@
           "name": "Pain complet ou intégral (à la farine T150)",
           "name_en": "Bread, French bread, wholemeal or integral bread (made with flour type 150)",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 234.0, "carbs": 41.2, "protein": 9.5, "fiber": 7.3, "fat": 1.7}
-         }
+          "nutrition": {"energy_kcal": 234.0, "carbs": 41.2, "protein": 9.5, "fiber": 7.3, "fat": 1.7},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 70.0,
@@ -3442,8 +3618,10 @@
           "name": "Avocat, chair sans peau, sans noyau, cru",
           "name_en": "Avocado, flesh without skin, pitted, raw",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 203.0, "carbs": 0.0, "protein": 1.56, "fiber": 3.6, "fat": 20.6}
-         }
+          "nutrition": {"energy_kcal": 203.0, "carbs": 0.0, "protein": 1.56, "fiber": 3.6, "fat": 20.6},
+          "piece_weight": 136.0
+         },
+         "pieces": 0.5
         }
        ],
        "supplements": [
@@ -3477,8 +3655,10 @@
           "name": "Pâtes sèches, standard, cuites, sans sel ajouté",
           "name_en": "Pasta, dry, regular, cooked, no added salt",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1}
-         }
+          "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 120.0,
@@ -3488,8 +3668,10 @@
           "name": "Bœuf, steak haché 5% MG cuit",
           "name_en": "Beef, minced steak, 5% fat, cooked",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 155.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 5.85}
-         }
+          "nutrition": {"energy_kcal": 155.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 5.85},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 100.0,
@@ -3499,8 +3681,10 @@
           "name": "Sauce tomate maison",
           "name_en": null,
           "unit": "gram",
-          "nutrition": {"energy_kcal": 43.0, "carbs": 6.0, "protein": 1.3, "fiber": null, "fat": 1.5}
-         }
+          "nutrition": {"energy_kcal": 43.0, "carbs": 6.0, "protein": 1.3, "fiber": null, "fat": 1.5},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -3534,8 +3718,10 @@
           "name": "Riz blanc, cuit, sans sel ajouté",
           "name_en": "Rice, white, cooked, no added salt",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 155.0, "carbs": 33.2, "protein": 3.31, "fiber": 1.4, "fat": 0.7}
-         }
+          "nutrition": {"energy_kcal": 155.0, "carbs": 33.2, "protein": 3.31, "fiber": 1.4, "fat": 0.7},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 150.0,
@@ -3545,8 +3731,10 @@
           "name": "Poulet, filet sans peau grillé/poêlé, bio",
           "name_en": "Chicken, breast, without skin, grilled/pan-fried, organic",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 144.0, "carbs": 0.0, "protein": 31.1, "fiber": 0.0, "fat": 1.8}
-         }
+          "nutrition": {"energy_kcal": 144.0, "carbs": 0.0, "protein": 31.1, "fiber": 0.0, "fat": 1.8},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 350.0,
@@ -3556,8 +3744,10 @@
           "name": "Haricot vert, cuit",
           "name_en": "French bean, cooked",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 29.4, "carbs": 3.0, "protein": 2.0, "fiber": 4.0, "fat": 0.17}
-         }
+          "nutrition": {"energy_kcal": 29.4, "carbs": 3.0, "protein": 2.0, "fiber": 4.0, "fat": 0.17},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -3713,8 +3903,10 @@
           "name": "Pain complet ou intégral (à la farine T150)",
           "name_en": "Bread, French bread, wholemeal or integral bread (made with flour type 150)",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 234.0, "carbs": 41.2, "protein": 9.5, "fiber": 7.3, "fat": 1.7}
-         }
+          "nutrition": {"energy_kcal": 234.0, "carbs": 41.2, "protein": 9.5, "fiber": 7.3, "fat": 1.7},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 60.0,
@@ -3724,8 +3916,10 @@
           "name": "Houmous, préemballé",
           "name_en": "Hummus, prepacked",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 258.0, "carbs": 9.0, "protein": 8.06, "fiber": 5.18, "fat": 19.9}
-         }
+          "nutrition": {"energy_kcal": 258.0, "carbs": 9.0, "protein": 8.06, "fiber": 5.18, "fat": 19.9},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 150.0,
@@ -3735,8 +3929,10 @@
           "name": "Orange, chair sans peau, sans pépins, crue",
           "name_en": "Orange, flesh without skin, without seeds, raw",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 42.0, "carbs": 8.03, "protein": 0.75, "fiber": 2.7, "fat": 0.25}
-         }
+          "nutrition": {"energy_kcal": 42.0, "carbs": 8.03, "protein": 0.75, "fiber": 2.7, "fat": 0.25},
+          "piece_weight": 131.0
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -3780,8 +3976,10 @@
           "name": "Tofu nature, préemballé",
           "name_en": "Tofu, plain, prepacked",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 147.0, "carbs": 2.87, "protein": 14.7, "fiber": 0.25, "fat": 8.5}
-         }
+          "nutrition": {"energy_kcal": 147.0, "carbs": 2.87, "protein": 14.7, "fiber": 0.25, "fat": 8.5},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 200.0,
@@ -3791,8 +3989,10 @@
           "name": "Boulgour de blé, cuit, sans sel ajouté",
           "name_en": "Wheat bulgur, cooked, no added salt",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 131.0, "carbs": 24.1, "protein": 4.63, "fiber": 3.7, "fat": 1.0}
-         }
+          "nutrition": {"energy_kcal": 131.0, "carbs": 24.1, "protein": 4.63, "fiber": 3.7, "fat": 1.0},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 200.0,
@@ -3802,8 +4002,10 @@
           "name": "Courgette, chair et peau, rôtie/cuite au four",
           "name_en": "Courgette or zucchini, flesh and skin, roasted/baked",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 20.3, "carbs": 3.13, "protein": 1.5, "fiber": 1.7, "fat": 0.15}
-         }
+          "nutrition": {"energy_kcal": 20.3, "carbs": 3.13, "protein": 1.5, "fiber": 1.7, "fat": 0.15},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 10.0,
@@ -3813,8 +4015,10 @@
           "name": "Huile d'olive vierge extra",
           "name_en": "Olive oil, extra virgin",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
-         }
+          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -3848,8 +4052,10 @@
           "name": "Pois chiche, bouilli/cuit à l'eau",
           "name_en": "Chick pea, boiled/cooked in water",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 148.0, "carbs": 17.7, "protein": 8.31, "fiber": 8.2, "fat": 3.0}
-         }
+          "nutrition": {"energy_kcal": 148.0, "carbs": 17.7, "protein": 8.31, "fiber": 8.2, "fat": 3.0},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 180.0,
@@ -3859,8 +4065,10 @@
           "name": "Semoule ou graine de couscous, cuite, sans sel ajouté",
           "name_en": "Couscous grain, cooked, no added salt",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 164.0, "carbs": 31.0, "protein": 6.38, "fiber": 2.8, "fat": 0.9}
-         }
+          "nutrition": {"energy_kcal": 164.0, "carbs": 31.0, "protein": 6.38, "fiber": 2.8, "fat": 0.9},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 150.0,
@@ -3870,8 +4078,10 @@
           "name": "Carotte, crue",
           "name_en": "Carrot, raw",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 30.2, "carbs": 5.16, "protein": 0.78, "fiber": 2.9, "fat": 0.25}
-         }
+          "nutrition": {"energy_kcal": 30.2, "carbs": 5.16, "protein": 0.78, "fiber": 2.9, "fat": 0.25},
+          "piece_weight": 61.0
+         },
+         "pieces": null
         },
         {
          "quantity": 10.0,
@@ -3881,8 +4091,10 @@
           "name": "Huile d'olive vierge extra",
           "name_en": "Olive oil, extra virgin",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
-         }
+          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -3931,8 +4143,10 @@
           "name": "Pain blanc (par ex. : baguette, boule…)",
           "name_en": "Bread, French bread, baguette",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 287.0, "carbs": 58.3, "protein": 9.06, "fiber": 2.7, "fat": 1.4}
-         }
+          "nutrition": {"energy_kcal": 287.0, "carbs": 58.3, "protein": 9.06, "fiber": 2.7, "fat": 1.4},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 15.0,
@@ -3942,8 +4156,10 @@
           "name": "Beurre à 80% MG minimum, doux",
           "name_en": "Butter, 80% fat minimum, unsalted",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 753.0, "carbs": 0.71, "protein": 0.63, "fiber": 0.0, "fat": 83.0}
-         }
+          "nutrition": {"energy_kcal": 753.0, "carbs": 0.71, "protein": 0.63, "fiber": 0.0, "fat": 83.0},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 25.0,
@@ -3953,8 +4169,10 @@
           "name": "Miel",
           "name_en": "Honey",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0}
-         }
+          "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -3988,8 +4206,10 @@
           "name": "Cabillaud, rôti/cuit au four",
           "name_en": "Cod, roasted/baked",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 94.6, "carbs": 0.0, "protein": 22.3, "fiber": 0.0, "fat": 0.6}
-         }
+          "nutrition": {"energy_kcal": 94.6, "carbs": 0.0, "protein": 22.3, "fiber": 0.0, "fat": 0.6},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 300.0,
@@ -3999,8 +4219,10 @@
           "name": "Pomme de terre, bouillie/cuite à l'eau",
           "name_en": "Potato, boiled/cooked in water",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 81.0, "carbs": 16.8, "protein": 1.8, "fiber": 1.8, "fat": 0.34}
-         }
+          "nutrition": {"energy_kcal": 81.0, "carbs": 16.8, "protein": 1.8, "fiber": 1.8, "fat": 0.34},
+          "piece_weight": 167.0
+         },
+         "pieces": null
         },
         {
          "quantity": 10.0,
@@ -4010,8 +4232,10 @@
           "name": "Huile d'olive vierge extra",
           "name_en": "Olive oil, extra virgin",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
-         }
+          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [],
@@ -4034,8 +4258,10 @@
           "name": "Banane, chair sans peau, crue",
           "name_en": "Banana, flesh without skin, raw",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25}
-         }
+          "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25},
+          "piece_weight": 118.0
+         },
+         "pieces": null
         },
         {
          "quantity": 20.0,
@@ -4045,8 +4271,10 @@
           "name": "Amande, avec peau, sans sel ajouté",
           "name_en": "Almond, with peel, no added salt",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 615.0, "carbs": 9.51, "protein": 22.6, "fiber": 12.5, "fat": 51.3}
-         }
+          "nutrition": {"energy_kcal": 615.0, "carbs": 9.51, "protein": 22.6, "fiber": 12.5, "fat": 51.3},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -4074,8 +4302,10 @@
           "name": "Pâtes sèches, standard, cuites, sans sel ajouté",
           "name_en": "Pasta, dry, regular, cooked, no added salt",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1}
-         }
+          "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 80.0,
@@ -4085,8 +4315,10 @@
           "name": "Jambon cuit, choix",
           "name_en": "Cooked ham, choice",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 125.0, "carbs": 1.7, "protein": 19.5, "fiber": 0.08, "fat": 4.5}
-         }
+          "nutrition": {"energy_kcal": 125.0, "carbs": 1.7, "protein": 19.5, "fiber": 0.08, "fat": 4.5},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 30.0,
@@ -4096,8 +4328,10 @@
           "name": "Emmental ou emmenthal",
           "name_en": "Emmental cheese, from cow's milk",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 373.0, "carbs": 0.0, "protein": 27.3, "fiber": 0.0, "fat": 28.8}
-         }
+          "nutrition": {"energy_kcal": 373.0, "carbs": 0.0, "protein": 27.3, "fiber": 0.0, "fat": 28.8},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -4178,8 +4412,10 @@
           "name": "Flocons d'avoine",
           "name_en": "Oat flakes",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 369.0, "carbs": 57.7, "protein": 11.4, "fiber": 11.2, "fat": 7.82}
-         }
+          "nutrition": {"energy_kcal": 369.0, "carbs": 57.7, "protein": 11.4, "fiber": 11.2, "fat": 7.82},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 140.0,
@@ -4189,8 +4425,10 @@
           "name": "Yaourt à la grecque nature",
           "name_en": "Yogurt, Greek-style, plain",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 103.0, "carbs": 3.73, "protein": 2.96, "fiber": 0.071, "fat": 8.16}
-         }
+          "nutrition": {"energy_kcal": 103.0, "carbs": 3.73, "protein": 2.96, "fiber": 0.071, "fat": 8.16},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 100.0,
@@ -4200,8 +4438,10 @@
           "name": "Fraise, crue",
           "name_en": "Strawberry, raw",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 35.1, "carbs": 6.03, "protein": 0.63, "fiber": 3.8, "fat": 0.25}
-         }
+          "nutrition": {"energy_kcal": 35.1, "carbs": 6.03, "protein": 0.63, "fiber": 3.8, "fat": 0.25},
+          "piece_weight": 12.0
+         },
+         "pieces": null
         },
         {
          "quantity": 15.0,
@@ -4211,8 +4451,10 @@
           "name": "Miel",
           "name_en": "Honey",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0}
-         }
+          "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -4256,8 +4498,10 @@
           "name": "Quinoa, bouilli/cuit à l'eau, sans sel ajouté",
           "name_en": "Quinoa, boiled/cooked in water, no added salt",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 149.0, "carbs": 27.9, "protein": 5.0, "fiber": 3.8, "fat": 1.1}
-         }
+          "nutrition": {"energy_kcal": 149.0, "carbs": 27.9, "protein": 5.0, "fiber": 3.8, "fat": 1.1},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 140.0,
@@ -4267,8 +4511,10 @@
           "name": "Bœuf, steak haché 5% MG cuit",
           "name_en": "Beef, minced steak, 5% fat, cooked",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 155.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 5.85}
-         }
+          "nutrition": {"energy_kcal": 155.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 5.85},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 80.0,
@@ -4278,8 +4524,10 @@
           "name": "Avocat, chair sans peau, sans noyau, cru",
           "name_en": "Avocado, flesh without skin, pitted, raw",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 203.0, "carbs": 0.0, "protein": 1.56, "fiber": 3.6, "fat": 20.6}
-         }
+          "nutrition": {"energy_kcal": 203.0, "carbs": 0.0, "protein": 1.56, "fiber": 3.6, "fat": 20.6},
+          "piece_weight": 136.0
+         },
+         "pieces": null
         },
         {
          "quantity": 60.0,
@@ -4289,8 +4537,10 @@
           "name": "Épinard, cru",
           "name_en": "Spinach, raw",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 33.3, "carbs": 3.06, "protein": 2.68, "fiber": 2.6, "fat": 0.39}
-         }
+          "nutrition": {"energy_kcal": 33.3, "carbs": 3.06, "protein": 2.68, "fiber": 2.6, "fat": 0.39},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [],
@@ -4313,8 +4563,10 @@
           "name": "Lait demi-écrémé, UHT",
           "name_en": "Milk, semi-skimmed, UHT",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 47.7, "carbs": 5.0, "protein": 3.41, "fiber": 0.0, "fat": 1.56}
-         }
+          "nutrition": {"energy_kcal": 47.7, "carbs": 5.0, "protein": 3.41, "fiber": 0.0, "fat": 1.56},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 100.0,
@@ -4324,8 +4576,10 @@
           "name": "Banane, chair sans peau, crue",
           "name_en": "Banana, flesh without skin, raw",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25}
-         }
+          "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25},
+          "piece_weight": 118.0
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -4369,8 +4623,10 @@
           "name": "Dinde, escalope grillée/poêlée",
           "name_en": "Turkey, escalope, grilled/pan-fried",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 124.0, "carbs": 0.0, "protein": 28.5, "fiber": 0.0, "fat": 1.09}
-         }
+          "nutrition": {"energy_kcal": 124.0, "carbs": 0.0, "protein": 28.5, "fiber": 0.0, "fat": 1.09},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 200.0,
@@ -4380,8 +4636,10 @@
           "name": "Lentille verte, bouillie/cuite à l'eau",
           "name_en": "Lentil, green, boiled/cooked in water",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 125.0, "carbs": 16.2, "protein": 10.1, "fiber": 8.45, "fat": 0.58}
-         }
+          "nutrition": {"energy_kcal": 125.0, "carbs": 16.2, "protein": 10.1, "fiber": 8.45, "fat": 0.58},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 150.0,
@@ -4391,8 +4649,10 @@
           "name": "Épinard, cuit",
           "name_en": "Spinach, cooked",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 19.6, "carbs": 0.25, "protein": 3.2, "fiber": 2.7, "fat": 0.14}
-         }
+          "nutrition": {"energy_kcal": 19.6, "carbs": 0.25, "protein": 3.2, "fiber": 2.7, "fat": 0.14},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 10.0,
@@ -4402,8 +4662,10 @@
           "name": "Huile d'olive vierge extra",
           "name_en": "Olive oil, extra virgin",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
-         }
+          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -4553,8 +4815,10 @@
           "name": "Flocons d'avoine",
           "name_en": "Oat flakes",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 369.0, "carbs": 57.7, "protein": 11.4, "fiber": 11.2, "fat": 7.82}
-         }
+          "nutrition": {"energy_kcal": 369.0, "carbs": 57.7, "protein": 11.4, "fiber": 11.2, "fat": 7.82},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 140.0,
@@ -4564,8 +4828,10 @@
           "name": "Yaourt à la grecque nature",
           "name_en": "Yogurt, Greek-style, plain",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 103.0, "carbs": 3.73, "protein": 2.96, "fiber": 0.071, "fat": 8.16}
-         }
+          "nutrition": {"energy_kcal": 103.0, "carbs": 3.73, "protein": 2.96, "fiber": 0.071, "fat": 8.16},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 100.0,
@@ -4575,8 +4841,10 @@
           "name": "Fraise, crue",
           "name_en": "Strawberry, raw",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 35.1, "carbs": 6.03, "protein": 0.63, "fiber": 3.8, "fat": 0.25}
-         }
+          "nutrition": {"energy_kcal": 35.1, "carbs": 6.03, "protein": 0.63, "fiber": 3.8, "fat": 0.25},
+          "piece_weight": 12.0
+         },
+         "pieces": null
         },
         {
          "quantity": 15.0,
@@ -4586,8 +4854,10 @@
           "name": "Miel",
           "name_en": "Honey",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0}
-         }
+          "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -4631,8 +4901,10 @@
           "name": "Pâtes sèches, standard, cuites, sans sel ajouté",
           "name_en": "Pasta, dry, regular, cooked, no added salt",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1}
-         }
+          "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 120.0,
@@ -4642,8 +4914,10 @@
           "name": "Thon, au naturel, appertisé, égoutté",
           "name_en": "Tuna, canned in brine, drained",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 143.0, "carbs": 0.0, "protein": 26.8, "fiber": 0.0, "fat": 3.94}
-         }
+          "nutrition": {"energy_kcal": 143.0, "carbs": 0.0, "protein": 26.8, "fiber": 0.0, "fat": 3.94},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 150.0,
@@ -4653,8 +4927,10 @@
           "name": "Tomate ronde, crue",
           "name_en": "Tomato, round, raw",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 17.5, "carbs": 3.42, "protein": 0.5, "fiber": 1.0, "fat": 0.25}
-         }
+          "nutrition": {"energy_kcal": 17.5, "carbs": 3.42, "protein": 0.5, "fiber": 1.0, "fat": 0.25},
+          "piece_weight": 123.0
+         },
+         "pieces": null
         },
         {
          "quantity": 10.0,
@@ -4664,8 +4940,10 @@
           "name": "Huile d'olive vierge extra",
           "name_en": "Olive oil, extra virgin",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
-         }
+          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [],
@@ -4688,8 +4966,10 @@
           "name": "Dinde, escalope grillée/poêlée",
           "name_en": "Turkey, escalope, grilled/pan-fried",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 124.0, "carbs": 0.0, "protein": 28.5, "fiber": 0.0, "fat": 1.09}
-         }
+          "nutrition": {"energy_kcal": 124.0, "carbs": 0.0, "protein": 28.5, "fiber": 0.0, "fat": 1.09},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 200.0,
@@ -4699,8 +4979,10 @@
           "name": "Lentille verte, bouillie/cuite à l'eau",
           "name_en": "Lentil, green, boiled/cooked in water",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 125.0, "carbs": 16.2, "protein": 10.1, "fiber": 8.45, "fat": 0.58}
-         }
+          "nutrition": {"energy_kcal": 125.0, "carbs": 16.2, "protein": 10.1, "fiber": 8.45, "fat": 0.58},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 150.0,
@@ -4710,8 +4992,10 @@
           "name": "Épinard, cuit",
           "name_en": "Spinach, cooked",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 19.6, "carbs": 0.25, "protein": 3.2, "fiber": 2.7, "fat": 0.14}
-         }
+          "nutrition": {"energy_kcal": 19.6, "carbs": 0.25, "protein": 3.2, "fiber": 2.7, "fat": 0.14},
+          "piece_weight": null
+         },
+         "pieces": null
         },
         {
          "quantity": 10.0,
@@ -4721,8 +5005,10 @@
           "name": "Huile d'olive vierge extra",
           "name_en": "Olive oil, extra virgin",
           "unit": "gram",
-          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
-         }
+          "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9},
+          "piece_weight": null
+         },
+         "pieces": null
         }
        ],
        "supplements": [
@@ -4795,8 +5081,10 @@
          "name": "Pain complet ou intégral (à la farine T150)",
          "name_en": "Bread, French bread, wholemeal or integral bread (made with flour type 150)",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 234.0, "carbs": 41.2, "protein": 9.5, "fiber": 7.3, "fat": 1.7}
-        }
+         "nutrition": {"energy_kcal": 234.0, "carbs": 41.2, "protein": 9.5, "fiber": 7.3, "fat": 1.7},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 60.0,
@@ -4806,8 +5094,10 @@
          "name": "Houmous, préemballé",
          "name_en": "Hummus, prepacked",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 258.0, "carbs": 9.0, "protein": 8.06, "fiber": 5.18, "fat": 19.9}
-        }
+         "nutrition": {"energy_kcal": 258.0, "carbs": 9.0, "protein": 8.06, "fiber": 5.18, "fat": 19.9},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 150.0,
@@ -4817,8 +5107,10 @@
          "name": "Orange, chair sans peau, sans pépins, crue",
          "name_en": "Orange, flesh without skin, without seeds, raw",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 42.0, "carbs": 8.03, "protein": 0.75, "fiber": 2.7, "fat": 0.25}
-        }
+         "nutrition": {"energy_kcal": 42.0, "carbs": 8.03, "protein": 0.75, "fiber": 2.7, "fat": 0.25},
+         "piece_weight": 131.0
+        },
+        "pieces": null
        }
       ],
       "supplements": [
@@ -4862,8 +5154,10 @@
          "name": "Tofu nature, préemballé",
          "name_en": "Tofu, plain, prepacked",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 147.0, "carbs": 2.87, "protein": 14.7, "fiber": 0.25, "fat": 8.5}
-        }
+         "nutrition": {"energy_kcal": 147.0, "carbs": 2.87, "protein": 14.7, "fiber": 0.25, "fat": 8.5},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 200.0,
@@ -4873,8 +5167,10 @@
          "name": "Boulgour de blé, cuit, sans sel ajouté",
          "name_en": "Wheat bulgur, cooked, no added salt",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 131.0, "carbs": 24.1, "protein": 4.63, "fiber": 3.7, "fat": 1.0}
-        }
+         "nutrition": {"energy_kcal": 131.0, "carbs": 24.1, "protein": 4.63, "fiber": 3.7, "fat": 1.0},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 200.0,
@@ -4884,8 +5180,10 @@
          "name": "Courgette, chair et peau, rôtie/cuite au four",
          "name_en": "Courgette or zucchini, flesh and skin, roasted/baked",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 20.3, "carbs": 3.13, "protein": 1.5, "fiber": 1.7, "fat": 0.15}
-        }
+         "nutrition": {"energy_kcal": 20.3, "carbs": 3.13, "protein": 1.5, "fiber": 1.7, "fat": 0.15},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 10.0,
@@ -4895,8 +5193,10 @@
          "name": "Huile d'olive vierge extra",
          "name_en": "Olive oil, extra virgin",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
-        }
+         "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9},
+         "piece_weight": null
+        },
+        "pieces": null
        }
       ],
       "supplements": [
@@ -4930,8 +5230,10 @@
          "name": "Pois chiche, bouilli/cuit à l'eau",
          "name_en": "Chick pea, boiled/cooked in water",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 148.0, "carbs": 17.7, "protein": 8.31, "fiber": 8.2, "fat": 3.0}
-        }
+         "nutrition": {"energy_kcal": 148.0, "carbs": 17.7, "protein": 8.31, "fiber": 8.2, "fat": 3.0},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 180.0,
@@ -4941,8 +5243,10 @@
          "name": "Semoule ou graine de couscous, cuite, sans sel ajouté",
          "name_en": "Couscous grain, cooked, no added salt",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 164.0, "carbs": 31.0, "protein": 6.38, "fiber": 2.8, "fat": 0.9}
-        }
+         "nutrition": {"energy_kcal": 164.0, "carbs": 31.0, "protein": 6.38, "fiber": 2.8, "fat": 0.9},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 150.0,
@@ -4952,8 +5256,10 @@
          "name": "Carotte, crue",
          "name_en": "Carrot, raw",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 30.2, "carbs": 5.16, "protein": 0.78, "fiber": 2.9, "fat": 0.25}
-        }
+         "nutrition": {"energy_kcal": 30.2, "carbs": 5.16, "protein": 0.78, "fiber": 2.9, "fat": 0.25},
+         "piece_weight": 61.0
+        },
+        "pieces": null
        },
        {
         "quantity": 10.0,
@@ -4963,8 +5269,10 @@
          "name": "Huile d'olive vierge extra",
          "name_en": "Olive oil, extra virgin",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
-        }
+         "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9},
+         "piece_weight": null
+        },
+        "pieces": null
        }
       ],
       "supplements": [
@@ -5044,8 +5352,10 @@
          "name": "Flocons d'avoine",
          "name_en": "Oat flakes",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 369.0, "carbs": 57.7, "protein": 11.4, "fiber": 11.2, "fat": 7.82}
-        }
+         "nutrition": {"energy_kcal": 369.0, "carbs": 57.7, "protein": 11.4, "fiber": 11.2, "fat": 7.82},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 140.0,
@@ -5055,8 +5365,10 @@
          "name": "Yaourt à la grecque nature",
          "name_en": "Yogurt, Greek-style, plain",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 103.0, "carbs": 3.73, "protein": 2.96, "fiber": 0.071, "fat": 8.16}
-        }
+         "nutrition": {"energy_kcal": 103.0, "carbs": 3.73, "protein": 2.96, "fiber": 0.071, "fat": 8.16},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 100.0,
@@ -5066,8 +5378,10 @@
          "name": "Fraise, crue",
          "name_en": "Strawberry, raw",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 35.1, "carbs": 6.03, "protein": 0.63, "fiber": 3.8, "fat": 0.25}
-        }
+         "nutrition": {"energy_kcal": 35.1, "carbs": 6.03, "protein": 0.63, "fiber": 3.8, "fat": 0.25},
+         "piece_weight": 12.0
+        },
+        "pieces": null
        },
        {
         "quantity": 15.0,
@@ -5077,8 +5391,10 @@
          "name": "Miel",
          "name_en": "Honey",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0}
-        }
+         "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0},
+         "piece_weight": null
+        },
+        "pieces": null
        }
       ],
       "supplements": [
@@ -5122,8 +5438,10 @@
          "name": "Quinoa, bouilli/cuit à l'eau, sans sel ajouté",
          "name_en": "Quinoa, boiled/cooked in water, no added salt",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 149.0, "carbs": 27.9, "protein": 5.0, "fiber": 3.8, "fat": 1.1}
-        }
+         "nutrition": {"energy_kcal": 149.0, "carbs": 27.9, "protein": 5.0, "fiber": 3.8, "fat": 1.1},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 140.0,
@@ -5133,8 +5451,10 @@
          "name": "Bœuf, steak haché 5% MG cuit",
          "name_en": "Beef, minced steak, 5% fat, cooked",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 155.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 5.85}
-        }
+         "nutrition": {"energy_kcal": 155.0, "carbs": 0.0, "protein": 25.5, "fiber": 0.0, "fat": 5.85},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 80.0,
@@ -5144,8 +5464,10 @@
          "name": "Avocat, chair sans peau, sans noyau, cru",
          "name_en": "Avocado, flesh without skin, pitted, raw",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 203.0, "carbs": 0.0, "protein": 1.56, "fiber": 3.6, "fat": 20.6}
-        }
+         "nutrition": {"energy_kcal": 203.0, "carbs": 0.0, "protein": 1.56, "fiber": 3.6, "fat": 20.6},
+         "piece_weight": 136.0
+        },
+        "pieces": null
        },
        {
         "quantity": 60.0,
@@ -5155,8 +5477,10 @@
          "name": "Épinard, cru",
          "name_en": "Spinach, raw",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 33.3, "carbs": 3.06, "protein": 2.68, "fiber": 2.6, "fat": 0.39}
-        }
+         "nutrition": {"energy_kcal": 33.3, "carbs": 3.06, "protein": 2.68, "fiber": 2.6, "fat": 0.39},
+         "piece_weight": null
+        },
+        "pieces": null
        }
       ],
       "supplements": [],
@@ -5179,8 +5503,10 @@
          "name": "Lait demi-écrémé, UHT",
          "name_en": "Milk, semi-skimmed, UHT",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 47.7, "carbs": 5.0, "protein": 3.41, "fiber": 0.0, "fat": 1.56}
-        }
+         "nutrition": {"energy_kcal": 47.7, "carbs": 5.0, "protein": 3.41, "fiber": 0.0, "fat": 1.56},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 100.0,
@@ -5190,8 +5516,10 @@
          "name": "Banane, chair sans peau, crue",
          "name_en": "Banana, flesh without skin, raw",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25}
-        }
+         "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25},
+         "piece_weight": 118.0
+        },
+        "pieces": null
        }
       ],
       "supplements": [
@@ -5235,8 +5563,10 @@
          "name": "Dinde, escalope grillée/poêlée",
          "name_en": "Turkey, escalope, grilled/pan-fried",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 124.0, "carbs": 0.0, "protein": 28.5, "fiber": 0.0, "fat": 1.09}
-        }
+         "nutrition": {"energy_kcal": 124.0, "carbs": 0.0, "protein": 28.5, "fiber": 0.0, "fat": 1.09},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 200.0,
@@ -5246,8 +5576,10 @@
          "name": "Lentille verte, bouillie/cuite à l'eau",
          "name_en": "Lentil, green, boiled/cooked in water",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 125.0, "carbs": 16.2, "protein": 10.1, "fiber": 8.45, "fat": 0.58}
-        }
+         "nutrition": {"energy_kcal": 125.0, "carbs": 16.2, "protein": 10.1, "fiber": 8.45, "fat": 0.58},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 150.0,
@@ -5257,8 +5589,10 @@
          "name": "Épinard, cuit",
          "name_en": "Spinach, cooked",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 19.6, "carbs": 0.25, "protein": 3.2, "fiber": 2.7, "fat": 0.14}
-        }
+         "nutrition": {"energy_kcal": 19.6, "carbs": 0.25, "protein": 3.2, "fiber": 2.7, "fat": 0.14},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 10.0,
@@ -5268,8 +5602,10 @@
          "name": "Huile d'olive vierge extra",
          "name_en": "Olive oil, extra virgin",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
-        }
+         "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9},
+         "piece_weight": null
+        },
+        "pieces": null
        }
       ],
       "supplements": [
@@ -5420,8 +5756,10 @@
          "name": "Pain blanc (par ex. : baguette, boule…)",
          "name_en": "Bread, French bread, baguette",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 287.0, "carbs": 58.3, "protein": 9.06, "fiber": 2.7, "fat": 1.4}
-        }
+         "nutrition": {"energy_kcal": 287.0, "carbs": 58.3, "protein": 9.06, "fiber": 2.7, "fat": 1.4},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 15.0,
@@ -5431,8 +5769,10 @@
          "name": "Beurre à 80% MG minimum, doux",
          "name_en": "Butter, 80% fat minimum, unsalted",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 753.0, "carbs": 0.71, "protein": 0.63, "fiber": 0.0, "fat": 83.0}
-        }
+         "nutrition": {"energy_kcal": 753.0, "carbs": 0.71, "protein": 0.63, "fiber": 0.0, "fat": 83.0},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 25.0,
@@ -5442,8 +5782,10 @@
          "name": "Miel",
          "name_en": "Honey",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0}
-        }
+         "nutrition": {"energy_kcal": 331.0, "carbs": 82.1, "protein": 0.65, "fiber": 0.0, "fat": 0.0},
+         "piece_weight": null
+        },
+        "pieces": null
        }
       ],
       "supplements": [
@@ -5477,8 +5819,10 @@
          "name": "Cabillaud, rôti/cuit au four",
          "name_en": "Cod, roasted/baked",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 94.6, "carbs": 0.0, "protein": 22.3, "fiber": 0.0, "fat": 0.6}
-        }
+         "nutrition": {"energy_kcal": 94.6, "carbs": 0.0, "protein": 22.3, "fiber": 0.0, "fat": 0.6},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 300.0,
@@ -5488,8 +5832,10 @@
          "name": "Pomme de terre, bouillie/cuite à l'eau",
          "name_en": "Potato, boiled/cooked in water",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 81.0, "carbs": 16.8, "protein": 1.8, "fiber": 1.8, "fat": 0.34}
-        }
+         "nutrition": {"energy_kcal": 81.0, "carbs": 16.8, "protein": 1.8, "fiber": 1.8, "fat": 0.34},
+         "piece_weight": 167.0
+        },
+        "pieces": null
        },
        {
         "quantity": 10.0,
@@ -5499,8 +5845,10 @@
          "name": "Huile d'olive vierge extra",
          "name_en": "Olive oil, extra virgin",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9}
-        }
+         "nutrition": {"energy_kcal": 899.0, "carbs": 0.0, "protein": 0.25, "fiber": 0.0, "fat": 99.9},
+         "piece_weight": null
+        },
+        "pieces": null
        }
       ],
       "supplements": [],
@@ -5523,8 +5871,10 @@
          "name": "Banane, chair sans peau, crue",
          "name_en": "Banana, flesh without skin, raw",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25}
-        }
+         "nutrition": {"energy_kcal": 87.6, "carbs": 19.7, "protein": 1.06, "fiber": 2.7, "fat": 0.25},
+         "piece_weight": 118.0
+        },
+        "pieces": null
        },
        {
         "quantity": 20.0,
@@ -5534,8 +5884,10 @@
          "name": "Amande, avec peau, sans sel ajouté",
          "name_en": "Almond, with peel, no added salt",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 615.0, "carbs": 9.51, "protein": 22.6, "fiber": 12.5, "fat": 51.3}
-        }
+         "nutrition": {"energy_kcal": 615.0, "carbs": 9.51, "protein": 22.6, "fiber": 12.5, "fat": 51.3},
+         "piece_weight": null
+        },
+        "pieces": null
        }
       ],
       "supplements": [
@@ -5563,8 +5915,10 @@
          "name": "Pâtes sèches, standard, cuites, sans sel ajouté",
          "name_en": "Pasta, dry, regular, cooked, no added salt",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1}
-        }
+         "nutrition": {"energy_kcal": 167.0, "carbs": 31.4, "protein": 6.69, "fiber": 2.2, "fat": 1.1},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 80.0,
@@ -5574,8 +5928,10 @@
          "name": "Jambon cuit, choix",
          "name_en": "Cooked ham, choice",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 125.0, "carbs": 1.7, "protein": 19.5, "fiber": 0.08, "fat": 4.5}
-        }
+         "nutrition": {"energy_kcal": 125.0, "carbs": 1.7, "protein": 19.5, "fiber": 0.08, "fat": 4.5},
+         "piece_weight": null
+        },
+        "pieces": null
        },
        {
         "quantity": 30.0,
@@ -5585,8 +5941,10 @@
          "name": "Emmental ou emmenthal",
          "name_en": "Emmental cheese, from cow's milk",
          "unit": "gram",
-         "nutrition": {"energy_kcal": 373.0, "carbs": 0.0, "protein": 27.3, "fiber": 0.0, "fat": 28.8}
-        }
+         "nutrition": {"energy_kcal": 373.0, "carbs": 0.0, "protein": 27.3, "fiber": 0.0, "fat": 28.8},
+         "piece_weight": null
+        },
+        "pieces": null
        }
       ],
       "supplements": [

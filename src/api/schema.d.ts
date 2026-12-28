@@ -712,7 +712,9 @@ export interface paths {
          * Add an exercise
          * @description A workout also adds the exercises that it names and that you do not have.
          *
-         *     An exercise that you had deleted comes back with its history.
+         *     An exercise that you had deleted comes back with its history if you give the same muscle, or
+         *     none. With another muscle, you get a new exercise: what you already did stays with the former
+         *     one and its muscle.
          */
         post: operations["create_exercise_api_v1_exercises_post"];
         delete?: never;
@@ -743,7 +745,9 @@ export interface paths {
          * Edit one of your exercises
          * @description Send only what changes. It shows everywhere, in the workouts already validated too.
          *
-         *     `exercise_exists` means that another one has this name: merge them if they are the same.
+         *     `exercise_exists` means that another one has this name, in your list or among those that you
+         *     deleted: merge them if they are the same. One that you deleted only counts with the same muscle:
+         *     when you send both, change the muscle first, then merge.
          */
         patch: operations["edit_exercise_api_v1_exercises__exercise_id__patch"];
         trace?: never;
@@ -761,6 +765,9 @@ export interface paths {
          * Merge an exercise into another one
          * @description For two names of the same exercise. The one in the path disappears: the other one takes its
          *     place in your workouts, in those already validated and in your charts. It cannot be undone.
+         *
+         *     `name` can be the one of an exercise that you deleted, when it works the same muscle. Both can
+         *     have this name: the one in the path then gives its place back to the one that you deleted.
          *
          *     Returns the one that stays. It keeps its name, and its muscle if it has one.
          */
@@ -2033,7 +2040,7 @@ export interface components {
         CreateExerciseRequest: {
             /**
              * Name
-             * @description 1 to 100 characters. You have only one exercise with this name, whatever its case
+             * @description 1 to 100 characters. Your list has only one exercise with this name, whatever its case
              */
             name: string;
             /** @description `null` to say it later */
@@ -2083,6 +2090,11 @@ export interface components {
             unit: components["schemas"]["FoodUnit"];
             /** @description For 100 g or 100 ml: at most 900 kcal, and at most 100 g of each */
             nutrition: components["schemas"]["NutritionRequest"];
+            /**
+             * Piece Weight
+             * @description What one piece weighs, such as an egg, in the `unit` of the food. More than 0, with at most 3 decimals. `null` when it is not counted
+             */
+            piece_weight?: number | string | null;
         };
         /**
          * CreateHealthEntryRequest
@@ -2608,7 +2620,7 @@ export interface components {
         EditExerciseRequest: {
             /**
              * Name
-             * @description 1 to 100 characters. You have only one exercise with this name, whatever its case
+             * @description 1 to 100 characters. Your list has only one exercise with this name, whatever its case
              */
             name?: string;
             /** @description `null` to say it later */
@@ -2649,6 +2661,11 @@ export interface components {
             unit?: components["schemas"]["FoodUnit"];
             /** @description For 100 g or 100 ml: at most 900 kcal, and at most 100 g of each */
             nutrition?: components["schemas"]["NutritionRequest"];
+            /**
+             * Piece Weight
+             * @description What one piece weighs, such as an egg, in the `unit` of the food. More than 0, with at most 3 decimals. `null` when it is not counted
+             */
+            piece_weight?: number | string | null;
         };
         /**
          * EditHealthEntryRequest
@@ -2904,11 +2921,11 @@ export interface components {
         ExerciseRequest: {
             /**
              * Name
-             * @description 1 to 100 characters. Whatever its case, that of one of your exercises. Any other name adds an exercise to your list
+             * @description 1 to 100 characters. Whatever its case, that of one of your exercises. Any other name adds an exercise to your list. That of one that you deleted brings it back with its history, unless `muscle` is another one
              * @example Développé couché
              */
             name: string;
-            /** @description Given to the exercise when it has none, such as a new one. Ignored otherwise */
+            /** @description Given to the exercise when it has none, such as a new one. Ignored when the one in your list has a muscle. With another muscle than one that you deleted, the name adds a new exercise, without the former history */
             muscle?: components["schemas"]["Muscle"] | null;
             /**
              * Sets
@@ -3071,6 +3088,11 @@ export interface components {
              * @description In the `unit` of the food. More than 0, with at most 3 decimals
              */
             quantity: number | string;
+            /**
+             * Pieces
+             * @description How many pieces make this quantity: 3 eggs of 50 g are `quantity` 150 and `pieces` 3. More than 0, with at most 3 decimals. `null` when it was weighed
+             */
+            pieces?: number | string | null;
         };
         /** FoodResponse */
         FoodResponse: {
@@ -3094,6 +3116,11 @@ export interface components {
             unit: components["schemas"]["FoodUnit"];
             /** @description For 100 g or 100 ml */
             nutrition: components["schemas"]["NutritionResponse"];
+            /**
+             * Piece Weight
+             * @description What one piece usually weighs, in the `unit`, to suggest it. `null` if unknown
+             */
+            piece_weight: number | null;
         };
         /**
          * FoodUnit
@@ -3367,9 +3394,14 @@ export interface components {
         MealFoodResponse: {
             /**
              * Quantity
-             * @description In the `unit` of the food
+             * @description In the `unit` of the food, even when it was counted
              */
             quantity: number;
+            /**
+             * Pieces
+             * @description How many pieces make this quantity. `null` when it was weighed
+             */
+            pieces: number | null;
             food: components["schemas"]["FoodResponse"];
         };
         /** MealResponse */

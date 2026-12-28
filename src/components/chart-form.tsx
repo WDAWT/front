@@ -39,6 +39,8 @@ import {
   addsUp,
   CHART_COLORS,
   curveName,
+  dataWithNames,
+  exercisesOf,
   INDICATORS,
   nameOfSettings,
   PERIODS,
@@ -70,6 +72,7 @@ import {
   type Template,
 } from "@/lib/chart-form"
 import { errorKey } from "@/lib/errors"
+import { withMuscles } from "@/lib/exercise"
 import { liftName } from "@/lib/log"
 import { useDebounced } from "@/lib/use-debounced"
 import { useIsShown } from "@/lib/use-is-shown"
@@ -191,6 +194,9 @@ function SettingsForm({
   )
   const data = drawn?.data
   const curves = data?.curves ?? []
+  // Those that can be read here: the search, what is chosen, and the curves of a muscle.
+  const { data: mine = [] } = useMyExercises()
+  const all = [...mine, ...fields.exercises, ...(data ? exercisesOf(data) : [])]
 
   /** Every curve keeps the colour that it has now. */
   function change(changes: Partial<ChartFields>) {
@@ -252,7 +258,12 @@ function SettingsForm({
     }
   }
 
-  const shown = { ...drawnOf(fields), ...drawn?.question }
+  const settings = { ...drawnOf(fields), ...drawn?.question }
+  const shown = {
+    ...settings,
+    exercises: withMuscles(settings.exercises, all, i18n),
+  }
+  const named = data && dataWithNames(data, all, i18n)
   return (
     <form
       noValidate
@@ -331,10 +342,10 @@ function SettingsForm({
                   className="mb-3"
                 />
               )}
-              {data ? (
+              {named ? (
                 <ChartCard
                   chart={shown}
-                  data={data}
+                  data={named}
                   period={period}
                   size="preview"
                 />
@@ -342,10 +353,10 @@ function SettingsForm({
                 !answer.error && <Skeleton className="h-85" />
               )}
             </div>
-            {data && (
+            {named && (
               <Colors
                 chart={shown}
-                data={data}
+                data={named}
                 onChange={(colors) => setFields({ ...choices, colors })}
               />
             )}

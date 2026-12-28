@@ -7,6 +7,7 @@ import { NotificationBell } from "@/components/notification-bell"
 import { ProfileMenu } from "@/components/profile-menu"
 import { buttonVariants } from "@/components/ui/button"
 import { Wordmark } from "@/components/wordmark"
+import { JOKE_NAME, useJokeName } from "@/lib/site-name"
 import { cn } from "@/lib/utils"
 
 export function NavigationBar() {
@@ -24,7 +25,7 @@ export function NavigationBar() {
           <VisitorLinks />
         )}
       </nav>
-      <Wordmark />
+      {isMember ? <MemberWordmark /> : <Wordmark />}
       <div className="flex items-center justify-end md:gap-1.5">
         {/* A member changes the language in the menu of the profile. */}
         {!isMember && <LanguageButton className="max-md:px-3" />}
@@ -32,6 +33,11 @@ export function NavigationBar() {
       </div>
     </header>
   )
+}
+
+function MemberWordmark() {
+  const { isOn } = useJokeName()
+  return <Wordmark name={isOn ? JOKE_NAME : undefined} />
 }
 
 function VisitorLinks() {
