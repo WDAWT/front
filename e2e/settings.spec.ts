@@ -4,6 +4,7 @@ import {
   API,
   callApi,
   logIn,
+  logOut,
   members,
   menu,
   PASSWORD,
@@ -363,6 +364,76 @@ test("the language and the theme apply at once, and are remembered", async ({
     "Edit my profile"
   )
   await expect(choice("System")).toBeChecked()
+})
+
+/** The API says that the member has this username. */
+async function answerAs(page: Page, username: string) {
+  await page.route(`${API}/users/me`, async (route) => {
+    const response = await route.fetch()
+    await route.fulfill({
+      response,
+      json: { ...(await response.json()), username },
+    })
+  })
+  await page.reload()
+  await expect(page.getByLabel("Nom d'utilisateur")).toHaveValue(username)
+}
+
+test("one member can give another name to the site", async ({ page }) => {
+  const usual = "What Drugs Are We Taking"
+  const other = "Support Physiologique Éthique Réalisé Manuellement"
+  const name = page.getByRole("banner").getByRole("link", { name: "Accueil" })
+  const joke = page.getByRole("switch", { name: "SPERM" })
+  await openSettings(page)
+  await answerAs(page, "Warrashy")
+  await expect(name).toHaveText(usual, { useInnerText: true })
+  await expect(joke).not.toBeChecked()
+
+  await joke.click()
+  await expect(name).toHaveText(other, { useInnerText: true })
+  await page.reload()
+  await expect(name).toHaveText(other, { useInnerText: true })
+  await expect(joke).toBeChecked()
+  await page.goto("/")
+  await expect(name).toHaveText(other, { useInnerText: true })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(name).toHaveText("SPERM", { useInnerText: true })
+  await page.setViewportSize({ width: 1280, height: 720 })
+
+  // Nobody else, even in the same browser, and even with almost the same username.
+  await page.goto("/settings")
+  // The page has its answer: `unroute` must not come while the route still waits for the API.
+  await expect(joke).toBeChecked()
+  for (const username of ["warrashy", "Warrashy2"]) {
+    await page.unroute(`${API}/users/me`)
+    await answerAs(page, username)
+    await expect(joke).toHaveCount(0)
+    await expect(name).toHaveText(usual, { useInnerText: true })
+  }
+  await logOut(page)
+  await expect(page.getByText(usual).first()).toBeVisible()
+  await expect(page.getByText(other)).toHaveCount(0)
+  await page.unroute(`${API}/users/me`)
+})
+
+test("the other name of the site goes away with its option", async ({
+  page,
+}) => {
+  await openSettings(page)
+  await answerAs(page, "Warrashy")
+  const joke = page.getByRole("switch", { name: "SPERM" })
+  const name = page.getByRole("banner").getByRole("link", { name: "Accueil" })
+  await joke.click()
+  await expect(name).toContainText("Support Physiologique")
+  await joke.click()
+  await expect(name).toHaveText("What Drugs Are We Taking", {
+    useInnerText: true,
+  })
+  await page.reload()
+  await expect(joke).not.toBeChecked()
+  await expect(name).toHaveText("What Drugs Are We Taking", {
+    useInnerText: true,
+  })
 })
 
 test("leaving asks first when something was typed", async ({ page }) => {

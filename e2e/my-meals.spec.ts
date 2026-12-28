@@ -23,8 +23,10 @@ test.use({ locale: "fr-FR" })
 
 const form = (page: Page) =>
   page.getByRole("dialog", { name: /^(Créer un|Modifier le) repas$/ })
-const search = (page: Page) => page.getByRole("combobox")
-const results = (page: Page) => page.getByRole("option")
+const search = (page: Page) =>
+  page.getByRole("combobox", { name: /^(Aliments|Foods)$/ })
+/** The unit of a food has its own options. */
+const results = (page: Page) => page.getByRole("listbox").getByRole("option")
 const listMine = (page: Page) => callApi<Meal[]>(page, "GET", "/users/me/meals")
 
 /** A new member with a whey that has a nutrition, on the page of their meals. */
@@ -432,6 +434,107 @@ test("each mistake is written at its place, and what was typed stays", async ({
   await page.getByLabel("Nom").press("Enter")
   await expect(toast(page, "Repas créé")).toBeVisible()
   expect(await listMine(page)).toMatchObject([{ foods: [{ quantity: 120.5 }] }])
+})
+
+test("a food is counted in pieces", async ({ page }) => {
+  await openMyMeals(page)
+  await card(page, "Créer un repas").click()
+  await page.getByLabel("Nom").fill("Œufs et biscuits")
+  await search(page).fill("oeuf dur")
+  await results(page).filter({ hasText: "Œuf dur" }).first().click()
+
+  // Three, then pieces: what an egg weighs is already there.
+  await page.keyboard.type("3")
+  const unit = page.getByLabel("Unité de Œuf dur")
+  const weight = page.getByLabel("1 pièce pèse (Œuf dur)")
+  await expect(unit).toHaveValue("weight")
+  await expect(weight).toHaveCount(0)
+  await unit.selectOption("pièces")
+  await expect(page.getByLabel("Quantité de Œuf dur")).toHaveValue("3")
+  await expect(weight).toHaveValue("50")
+  await expect(form(page)).toContainText("soit 150 g en tout")
+  await expect(form(page)).toContainText("201 kcal")
+
+  // Larger ones. In grams, then in pieces again, nothing is lost.
+  await weight.fill("60")
+  await expect(form(page)).toContainText("soit 180 g en tout")
+  await unit.selectOption("g")
+  await expect(page.getByLabel("Quantité de Œuf dur")).toHaveValue("180")
+  await unit.selectOption("pièces")
+  await expect(page.getByLabel("Quantité de Œuf dur")).toHaveValue("3")
+
+  // There and back without typing, 140 g stay 140 g, which is no whole number of eggs.
+  await unit.selectOption("g")
+  await page.getByLabel("Quantité de Œuf dur").fill("140")
+  await unit.selectOption("pièces")
+  await unit.selectOption("g")
+  await expect(page.getByLabel("Quantité de Œuf dur")).toHaveValue("140")
+  await page.getByLabel("Quantité de Œuf dur").fill("3")
+  await unit.selectOption("pièces")
+  await expect(form(page)).toContainText("soit 180 g en tout")
+
+  // Nobody knows what this one weighs: the form asks for it.
+  await addFood(page, { name: "Biscuit maison" })
+  await search(page).fill("biscuit maison")
+  await results(page).first().click()
+  await page.getByLabel("Unité de Biscuit maison").selectOption("pièces")
+  await expect(page.getByLabel("Quantité de Biscuit maison")).toHaveValue("1")
+  const biscuit = page.getByLabel("1 pièce pèse (Biscuit maison)")
+  await expect(biscuit).toHaveValue("")
+  await expect(form(page)).toContainText("À lire sur l'emballage")
+  await button(page, "Créer le repas").click()
+  await expect(page.getByText("Vérifie les quantités")).toBeVisible()
+  await expect(biscuit).toBeFocused()
+  await biscuit.fill("12,5")
+  await expect(page.getByText("Vérifie les quantités")).toBeHidden()
+  await button(page, "Créer le repas").click()
+  await expect(toast(page, "Repas créé")).toBeVisible()
+  expect(await listMine(page)).toMatchObject([
+    {
+      foods: [
+        { food: { name: "Œuf dur" }, quantity: 180, pieces: 3 },
+        { food: { name: "Biscuit maison" }, quantity: 12.5, pieces: 1 },
+      ],
+    },
+  ])
+
+  // The meal says both, and its form finds them again.
+  await card(page, "Œufs et biscuits").click()
+  const egg = sheet(page, "Œufs et biscuits")
+    .getByRole("row")
+    .filter({ hasText: "Œuf dur" })
+  await expect(egg).toContainText("3 pièces")
+  await expect(egg).toContainText("180 g")
+  await link(page, "Modifier").click()
+  await expect(page.getByLabel("Quantité de Œuf dur")).toHaveValue("3")
+  await expect(weight).toHaveValue("60")
+  // Nothing was changed: it closes without a question.
+  await button(page, "Annuler").click()
+  await expect(form(page)).toBeHidden()
+})
+
+test("a food of mine says what a piece weighs", async ({ page }) => {
+  await openMyMeals(page)
+  await addFood(page, { name: "Pancake" })
+  await page.goto("/me/meals?foods")
+  await button(page, "Modifier Pancake").click()
+  const weight = page.getByLabel("Poids d'une pièce")
+  await expect(weight).toHaveValue("")
+  await weight.fill("0")
+  await button(page, "Enregistrer").click()
+  await expect(page.getByText("Vérifie les poids : plus de 0")).toBeVisible()
+  await weight.fill("42,5")
+  await button(page, "Enregistrer").click()
+  await expect(toast(page, "Modifications enregistrées")).toBeVisible()
+  const mine = () => callApi<Food[]>(page, "GET", "/users/me/foods")
+  expect(await mine()).toMatchObject([{ piece_weight: 42.5 }])
+
+  // It can be left empty again.
+  await button(page, "Modifier Pancake").click()
+  await expect(weight).toHaveValue("42,5")
+  await weight.fill("")
+  await button(page, "Enregistrer").click()
+  await expect.poll(mine).toMatchObject([{ piece_weight: null }])
 })
 
 test("a meal is edited, copied, then deleted after a question", async ({

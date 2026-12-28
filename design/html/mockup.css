@@ -1509,3 +1509,24 @@ select.input { appearance: none; padding-right: 38px; }
   .done-name .muted { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .done-sets { grid-column: 2; grid-row: 1; font-size: 14px; }
 }
+
+/* A food that is counted: how many, in what, and what one piece weighs */
+.line.food-line { grid-template-columns: minmax(0, 1fr) 76px 108px 76px 44px; gap: 0 8px; }
+.line.food-line > .input { text-align: right; font-variant-numeric: tabular-nums; }
+.piece { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 8px; padding-right: 12px; font-size: 14px; }
+.line .piece .input-wrap { width: 88px; }
+.line .piece .input { height: 38px; min-height: 38px; }
+.line .piece .suffix { height: 38px; }
+.piece-field { width: 128px; }
+.piece-field .input { padding-right: 32px; }
+.counted { display: block; line-height: 1.4; }
+.counted .muted { display: block; font-size: 13.5px; line-height: 1.4; }
+@container app (max-width: 720px) {
+  .line.food-line { grid-template-columns: minmax(68px, 76px) minmax(96px, 108px) minmax(32px, 1fr) 44px; gap: 6px 8px; }
+  .line.food-line .line-name { grid-column: 1 / 4; }
+  .line.food-line .icon-btn { grid-column: 4; }
+  .line.food-line > .input { grid-row: 2; }
+  .line.food-line .line-kcal { grid-column: 3 / 5; }
+  .line .piece .input-wrap { grid-column: auto; }
+  .piece { margin-top: 0; }
+}

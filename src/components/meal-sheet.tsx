@@ -16,6 +16,7 @@ import { amountOf } from "@/lib/dose"
 import { foodName } from "@/lib/foods"
 import { foodWeight, mealText } from "@/lib/meal"
 import { foodValues, gramsText, supplementValues } from "@/lib/nutrition"
+import { cn } from "@/lib/utils"
 
 type MealSheetProps = {
   isOpen: boolean
@@ -84,12 +85,26 @@ function Foods({ foods }: Pick<Meal, "foods">) {
         </tr>
       </thead>
       <TableBody>
-        {foods.map(({ quantity, food }) => (
+        {foods.map(({ quantity, pieces, food }) => (
           <tr key={food.id}>
             <th scope="row" className={nameClassName}>
               {foodName(food, i18n.language)}
             </th>
-            <NumberCell>{amountOf(quantity, food.unit, i18n)}</NumberCell>
+            <NumberCell>
+              {pieces !== null && (
+                <span className="block leading-[1.4]">
+                  {amountOf(pieces, "piece", i18n)}
+                </span>
+              )}
+              <span
+                className={cn(
+                  pieces !== null &&
+                    "block text-hint leading-[1.4] text-muted-foreground"
+                )}
+              >
+                {amountOf(quantity, food.unit, i18n)}
+              </span>
+            </NumberCell>
             <NutritionCells values={foodValues(food.nutrition, quantity)} />
           </tr>
         ))}

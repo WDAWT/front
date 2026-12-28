@@ -8,6 +8,7 @@ import { weightText } from "./task"
 
 export type Exercise = components["schemas"]["ExerciseSummaryResponse"]
 export type Muscle = components["schemas"]["Muscle"]
+export type Named = components["schemas"]["ExerciseResponse"]
 type LoggedSet = components["schemas"]["LoggedSetResponse"]
 
 /** In the order to show them. */
@@ -120,6 +121,27 @@ export function withName<Item extends { name: string }>(
     exercises.find((exercise) => exercise.name.toLowerCase() === typed) ??
     exercises.find(({ name }) => plain && plainName(name) === plain)
   )
+}
+
+/**
+ * The same exercises, whose name has the muscle when another one of them all has the same name: an
+ * exercise that was deleted, then created again for another muscle, is another exercise.
+ */
+export function withMuscles<Item extends Named>(
+  exercises: Item[],
+  all: Named[],
+  { t }: I18n
+): Item[] {
+  return exercises.map((exercise) => {
+    const { id, name, muscle } = exercise
+    const isShared = all.some(
+      (other) =>
+        other.id !== id && other.name.toLowerCase() === name.toLowerCase()
+    )
+    if (!isShared || !muscle) return exercise
+    const text = { name, muscle: t(`muscle.${muscle}`) }
+    return { ...exercise, name: t("exercise.withMuscle", text) }
+  })
 }
 
 /** Those whose name has every word, in any order. All of them without any word. */

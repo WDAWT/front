@@ -226,6 +226,83 @@ test("an exercise can take the place of one that left the list", async ({
   ])
 })
 
+test("created again for another muscle, an exercise starts from nothing", async ({
+  page,
+}) => {
+  const before = await openMyWorkouts(page, "Tirage")
+  await addLog(page, before)
+  const [former] = await listMine(page)
+  await callApi(page, "PATCH", `/exercises/${former.id}`, { muscle: "back" })
+  await callApi(page, "DELETE", `/workouts/${before.id}`)
+  await page.reload()
+  await openExercises(page)
+  await button(page, "Supprimer Tirage").click()
+  await expect(question(page)).toContainText(
+    "Pour le retrouver, recrée-le avec le même nom et le même muscle."
+  )
+  await question(page).getByRole("button", { name: "Retirer" }).click()
+  await expect(row(page, "Tirage")).toHaveCount(0)
+
+  const create = async (muscle: string) => {
+    await button(page, "Créer un exercice").click()
+    await page.getByLabel("Nom", { exact: true }).fill("Tirage")
+    await page.getByLabel("Muscle travaillé").selectOption(muscle)
+    await button(page, "Créer").click()
+    await expect(row(page, "Tirage")).toBeVisible()
+    return listMine(page)
+  }
+  const [other] = await create("Biceps")
+  expect(other).toMatchObject({ muscle: "biceps", times_done: 0 })
+  expect(other.id).not.toBe(former.id)
+
+  // The former one still has its history, with its own muscle.
+  await callApi(page, "DELETE", `/exercises/${other.id}`)
+  await page.reload()
+  await expect(exercises(page)).toContainText("Aucun pour l'instant.")
+  expect(await create("Dos")).toMatchObject([
+    { id: former.id, muscle: "back", times_done: 1 },
+  ])
+})
+
+test("a wrong muscle is corrected, then the former history comes back", async ({
+  page,
+}) => {
+  const before = await openMyWorkouts(page, "Tirage")
+  await addLog(page, before)
+  const [former] = await listMine(page)
+  await callApi(page, "PATCH", `/exercises/${former.id}`, { muscle: "back" })
+  await callApi(page, "DELETE", `/workouts/${before.id}`)
+  await callApi(page, "DELETE", `/exercises/${former.id}`)
+  const [task] = classic("Tirage").exercises
+  const after = await addWorkout(page, {
+    name: "Pull",
+    tasks: [{ method: "classic", exercises: [{ ...task, muscle: "biceps" }] }],
+  })
+  await addLog(page, after)
+  await page.reload()
+  await openExercises(page)
+  await muscleOf(page, "Tirage").selectOption("Dos")
+  await expect
+    .poll(() => listMine(page))
+    .toMatchObject([{ muscle: "back", times_done: 1 }])
+
+  // Under another name, then under its own: both are the same exercise.
+  for (const [from, to] of [
+    ["Tirage", "Tirage barre"],
+    ["Tirage barre", "Tirage"],
+  ]) {
+    await button(page, `Renommer ${from}`).click()
+    await page.getByLabel("Nom", { exact: true }).fill(to)
+    await button(page, "Renommer").click()
+    if (to === "Tirage") await button(page, "Fusionner").click()
+    await expect(small(page, "Renommer l'exercice")).toBeHidden()
+  }
+  await expect(toast(page, "Exercices fusionnés")).toBeVisible()
+  expect(await listMine(page)).toMatchObject([
+    { id: former.id, name: "Tirage", workouts: ["Pull"], times_done: 2 },
+  ])
+})
+
 test("leaving a name that was typed asks first", async ({ page }) => {
   await openMyWorkouts(page, "Squat")
   await openExercises(page)

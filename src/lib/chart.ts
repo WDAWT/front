@@ -3,6 +3,7 @@ import type { i18n as I18n } from "i18next"
 import type { components } from "@/api/schema"
 
 import { addDays, chartDay, dayName, monthName, shortDate } from "./dates"
+import { withMuscles, type Named } from "./exercise"
 import { liftName } from "./log"
 import { formatNumber } from "./numbers"
 import { weightText } from "./task"
@@ -69,6 +70,35 @@ export const whoOf = (
   ...muscles.map((muscle) => t(`muscle.${muscle}`)),
   ...exercises.map(({ name }) => name),
 ]
+
+/** The charts of a page, whose exercises can be told apart. */
+export function withNames(charts: Chart[], i18n: I18n): Chart[] {
+  const all = charts.flatMap((chart) => [
+    ...chart.exercises,
+    ...exercisesOf(chart.data),
+  ])
+  return charts.map((chart) => ({
+    ...chart,
+    exercises: withMuscles(chart.exercises, all, i18n),
+    data: dataWithNames(chart.data, all, i18n),
+  }))
+}
+
+/** The same data, whose exercises can be told apart from all these. */
+export const dataWithNames = (
+  data: ChartData,
+  all: Named[],
+  i18n: I18n
+): ChartData => ({
+  ...data,
+  curves: data.curves.map((curve) => ({
+    ...curve,
+    exercise: curve.exercise && withMuscles([curve.exercise], all, i18n)[0],
+  })),
+})
+
+export const exercisesOf = ({ curves }: ChartData): Named[] =>
+  curves.flatMap(({ exercise }) => exercise ?? [])
 
 /** The one that its owner gave, or the one that its settings say. */
 export function chartName(chart: Shown, form: ChartData["form"], i18n: I18n) {

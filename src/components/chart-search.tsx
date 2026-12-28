@@ -14,6 +14,7 @@ import {
   type ChartFields,
   type Choice,
 } from "@/lib/chart-form"
+import { withMuscles } from "@/lib/exercise"
 import { cn } from "@/lib/utils"
 
 type ChartSearchProps = {
@@ -33,22 +34,26 @@ export function ChartSearch({
   error,
   ref,
 }: ChartSearchProps) {
-  const { t } = useTranslation()
-  const { data: exercises = [] } = useMyExercises()
+  const { t, i18n } = useTranslation()
+  const { data: mine = [] } = useMyExercises()
+  const all = [...fields.exercises, ...mine]
+  const names = new Map(
+    withMuscles(all, all, i18n).map(({ id, name }) => [id, name])
+  )
   const [query, setQuery] = useState("")
   const [isOpen, setIsOpen] = useState(false)
   const place = useRef<HTMLDivElement>(null)
   const id = useId()
 
   const typed = query.trim()
-  const found = choicesFor(query, fields, exercises, (muscle) =>
+  const found = choicesFor(query, fields, mine, (muscle) =>
     t(`muscle.${muscle}`)
   )
-  const nameOf = ({ exercise, muscle }: Choice) =>
-    muscle ? t(`muscle.${muscle}`) : exercise.name
+  const nameOf = ({ id, muscle }: Choice) =>
+    muscle ? t(`muscle.${muscle}`) : names.get(id)!
   const chosen = [
     ...fields.muscles.map((id) => ({ id, name: t(`muscle.${id}`) })),
-    ...fields.exercises,
+    ...fields.exercises.map(({ id }) => ({ id, name: names.get(id)! })),
   ]
 
   return (

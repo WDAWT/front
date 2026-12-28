@@ -274,9 +274,10 @@ function MuscleRow({
           <p className="text-hint leading-[1.4] whitespace-nowrap text-muted-foreground">
             {title()}
           </p>
-          {exercises.map(({ name, sets }) => (
+          {exercises.map(({ name, sets }, index) => (
             <div
-              key={name}
+              // Two of them can have the same name.
+              key={index}
               className="grid grid-cols-[auto_minmax(0,1fr)] items-center justify-items-start gap-2"
             >
               <b className="min-w-4.5 text-right">{sets}</b>
