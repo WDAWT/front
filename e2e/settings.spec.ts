@@ -402,6 +402,8 @@ test("one member can give another name to the site", async ({ page }) => {
 
   // Nobody else, even in the same browser, and even with almost the same username.
   await page.goto("/settings")
+  // The page has its answer: `unroute` must not come while the route still waits for the API.
+  await expect(joke).toBeChecked()
   for (const username of ["warrashy", "Warrashy2"]) {
     await page.unroute(`${API}/users/me`)
     await answerAs(page, username)
