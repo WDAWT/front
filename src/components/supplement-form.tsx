@@ -64,6 +64,7 @@ type SupplementFormProps = {
   /** Says if something would be lost by leaving. Must stay the same function. */
   onChange: (hasChanges: boolean) => void
   onClose: () => void
+  onSaved: () => void
 }
 
 /** The inside of a dialog. */
@@ -71,6 +72,7 @@ export function SupplementForm({
   supplement: current,
   onChange,
   onClose,
+  onSaved,
 }: SupplementFormProps) {
   const { t, i18n } = useTranslation()
   const open = useOpenOnPage()
@@ -126,7 +128,7 @@ export function SupplementForm({
       }
       if (isShown.current) {
         onChange(false)
-        onClose()
+        onSaved()
       }
     } catch (error) {
       const message = errorKey(error)

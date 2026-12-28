@@ -25,7 +25,7 @@ import {
   SETTINGS_LINK_ID,
   toFillKey,
 } from "@/lib/health"
-import { useOpened, useOpenedForm } from "@/lib/opened"
+import { useNothingOpened, useOpened, useOpenedForm } from "@/lib/opened"
 import { useNow } from "@/lib/use-now"
 import { useOpenedEntry } from "@/lib/use-opened-entry"
 
@@ -81,14 +81,16 @@ type OpenedProps = {
 
 /** What the address opens above the page: a sheet, a form, and what they ask. */
 function Opened({ me, entries, periods, today }: OpenedProps) {
-  const { parameters, close, closeSaved, setHasChanges, question } = useOpened()
+  const { parameters, close, goBack, closeSaved, setHasChanges, question } =
+    useOpened()
   const id = parameters.get("entry")
-  const { opened, shown } = useOpenedEntry(
+  const { opened, shown, isGone } = useOpenedEntry(
     id ?? parameters.get("edit"),
     entries,
     me.id
   )
   const isReading = id !== null && opened !== undefined
+  useNothingOpened(isGone, closeSaved)
 
   // The question takes the place of the sheet, which comes back without an answer.
   const [isDeleting, setIsDeleting] = useState(false)
@@ -134,7 +136,8 @@ function Opened({ me, entries, periods, today }: OpenedProps) {
               today={today}
               isLeaving={question !== undefined}
               onChange={setHasChanges}
-              onClose={close}
+              onClose={goBack}
+              onSaved={closeSaved}
             />
             <LeaveQuestion question={question} />
           </DialogContent>

@@ -7,6 +7,7 @@ import { useCalendar } from "@/api/calendar"
 import { isNotFound } from "@/api/client"
 import { settleSession, useSession } from "@/api/session"
 import { AccountMark } from "@/components/account-text"
+import { BackLink } from "@/components/back-link"
 import { CalendarEvent } from "@/components/calendar-event"
 import { CalendarHelp } from "@/components/calendar-help"
 import { CalendarNote } from "@/components/calendar-note"
@@ -44,7 +45,8 @@ export function CalendarPage() {
           <ThemeButton />
         </div>
       </header>
-      <main className="mx-auto grid w-full max-w-150 gap-3.5 px-4 pt-6 pb-10 *:min-w-0 md:gap-4 md:px-5 md:pt-10 md:pb-16">
+      <main className="mx-auto grid w-full max-w-150 gap-3.5 px-4 pt-6 pb-10 *:min-w-0 has-data-[slot=back-link]:pt-1 md:gap-4 md:px-5 md:pt-10 md:pb-16 md:has-data-[slot=back-link]:pt-2">
+        <BackLink className="-mb-2.5" />
         {token ? <Calendar key={token} token={token} /> : <AddressOver />}
       </main>
     </>

@@ -10,6 +10,7 @@ import {
   type Order,
 } from "@/api/feedback"
 import { useMe } from "@/api/me"
+import { BackLink } from "@/components/back-link"
 import { OpenedPost } from "@/components/opened-post"
 import { PageHead } from "@/components/page-head"
 import { PageTabs } from "@/components/page-tabs"
@@ -21,6 +22,7 @@ import { QuietSelect } from "@/components/ui/select"
 import { dayOf } from "@/lib/dates"
 import { ADD_POST_ID, PAGES, STATUSES, statusKey } from "@/lib/feedback"
 import { ADD_LINK } from "@/lib/opened"
+import { useKept } from "@/lib/use-kept"
 import { useLatest } from "@/lib/use-latest"
 import { useNow } from "@/lib/use-now"
 
@@ -33,9 +35,9 @@ export function FeedbackPage() {
   const today = dayOf(useNow())
   const me = useMe()
 
-  const [order, setOrder] = useState<Order>("votes")
+  const [order, setOrder] = useKept<Order>("order", "votes")
   // Another tab starts with all of them, and keeps the order.
-  const [filter, setFilter] = useState<Filter>("all")
+  const [filter, setFilter] = useKept<Filter>("status", "all")
   const [filteredCategory, setFilteredCategory] = useState(category)
   if (filteredCategory !== category) {
     setFilteredCategory(category)
@@ -49,6 +51,7 @@ export function FeedbackPage() {
 
   return (
     <div className="mx-auto max-w-233">
+      <BackLink parent="/" />
       <PageHead title={t("feedback.title")} hint={t("feedback.hint")}>
         <AddLink id={ADD_POST_ID} category={category} />
       </PageHead>

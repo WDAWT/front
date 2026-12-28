@@ -57,9 +57,8 @@ test("a reminder appears when the list opens, and leads to the stock", async ({
   await expect(sheet(page)).toContainText("Il te reste10 gélules")
   await expect(page.getByText("pense à en racheter")).toBeHidden()
 
-  // Closing the sheet stays on the profile. The reminder is read.
   await button(page, "Fermer").click()
-  await expect(page).toHaveURL("/me")
+  await expect(page).toHaveURL("/")
   await expect(bell(page)).toHaveAccessibleName("Notifications, 0 non lue")
   await bell(page).click()
   await expect(items(page)).toHaveCount(1)

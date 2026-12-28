@@ -51,9 +51,6 @@ async function addEverything(page: Page): Promise<Record<string, string>> {
   }
 }
 
-/** The sheets that come back when nothing is deleted. */
-const COMES_BACK = new Set(["health entry", "post"])
-
 /** The other one is gone, and what is behind did not take the focus. */
 async function expectFocusInside(page: Page, dialog: Locator) {
   await expect(dialog).toBeVisible()
@@ -80,11 +77,8 @@ for (const [device, viewport] of [
           await button(page, "Supprimer").click()
           await expectFocusInside(page, page.getByRole("alertdialog"))
           await button(page, "Annuler").click()
-          if (COMES_BACK.has(name)) {
-            await expectFocusInside(page, page.getByRole("dialog"))
-          } else {
-            await page.goto(address)
-          }
+          // Nothing is deleted: the sheet comes back.
+          await expectFocusInside(page, page.getByRole("dialog"))
 
           await link(page, "Modifier").click()
           await expectFocusInside(

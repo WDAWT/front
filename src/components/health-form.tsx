@@ -69,6 +69,7 @@ type HealthFormProps = {
   /** Says if something would be lost by leaving. Must stay the same function. */
   onChange: (hasChanges: boolean) => void
   onClose: () => void
+  onSaved: () => void
 }
 
 /** The inside of a dialog. */
@@ -80,6 +81,7 @@ export function HealthForm({
   isLeaving,
   onChange,
   onClose,
+  onSaved,
 }: HealthFormProps) {
   const { t, i18n } = useTranslation()
   const open = useOpenOnPage()
@@ -158,7 +160,7 @@ export function HealthForm({
       }
       if (isShown.current) {
         onChange(false)
-        onClose()
+        onSaved()
       }
     } catch (error) {
       const message = errorKey(error)

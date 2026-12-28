@@ -9,11 +9,14 @@ import {
   type Workout,
 } from "@/api/members"
 import { refreshMyDietDays, useMyDietDays } from "@/api/my-diet-days"
-import { useMyMeals } from "@/api/my-meals"
-import { useMyWorkouts } from "@/api/my-workouts"
+import { refreshMyMeals, useMyMeals } from "@/api/my-meals"
+import { useLastLog } from "@/api/my-workout-logs"
+import { refreshMyWorkouts, useMyWorkouts } from "@/api/my-workouts"
 import { AddCard } from "@/components/add-card"
 import { DayContentSheets } from "@/components/day-content-sheets"
 import { DeleteDietDay } from "@/components/delete-diet-day"
+import { DeleteMeal } from "@/components/delete-meal"
+import { DeleteWorkout } from "@/components/delete-workout"
 import { DietCardSkeleton } from "@/components/diet-card"
 import { DietDayCard } from "@/components/diet-day-card"
 import { DietDayForm } from "@/components/diet-day-form"
@@ -25,14 +28,20 @@ import { ProfileGrid } from "@/components/profile-grid"
 import { ReorderDays } from "@/components/reorder-days"
 import { Card } from "@/components/ui/card"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
+import { ValidateWorkout } from "@/components/validate-workout"
+import { dayOf } from "@/lib/dates"
 import {
   ADD_LINK,
   editLink,
+  isUpToDate,
   onPage,
+  useNothingOpened,
   useOpened,
   useOpenedForm,
 } from "@/lib/opened"
+import type { Deleting } from "@/lib/use-deleting"
 import { useLatest } from "@/lib/use-latest"
+import { useNow } from "@/lib/use-now"
 
 /** The fourth tab of your own profile. */
 export function MyDietDaysPage() {
@@ -85,7 +94,8 @@ export function MyDietDaysPage() {
           days={days.data}
           meals={meals.data}
           workouts={workouts.data}
-          isUpToDate={meals.isFetchedAfterMount && workouts.isFetchedAfterMount}
+          isReady={meals.isFetchedAfterMount && workouts.isFetchedAfterMount}
+          isUpToDate={[days, meals, workouts].every(isUpToDate)}
         />
       )}
     </>
@@ -97,16 +107,25 @@ function Opened({
   days,
   meals,
   workouts,
+  isReady,
   isUpToDate,
 }: {
   days: DietDay[]
   meals: Meal[]
   workouts: Workout[]
   /** With old lists, the form would take what is new out of its day. */
+  isReady: boolean
   isUpToDate: boolean
 }) {
-  const { parameters, close, closeAboveDay, setBack, setHasChanges, question } =
-    useOpened()
+  const {
+    parameters,
+    close,
+    goBack,
+    closeSaved,
+    setBack,
+    setHasChanges,
+    question,
+  } = useOpened()
 
   const sheet = days.find(({ id }) => id === parameters.get("day"))
   const shownSheet = useLatest(sheet)
@@ -115,12 +134,25 @@ function Opened({
     // There would be nothing to put in it.
     canAdd: meals.length > 0 || workouts.length > 0,
   })
+  const canReorder = days.length > 1
+  const isMissing =
+    (parameters.has("day") && !sheet) ||
+    (parameters.has("reorder") && !canReorder)
+  useNothingOpened(isUpToDate && (isMissing || form.isMissing), closeSaved)
+
   const [deleting, setDeleting] = useState<DietDay>()
+  const [meal, setMeal] = useState<Deleting<Meal, DietDay>>()
+  const [workout, setWorkout] = useState<Deleting<Workout, DietDay>>()
+  const isAsking = Boolean(deleting ?? meal ?? workout)
+
+  const today = dayOf(useNow())
+  const { data: last } = useLastLog(parameters.get("workout") ?? undefined)
 
   return (
     <>
       <DietDaySheet
-        isOpen={sheet !== undefined}
+        // The question takes its place, and it comes back without an answer.
+        isOpen={sheet !== undefined && !isAsking}
         day={shownSheet}
         editLink={shownSheet && editLink(shownSheet.id)}
         onClose={close}
@@ -128,10 +160,8 @@ function Opened({
           shownSheet && (
             <OwnerButtons
               id={shownSheet.id}
-              onDelete={() => {
-                close()
-                setDeleting(shownSheet)
-              }}
+              page="/me/days"
+              onDelete={() => setDeleting(shownSheet)}
             />
           )
         }
@@ -140,11 +170,29 @@ function Opened({
           day={sheet}
           days={days}
           parameters={parameters}
-          onClose={closeAboveDay}
+          onBack={goBack}
+          onClose={close}
+          mealButtons={(item) => (
+            <OwnerButtons
+              id={item.id}
+              page="/me/meals"
+              onDelete={() => setMeal({ item, holders: days })}
+            />
+          )}
+          workoutButtons={(item) => (
+            <OwnerButtons
+              id={item.id}
+              page="/me/workouts"
+              onDelete={() => setWorkout({ item, holders: days })}
+            />
+          )}
+          progress={(workout) => (
+            <ValidateWorkout workout={workout} last={last} today={today} />
+          )}
         />
       </DietDaySheet>
       <Dialog
-        open={form.isOpen && isUpToDate}
+        open={form.isOpen && isReady}
         onOpenChange={(_, { reason }) => close(reason)}
       >
         <DialogContent isFull className="md:max-w-180">
@@ -156,17 +204,23 @@ function Opened({
             workouts={workouts}
             setBack={setBack}
             onChange={setHasChanges}
-            onClose={close}
+            onClose={goBack}
+            onSaved={closeSaved}
           />
           <LeaveQuestion question={question} />
         </DialogContent>
       </Dialog>
       <Dialog
-        open={parameters.has("reorder") && days.length > 1}
+        open={parameters.has("reorder") && canReorder}
         onOpenChange={(_, { reason }) => close(reason)}
       >
         <DialogContent className="md:max-w-120">
-          <ReorderDays days={days} onChange={setHasChanges} onClose={close} />
+          <ReorderDays
+            days={days}
+            onChange={setHasChanges}
+            onClose={goBack}
+            onSaved={closeSaved}
+          />
           <LeaveQuestion question={question} />
         </DialogContent>
       </Dialog>
@@ -176,7 +230,25 @@ function Opened({
           refreshLatestDietDays()
           await Promise.all([refreshMyDietDays(), refreshMyCard()])
         }}
+        onDeleted={closeSaved}
         onClose={() => setDeleting(undefined)}
+      />
+      {/* The day stays, without it. */}
+      <DeleteMeal
+        deleting={meal}
+        refresh={() => Promise.all([refreshMyMeals(), refreshMyCard()])}
+        onDeleted={closeSaved}
+        onClose={() => setMeal(undefined)}
+      />
+      <DeleteWorkout
+        deleting={workout}
+        wasDone={Boolean(last)}
+        refresh={async () => {
+          refreshLatestDietDays()
+          await refreshMyWorkouts()
+        }}
+        onDeleted={closeSaved}
+        onClose={() => setWorkout(undefined)}
       />
     </>
   )

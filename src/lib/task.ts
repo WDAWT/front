@@ -8,7 +8,13 @@ import { shortList } from "./text"
 // A task is what a workout is made of: one exercise and its sets, or several exercises that follow
 // each other. Its words and its capsules are the same everywhere.
 
-export type Task = components["schemas"]["TaskResponse"]
+/** In a form, the exercises have a name before they have an identifier. */
+export type Task = Omit<components["schemas"]["TaskResponse"], "exercises"> & {
+  exercises: Omit<
+    components["schemas"]["PlannedExerciseResponse"],
+    "exercise_id"
+  >[]
+}
 export type Method = components["schemas"]["TrainingMethod"]
 type TrainingSet = components["schemas"]["SetResponse"]
 
@@ -42,7 +48,7 @@ type Drawn = { method: Method; exercises: number; sets: number }
 
 /** The capsules of a task: one for each set or round, cut in as many parts as there are exercises. */
 export function capsOf({ method, rounds, exercises }: Task): Cap[] {
-  return draw({
+  return capsOfSets({
     method,
     exercises: exercises.length,
     sets: rounds ?? exercises[0]?.sets.length ?? 0,
@@ -51,10 +57,15 @@ export function capsOf({ method, rounds, exercises }: Task): Cap[] {
 
 /** What stands for a method, while there is no task yet. */
 export function capsOfMethod(method: Method): Cap[] {
-  return draw({ method, exercises: method === "circuit" ? 4 : 2, sets: 4 })
+  return capsOfSets({
+    method,
+    exercises: method === "circuit" ? 4 : 2,
+    sets: 4,
+  })
 }
 
-function draw({ method, exercises, sets }: Drawn): Cap[] {
+/** With the numbers of exercises and of sets, or of rounds. */
+export function capsOfSets({ method, exercises, sets }: Drawn): Cap[] {
   const count = Math.min(sets, MOST_CAPS)
   const step = (FULL - END_OF_DROP) / Math.max(count - 1, 1)
   return Array.from({ length: count }, (_, index) => {
@@ -202,10 +213,22 @@ function rangeOf(weights: (number | null)[]): (number | null)[] {
 }
 
 /** « 4 × 10 », or « 3 séries » when they do not have the same number of times. */
-function countText(sets: TrainingSet[], { t }: I18n): string {
-  return isSame(sets, ({ reps }) => reps)
-    ? t("task.setsOf", { sets: sets.length, reps: sets[0].reps })
-    : t("task.setCount", { count: sets.length })
+function countText(sets: TrainingSet[], i18n: I18n): string {
+  const { t } = i18n
+  const count = sets.length
+  return isSame(sets, (set) => repsText(set, i18n))
+    ? t("task.setsOf", { sets: count, reps: repsText(sets[0], i18n) })
+    : t("task.setCount", { count })
+}
+
+/** « 10 », or « 8-12 » for a range. */
+export function repsText(
+  { reps, reps_max }: Pick<TrainingSet, "reps" | "reps_max">,
+  { t }: I18n
+): string {
+  return reps_max === null
+    ? `${reps}`
+    : t("task.range", { from: reps, to: reps_max })
 }
 
 /** « 3 séries » of a bi-set, or « 3 tours » of a circuit. */
@@ -226,6 +249,7 @@ function areSame(one: TrainingSet, other: TrainingSet): boolean {
   return (
     one.weight_kg === other.weight_kg &&
     one.reps === other.reps &&
+    one.reps_max === other.reps_max &&
     (one.rest_seconds ?? 0) === (other.rest_seconds ?? 0)
   )
 }

@@ -1,5 +1,5 @@
 {
- "about": "Fictional data, on a fictional Christmas Eve, at 14:30 in Paris. People, products and shops are invented. Foods come from the Ciqual table 2025, Anses. What v0.1 already had is a real answer of the API. What came after it has the shapes proposed in SPEC.md, section 7: the real API will be right. The restock e-mails and the calendar are there in each of their states. Serve images/ as /demo.",
+ "about": "Fictional data, on a fictional Christmas Eve, at 14:30 in Paris. People, products and shops are invented. Foods come from the Ciqual table 2025, Anses. What v0.1 already had is a real answer of the API. What came after it has the shapes proposed in SPEC.md, section 7: the real API will be right. The exercises, the validated workouts and the charts are those of Camille. The restock e-mails and the calendar are there in each of their states. Serve images/ as /demo.",
  "today": "2026-12-24",
  "now": "14:30",
  "me": {
@@ -2337,12 +2337,14 @@
       "rest_seconds": null,
       "exercises": [
        {
+        "exercise_id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7",
         "name": "Développé couché",
+        "muscle": "chest",
         "sets": [
-         {"weight_kg": 60, "reps": 5, "rest_seconds": 180},
-         {"weight_kg": 50, "reps": 8, "rest_seconds": 120},
-         {"weight_kg": 50, "reps": 8, "rest_seconds": 120},
-         {"weight_kg": 50, "reps": 8, "rest_seconds": 120}
+         {"weight_kg": 60.0, "reps": 5, "reps_max": null, "rest_seconds": 180},
+         {"weight_kg": 50.0, "reps": 8, "reps_max": null, "rest_seconds": 120},
+         {"weight_kg": 50.0, "reps": 8, "reps_max": null, "rest_seconds": 120},
+         {"weight_kg": 50.0, "reps": 8, "reps_max": null, "rest_seconds": 120}
         ]
        }
       ]
@@ -2353,12 +2355,14 @@
       "rest_seconds": null,
       "exercises": [
        {
+        "exercise_id": "a1e6cff1-2fcd-589b-b4b8-511f9004326c",
         "name": "Développé militaire",
+        "muscle": "shoulders",
         "sets": [
-         {"weight_kg": 30, "reps": 10, "rest_seconds": 90},
-         {"weight_kg": 30, "reps": 10, "rest_seconds": 90},
-         {"weight_kg": 30, "reps": 10, "rest_seconds": 90},
-         {"weight_kg": 30, "reps": 10, "rest_seconds": 90}
+         {"weight_kg": 30.0, "reps": 8, "reps_max": 12, "rest_seconds": 90},
+         {"weight_kg": 30.0, "reps": 8, "reps_max": 12, "rest_seconds": 90},
+         {"weight_kg": 30.0, "reps": 8, "reps_max": 12, "rest_seconds": 90},
+         {"weight_kg": 30.0, "reps": 8, "reps_max": 12, "rest_seconds": 90}
         ]
        }
       ]
@@ -2368,8 +2372,18 @@
       "rounds": 3,
       "rest_seconds": 90,
       "exercises": [
-       {"name": "Élévations latérales", "sets": [{"weight_kg": 8, "reps": 15, "rest_seconds": null}]},
-       {"name": "Élévations frontales", "sets": [{"weight_kg": 6, "reps": 12, "rest_seconds": null}]}
+       {
+        "exercise_id": "11a2c650-f456-5e27-8576-04983d23c948",
+        "name": "Élévations latérales",
+        "muscle": "shoulders",
+        "sets": [{"weight_kg": 8.0, "reps": 12, "reps_max": 15, "rest_seconds": null}]
+       },
+       {
+        "exercise_id": "6ca7761e-3c95-5c53-8378-a23e3594038b",
+        "name": "Élévations frontales",
+        "muscle": "shoulders",
+        "sets": [{"weight_kg": 6.0, "reps": 12, "reps_max": null, "rest_seconds": null}]
+       }
       ]
      },
      {
@@ -2378,11 +2392,13 @@
       "rest_seconds": null,
       "exercises": [
        {
+        "exercise_id": "796ede7f-1070-5a20-9970-47336f9fadfa",
         "name": "Extension triceps à la poulie",
+        "muscle": "triceps",
         "sets": [
-         {"weight_kg": 25, "reps": 10, "rest_seconds": 0},
-         {"weight_kg": 20, "reps": 10, "rest_seconds": 0},
-         {"weight_kg": 15, "reps": 12, "rest_seconds": 90}
+         {"weight_kg": 25.0, "reps": 10, "reps_max": null, "rest_seconds": 0},
+         {"weight_kg": 20.0, "reps": 10, "reps_max": null, "rest_seconds": 0},
+         {"weight_kg": 15.0, "reps": 12, "reps_max": null, "rest_seconds": 90}
         ]
        }
       ]
@@ -2392,9 +2408,24 @@
       "rounds": 3,
       "rest_seconds": 60,
       "exercises": [
-       {"name": "Pompes", "sets": [{"weight_kg": null, "reps": 15, "rest_seconds": null}]},
-       {"name": "Dips sur banc", "sets": [{"weight_kg": null, "reps": 12, "rest_seconds": null}]},
-       {"name": "Gainage dynamique", "sets": [{"weight_kg": null, "reps": 20, "rest_seconds": null}]}
+       {
+        "exercise_id": "b93514cd-9c9a-5e92-8b95-6aa029d6d524",
+        "name": "Pompes",
+        "muscle": "chest",
+        "sets": [{"weight_kg": null, "reps": 15, "reps_max": null, "rest_seconds": null}]
+       },
+       {
+        "exercise_id": "ac656b8c-a11d-5773-992d-83d0702a638c",
+        "name": "Dips sur banc",
+        "muscle": "triceps",
+        "sets": [{"weight_kg": null, "reps": 12, "reps_max": null, "rest_seconds": null}]
+       },
+       {
+        "exercise_id": "be0ac04d-26bd-5447-91de-7b35c2799b25",
+        "name": "Gainage dynamique",
+        "muscle": "abs",
+        "sets": [{"weight_kg": null, "reps": 20, "reps_max": null, "rest_seconds": null}]
+       }
       ]
      }
     ]
@@ -2411,12 +2442,14 @@
       "rest_seconds": null,
       "exercises": [
        {
+        "exercise_id": "ef131aa6-bf08-5faa-aeec-a58092eb18e6",
         "name": "Squat",
+        "muscle": "quads",
         "sets": [
-         {"weight_kg": 80, "reps": 5, "rest_seconds": 180},
-         {"weight_kg": 65, "reps": 8, "rest_seconds": 150},
-         {"weight_kg": 65, "reps": 8, "rest_seconds": 150},
-         {"weight_kg": 65, "reps": 8, "rest_seconds": 150}
+         {"weight_kg": 80.0, "reps": 5, "reps_max": null, "rest_seconds": 180},
+         {"weight_kg": 65.0, "reps": 8, "reps_max": null, "rest_seconds": 150},
+         {"weight_kg": 65.0, "reps": 8, "reps_max": null, "rest_seconds": 150},
+         {"weight_kg": 65.0, "reps": 8, "reps_max": null, "rest_seconds": 150}
         ]
        }
       ]
@@ -2427,11 +2460,13 @@
       "rest_seconds": null,
       "exercises": [
        {
+        "exercise_id": "59f766bd-722e-577d-8d26-04c78cb4b548",
         "name": "Soulevé de terre roumain",
+        "muscle": "hamstrings",
         "sets": [
-         {"weight_kg": 50, "reps": 10, "rest_seconds": 120},
-         {"weight_kg": 55, "reps": 10, "rest_seconds": 120},
-         {"weight_kg": 60, "reps": 8, "rest_seconds": 120}
+         {"weight_kg": 50.0, "reps": 10, "reps_max": null, "rest_seconds": 120},
+         {"weight_kg": 55.0, "reps": 10, "reps_max": null, "rest_seconds": 120},
+         {"weight_kg": 60.0, "reps": 8, "reps_max": null, "rest_seconds": 120}
         ]
        }
       ]
@@ -2441,8 +2476,18 @@
       "rounds": 4,
       "rest_seconds": 90,
       "exercises": [
-       {"name": "Leg extension", "sets": [{"weight_kg": 35, "reps": 15, "rest_seconds": null}]},
-       {"name": "Leg curl", "sets": [{"weight_kg": 30, "reps": 15, "rest_seconds": null}]}
+       {
+        "exercise_id": "b280be68-c631-5561-98c4-00bf99623444",
+        "name": "Leg extension",
+        "muscle": "quads",
+        "sets": [{"weight_kg": 35.0, "reps": 15, "reps_max": null, "rest_seconds": null}]
+       },
+       {
+        "exercise_id": "c8869220-535a-5f32-96a1-a18343e12e8d",
+        "name": "Leg curl",
+        "muscle": "hamstrings",
+        "sets": [{"weight_kg": 30.0, "reps": 15, "reps_max": null, "rest_seconds": null}]
+       }
       ]
      },
      {
@@ -2451,12 +2496,14 @@
       "rest_seconds": null,
       "exercises": [
        {
+        "exercise_id": "0170bd33-f492-5a6f-9876-ffcef5813ab0",
         "name": "Mollets debout",
+        "muscle": "calves",
         "sets": [
-         {"weight_kg": 40, "reps": 15, "rest_seconds": 60},
-         {"weight_kg": 40, "reps": 15, "rest_seconds": 60},
-         {"weight_kg": 40, "reps": 15, "rest_seconds": 60},
-         {"weight_kg": 40, "reps": 15, "rest_seconds": 60}
+         {"weight_kg": 40.0, "reps": 15, "reps_max": null, "rest_seconds": 60},
+         {"weight_kg": 40.0, "reps": 15, "reps_max": null, "rest_seconds": 60},
+         {"weight_kg": 40.0, "reps": 15, "reps_max": null, "rest_seconds": 60},
+         {"weight_kg": 40.0, "reps": 15, "reps_max": null, "rest_seconds": 60}
         ]
        }
       ]
@@ -2475,12 +2522,14 @@
       "rest_seconds": null,
       "exercises": [
        {
+        "exercise_id": "5af27ef4-f003-52e0-a601-d7189d0ca3c5",
         "name": "Tractions",
+        "muscle": "back",
         "sets": [
-         {"weight_kg": null, "reps": 8, "rest_seconds": 120},
-         {"weight_kg": null, "reps": 8, "rest_seconds": 120},
-         {"weight_kg": null, "reps": 8, "rest_seconds": 120},
-         {"weight_kg": null, "reps": 8, "rest_seconds": 120}
+         {"weight_kg": null, "reps": 8, "reps_max": null, "rest_seconds": 120},
+         {"weight_kg": null, "reps": 8, "reps_max": null, "rest_seconds": 120},
+         {"weight_kg": null, "reps": 8, "reps_max": null, "rest_seconds": 120},
+         {"weight_kg": null, "reps": 8, "reps_max": null, "rest_seconds": 120}
         ]
        }
       ]
@@ -2491,12 +2540,14 @@
       "rest_seconds": null,
       "exercises": [
        {
+        "exercise_id": "fdfdc041-fc51-5f3d-9fd7-17573cfd29cb",
         "name": "Rowing barre",
+        "muscle": "back",
         "sets": [
-         {"weight_kg": 42.5, "reps": 10, "rest_seconds": 90},
-         {"weight_kg": 42.5, "reps": 10, "rest_seconds": 90},
-         {"weight_kg": 42.5, "reps": 10, "rest_seconds": 90},
-         {"weight_kg": 42.5, "reps": 10, "rest_seconds": 90}
+         {"weight_kg": 42.5, "reps": 10, "reps_max": null, "rest_seconds": 90},
+         {"weight_kg": 42.5, "reps": 10, "reps_max": null, "rest_seconds": 90},
+         {"weight_kg": 42.5, "reps": 10, "reps_max": null, "rest_seconds": 90},
+         {"weight_kg": 42.5, "reps": 10, "reps_max": null, "rest_seconds": 90}
         ]
        }
       ]
@@ -2506,8 +2557,18 @@
       "rounds": 3,
       "rest_seconds": 60,
       "exercises": [
-       {"name": "Curl haltères", "sets": [{"weight_kg": 10, "reps": 12, "rest_seconds": null}]},
-       {"name": "Extension triceps", "sets": [{"weight_kg": 12, "reps": 12, "rest_seconds": null}]}
+       {
+        "exercise_id": "1c4dd0b6-582e-5edb-bfc8-601b45298bca",
+        "name": "Curl haltères",
+        "muscle": "biceps",
+        "sets": [{"weight_kg": 10.0, "reps": 12, "reps_max": null, "rest_seconds": null}]
+       },
+       {
+        "exercise_id": "895dae4c-9e0b-56c1-863f-c0c419785ae9",
+        "name": "Extension triceps",
+        "muscle": "triceps",
+        "sets": [{"weight_kg": 12.0, "reps": 12, "reps_max": null, "rest_seconds": null}]
+       }
       ]
      }
     ]
@@ -2523,11 +2584,36 @@
       "rounds": 4,
       "rest_seconds": 90,
       "exercises": [
-       {"name": "Squat sauté", "sets": [{"weight_kg": null, "reps": 15, "rest_seconds": null}]},
-       {"name": "Pompes", "sets": [{"weight_kg": null, "reps": 12, "rest_seconds": null}]},
-       {"name": "Kettlebell swing", "sets": [{"weight_kg": 16, "reps": 20, "rest_seconds": null}]},
-       {"name": "Fentes", "sets": [{"weight_kg": null, "reps": 20, "rest_seconds": null}]},
-       {"name": "Relevés de jambes", "sets": [{"weight_kg": null, "reps": 15, "rest_seconds": null}]}
+       {
+        "exercise_id": "20ad987c-7738-5580-a4eb-c4605d86d1a6",
+        "name": "Squat sauté",
+        "muscle": "quads",
+        "sets": [{"weight_kg": null, "reps": 15, "reps_max": null, "rest_seconds": null}]
+       },
+       {
+        "exercise_id": "b93514cd-9c9a-5e92-8b95-6aa029d6d524",
+        "name": "Pompes",
+        "muscle": "chest",
+        "sets": [{"weight_kg": null, "reps": 12, "reps_max": null, "rest_seconds": null}]
+       },
+       {
+        "exercise_id": "81280dcc-34e5-5da6-8590-1b88cb794704",
+        "name": "Kettlebell swing",
+        "muscle": "glutes",
+        "sets": [{"weight_kg": 16.0, "reps": 20, "reps_max": null, "rest_seconds": null}]
+       },
+       {
+        "exercise_id": "c312d8a8-ce77-5884-92ff-473cc2653a9a",
+        "name": "Fentes",
+        "muscle": "glutes",
+        "sets": [{"weight_kg": null, "reps": 20, "reps_max": null, "rest_seconds": null}]
+       },
+       {
+        "exercise_id": "2dca44ed-8986-57e6-bdc3-2b1b841b8c2e",
+        "name": "Relevés de jambes",
+        "muscle": "abs",
+        "sets": [{"weight_kg": null, "reps": 15, "reps_max": null, "rest_seconds": null}]
+       }
       ]
      }
     ]
@@ -2546,11 +2632,13 @@
       "rest_seconds": null,
       "exercises": [
        {
+        "exercise_id": "84aebb99-6691-5c35-9fa6-f78db2aed180",
         "name": "Développé couché",
+        "muscle": "chest",
         "sets": [
-         {"weight_kg": 100, "reps": 4, "rest_seconds": 240},
-         {"weight_kg": 85, "reps": 8, "rest_seconds": 150},
-         {"weight_kg": 85, "reps": 8, "rest_seconds": 150}
+         {"weight_kg": 100, "reps": 4, "reps_max": null, "rest_seconds": 240},
+         {"weight_kg": 85, "reps": 8, "reps_max": null, "rest_seconds": 150},
+         {"weight_kg": 85, "reps": 8, "reps_max": null, "rest_seconds": 150}
         ]
        }
       ]
@@ -2561,12 +2649,14 @@
       "rest_seconds": null,
       "exercises": [
        {
+        "exercise_id": "b661520e-8136-5bad-87d2-c7261734ed82",
         "name": "Rowing barre",
+        "muscle": "back",
         "sets": [
-         {"weight_kg": 80, "reps": 8, "rest_seconds": 120},
-         {"weight_kg": 80, "reps": 8, "rest_seconds": 120},
-         {"weight_kg": 80, "reps": 8, "rest_seconds": 120},
-         {"weight_kg": 80, "reps": 8, "rest_seconds": 120}
+         {"weight_kg": 80, "reps": 8, "reps_max": null, "rest_seconds": 120},
+         {"weight_kg": 80, "reps": 8, "reps_max": null, "rest_seconds": 120},
+         {"weight_kg": 80, "reps": 8, "reps_max": null, "rest_seconds": 120},
+         {"weight_kg": 80, "reps": 8, "reps_max": null, "rest_seconds": 120}
         ]
        }
       ]
@@ -2576,8 +2666,18 @@
       "rounds": 4,
       "rest_seconds": 90,
       "exercises": [
-       {"name": "Curl barre", "sets": [{"weight_kg": 35, "reps": 10, "rest_seconds": null}]},
-       {"name": "Barre au front", "sets": [{"weight_kg": 30, "reps": 10, "rest_seconds": null}]}
+       {
+        "exercise_id": "c5e04579-5d04-5688-b722-94e490d23c50",
+        "name": "Curl barre",
+        "muscle": "biceps",
+        "sets": [{"weight_kg": 35, "reps": 10, "reps_max": null, "rest_seconds": null}]
+       },
+       {
+        "exercise_id": "e8821a55-1b9a-52e9-8272-122424b44120",
+        "name": "Barre au front",
+        "muscle": "triceps",
+        "sets": [{"weight_kg": 30, "reps": 10, "reps_max": null, "rest_seconds": null}]
+       }
       ]
      },
      {
@@ -2586,11 +2686,13 @@
       "rest_seconds": null,
       "exercises": [
        {
+        "exercise_id": "1830b2fa-374c-5ef6-91be-033025e2e146",
         "name": "Élévations latérales",
+        "muscle": "shoulders",
         "sets": [
-         {"weight_kg": 14, "reps": 12, "rest_seconds": 0},
-         {"weight_kg": 10, "reps": 12, "rest_seconds": 0},
-         {"weight_kg": 6, "reps": 15, "rest_seconds": 90}
+         {"weight_kg": 14, "reps": 12, "reps_max": null, "rest_seconds": 0},
+         {"weight_kg": 10, "reps": 12, "reps_max": null, "rest_seconds": 0},
+         {"weight_kg": 6, "reps": 15, "reps_max": null, "rest_seconds": 90}
         ]
        }
       ]
@@ -2609,12 +2711,14 @@
       "rest_seconds": null,
       "exercises": [
        {
+        "exercise_id": "c5e791a4-f06c-58f7-8442-3c52542d7327",
         "name": "Squat",
+        "muscle": "quads",
         "sets": [
-         {"weight_kg": 130, "reps": 5, "rest_seconds": 240},
-         {"weight_kg": 110, "reps": 8, "rest_seconds": 180},
-         {"weight_kg": 110, "reps": 8, "rest_seconds": 180},
-         {"weight_kg": 110, "reps": 8, "rest_seconds": 180}
+         {"weight_kg": 130, "reps": 5, "reps_max": null, "rest_seconds": 240},
+         {"weight_kg": 110, "reps": 8, "reps_max": null, "rest_seconds": 180},
+         {"weight_kg": 110, "reps": 8, "reps_max": null, "rest_seconds": 180},
+         {"weight_kg": 110, "reps": 8, "reps_max": null, "rest_seconds": 180}
         ]
        }
       ]
@@ -2625,12 +2729,14 @@
       "rest_seconds": null,
       "exercises": [
        {
+        "exercise_id": "eb3c15ff-75b5-5e1c-9c13-145e51a68355",
         "name": "Presse à cuisses",
+        "muscle": "quads",
         "sets": [
-         {"weight_kg": 180, "reps": 12, "rest_seconds": 120},
-         {"weight_kg": 180, "reps": 12, "rest_seconds": 120},
-         {"weight_kg": 180, "reps": 12, "rest_seconds": 120},
-         {"weight_kg": 180, "reps": 12, "rest_seconds": 120}
+         {"weight_kg": 180, "reps": 12, "reps_max": null, "rest_seconds": 120},
+         {"weight_kg": 180, "reps": 12, "reps_max": null, "rest_seconds": 120},
+         {"weight_kg": 180, "reps": 12, "reps_max": null, "rest_seconds": 120},
+         {"weight_kg": 180, "reps": 12, "reps_max": null, "rest_seconds": 120}
         ]
        }
       ]
@@ -2957,12 +3063,14 @@
         "rest_seconds": null,
         "exercises": [
          {
+          "exercise_id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7",
           "name": "Développé couché",
+          "muscle": "chest",
           "sets": [
-           {"weight_kg": 60, "reps": 5, "rest_seconds": 180},
-           {"weight_kg": 50, "reps": 8, "rest_seconds": 120},
-           {"weight_kg": 50, "reps": 8, "rest_seconds": 120},
-           {"weight_kg": 50, "reps": 8, "rest_seconds": 120}
+           {"weight_kg": 60.0, "reps": 5, "reps_max": null, "rest_seconds": 180},
+           {"weight_kg": 50.0, "reps": 8, "reps_max": null, "rest_seconds": 120},
+           {"weight_kg": 50.0, "reps": 8, "reps_max": null, "rest_seconds": 120},
+           {"weight_kg": 50.0, "reps": 8, "reps_max": null, "rest_seconds": 120}
           ]
          }
         ]
@@ -2973,12 +3081,14 @@
         "rest_seconds": null,
         "exercises": [
          {
+          "exercise_id": "a1e6cff1-2fcd-589b-b4b8-511f9004326c",
           "name": "Développé militaire",
+          "muscle": "shoulders",
           "sets": [
-           {"weight_kg": 30, "reps": 10, "rest_seconds": 90},
-           {"weight_kg": 30, "reps": 10, "rest_seconds": 90},
-           {"weight_kg": 30, "reps": 10, "rest_seconds": 90},
-           {"weight_kg": 30, "reps": 10, "rest_seconds": 90}
+           {"weight_kg": 30.0, "reps": 8, "reps_max": 12, "rest_seconds": 90},
+           {"weight_kg": 30.0, "reps": 8, "reps_max": 12, "rest_seconds": 90},
+           {"weight_kg": 30.0, "reps": 8, "reps_max": 12, "rest_seconds": 90},
+           {"weight_kg": 30.0, "reps": 8, "reps_max": 12, "rest_seconds": 90}
           ]
          }
         ]
@@ -2988,8 +3098,18 @@
         "rounds": 3,
         "rest_seconds": 90,
         "exercises": [
-         {"name": "Élévations latérales", "sets": [{"weight_kg": 8, "reps": 15, "rest_seconds": null}]},
-         {"name": "Élévations frontales", "sets": [{"weight_kg": 6, "reps": 12, "rest_seconds": null}]}
+         {
+          "exercise_id": "11a2c650-f456-5e27-8576-04983d23c948",
+          "name": "Élévations latérales",
+          "muscle": "shoulders",
+          "sets": [{"weight_kg": 8.0, "reps": 12, "reps_max": 15, "rest_seconds": null}]
+         },
+         {
+          "exercise_id": "6ca7761e-3c95-5c53-8378-a23e3594038b",
+          "name": "Élévations frontales",
+          "muscle": "shoulders",
+          "sets": [{"weight_kg": 6.0, "reps": 12, "reps_max": null, "rest_seconds": null}]
+         }
         ]
        },
        {
@@ -2998,11 +3118,13 @@
         "rest_seconds": null,
         "exercises": [
          {
+          "exercise_id": "796ede7f-1070-5a20-9970-47336f9fadfa",
           "name": "Extension triceps à la poulie",
+          "muscle": "triceps",
           "sets": [
-           {"weight_kg": 25, "reps": 10, "rest_seconds": 0},
-           {"weight_kg": 20, "reps": 10, "rest_seconds": 0},
-           {"weight_kg": 15, "reps": 12, "rest_seconds": 90}
+           {"weight_kg": 25.0, "reps": 10, "reps_max": null, "rest_seconds": 0},
+           {"weight_kg": 20.0, "reps": 10, "reps_max": null, "rest_seconds": 0},
+           {"weight_kg": 15.0, "reps": 12, "reps_max": null, "rest_seconds": 90}
           ]
          }
         ]
@@ -3012,9 +3134,24 @@
         "rounds": 3,
         "rest_seconds": 60,
         "exercises": [
-         {"name": "Pompes", "sets": [{"weight_kg": null, "reps": 15, "rest_seconds": null}]},
-         {"name": "Dips sur banc", "sets": [{"weight_kg": null, "reps": 12, "rest_seconds": null}]},
-         {"name": "Gainage dynamique", "sets": [{"weight_kg": null, "reps": 20, "rest_seconds": null}]}
+         {
+          "exercise_id": "b93514cd-9c9a-5e92-8b95-6aa029d6d524",
+          "name": "Pompes",
+          "muscle": "chest",
+          "sets": [{"weight_kg": null, "reps": 15, "reps_max": null, "rest_seconds": null}]
+         },
+         {
+          "exercise_id": "ac656b8c-a11d-5773-992d-83d0702a638c",
+          "name": "Dips sur banc",
+          "muscle": "triceps",
+          "sets": [{"weight_kg": null, "reps": 12, "reps_max": null, "rest_seconds": null}]
+         },
+         {
+          "exercise_id": "be0ac04d-26bd-5447-91de-7b35c2799b25",
+          "name": "Gainage dynamique",
+          "muscle": "abs",
+          "sets": [{"weight_kg": null, "reps": 20, "reps_max": null, "rest_seconds": null}]
+         }
         ]
        }
       ]
@@ -3474,12 +3611,14 @@
         "rest_seconds": null,
         "exercises": [
          {
+          "exercise_id": "ef131aa6-bf08-5faa-aeec-a58092eb18e6",
           "name": "Squat",
+          "muscle": "quads",
           "sets": [
-           {"weight_kg": 80, "reps": 5, "rest_seconds": 180},
-           {"weight_kg": 65, "reps": 8, "rest_seconds": 150},
-           {"weight_kg": 65, "reps": 8, "rest_seconds": 150},
-           {"weight_kg": 65, "reps": 8, "rest_seconds": 150}
+           {"weight_kg": 80.0, "reps": 5, "reps_max": null, "rest_seconds": 180},
+           {"weight_kg": 65.0, "reps": 8, "reps_max": null, "rest_seconds": 150},
+           {"weight_kg": 65.0, "reps": 8, "reps_max": null, "rest_seconds": 150},
+           {"weight_kg": 65.0, "reps": 8, "reps_max": null, "rest_seconds": 150}
           ]
          }
         ]
@@ -3490,11 +3629,13 @@
         "rest_seconds": null,
         "exercises": [
          {
+          "exercise_id": "59f766bd-722e-577d-8d26-04c78cb4b548",
           "name": "Soulevé de terre roumain",
+          "muscle": "hamstrings",
           "sets": [
-           {"weight_kg": 50, "reps": 10, "rest_seconds": 120},
-           {"weight_kg": 55, "reps": 10, "rest_seconds": 120},
-           {"weight_kg": 60, "reps": 8, "rest_seconds": 120}
+           {"weight_kg": 50.0, "reps": 10, "reps_max": null, "rest_seconds": 120},
+           {"weight_kg": 55.0, "reps": 10, "reps_max": null, "rest_seconds": 120},
+           {"weight_kg": 60.0, "reps": 8, "reps_max": null, "rest_seconds": 120}
           ]
          }
         ]
@@ -3504,8 +3645,18 @@
         "rounds": 4,
         "rest_seconds": 90,
         "exercises": [
-         {"name": "Leg extension", "sets": [{"weight_kg": 35, "reps": 15, "rest_seconds": null}]},
-         {"name": "Leg curl", "sets": [{"weight_kg": 30, "reps": 15, "rest_seconds": null}]}
+         {
+          "exercise_id": "b280be68-c631-5561-98c4-00bf99623444",
+          "name": "Leg extension",
+          "muscle": "quads",
+          "sets": [{"weight_kg": 35.0, "reps": 15, "reps_max": null, "rest_seconds": null}]
+         },
+         {
+          "exercise_id": "c8869220-535a-5f32-96a1-a18343e12e8d",
+          "name": "Leg curl",
+          "muscle": "hamstrings",
+          "sets": [{"weight_kg": 30.0, "reps": 15, "reps_max": null, "rest_seconds": null}]
+         }
         ]
        },
        {
@@ -3514,12 +3665,14 @@
         "rest_seconds": null,
         "exercises": [
          {
+          "exercise_id": "0170bd33-f492-5a6f-9876-ffcef5813ab0",
           "name": "Mollets debout",
+          "muscle": "calves",
           "sets": [
-           {"weight_kg": 40, "reps": 15, "rest_seconds": 60},
-           {"weight_kg": 40, "reps": 15, "rest_seconds": 60},
-           {"weight_kg": 40, "reps": 15, "rest_seconds": 60},
-           {"weight_kg": 40, "reps": 15, "rest_seconds": 60}
+           {"weight_kg": 40.0, "reps": 15, "reps_max": null, "rest_seconds": 60},
+           {"weight_kg": 40.0, "reps": 15, "reps_max": null, "rest_seconds": 60},
+           {"weight_kg": 40.0, "reps": 15, "reps_max": null, "rest_seconds": 60},
+           {"weight_kg": 40.0, "reps": 15, "reps_max": null, "rest_seconds": 60}
           ]
          }
         ]
@@ -4306,11 +4459,13 @@
         "rest_seconds": null,
         "exercises": [
          {
+          "exercise_id": "84aebb99-6691-5c35-9fa6-f78db2aed180",
           "name": "Développé couché",
+          "muscle": "chest",
           "sets": [
-           {"weight_kg": 100, "reps": 4, "rest_seconds": 240},
-           {"weight_kg": 85, "reps": 8, "rest_seconds": 150},
-           {"weight_kg": 85, "reps": 8, "rest_seconds": 150}
+           {"weight_kg": 100, "reps": 4, "reps_max": null, "rest_seconds": 240},
+           {"weight_kg": 85, "reps": 8, "reps_max": null, "rest_seconds": 150},
+           {"weight_kg": 85, "reps": 8, "reps_max": null, "rest_seconds": 150}
           ]
          }
         ]
@@ -4321,12 +4476,14 @@
         "rest_seconds": null,
         "exercises": [
          {
+          "exercise_id": "b661520e-8136-5bad-87d2-c7261734ed82",
           "name": "Rowing barre",
+          "muscle": "back",
           "sets": [
-           {"weight_kg": 80, "reps": 8, "rest_seconds": 120},
-           {"weight_kg": 80, "reps": 8, "rest_seconds": 120},
-           {"weight_kg": 80, "reps": 8, "rest_seconds": 120},
-           {"weight_kg": 80, "reps": 8, "rest_seconds": 120}
+           {"weight_kg": 80, "reps": 8, "reps_max": null, "rest_seconds": 120},
+           {"weight_kg": 80, "reps": 8, "reps_max": null, "rest_seconds": 120},
+           {"weight_kg": 80, "reps": 8, "reps_max": null, "rest_seconds": 120},
+           {"weight_kg": 80, "reps": 8, "reps_max": null, "rest_seconds": 120}
           ]
          }
         ]
@@ -4336,8 +4493,18 @@
         "rounds": 4,
         "rest_seconds": 90,
         "exercises": [
-         {"name": "Curl barre", "sets": [{"weight_kg": 35, "reps": 10, "rest_seconds": null}]},
-         {"name": "Barre au front", "sets": [{"weight_kg": 30, "reps": 10, "rest_seconds": null}]}
+         {
+          "exercise_id": "c5e04579-5d04-5688-b722-94e490d23c50",
+          "name": "Curl barre",
+          "muscle": "biceps",
+          "sets": [{"weight_kg": 35, "reps": 10, "reps_max": null, "rest_seconds": null}]
+         },
+         {
+          "exercise_id": "e8821a55-1b9a-52e9-8272-122424b44120",
+          "name": "Barre au front",
+          "muscle": "triceps",
+          "sets": [{"weight_kg": 30, "reps": 10, "reps_max": null, "rest_seconds": null}]
+         }
         ]
        },
        {
@@ -4346,11 +4513,13 @@
         "rest_seconds": null,
         "exercises": [
          {
+          "exercise_id": "1830b2fa-374c-5ef6-91be-033025e2e146",
           "name": "Élévations latérales",
+          "muscle": "shoulders",
           "sets": [
-           {"weight_kg": 14, "reps": 12, "rest_seconds": 0},
-           {"weight_kg": 10, "reps": 12, "rest_seconds": 0},
-           {"weight_kg": 6, "reps": 15, "rest_seconds": 90}
+           {"weight_kg": 14, "reps": 12, "reps_max": null, "rest_seconds": 0},
+           {"weight_kg": 10, "reps": 12, "reps_max": null, "rest_seconds": 0},
+           {"weight_kg": 6, "reps": 15, "reps_max": null, "rest_seconds": 90}
           ]
          }
         ]
@@ -5156,11 +5325,13 @@
        "rest_seconds": null,
        "exercises": [
         {
+         "exercise_id": "84aebb99-6691-5c35-9fa6-f78db2aed180",
          "name": "Développé couché",
+         "muscle": "chest",
          "sets": [
-          {"weight_kg": 100, "reps": 4, "rest_seconds": 240},
-          {"weight_kg": 85, "reps": 8, "rest_seconds": 150},
-          {"weight_kg": 85, "reps": 8, "rest_seconds": 150}
+          {"weight_kg": 100, "reps": 4, "reps_max": null, "rest_seconds": 240},
+          {"weight_kg": 85, "reps": 8, "reps_max": null, "rest_seconds": 150},
+          {"weight_kg": 85, "reps": 8, "reps_max": null, "rest_seconds": 150}
          ]
         }
        ]
@@ -5171,12 +5342,14 @@
        "rest_seconds": null,
        "exercises": [
         {
+         "exercise_id": "b661520e-8136-5bad-87d2-c7261734ed82",
          "name": "Rowing barre",
+         "muscle": "back",
          "sets": [
-          {"weight_kg": 80, "reps": 8, "rest_seconds": 120},
-          {"weight_kg": 80, "reps": 8, "rest_seconds": 120},
-          {"weight_kg": 80, "reps": 8, "rest_seconds": 120},
-          {"weight_kg": 80, "reps": 8, "rest_seconds": 120}
+          {"weight_kg": 80, "reps": 8, "reps_max": null, "rest_seconds": 120},
+          {"weight_kg": 80, "reps": 8, "reps_max": null, "rest_seconds": 120},
+          {"weight_kg": 80, "reps": 8, "reps_max": null, "rest_seconds": 120},
+          {"weight_kg": 80, "reps": 8, "reps_max": null, "rest_seconds": 120}
          ]
         }
        ]
@@ -5186,8 +5359,18 @@
        "rounds": 4,
        "rest_seconds": 90,
        "exercises": [
-        {"name": "Curl barre", "sets": [{"weight_kg": 35, "reps": 10, "rest_seconds": null}]},
-        {"name": "Barre au front", "sets": [{"weight_kg": 30, "reps": 10, "rest_seconds": null}]}
+        {
+         "exercise_id": "c5e04579-5d04-5688-b722-94e490d23c50",
+         "name": "Curl barre",
+         "muscle": "biceps",
+         "sets": [{"weight_kg": 35, "reps": 10, "reps_max": null, "rest_seconds": null}]
+        },
+        {
+         "exercise_id": "e8821a55-1b9a-52e9-8272-122424b44120",
+         "name": "Barre au front",
+         "muscle": "triceps",
+         "sets": [{"weight_kg": 30, "reps": 10, "reps_max": null, "rest_seconds": null}]
+        }
        ]
       },
       {
@@ -5196,11 +5379,13 @@
        "rest_seconds": null,
        "exercises": [
         {
+         "exercise_id": "1830b2fa-374c-5ef6-91be-033025e2e146",
          "name": "Élévations latérales",
+         "muscle": "shoulders",
          "sets": [
-          {"weight_kg": 14, "reps": 12, "rest_seconds": 0},
-          {"weight_kg": 10, "reps": 12, "rest_seconds": 0},
-          {"weight_kg": 6, "reps": 15, "rest_seconds": 90}
+          {"weight_kg": 14, "reps": 12, "reps_max": null, "rest_seconds": 0},
+          {"weight_kg": 10, "reps": 12, "reps_max": null, "rest_seconds": 0},
+          {"weight_kg": 6, "reps": 15, "reps_max": null, "rest_seconds": 90}
          ]
         }
        ]
@@ -6042,5 +6227,3911 @@
    "language": "fr"
   },
   "empty": {"status": "not_added", "read_at": null, "file_day": null, "event": null, "language": "fr"}
+ },
+ "exercises": {
+  "all": [
+   {
+    "id": "1c4dd0b6-582e-5edb-bfc8-601b45298bca",
+    "name": "Curl haltères",
+    "muscle": "biceps",
+    "workouts": ["Pull"],
+    "times_done": 22,
+    "last_done_on": "2026-12-22",
+    "best_set": {"weight_kg": 10.0, "reps": 12}
+   },
+   {
+    "id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7",
+    "name": "Développé couché",
+    "muscle": "chest",
+    "workouts": ["Push"],
+    "times_done": 44,
+    "last_done_on": "2026-12-21",
+    "best_set": {"weight_kg": 62.5, "reps": 4}
+   },
+   {
+    "id": "a1e6cff1-2fcd-589b-b4b8-511f9004326c",
+    "name": "Développé militaire",
+    "muscle": "shoulders",
+    "workouts": ["Push"],
+    "times_done": 22,
+    "last_done_on": "2026-12-17",
+    "best_set": {"weight_kg": 30.0, "reps": 8}
+   },
+   {
+    "id": "ac656b8c-a11d-5773-992d-83d0702a638c",
+    "name": "Dips sur banc",
+    "muscle": "triceps",
+    "workouts": ["Push"],
+    "times_done": 22,
+    "last_done_on": "2026-12-17",
+    "best_set": {"weight_kg": null, "reps": 13}
+   },
+   {
+    "id": "6ca7761e-3c95-5c53-8378-a23e3594038b",
+    "name": "Élévations frontales",
+    "muscle": "shoulders",
+    "workouts": ["Push"],
+    "times_done": 22,
+    "last_done_on": "2026-12-17",
+    "best_set": {"weight_kg": 6.0, "reps": 12}
+   },
+   {
+    "id": "11a2c650-f456-5e27-8576-04983d23c948",
+    "name": "Élévations latérales",
+    "muscle": "shoulders",
+    "workouts": ["Push"],
+    "times_done": 44,
+    "last_done_on": "2026-12-21",
+    "best_set": {"weight_kg": 8.0, "reps": 15}
+   },
+   {
+    "id": "895dae4c-9e0b-56c1-863f-c0c419785ae9",
+    "name": "Extension triceps",
+    "muscle": "triceps",
+    "workouts": ["Pull"],
+    "times_done": 22,
+    "last_done_on": "2026-12-22",
+    "best_set": {"weight_kg": 12.0, "reps": 12}
+   },
+   {
+    "id": "796ede7f-1070-5a20-9970-47336f9fadfa",
+    "name": "Extension triceps à la poulie",
+    "muscle": "triceps",
+    "workouts": ["Push"],
+    "times_done": 22,
+    "last_done_on": "2026-12-17",
+    "best_set": {"weight_kg": 25.0, "reps": 10}
+   },
+   {
+    "id": "c312d8a8-ce77-5884-92ff-473cc2653a9a",
+    "name": "Fentes",
+    "muscle": "glutes",
+    "workouts": ["Circuit express"],
+    "times_done": 5,
+    "last_done_on": "2026-12-02",
+    "best_set": {"weight_kg": null, "reps": 20}
+   },
+   {
+    "id": "be0ac04d-26bd-5447-91de-7b35c2799b25",
+    "name": "Gainage dynamique",
+    "muscle": "abs",
+    "workouts": ["Push"],
+    "times_done": 22,
+    "last_done_on": "2026-12-17",
+    "best_set": {"weight_kg": null, "reps": 20}
+   },
+   {
+    "id": "81280dcc-34e5-5da6-8590-1b88cb794704",
+    "name": "Kettlebell swing",
+    "muscle": "glutes",
+    "workouts": ["Circuit express"],
+    "times_done": 5,
+    "last_done_on": "2026-12-02",
+    "best_set": {"weight_kg": 16.0, "reps": 20}
+   },
+   {
+    "id": "c8869220-535a-5f32-96a1-a18343e12e8d",
+    "name": "Leg curl",
+    "muscle": "hamstrings",
+    "workouts": ["Jambes"],
+    "times_done": 21,
+    "last_done_on": "2026-12-19",
+    "best_set": {"weight_kg": 27.5, "reps": 15}
+   },
+   {
+    "id": "b280be68-c631-5561-98c4-00bf99623444",
+    "name": "Leg extension",
+    "muscle": "quads",
+    "workouts": ["Jambes"],
+    "times_done": 21,
+    "last_done_on": "2026-12-19",
+    "best_set": {"weight_kg": 35.0, "reps": 15}
+   },
+   {
+    "id": "0170bd33-f492-5a6f-9876-ffcef5813ab0",
+    "name": "Mollets debout",
+    "muscle": "calves",
+    "workouts": ["Jambes"],
+    "times_done": 21,
+    "last_done_on": "2026-12-19",
+    "best_set": {"weight_kg": 37.5, "reps": 15}
+   },
+   {
+    "id": "b93514cd-9c9a-5e92-8b95-6aa029d6d524",
+    "name": "Pompes",
+    "muscle": "chest",
+    "workouts": ["Push", "Circuit express"],
+    "times_done": 27,
+    "last_done_on": "2026-12-17",
+    "best_set": {"weight_kg": null, "reps": 16}
+   },
+   {
+    "id": "2dca44ed-8986-57e6-bdc3-2b1b841b8c2e",
+    "name": "Relevés de jambes",
+    "muscle": "abs",
+    "workouts": ["Circuit express"],
+    "times_done": 5,
+    "last_done_on": "2026-12-02",
+    "best_set": {"weight_kg": null, "reps": 15}
+   },
+   {
+    "id": "fdfdc041-fc51-5f3d-9fd7-17573cfd29cb",
+    "name": "Rowing barre",
+    "muscle": "back",
+    "workouts": ["Pull"],
+    "times_done": 22,
+    "last_done_on": "2026-12-22",
+    "best_set": {"weight_kg": 42.5, "reps": 10}
+   },
+   {
+    "id": "59f766bd-722e-577d-8d26-04c78cb4b548",
+    "name": "Soulevé de terre roumain",
+    "muscle": "hamstrings",
+    "workouts": ["Jambes"],
+    "times_done": 21,
+    "last_done_on": "2026-12-19",
+    "best_set": {"weight_kg": 52.5, "reps": 10}
+   },
+   {
+    "id": "ef131aa6-bf08-5faa-aeec-a58092eb18e6",
+    "name": "Squat",
+    "muscle": "quads",
+    "workouts": ["Jambes"],
+    "times_done": 21,
+    "last_done_on": "2026-12-19",
+    "best_set": {"weight_kg": 85.0, "reps": 4}
+   },
+   {
+    "id": "20ad987c-7738-5580-a4eb-c4605d86d1a6",
+    "name": "Squat sauté",
+    "muscle": "quads",
+    "workouts": ["Circuit express"],
+    "times_done": 5,
+    "last_done_on": "2026-12-02",
+    "best_set": {"weight_kg": null, "reps": 15}
+   },
+   {
+    "id": "5af27ef4-f003-52e0-a601-d7189d0ca3c5",
+    "name": "Tractions",
+    "muscle": "back",
+    "workouts": ["Pull"],
+    "times_done": 22,
+    "last_done_on": "2026-12-22",
+    "best_set": {"weight_kg": null, "reps": 10}
+   }
+  ],
+  "withoutMuscles": [
+   {
+    "id": "1c4dd0b6-582e-5edb-bfc8-601b45298bca",
+    "name": "Curl haltères",
+    "muscle": null,
+    "workouts": ["Pull"],
+    "times_done": 22,
+    "last_done_on": "2026-12-22",
+    "best_set": {"weight_kg": 10.0, "reps": 12}
+   },
+   {
+    "id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7",
+    "name": "Développé couché",
+    "muscle": null,
+    "workouts": ["Push"],
+    "times_done": 44,
+    "last_done_on": "2026-12-21",
+    "best_set": {"weight_kg": 62.5, "reps": 4}
+   },
+   {
+    "id": "a1e6cff1-2fcd-589b-b4b8-511f9004326c",
+    "name": "Développé militaire",
+    "muscle": null,
+    "workouts": ["Push"],
+    "times_done": 22,
+    "last_done_on": "2026-12-17",
+    "best_set": {"weight_kg": 30.0, "reps": 8}
+   },
+   {
+    "id": "ac656b8c-a11d-5773-992d-83d0702a638c",
+    "name": "Dips sur banc",
+    "muscle": null,
+    "workouts": ["Push"],
+    "times_done": 22,
+    "last_done_on": "2026-12-17",
+    "best_set": {"weight_kg": null, "reps": 13}
+   },
+   {
+    "id": "6ca7761e-3c95-5c53-8378-a23e3594038b",
+    "name": "Élévations frontales",
+    "muscle": null,
+    "workouts": ["Push"],
+    "times_done": 22,
+    "last_done_on": "2026-12-17",
+    "best_set": {"weight_kg": 6.0, "reps": 12}
+   },
+   {
+    "id": "11a2c650-f456-5e27-8576-04983d23c948",
+    "name": "Élévations latérales",
+    "muscle": null,
+    "workouts": ["Push"],
+    "times_done": 44,
+    "last_done_on": "2026-12-21",
+    "best_set": {"weight_kg": 8.0, "reps": 15}
+   },
+   {
+    "id": "895dae4c-9e0b-56c1-863f-c0c419785ae9",
+    "name": "Extension triceps",
+    "muscle": null,
+    "workouts": ["Pull"],
+    "times_done": 22,
+    "last_done_on": "2026-12-22",
+    "best_set": {"weight_kg": 12.0, "reps": 12}
+   },
+   {
+    "id": "796ede7f-1070-5a20-9970-47336f9fadfa",
+    "name": "Extension triceps à la poulie",
+    "muscle": null,
+    "workouts": ["Push"],
+    "times_done": 22,
+    "last_done_on": "2026-12-17",
+    "best_set": {"weight_kg": 25.0, "reps": 10}
+   },
+   {
+    "id": "c312d8a8-ce77-5884-92ff-473cc2653a9a",
+    "name": "Fentes",
+    "muscle": null,
+    "workouts": ["Circuit express"],
+    "times_done": 5,
+    "last_done_on": "2026-12-02",
+    "best_set": {"weight_kg": null, "reps": 20}
+   },
+   {
+    "id": "be0ac04d-26bd-5447-91de-7b35c2799b25",
+    "name": "Gainage dynamique",
+    "muscle": null,
+    "workouts": ["Push"],
+    "times_done": 22,
+    "last_done_on": "2026-12-17",
+    "best_set": {"weight_kg": null, "reps": 20}
+   },
+   {
+    "id": "81280dcc-34e5-5da6-8590-1b88cb794704",
+    "name": "Kettlebell swing",
+    "muscle": null,
+    "workouts": ["Circuit express"],
+    "times_done": 5,
+    "last_done_on": "2026-12-02",
+    "best_set": {"weight_kg": 16.0, "reps": 20}
+   },
+   {
+    "id": "c8869220-535a-5f32-96a1-a18343e12e8d",
+    "name": "Leg curl",
+    "muscle": null,
+    "workouts": ["Jambes"],
+    "times_done": 21,
+    "last_done_on": "2026-12-19",
+    "best_set": {"weight_kg": 27.5, "reps": 15}
+   },
+   {
+    "id": "b280be68-c631-5561-98c4-00bf99623444",
+    "name": "Leg extension",
+    "muscle": null,
+    "workouts": ["Jambes"],
+    "times_done": 21,
+    "last_done_on": "2026-12-19",
+    "best_set": {"weight_kg": 35.0, "reps": 15}
+   },
+   {
+    "id": "0170bd33-f492-5a6f-9876-ffcef5813ab0",
+    "name": "Mollets debout",
+    "muscle": null,
+    "workouts": ["Jambes"],
+    "times_done": 21,
+    "last_done_on": "2026-12-19",
+    "best_set": {"weight_kg": 37.5, "reps": 15}
+   },
+   {
+    "id": "b93514cd-9c9a-5e92-8b95-6aa029d6d524",
+    "name": "Pompes",
+    "muscle": null,
+    "workouts": ["Push", "Circuit express"],
+    "times_done": 27,
+    "last_done_on": "2026-12-17",
+    "best_set": {"weight_kg": null, "reps": 16}
+   },
+   {
+    "id": "2dca44ed-8986-57e6-bdc3-2b1b841b8c2e",
+    "name": "Relevés de jambes",
+    "muscle": null,
+    "workouts": ["Circuit express"],
+    "times_done": 5,
+    "last_done_on": "2026-12-02",
+    "best_set": {"weight_kg": null, "reps": 15}
+   },
+   {
+    "id": "fdfdc041-fc51-5f3d-9fd7-17573cfd29cb",
+    "name": "Rowing barre",
+    "muscle": null,
+    "workouts": ["Pull"],
+    "times_done": 22,
+    "last_done_on": "2026-12-22",
+    "best_set": {"weight_kg": 42.5, "reps": 10}
+   },
+   {
+    "id": "59f766bd-722e-577d-8d26-04c78cb4b548",
+    "name": "Soulevé de terre roumain",
+    "muscle": null,
+    "workouts": ["Jambes"],
+    "times_done": 21,
+    "last_done_on": "2026-12-19",
+    "best_set": {"weight_kg": 52.5, "reps": 10}
+   },
+   {
+    "id": "ef131aa6-bf08-5faa-aeec-a58092eb18e6",
+    "name": "Squat",
+    "muscle": null,
+    "workouts": ["Jambes"],
+    "times_done": 21,
+    "last_done_on": "2026-12-19",
+    "best_set": {"weight_kg": 85.0, "reps": 4}
+   },
+   {
+    "id": "20ad987c-7738-5580-a4eb-c4605d86d1a6",
+    "name": "Squat sauté",
+    "muscle": null,
+    "workouts": ["Circuit express"],
+    "times_done": 5,
+    "last_done_on": "2026-12-02",
+    "best_set": {"weight_kg": null, "reps": 15}
+   },
+   {
+    "id": "5af27ef4-f003-52e0-a601-d7189d0ca3c5",
+    "name": "Tractions",
+    "muscle": null,
+    "workouts": ["Pull"],
+    "times_done": 22,
+    "last_done_on": "2026-12-22",
+    "best_set": {"weight_kg": null, "reps": 10}
+   }
+  ]
+ },
+ "workoutLogs": {
+  "latest": {
+   "items": [
+    {
+     "id": "a539f7fb-598e-5718-8965-c317f08701ee",
+     "workout_id": "65795434-bb5c-4113-9ab6-902e5432b762",
+     "workout_name": "Pull",
+     "done_on": "2026-12-22",
+     "set_count": 14,
+     "muscles": [{"muscle": "back", "sets": 8}, {"muscle": "biceps", "sets": 3}, {"muscle": "triceps", "sets": 3}],
+     "improved_exercises": 1,
+     "records": [{"weight_kg": null, "reps": 10, "exercise_id": "5af27ef4-f003-52e0-a601-d7189d0ca3c5", "name": "Tractions", "method": "classic"}],
+     "tasks": [
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "5af27ef4-f003-52e0-a601-d7189d0ca3c5",
+         "name": "Tractions",
+         "muscle": "back",
+         "sets": [
+          {"weight_kg": null, "reps": 10, "is_record": true},
+          {"weight_kg": null, "reps": 10, "is_record": false},
+          {"weight_kg": null, "reps": 9, "is_record": false},
+          {"weight_kg": null, "reps": 9, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-15",
+          "method": "classic",
+          "sets": [{"weight_kg": null, "reps": 9}, {"weight_kg": null, "reps": 9}, {"weight_kg": null, "reps": 8}, {"weight_kg": null, "reps": 8}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "fdfdc041-fc51-5f3d-9fd7-17573cfd29cb",
+         "name": "Rowing barre",
+         "muscle": "back",
+         "sets": [
+          {"weight_kg": 42.5, "reps": 10, "is_record": false},
+          {"weight_kg": 42.5, "reps": 10, "is_record": false},
+          {"weight_kg": 42.5, "reps": 10, "is_record": false},
+          {"weight_kg": 42.5, "reps": 10, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-15",
+          "method": "classic",
+          "sets": [{"weight_kg": 42.5, "reps": 10}, {"weight_kg": 42.5, "reps": 10}, {"weight_kg": 42.5, "reps": 10}, {"weight_kg": 42.5, "reps": 9}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "superset",
+       "exercises": [
+        {
+         "exercise_id": "1c4dd0b6-582e-5edb-bfc8-601b45298bca",
+         "name": "Curl haltères",
+         "muscle": "biceps",
+         "sets": [
+          {"weight_kg": 10.0, "reps": 12, "is_record": false},
+          {"weight_kg": 10.0, "reps": 12, "is_record": false},
+          {"weight_kg": 10.0, "reps": 11, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-15",
+          "method": "superset",
+          "sets": [{"weight_kg": 10.0, "reps": 12}, {"weight_kg": 10.0, "reps": 12}, {"weight_kg": 10.0, "reps": 11}]
+         }
+        },
+        {
+         "exercise_id": "895dae4c-9e0b-56c1-863f-c0c419785ae9",
+         "name": "Extension triceps",
+         "muscle": "triceps",
+         "sets": [
+          {"weight_kg": 12.0, "reps": 12, "is_record": false},
+          {"weight_kg": 12.0, "reps": 12, "is_record": false},
+          {"weight_kg": 12.0, "reps": 12, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-15",
+          "method": "superset",
+          "sets": [{"weight_kg": 12.0, "reps": 12}, {"weight_kg": 12.0, "reps": 12}, {"weight_kg": 12.0, "reps": 12}]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a99ffbb7-571c-5490-9c3d-8d605843f500",
+     "workout_id": null,
+     "workout_name": "Haut léger",
+     "done_on": "2026-12-21",
+     "set_count": 7,
+     "muscles": [{"muscle": "chest", "sets": 4}, {"muscle": "shoulders", "sets": 3}],
+     "improved_exercises": 1,
+     "records": [{"weight_kg": 45.0, "reps": 8, "exercise_id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "method": "classic"}],
+     "tasks": [
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7",
+         "name": "Développé couché",
+         "muscle": "chest",
+         "sets": [
+          {"weight_kg": 45.0, "reps": 8, "is_record": true},
+          {"weight_kg": 45.0, "reps": 8, "is_record": false},
+          {"weight_kg": 45.0, "reps": 8, "is_record": false},
+          {"weight_kg": 45.0, "reps": 8, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-14",
+          "method": "classic",
+          "sets": [{"weight_kg": 42.5, "reps": 8}, {"weight_kg": 42.5, "reps": 8}, {"weight_kg": 42.5, "reps": 8}, {"weight_kg": 42.5, "reps": 7}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "11a2c650-f456-5e27-8576-04983d23c948",
+         "name": "Élévations latérales",
+         "muscle": "shoulders",
+         "sets": [
+          {"weight_kg": 7.0, "reps": 15, "is_record": false},
+          {"weight_kg": 7.0, "reps": 14, "is_record": false},
+          {"weight_kg": 7.0, "reps": 13, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-14",
+          "method": "classic",
+          "sets": [{"weight_kg": 7.0, "reps": 15}, {"weight_kg": 7.0, "reps": 14}, {"weight_kg": 7.0, "reps": 13}]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "303e38d0-0b82-5490-9b80-aa2fc2b09c0c",
+     "workout_id": "9f575489-bf8c-4fdd-a8d5-088e43c1a8de",
+     "workout_name": "Jambes",
+     "done_on": "2026-12-19",
+     "set_count": 19,
+     "muscles": [{"muscle": "quads", "sets": 8}, {"muscle": "hamstrings", "sets": 7}, {"muscle": "calves", "sets": 4}],
+     "improved_exercises": 2,
+     "records": [
+      {"weight_kg": 85.0, "reps": 4, "exercise_id": "ef131aa6-bf08-5faa-aeec-a58092eb18e6", "name": "Squat", "method": "top_set"},
+      {"weight_kg": 35.0, "reps": 15, "exercise_id": "b280be68-c631-5561-98c4-00bf99623444", "name": "Leg extension", "method": "superset"}
+     ],
+     "tasks": [
+      {
+       "method": "top_set",
+       "exercises": [
+        {
+         "exercise_id": "ef131aa6-bf08-5faa-aeec-a58092eb18e6",
+         "name": "Squat",
+         "muscle": "quads",
+         "sets": [
+          {"weight_kg": 85.0, "reps": 4, "is_record": true},
+          {"weight_kg": 65.0, "reps": 8, "is_record": false},
+          {"weight_kg": 65.0, "reps": 8, "is_record": false},
+          {"weight_kg": 65.0, "reps": 8, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-12",
+          "method": "top_set",
+          "sets": [{"weight_kg": 82.5, "reps": 6}, {"weight_kg": 65.0, "reps": 8}, {"weight_kg": 65.0, "reps": 8}, {"weight_kg": 65.0, "reps": 8}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "59f766bd-722e-577d-8d26-04c78cb4b548",
+         "name": "Soulevé de terre roumain",
+         "muscle": "hamstrings",
+         "sets": [
+          {"weight_kg": 52.5, "reps": 10, "is_record": false},
+          {"weight_kg": 52.5, "reps": 10, "is_record": false},
+          {"weight_kg": 52.5, "reps": 8, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-12",
+          "method": "classic",
+          "sets": [{"weight_kg": 52.5, "reps": 10}, {"weight_kg": 52.5, "reps": 10}, {"weight_kg": 52.5, "reps": 8}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "superset",
+       "exercises": [
+        {
+         "exercise_id": "b280be68-c631-5561-98c4-00bf99623444",
+         "name": "Leg extension",
+         "muscle": "quads",
+         "sets": [
+          {"weight_kg": 35.0, "reps": 15, "is_record": true},
+          {"weight_kg": 35.0, "reps": 15, "is_record": false},
+          {"weight_kg": 35.0, "reps": 15, "is_record": false},
+          {"weight_kg": 35.0, "reps": 15, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-12",
+          "method": "superset",
+          "sets": [{"weight_kg": 32.5, "reps": 15}, {"weight_kg": 32.5, "reps": 15}, {"weight_kg": 32.5, "reps": 15}, {"weight_kg": 32.5, "reps": 15}]
+         }
+        },
+        {
+         "exercise_id": "c8869220-535a-5f32-96a1-a18343e12e8d",
+         "name": "Leg curl",
+         "muscle": "hamstrings",
+         "sets": [
+          {"weight_kg": 27.5, "reps": 15, "is_record": false},
+          {"weight_kg": 27.5, "reps": 15, "is_record": false},
+          {"weight_kg": 27.5, "reps": 15, "is_record": false},
+          {"weight_kg": 27.5, "reps": 15, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-12",
+          "method": "superset",
+          "sets": [{"weight_kg": 27.5, "reps": 15}, {"weight_kg": 27.5, "reps": 15}, {"weight_kg": 27.5, "reps": 15}, {"weight_kg": 27.5, "reps": 15}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "0170bd33-f492-5a6f-9876-ffcef5813ab0",
+         "name": "Mollets debout",
+         "muscle": "calves",
+         "sets": [
+          {"weight_kg": 37.5, "reps": 15, "is_record": false},
+          {"weight_kg": 37.5, "reps": 15, "is_record": false},
+          {"weight_kg": 37.5, "reps": 15, "is_record": false},
+          {"weight_kg": 37.5, "reps": 15, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-12",
+          "method": "classic",
+          "sets": [{"weight_kg": 37.5, "reps": 15}, {"weight_kg": 37.5, "reps": 15}, {"weight_kg": 37.5, "reps": 15}, {"weight_kg": 37.5, "reps": 15}]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "9bb59555-3b91-59e7-95e8-bfb699d8d256",
+     "workout_id": "846f7ef7-c7fc-4fff-a13c-0052968129b4",
+     "workout_name": "Push",
+     "done_on": "2026-12-17",
+     "set_count": 26,
+     "muscles": [{"muscle": "shoulders", "sets": 10}, {"muscle": "chest", "sets": 7}, {"muscle": "triceps", "sets": 6}, {"muscle": "abs", "sets": 3}],
+     "improved_exercises": 5,
+     "records": [
+      {"weight_kg": 62.5, "reps": 4, "exercise_id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "method": "top_set"},
+      {"weight_kg": 30.0, "reps": 8, "exercise_id": "a1e6cff1-2fcd-589b-b4b8-511f9004326c", "name": "Développé militaire", "method": "classic"},
+      {"weight_kg": null, "reps": 16, "exercise_id": "b93514cd-9c9a-5e92-8b95-6aa029d6d524", "name": "Pompes", "method": "circuit"},
+      {"weight_kg": null, "reps": 13, "exercise_id": "ac656b8c-a11d-5773-992d-83d0702a638c", "name": "Dips sur banc", "method": "circuit"},
+      {"weight_kg": null, "reps": 20, "exercise_id": "be0ac04d-26bd-5447-91de-7b35c2799b25", "name": "Gainage dynamique", "method": "circuit"}
+     ],
+     "tasks": [
+      {
+       "method": "top_set",
+       "exercises": [
+        {
+         "exercise_id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7",
+         "name": "Développé couché",
+         "muscle": "chest",
+         "sets": [
+          {"weight_kg": 62.5, "reps": 4, "is_record": true},
+          {"weight_kg": 50.0, "reps": 8, "is_record": false},
+          {"weight_kg": 50.0, "reps": 8, "is_record": false},
+          {"weight_kg": 50.0, "reps": 7, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-10",
+          "method": "top_set",
+          "sets": [{"weight_kg": 60.0, "reps": 6}, {"weight_kg": 50.0, "reps": 8}, {"weight_kg": 50.0, "reps": 8}, {"weight_kg": 50.0, "reps": 8}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "a1e6cff1-2fcd-589b-b4b8-511f9004326c",
+         "name": "Développé militaire",
+         "muscle": "shoulders",
+         "sets": [
+          {"weight_kg": 30.0, "reps": 8, "is_record": true},
+          {"weight_kg": 30.0, "reps": 8, "is_record": false},
+          {"weight_kg": 30.0, "reps": 8, "is_record": false},
+          {"weight_kg": 30.0, "reps": 7, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-10",
+          "method": "classic",
+          "sets": [{"weight_kg": 27.5, "reps": 11}, {"weight_kg": 27.5, "reps": 11}, {"weight_kg": 27.5, "reps": 11}, {"weight_kg": 27.5, "reps": 10}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "bi_set",
+       "exercises": [
+        {
+         "exercise_id": "11a2c650-f456-5e27-8576-04983d23c948",
+         "name": "Élévations latérales",
+         "muscle": "shoulders",
+         "sets": [
+          {"weight_kg": 8.0, "reps": 15, "is_record": false},
+          {"weight_kg": 8.0, "reps": 14, "is_record": false},
+          {"weight_kg": 8.0, "reps": 13, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-10",
+          "method": "bi_set",
+          "sets": [{"weight_kg": 8.0, "reps": 15}, {"weight_kg": 8.0, "reps": 14}, {"weight_kg": 8.0, "reps": 13}]
+         }
+        },
+        {
+         "exercise_id": "6ca7761e-3c95-5c53-8378-a23e3594038b",
+         "name": "Élévations frontales",
+         "muscle": "shoulders",
+         "sets": [
+          {"weight_kg": 6.0, "reps": 12, "is_record": false},
+          {"weight_kg": 6.0, "reps": 12, "is_record": false},
+          {"weight_kg": 6.0, "reps": 12, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-10",
+          "method": "bi_set",
+          "sets": [{"weight_kg": 6.0, "reps": 12}, {"weight_kg": 6.0, "reps": 12}, {"weight_kg": 6.0, "reps": 12}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "drop_set",
+       "exercises": [
+        {
+         "exercise_id": "796ede7f-1070-5a20-9970-47336f9fadfa",
+         "name": "Extension triceps à la poulie",
+         "muscle": "triceps",
+         "sets": [
+          {"weight_kg": 25.0, "reps": 10, "is_record": false},
+          {"weight_kg": 20.0, "reps": 10, "is_record": false},
+          {"weight_kg": 15.0, "reps": 12, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-10",
+          "method": "drop_set",
+          "sets": [{"weight_kg": 25.0, "reps": 10}, {"weight_kg": 20.0, "reps": 10}, {"weight_kg": 15.0, "reps": 12}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "circuit",
+       "exercises": [
+        {
+         "exercise_id": "b93514cd-9c9a-5e92-8b95-6aa029d6d524",
+         "name": "Pompes",
+         "muscle": "chest",
+         "sets": [
+          {"weight_kg": null, "reps": 16, "is_record": true},
+          {"weight_kg": null, "reps": 15, "is_record": false},
+          {"weight_kg": null, "reps": 14, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-10",
+          "method": "circuit",
+          "sets": [{"weight_kg": null, "reps": 15}, {"weight_kg": null, "reps": 14}, {"weight_kg": null, "reps": 13}]
+         }
+        },
+        {
+         "exercise_id": "ac656b8c-a11d-5773-992d-83d0702a638c",
+         "name": "Dips sur banc",
+         "muscle": "triceps",
+         "sets": [
+          {"weight_kg": null, "reps": 13, "is_record": true},
+          {"weight_kg": null, "reps": 12, "is_record": false},
+          {"weight_kg": null, "reps": 11, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-10",
+          "method": "circuit",
+          "sets": [{"weight_kg": null, "reps": 12}, {"weight_kg": null, "reps": 11}, {"weight_kg": null, "reps": 10}]
+         }
+        },
+        {
+         "exercise_id": "be0ac04d-26bd-5447-91de-7b35c2799b25",
+         "name": "Gainage dynamique",
+         "muscle": "abs",
+         "sets": [
+          {"weight_kg": null, "reps": 20, "is_record": true},
+          {"weight_kg": null, "reps": 20, "is_record": false},
+          {"weight_kg": null, "reps": 20, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-10",
+          "method": "circuit",
+          "sets": [{"weight_kg": null, "reps": 19}, {"weight_kg": null, "reps": 19}, {"weight_kg": null, "reps": 19}]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "7667552f-4ab7-5ab2-80f8-2d9c38ce6a5b",
+     "workout_id": "65795434-bb5c-4113-9ab6-902e5432b762",
+     "workout_name": "Pull",
+     "done_on": "2026-12-15",
+     "set_count": 14,
+     "muscles": [{"muscle": "back", "sets": 8}, {"muscle": "biceps", "sets": 3}, {"muscle": "triceps", "sets": 3}],
+     "improved_exercises": 1,
+     "records": [{"weight_kg": 42.5, "reps": 10, "exercise_id": "fdfdc041-fc51-5f3d-9fd7-17573cfd29cb", "name": "Rowing barre", "method": "classic"}],
+     "tasks": [
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "5af27ef4-f003-52e0-a601-d7189d0ca3c5",
+         "name": "Tractions",
+         "muscle": "back",
+         "sets": [
+          {"weight_kg": null, "reps": 9, "is_record": false},
+          {"weight_kg": null, "reps": 9, "is_record": false},
+          {"weight_kg": null, "reps": 8, "is_record": false},
+          {"weight_kg": null, "reps": 8, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-08",
+          "method": "classic",
+          "sets": [{"weight_kg": null, "reps": 9}, {"weight_kg": null, "reps": 9}, {"weight_kg": null, "reps": 8}, {"weight_kg": null, "reps": 8}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "fdfdc041-fc51-5f3d-9fd7-17573cfd29cb",
+         "name": "Rowing barre",
+         "muscle": "back",
+         "sets": [
+          {"weight_kg": 42.5, "reps": 10, "is_record": true},
+          {"weight_kg": 42.5, "reps": 10, "is_record": false},
+          {"weight_kg": 42.5, "reps": 10, "is_record": false},
+          {"weight_kg": 42.5, "reps": 9, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-08",
+          "method": "classic",
+          "sets": [{"weight_kg": 40.0, "reps": 10}, {"weight_kg": 40.0, "reps": 10}, {"weight_kg": 40.0, "reps": 10}, {"weight_kg": 40.0, "reps": 10}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "superset",
+       "exercises": [
+        {
+         "exercise_id": "1c4dd0b6-582e-5edb-bfc8-601b45298bca",
+         "name": "Curl haltères",
+         "muscle": "biceps",
+         "sets": [
+          {"weight_kg": 10.0, "reps": 12, "is_record": false},
+          {"weight_kg": 10.0, "reps": 12, "is_record": false},
+          {"weight_kg": 10.0, "reps": 11, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-08",
+          "method": "superset",
+          "sets": [{"weight_kg": 10.0, "reps": 12}, {"weight_kg": 10.0, "reps": 12}, {"weight_kg": 10.0, "reps": 11}]
+         }
+        },
+        {
+         "exercise_id": "895dae4c-9e0b-56c1-863f-c0c419785ae9",
+         "name": "Extension triceps",
+         "muscle": "triceps",
+         "sets": [
+          {"weight_kg": 12.0, "reps": 12, "is_record": false},
+          {"weight_kg": 12.0, "reps": 12, "is_record": false},
+          {"weight_kg": 12.0, "reps": 12, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-08",
+          "method": "superset",
+          "sets": [{"weight_kg": 12.0, "reps": 12}, {"weight_kg": 12.0, "reps": 12}, {"weight_kg": 12.0, "reps": 12}]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a38cec6e-2af1-57a5-9fac-9dd74536ba44",
+     "workout_id": null,
+     "workout_name": "Haut léger",
+     "done_on": "2026-12-14",
+     "set_count": 7,
+     "muscles": [{"muscle": "chest", "sets": 4}, {"muscle": "shoulders", "sets": 3}],
+     "improved_exercises": 0,
+     "records": [],
+     "tasks": [
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7",
+         "name": "Développé couché",
+         "muscle": "chest",
+         "sets": [
+          {"weight_kg": 42.5, "reps": 8, "is_record": false},
+          {"weight_kg": 42.5, "reps": 8, "is_record": false},
+          {"weight_kg": 42.5, "reps": 8, "is_record": false},
+          {"weight_kg": 42.5, "reps": 7, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-07",
+          "method": "classic",
+          "sets": [{"weight_kg": 42.5, "reps": 8}, {"weight_kg": 42.5, "reps": 8}, {"weight_kg": 42.5, "reps": 8}, {"weight_kg": 42.5, "reps": 8}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "11a2c650-f456-5e27-8576-04983d23c948",
+         "name": "Élévations latérales",
+         "muscle": "shoulders",
+         "sets": [
+          {"weight_kg": 7.0, "reps": 15, "is_record": false},
+          {"weight_kg": 7.0, "reps": 14, "is_record": false},
+          {"weight_kg": 7.0, "reps": 13, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-07",
+          "method": "classic",
+          "sets": [{"weight_kg": 7.0, "reps": 15}, {"weight_kg": 7.0, "reps": 14}, {"weight_kg": 7.0, "reps": 13}]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "166c3219-e3e5-51fa-9e7f-2b38502f4f72",
+     "workout_id": "9f575489-bf8c-4fdd-a8d5-088e43c1a8de",
+     "workout_name": "Jambes",
+     "done_on": "2026-12-12",
+     "set_count": 19,
+     "muscles": [{"muscle": "quads", "sets": 8}, {"muscle": "hamstrings", "sets": 7}, {"muscle": "calves", "sets": 4}],
+     "improved_exercises": 1,
+     "records": [],
+     "tasks": [
+      {
+       "method": "top_set",
+       "exercises": [
+        {
+         "exercise_id": "ef131aa6-bf08-5faa-aeec-a58092eb18e6",
+         "name": "Squat",
+         "muscle": "quads",
+         "sets": [
+          {"weight_kg": 82.5, "reps": 6, "is_record": false},
+          {"weight_kg": 65.0, "reps": 8, "is_record": false},
+          {"weight_kg": 65.0, "reps": 8, "is_record": false},
+          {"weight_kg": 65.0, "reps": 8, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-05",
+          "method": "top_set",
+          "sets": [{"weight_kg": 82.5, "reps": 5}, {"weight_kg": 65.0, "reps": 8}, {"weight_kg": 65.0, "reps": 8}, {"weight_kg": 65.0, "reps": 7}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "59f766bd-722e-577d-8d26-04c78cb4b548",
+         "name": "Soulevé de terre roumain",
+         "muscle": "hamstrings",
+         "sets": [
+          {"weight_kg": 52.5, "reps": 10, "is_record": false},
+          {"weight_kg": 52.5, "reps": 10, "is_record": false},
+          {"weight_kg": 52.5, "reps": 8, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-05",
+          "method": "classic",
+          "sets": [{"weight_kg": 52.5, "reps": 10}, {"weight_kg": 52.5, "reps": 10}, {"weight_kg": 52.5, "reps": 8}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "superset",
+       "exercises": [
+        {
+         "exercise_id": "b280be68-c631-5561-98c4-00bf99623444",
+         "name": "Leg extension",
+         "muscle": "quads",
+         "sets": [
+          {"weight_kg": 32.5, "reps": 15, "is_record": false},
+          {"weight_kg": 32.5, "reps": 15, "is_record": false},
+          {"weight_kg": 32.5, "reps": 15, "is_record": false},
+          {"weight_kg": 32.5, "reps": 15, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-05",
+          "method": "superset",
+          "sets": [{"weight_kg": 32.5, "reps": 15}, {"weight_kg": 32.5, "reps": 15}, {"weight_kg": 32.5, "reps": 15}, {"weight_kg": 32.5, "reps": 15}]
+         }
+        },
+        {
+         "exercise_id": "c8869220-535a-5f32-96a1-a18343e12e8d",
+         "name": "Leg curl",
+         "muscle": "hamstrings",
+         "sets": [
+          {"weight_kg": 27.5, "reps": 15, "is_record": false},
+          {"weight_kg": 27.5, "reps": 15, "is_record": false},
+          {"weight_kg": 27.5, "reps": 15, "is_record": false},
+          {"weight_kg": 27.5, "reps": 15, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-05",
+          "method": "superset",
+          "sets": [{"weight_kg": 27.5, "reps": 15}, {"weight_kg": 27.5, "reps": 15}, {"weight_kg": 27.5, "reps": 15}, {"weight_kg": 27.5, "reps": 15}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "0170bd33-f492-5a6f-9876-ffcef5813ab0",
+         "name": "Mollets debout",
+         "muscle": "calves",
+         "sets": [
+          {"weight_kg": 37.5, "reps": 15, "is_record": false},
+          {"weight_kg": 37.5, "reps": 15, "is_record": false},
+          {"weight_kg": 37.5, "reps": 15, "is_record": false},
+          {"weight_kg": 37.5, "reps": 15, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-05",
+          "method": "classic",
+          "sets": [{"weight_kg": 37.5, "reps": 15}, {"weight_kg": 37.5, "reps": 15}, {"weight_kg": 37.5, "reps": 15}, {"weight_kg": 37.5, "reps": 15}]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "06fe3a6c-c03f-5189-81a0-710efc9f6465",
+     "workout_id": "846f7ef7-c7fc-4fff-a13c-0052968129b4",
+     "workout_name": "Push",
+     "done_on": "2026-12-10",
+     "set_count": 26,
+     "muscles": [{"muscle": "shoulders", "sets": 10}, {"muscle": "chest", "sets": 7}, {"muscle": "triceps", "sets": 6}, {"muscle": "abs", "sets": 3}],
+     "improved_exercises": 1,
+     "records": [],
+     "tasks": [
+      {
+       "method": "top_set",
+       "exercises": [
+        {
+         "exercise_id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7",
+         "name": "Développé couché",
+         "muscle": "chest",
+         "sets": [
+          {"weight_kg": 60.0, "reps": 6, "is_record": false},
+          {"weight_kg": 50.0, "reps": 8, "is_record": false},
+          {"weight_kg": 50.0, "reps": 8, "is_record": false},
+          {"weight_kg": 50.0, "reps": 8, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-03",
+          "method": "top_set",
+          "sets": [{"weight_kg": 60.0, "reps": 5}, {"weight_kg": 50.0, "reps": 8}, {"weight_kg": 50.0, "reps": 8}, {"weight_kg": 50.0, "reps": 8}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "a1e6cff1-2fcd-589b-b4b8-511f9004326c",
+         "name": "Développé militaire",
+         "muscle": "shoulders",
+         "sets": [
+          {"weight_kg": 27.5, "reps": 11, "is_record": false},
+          {"weight_kg": 27.5, "reps": 11, "is_record": false},
+          {"weight_kg": 27.5, "reps": 11, "is_record": false},
+          {"weight_kg": 27.5, "reps": 10, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-03",
+          "method": "classic",
+          "sets": [{"weight_kg": 27.5, "reps": 11}, {"weight_kg": 27.5, "reps": 11}, {"weight_kg": 27.5, "reps": 11}, {"weight_kg": 27.5, "reps": 10}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "bi_set",
+       "exercises": [
+        {
+         "exercise_id": "11a2c650-f456-5e27-8576-04983d23c948",
+         "name": "Élévations latérales",
+         "muscle": "shoulders",
+         "sets": [
+          {"weight_kg": 8.0, "reps": 15, "is_record": false},
+          {"weight_kg": 8.0, "reps": 14, "is_record": false},
+          {"weight_kg": 8.0, "reps": 13, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-03",
+          "method": "bi_set",
+          "sets": [{"weight_kg": 8.0, "reps": 15}, {"weight_kg": 8.0, "reps": 14}, {"weight_kg": 8.0, "reps": 13}]
+         }
+        },
+        {
+         "exercise_id": "6ca7761e-3c95-5c53-8378-a23e3594038b",
+         "name": "Élévations frontales",
+         "muscle": "shoulders",
+         "sets": [
+          {"weight_kg": 6.0, "reps": 12, "is_record": false},
+          {"weight_kg": 6.0, "reps": 12, "is_record": false},
+          {"weight_kg": 6.0, "reps": 12, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-03",
+          "method": "bi_set",
+          "sets": [{"weight_kg": 6.0, "reps": 12}, {"weight_kg": 6.0, "reps": 12}, {"weight_kg": 6.0, "reps": 12}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "drop_set",
+       "exercises": [
+        {
+         "exercise_id": "796ede7f-1070-5a20-9970-47336f9fadfa",
+         "name": "Extension triceps à la poulie",
+         "muscle": "triceps",
+         "sets": [
+          {"weight_kg": 25.0, "reps": 10, "is_record": false},
+          {"weight_kg": 20.0, "reps": 10, "is_record": false},
+          {"weight_kg": 15.0, "reps": 12, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-03",
+          "method": "drop_set",
+          "sets": [{"weight_kg": 25.0, "reps": 10}, {"weight_kg": 20.0, "reps": 10}, {"weight_kg": 15.0, "reps": 12}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "circuit",
+       "exercises": [
+        {
+         "exercise_id": "b93514cd-9c9a-5e92-8b95-6aa029d6d524",
+         "name": "Pompes",
+         "muscle": "chest",
+         "sets": [
+          {"weight_kg": null, "reps": 15, "is_record": false},
+          {"weight_kg": null, "reps": 14, "is_record": false},
+          {"weight_kg": null, "reps": 13, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-03",
+          "method": "circuit",
+          "sets": [{"weight_kg": null, "reps": 15}, {"weight_kg": null, "reps": 14}, {"weight_kg": null, "reps": 13}]
+         }
+        },
+        {
+         "exercise_id": "ac656b8c-a11d-5773-992d-83d0702a638c",
+         "name": "Dips sur banc",
+         "muscle": "triceps",
+         "sets": [
+          {"weight_kg": null, "reps": 12, "is_record": false},
+          {"weight_kg": null, "reps": 11, "is_record": false},
+          {"weight_kg": null, "reps": 10, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-03",
+          "method": "circuit",
+          "sets": [{"weight_kg": null, "reps": 12}, {"weight_kg": null, "reps": 11}, {"weight_kg": null, "reps": 10}]
+         }
+        },
+        {
+         "exercise_id": "be0ac04d-26bd-5447-91de-7b35c2799b25",
+         "name": "Gainage dynamique",
+         "muscle": "abs",
+         "sets": [
+          {"weight_kg": null, "reps": 19, "is_record": false},
+          {"weight_kg": null, "reps": 19, "is_record": false},
+          {"weight_kg": null, "reps": 19, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-03",
+          "method": "circuit",
+          "sets": [{"weight_kg": null, "reps": 19}, {"weight_kg": null, "reps": 19}, {"weight_kg": null, "reps": 19}]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "d18c7ce0-379e-567c-9a64-33e3b99d9e91",
+     "workout_id": "65795434-bb5c-4113-9ab6-902e5432b762",
+     "workout_name": "Pull",
+     "done_on": "2026-12-08",
+     "set_count": 14,
+     "muscles": [{"muscle": "back", "sets": 8}, {"muscle": "biceps", "sets": 3}, {"muscle": "triceps", "sets": 3}],
+     "improved_exercises": 1,
+     "records": [],
+     "tasks": [
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "5af27ef4-f003-52e0-a601-d7189d0ca3c5",
+         "name": "Tractions",
+         "muscle": "back",
+         "sets": [
+          {"weight_kg": null, "reps": 9, "is_record": false},
+          {"weight_kg": null, "reps": 9, "is_record": false},
+          {"weight_kg": null, "reps": 8, "is_record": false},
+          {"weight_kg": null, "reps": 8, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-01",
+          "method": "classic",
+          "sets": [{"weight_kg": null, "reps": 8}, {"weight_kg": null, "reps": 8}, {"weight_kg": null, "reps": 7}, {"weight_kg": null, "reps": 7}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "fdfdc041-fc51-5f3d-9fd7-17573cfd29cb",
+         "name": "Rowing barre",
+         "muscle": "back",
+         "sets": [
+          {"weight_kg": 40.0, "reps": 10, "is_record": false},
+          {"weight_kg": 40.0, "reps": 10, "is_record": false},
+          {"weight_kg": 40.0, "reps": 10, "is_record": false},
+          {"weight_kg": 40.0, "reps": 10, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-01",
+          "method": "classic",
+          "sets": [{"weight_kg": 40.0, "reps": 10}, {"weight_kg": 40.0, "reps": 10}, {"weight_kg": 40.0, "reps": 10}, {"weight_kg": 40.0, "reps": 10}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "superset",
+       "exercises": [
+        {
+         "exercise_id": "1c4dd0b6-582e-5edb-bfc8-601b45298bca",
+         "name": "Curl haltères",
+         "muscle": "biceps",
+         "sets": [
+          {"weight_kg": 10.0, "reps": 12, "is_record": false},
+          {"weight_kg": 10.0, "reps": 12, "is_record": false},
+          {"weight_kg": 10.0, "reps": 11, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-01",
+          "method": "superset",
+          "sets": [{"weight_kg": 10.0, "reps": 12}, {"weight_kg": 10.0, "reps": 12}, {"weight_kg": 10.0, "reps": 11}]
+         }
+        },
+        {
+         "exercise_id": "895dae4c-9e0b-56c1-863f-c0c419785ae9",
+         "name": "Extension triceps",
+         "muscle": "triceps",
+         "sets": [
+          {"weight_kg": 12.0, "reps": 12, "is_record": false},
+          {"weight_kg": 12.0, "reps": 12, "is_record": false},
+          {"weight_kg": 12.0, "reps": 12, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-01",
+          "method": "superset",
+          "sets": [{"weight_kg": 12.0, "reps": 12}, {"weight_kg": 12.0, "reps": 12}, {"weight_kg": 12.0, "reps": 12}]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "1d85c55e-5408-5f7a-bf24-e3a5c70de372",
+     "workout_id": null,
+     "workout_name": "Haut léger",
+     "done_on": "2026-12-07",
+     "set_count": 7,
+     "muscles": [{"muscle": "chest", "sets": 4}, {"muscle": "shoulders", "sets": 3}],
+     "improved_exercises": 0,
+     "records": [],
+     "tasks": [
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7",
+         "name": "Développé couché",
+         "muscle": "chest",
+         "sets": [
+          {"weight_kg": 42.5, "reps": 8, "is_record": false},
+          {"weight_kg": 42.5, "reps": 8, "is_record": false},
+          {"weight_kg": 42.5, "reps": 8, "is_record": false},
+          {"weight_kg": 42.5, "reps": 8, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-30",
+          "method": "classic",
+          "sets": [{"weight_kg": 42.5, "reps": 8}, {"weight_kg": 42.5, "reps": 8}, {"weight_kg": 42.5, "reps": 8}, {"weight_kg": 42.5, "reps": 8}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "11a2c650-f456-5e27-8576-04983d23c948",
+         "name": "Élévations latérales",
+         "muscle": "shoulders",
+         "sets": [
+          {"weight_kg": 7.0, "reps": 15, "is_record": false},
+          {"weight_kg": 7.0, "reps": 14, "is_record": false},
+          {"weight_kg": 7.0, "reps": 13, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-30",
+          "method": "classic",
+          "sets": [{"weight_kg": 7.0, "reps": 15}, {"weight_kg": 7.0, "reps": 14}, {"weight_kg": 7.0, "reps": 13}]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "8c4020a2-c11a-58f5-9c5e-dbdfbad82f86",
+     "workout_id": "9f575489-bf8c-4fdd-a8d5-088e43c1a8de",
+     "workout_name": "Jambes",
+     "done_on": "2026-12-05",
+     "set_count": 19,
+     "muscles": [{"muscle": "quads", "sets": 8}, {"muscle": "hamstrings", "sets": 7}, {"muscle": "calves", "sets": 4}],
+     "improved_exercises": 1,
+     "records": [],
+     "tasks": [
+      {
+       "method": "top_set",
+       "exercises": [
+        {
+         "exercise_id": "ef131aa6-bf08-5faa-aeec-a58092eb18e6",
+         "name": "Squat",
+         "muscle": "quads",
+         "sets": [
+          {"weight_kg": 82.5, "reps": 5, "is_record": false},
+          {"weight_kg": 65.0, "reps": 8, "is_record": false},
+          {"weight_kg": 65.0, "reps": 8, "is_record": false},
+          {"weight_kg": 65.0, "reps": 7, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-28",
+          "method": "top_set",
+          "sets": [{"weight_kg": 82.5, "reps": 4}, {"weight_kg": 65.0, "reps": 8}, {"weight_kg": 65.0, "reps": 8}, {"weight_kg": 65.0, "reps": 8}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "59f766bd-722e-577d-8d26-04c78cb4b548",
+         "name": "Soulevé de terre roumain",
+         "muscle": "hamstrings",
+         "sets": [
+          {"weight_kg": 52.5, "reps": 10, "is_record": false},
+          {"weight_kg": 52.5, "reps": 10, "is_record": false},
+          {"weight_kg": 52.5, "reps": 8, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-28",
+          "method": "classic",
+          "sets": [{"weight_kg": 52.5, "reps": 10}, {"weight_kg": 52.5, "reps": 10}, {"weight_kg": 52.5, "reps": 8}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "superset",
+       "exercises": [
+        {
+         "exercise_id": "b280be68-c631-5561-98c4-00bf99623444",
+         "name": "Leg extension",
+         "muscle": "quads",
+         "sets": [
+          {"weight_kg": 32.5, "reps": 15, "is_record": false},
+          {"weight_kg": 32.5, "reps": 15, "is_record": false},
+          {"weight_kg": 32.5, "reps": 15, "is_record": false},
+          {"weight_kg": 32.5, "reps": 15, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-28",
+          "method": "superset",
+          "sets": [{"weight_kg": 32.5, "reps": 15}, {"weight_kg": 32.5, "reps": 15}, {"weight_kg": 32.5, "reps": 15}, {"weight_kg": 32.5, "reps": 15}]
+         }
+        },
+        {
+         "exercise_id": "c8869220-535a-5f32-96a1-a18343e12e8d",
+         "name": "Leg curl",
+         "muscle": "hamstrings",
+         "sets": [
+          {"weight_kg": 27.5, "reps": 15, "is_record": false},
+          {"weight_kg": 27.5, "reps": 15, "is_record": false},
+          {"weight_kg": 27.5, "reps": 15, "is_record": false},
+          {"weight_kg": 27.5, "reps": 15, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-28",
+          "method": "superset",
+          "sets": [{"weight_kg": 27.5, "reps": 15}, {"weight_kg": 27.5, "reps": 15}, {"weight_kg": 27.5, "reps": 15}, {"weight_kg": 27.5, "reps": 15}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "0170bd33-f492-5a6f-9876-ffcef5813ab0",
+         "name": "Mollets debout",
+         "muscle": "calves",
+         "sets": [
+          {"weight_kg": 37.5, "reps": 15, "is_record": false},
+          {"weight_kg": 37.5, "reps": 15, "is_record": false},
+          {"weight_kg": 37.5, "reps": 15, "is_record": false},
+          {"weight_kg": 37.5, "reps": 15, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-28",
+          "method": "classic",
+          "sets": [{"weight_kg": 37.5, "reps": 15}, {"weight_kg": 37.5, "reps": 15}, {"weight_kg": 37.5, "reps": 15}, {"weight_kg": 37.5, "reps": 15}]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "98022567-b85c-5c45-95a8-338c473d94b9",
+     "workout_id": "846f7ef7-c7fc-4fff-a13c-0052968129b4",
+     "workout_name": "Push",
+     "done_on": "2026-12-03",
+     "set_count": 26,
+     "muscles": [{"muscle": "shoulders", "sets": 10}, {"muscle": "chest", "sets": 7}, {"muscle": "triceps", "sets": 6}, {"muscle": "abs", "sets": 3}],
+     "improved_exercises": 2,
+     "records": [
+      {"weight_kg": 50.0, "reps": 8, "exercise_id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "method": "back_off"},
+      {"weight_kg": 8.0, "reps": 15, "exercise_id": "11a2c650-f456-5e27-8576-04983d23c948", "name": "Élévations latérales", "method": "bi_set"},
+      {
+       "weight_kg": 25.0,
+       "reps": 10,
+       "exercise_id": "796ede7f-1070-5a20-9970-47336f9fadfa",
+       "name": "Extension triceps à la poulie",
+       "method": "drop_set"
+      }
+     ],
+     "tasks": [
+      {
+       "method": "top_set",
+       "exercises": [
+        {
+         "exercise_id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7",
+         "name": "Développé couché",
+         "muscle": "chest",
+         "sets": [
+          {"weight_kg": 60.0, "reps": 5, "is_record": false},
+          {"weight_kg": 50.0, "reps": 8, "is_record": true},
+          {"weight_kg": 50.0, "reps": 8, "is_record": false},
+          {"weight_kg": 50.0, "reps": 8, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-26",
+          "method": "top_set",
+          "sets": [{"weight_kg": 60.0, "reps": 5}, {"weight_kg": 47.5, "reps": 8}, {"weight_kg": 47.5, "reps": 8}, {"weight_kg": 47.5, "reps": 7}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "a1e6cff1-2fcd-589b-b4b8-511f9004326c",
+         "name": "Développé militaire",
+         "muscle": "shoulders",
+         "sets": [
+          {"weight_kg": 27.5, "reps": 11, "is_record": false},
+          {"weight_kg": 27.5, "reps": 11, "is_record": false},
+          {"weight_kg": 27.5, "reps": 11, "is_record": false},
+          {"weight_kg": 27.5, "reps": 10, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-26",
+          "method": "classic",
+          "sets": [{"weight_kg": 27.5, "reps": 11}, {"weight_kg": 27.5, "reps": 11}, {"weight_kg": 27.5, "reps": 11}, {"weight_kg": 27.5, "reps": 10}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "bi_set",
+       "exercises": [
+        {
+         "exercise_id": "11a2c650-f456-5e27-8576-04983d23c948",
+         "name": "Élévations latérales",
+         "muscle": "shoulders",
+         "sets": [
+          {"weight_kg": 8.0, "reps": 15, "is_record": true},
+          {"weight_kg": 8.0, "reps": 14, "is_record": false},
+          {"weight_kg": 8.0, "reps": 13, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-26",
+          "method": "bi_set",
+          "sets": [{"weight_kg": 7.0, "reps": 15}, {"weight_kg": 7.0, "reps": 14}, {"weight_kg": 7.0, "reps": 13}]
+         }
+        },
+        {
+         "exercise_id": "6ca7761e-3c95-5c53-8378-a23e3594038b",
+         "name": "Élévations frontales",
+         "muscle": "shoulders",
+         "sets": [
+          {"weight_kg": 6.0, "reps": 12, "is_record": false},
+          {"weight_kg": 6.0, "reps": 12, "is_record": false},
+          {"weight_kg": 6.0, "reps": 12, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-26",
+          "method": "bi_set",
+          "sets": [{"weight_kg": 6.0, "reps": 12}, {"weight_kg": 6.0, "reps": 12}, {"weight_kg": 6.0, "reps": 12}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "drop_set",
+       "exercises": [
+        {
+         "exercise_id": "796ede7f-1070-5a20-9970-47336f9fadfa",
+         "name": "Extension triceps à la poulie",
+         "muscle": "triceps",
+         "sets": [
+          {"weight_kg": 25.0, "reps": 10, "is_record": true},
+          {"weight_kg": 20.0, "reps": 10, "is_record": false},
+          {"weight_kg": 15.0, "reps": 12, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-26",
+          "method": "drop_set",
+          "sets": [{"weight_kg": 22.5, "reps": 10}, {"weight_kg": 17.5, "reps": 10}, {"weight_kg": 12.5, "reps": 12}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "circuit",
+       "exercises": [
+        {
+         "exercise_id": "b93514cd-9c9a-5e92-8b95-6aa029d6d524",
+         "name": "Pompes",
+         "muscle": "chest",
+         "sets": [
+          {"weight_kg": null, "reps": 15, "is_record": false},
+          {"weight_kg": null, "reps": 14, "is_record": false},
+          {"weight_kg": null, "reps": 13, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-12-02",
+          "method": "circuit",
+          "sets": [{"weight_kg": null, "reps": 15}, {"weight_kg": null, "reps": 14}, {"weight_kg": null, "reps": 13}, {"weight_kg": null, "reps": 12}]
+         }
+        },
+        {
+         "exercise_id": "ac656b8c-a11d-5773-992d-83d0702a638c",
+         "name": "Dips sur banc",
+         "muscle": "triceps",
+         "sets": [
+          {"weight_kg": null, "reps": 12, "is_record": false},
+          {"weight_kg": null, "reps": 11, "is_record": false},
+          {"weight_kg": null, "reps": 10, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-26",
+          "method": "circuit",
+          "sets": [{"weight_kg": null, "reps": 12}, {"weight_kg": null, "reps": 11}, {"weight_kg": null, "reps": 10}]
+         }
+        },
+        {
+         "exercise_id": "be0ac04d-26bd-5447-91de-7b35c2799b25",
+         "name": "Gainage dynamique",
+         "muscle": "abs",
+         "sets": [
+          {"weight_kg": null, "reps": 19, "is_record": false},
+          {"weight_kg": null, "reps": 19, "is_record": false},
+          {"weight_kg": null, "reps": 19, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-26",
+          "method": "circuit",
+          "sets": [{"weight_kg": null, "reps": 19}, {"weight_kg": null, "reps": 19}, {"weight_kg": null, "reps": 19}]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "8ef95673-83fa-5fe7-9400-f5c3c1467ddd",
+     "workout_id": "0e0f1460-b77b-4963-8bc5-0d8633bcb349",
+     "workout_name": "Circuit express",
+     "done_on": "2026-12-02",
+     "set_count": 20,
+     "muscles": [{"muscle": "glutes", "sets": 8}, {"muscle": "chest", "sets": 4}, {"muscle": "abs", "sets": 4}, {"muscle": "quads", "sets": 4}],
+     "improved_exercises": 0,
+     "records": [],
+     "tasks": [
+      {
+       "method": "circuit",
+       "exercises": [
+        {
+         "exercise_id": "20ad987c-7738-5580-a4eb-c4605d86d1a6",
+         "name": "Squat sauté",
+         "muscle": "quads",
+         "sets": [
+          {"weight_kg": null, "reps": 15, "is_record": false},
+          {"weight_kg": null, "reps": 15, "is_record": false},
+          {"weight_kg": null, "reps": 15, "is_record": false},
+          {"weight_kg": null, "reps": 15, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-04",
+          "method": "circuit",
+          "sets": [{"weight_kg": null, "reps": 15}, {"weight_kg": null, "reps": 15}, {"weight_kg": null, "reps": 15}, {"weight_kg": null, "reps": 15}]
+         }
+        },
+        {
+         "exercise_id": "b93514cd-9c9a-5e92-8b95-6aa029d6d524",
+         "name": "Pompes",
+         "muscle": "chest",
+         "sets": [
+          {"weight_kg": null, "reps": 15, "is_record": false},
+          {"weight_kg": null, "reps": 14, "is_record": false},
+          {"weight_kg": null, "reps": 13, "is_record": false},
+          {"weight_kg": null, "reps": 12, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-26",
+          "method": "circuit",
+          "sets": [{"weight_kg": null, "reps": 15}, {"weight_kg": null, "reps": 14}, {"weight_kg": null, "reps": 13}]
+         }
+        },
+        {
+         "exercise_id": "81280dcc-34e5-5da6-8590-1b88cb794704",
+         "name": "Kettlebell swing",
+         "muscle": "glutes",
+         "sets": [
+          {"weight_kg": 16.0, "reps": 20, "is_record": false},
+          {"weight_kg": 16.0, "reps": 20, "is_record": false},
+          {"weight_kg": 16.0, "reps": 20, "is_record": false},
+          {"weight_kg": 16.0, "reps": 20, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-04",
+          "method": "circuit",
+          "sets": [{"weight_kg": 16.0, "reps": 20}, {"weight_kg": 16.0, "reps": 20}, {"weight_kg": 16.0, "reps": 20}, {"weight_kg": 16.0, "reps": 20}]
+         }
+        },
+        {
+         "exercise_id": "c312d8a8-ce77-5884-92ff-473cc2653a9a",
+         "name": "Fentes",
+         "muscle": "glutes",
+         "sets": [
+          {"weight_kg": null, "reps": 20, "is_record": false},
+          {"weight_kg": null, "reps": 20, "is_record": false},
+          {"weight_kg": null, "reps": 20, "is_record": false},
+          {"weight_kg": null, "reps": 20, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-04",
+          "method": "circuit",
+          "sets": [{"weight_kg": null, "reps": 20}, {"weight_kg": null, "reps": 20}, {"weight_kg": null, "reps": 20}, {"weight_kg": null, "reps": 20}]
+         }
+        },
+        {
+         "exercise_id": "2dca44ed-8986-57e6-bdc3-2b1b841b8c2e",
+         "name": "Relevés de jambes",
+         "muscle": "abs",
+         "sets": [
+          {"weight_kg": null, "reps": 15, "is_record": false},
+          {"weight_kg": null, "reps": 15, "is_record": false},
+          {"weight_kg": null, "reps": 15, "is_record": false},
+          {"weight_kg": null, "reps": 15, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-04",
+          "method": "circuit",
+          "sets": [{"weight_kg": null, "reps": 15}, {"weight_kg": null, "reps": 15}, {"weight_kg": null, "reps": 15}, {"weight_kg": null, "reps": 15}]
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "5d5bc435-6c57-5f00-b975-0cba5b4d096f",
+     "workout_id": "65795434-bb5c-4113-9ab6-902e5432b762",
+     "workout_name": "Pull",
+     "done_on": "2026-12-01",
+     "set_count": 14,
+     "muscles": [{"muscle": "back", "sets": 8}, {"muscle": "biceps", "sets": 3}, {"muscle": "triceps", "sets": 3}],
+     "improved_exercises": 0,
+     "records": [],
+     "tasks": [
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "5af27ef4-f003-52e0-a601-d7189d0ca3c5",
+         "name": "Tractions",
+         "muscle": "back",
+         "sets": [
+          {"weight_kg": null, "reps": 8, "is_record": false},
+          {"weight_kg": null, "reps": 8, "is_record": false},
+          {"weight_kg": null, "reps": 7, "is_record": false},
+          {"weight_kg": null, "reps": 7, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-24",
+          "method": "classic",
+          "sets": [{"weight_kg": null, "reps": 9}, {"weight_kg": null, "reps": 9}, {"weight_kg": null, "reps": 8}, {"weight_kg": null, "reps": 8}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "classic",
+       "exercises": [
+        {
+         "exercise_id": "fdfdc041-fc51-5f3d-9fd7-17573cfd29cb",
+         "name": "Rowing barre",
+         "muscle": "back",
+         "sets": [
+          {"weight_kg": 40.0, "reps": 10, "is_record": false},
+          {"weight_kg": 40.0, "reps": 10, "is_record": false},
+          {"weight_kg": 40.0, "reps": 10, "is_record": false},
+          {"weight_kg": 40.0, "reps": 10, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-24",
+          "method": "classic",
+          "sets": [{"weight_kg": 40.0, "reps": 10}, {"weight_kg": 40.0, "reps": 10}, {"weight_kg": 40.0, "reps": 10}, {"weight_kg": 40.0, "reps": 9}]
+         }
+        }
+       ]
+      },
+      {
+       "method": "superset",
+       "exercises": [
+        {
+         "exercise_id": "1c4dd0b6-582e-5edb-bfc8-601b45298bca",
+         "name": "Curl haltères",
+         "muscle": "biceps",
+         "sets": [
+          {"weight_kg": 10.0, "reps": 12, "is_record": false},
+          {"weight_kg": 10.0, "reps": 12, "is_record": false},
+          {"weight_kg": 10.0, "reps": 11, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-24",
+          "method": "superset",
+          "sets": [{"weight_kg": 10.0, "reps": 12}, {"weight_kg": 10.0, "reps": 12}, {"weight_kg": 10.0, "reps": 11}]
+         }
+        },
+        {
+         "exercise_id": "895dae4c-9e0b-56c1-863f-c0c419785ae9",
+         "name": "Extension triceps",
+         "muscle": "triceps",
+         "sets": [
+          {"weight_kg": 12.0, "reps": 12, "is_record": false},
+          {"weight_kg": 12.0, "reps": 12, "is_record": false},
+          {"weight_kg": 12.0, "reps": 12, "is_record": false}
+         ],
+         "previous": {
+          "done_on": "2026-11-24",
+          "method": "superset",
+          "sets": [{"weight_kg": 12.0, "reps": 12}, {"weight_kg": 12.0, "reps": 12}, {"weight_kg": 12.0, "reps": 12}]
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "total": 92,
+   "workout_names": ["Circuit express", "Haut léger", "Jambes", "Pull", "Push"]
+  },
+  "october": {
+   "id": "5e9e7666-3589-5298-ac48-3b438fad6b10",
+   "workout_id": "846f7ef7-c7fc-4fff-a13c-0052968129b4",
+   "workout_name": "Push",
+   "done_on": "2026-10-29",
+   "set_count": 26,
+   "muscles": [{"muscle": "shoulders", "sets": 10}, {"muscle": "chest", "sets": 7}, {"muscle": "triceps", "sets": 6}, {"muscle": "abs", "sets": 3}],
+   "improved_exercises": 1,
+   "records": [{"weight_kg": 47.5, "reps": 8, "exercise_id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "method": "back_off"}],
+   "tasks": [
+    {
+     "method": "top_set",
+     "exercises": [
+      {
+       "exercise_id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7",
+       "name": "Développé couché",
+       "muscle": "chest",
+       "sets": [
+        {"weight_kg": 57.5, "reps": 5, "is_record": false},
+        {"weight_kg": 47.5, "reps": 8, "is_record": true},
+        {"weight_kg": 47.5, "reps": 8, "is_record": false},
+        {"weight_kg": 47.5, "reps": 8, "is_record": false}
+       ],
+       "previous": {
+        "done_on": "2026-10-22",
+        "method": "top_set",
+        "sets": [{"weight_kg": 57.5, "reps": 4}, {"weight_kg": 45.0, "reps": 8}, {"weight_kg": 45.0, "reps": 8}, {"weight_kg": 45.0, "reps": 8}]
+       }
+      }
+     ]
+    },
+    {
+     "method": "classic",
+     "exercises": [
+      {
+       "exercise_id": "a1e6cff1-2fcd-589b-b4b8-511f9004326c",
+       "name": "Développé militaire",
+       "muscle": "shoulders",
+       "sets": [
+        {"weight_kg": 27.5, "reps": 8, "is_record": false},
+        {"weight_kg": 27.5, "reps": 8, "is_record": false},
+        {"weight_kg": 27.5, "reps": 8, "is_record": false},
+        {"weight_kg": 27.5, "reps": 7, "is_record": false}
+       ],
+       "previous": {
+        "done_on": "2026-10-22",
+        "method": "classic",
+        "sets": [{"weight_kg": 27.5, "reps": 8}, {"weight_kg": 27.5, "reps": 8}, {"weight_kg": 27.5, "reps": 8}, {"weight_kg": 27.5, "reps": 7}]
+       }
+      }
+     ]
+    },
+    {
+     "method": "bi_set",
+     "exercises": [
+      {
+       "exercise_id": "11a2c650-f456-5e27-8576-04983d23c948",
+       "name": "Élévations latérales",
+       "muscle": "shoulders",
+       "sets": [
+        {"weight_kg": 7.0, "reps": 15, "is_record": false},
+        {"weight_kg": 7.0, "reps": 14, "is_record": false},
+        {"weight_kg": 7.0, "reps": 13, "is_record": false}
+       ],
+       "previous": {
+        "done_on": "2026-10-22",
+        "method": "bi_set",
+        "sets": [{"weight_kg": 7.0, "reps": 15}, {"weight_kg": 7.0, "reps": 14}, {"weight_kg": 7.0, "reps": 13}]
+       }
+      },
+      {
+       "exercise_id": "6ca7761e-3c95-5c53-8378-a23e3594038b",
+       "name": "Élévations frontales",
+       "muscle": "shoulders",
+       "sets": [
+        {"weight_kg": 6.0, "reps": 12, "is_record": false},
+        {"weight_kg": 6.0, "reps": 12, "is_record": false},
+        {"weight_kg": 6.0, "reps": 12, "is_record": false}
+       ],
+       "previous": {
+        "done_on": "2026-10-22",
+        "method": "bi_set",
+        "sets": [{"weight_kg": 6.0, "reps": 12}, {"weight_kg": 6.0, "reps": 12}, {"weight_kg": 6.0, "reps": 12}]
+       }
+      }
+     ]
+    },
+    {
+     "method": "drop_set",
+     "exercises": [
+      {
+       "exercise_id": "796ede7f-1070-5a20-9970-47336f9fadfa",
+       "name": "Extension triceps à la poulie",
+       "muscle": "triceps",
+       "sets": [
+        {"weight_kg": 22.5, "reps": 10, "is_record": false},
+        {"weight_kg": 17.5, "reps": 10, "is_record": false},
+        {"weight_kg": 12.5, "reps": 12, "is_record": false}
+       ],
+       "previous": {
+        "done_on": "2026-10-22",
+        "method": "drop_set",
+        "sets": [{"weight_kg": 22.5, "reps": 10}, {"weight_kg": 17.5, "reps": 10}, {"weight_kg": 12.5, "reps": 12}]
+       }
+      }
+     ]
+    },
+    {
+     "method": "circuit",
+     "exercises": [
+      {
+       "exercise_id": "b93514cd-9c9a-5e92-8b95-6aa029d6d524",
+       "name": "Pompes",
+       "muscle": "chest",
+       "sets": [
+        {"weight_kg": null, "reps": 14, "is_record": false},
+        {"weight_kg": null, "reps": 13, "is_record": false},
+        {"weight_kg": null, "reps": 12, "is_record": false}
+       ],
+       "previous": {
+        "done_on": "2026-10-22",
+        "method": "circuit",
+        "sets": [{"weight_kg": null, "reps": 14}, {"weight_kg": null, "reps": 13}, {"weight_kg": null, "reps": 12}]
+       }
+      },
+      {
+       "exercise_id": "ac656b8c-a11d-5773-992d-83d0702a638c",
+       "name": "Dips sur banc",
+       "muscle": "triceps",
+       "sets": [
+        {"weight_kg": null, "reps": 11, "is_record": false},
+        {"weight_kg": null, "reps": 10, "is_record": false},
+        {"weight_kg": null, "reps": 9, "is_record": false}
+       ],
+       "previous": {
+        "done_on": "2026-10-22",
+        "method": "circuit",
+        "sets": [{"weight_kg": null, "reps": 11}, {"weight_kg": null, "reps": 10}, {"weight_kg": null, "reps": 9}]
+       }
+      },
+      {
+       "exercise_id": "be0ac04d-26bd-5447-91de-7b35c2799b25",
+       "name": "Gainage dynamique",
+       "muscle": "abs",
+       "sets": [
+        {"weight_kg": null, "reps": 18, "is_record": false},
+        {"weight_kg": null, "reps": 18, "is_record": false},
+        {"weight_kg": null, "reps": 18, "is_record": false}
+       ],
+       "previous": {
+        "done_on": "2026-10-22",
+        "method": "circuit",
+        "sets": [{"weight_kg": null, "reps": 18}, {"weight_kg": null, "reps": 18}, {"weight_kg": null, "reps": 18}]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "today": {
+   "id": "6f905a6f-d5ba-526b-a3ed-cecbc1605731",
+   "workout_id": "846f7ef7-c7fc-4fff-a13c-0052968129b4",
+   "workout_name": "Push",
+   "done_on": "2026-12-24",
+   "set_count": 26,
+   "muscles": [{"muscle": "shoulders", "sets": 10}, {"muscle": "chest", "sets": 7}, {"muscle": "triceps", "sets": 6}, {"muscle": "abs", "sets": 3}],
+   "improved_exercises": 0,
+   "records": [],
+   "tasks": [
+    {
+     "method": "top_set",
+     "exercises": [
+      {
+       "exercise_id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7",
+       "name": "Développé couché",
+       "muscle": "chest",
+       "sets": [
+        {"weight_kg": 62.5, "reps": 4, "is_record": false},
+        {"weight_kg": 50.0, "reps": 8, "is_record": false},
+        {"weight_kg": 50.0, "reps": 8, "is_record": false},
+        {"weight_kg": 50.0, "reps": 7, "is_record": false}
+       ],
+       "previous": {
+        "done_on": "2026-12-17",
+        "method": "top_set",
+        "sets": [{"weight_kg": 62.5, "reps": 4}, {"weight_kg": 50.0, "reps": 8}, {"weight_kg": 50.0, "reps": 8}, {"weight_kg": 50.0, "reps": 7}]
+       }
+      }
+     ]
+    },
+    {
+     "method": "classic",
+     "exercises": [
+      {
+       "exercise_id": "a1e6cff1-2fcd-589b-b4b8-511f9004326c",
+       "name": "Développé militaire",
+       "muscle": "shoulders",
+       "sets": [
+        {"weight_kg": 30.0, "reps": 8, "is_record": false},
+        {"weight_kg": 30.0, "reps": 8, "is_record": false},
+        {"weight_kg": 30.0, "reps": 8, "is_record": false},
+        {"weight_kg": 30.0, "reps": 7, "is_record": false}
+       ],
+       "previous": {
+        "done_on": "2026-12-17",
+        "method": "classic",
+        "sets": [{"weight_kg": 30.0, "reps": 8}, {"weight_kg": 30.0, "reps": 8}, {"weight_kg": 30.0, "reps": 8}, {"weight_kg": 30.0, "reps": 7}]
+       }
+      }
+     ]
+    },
+    {
+     "method": "bi_set",
+     "exercises": [
+      {
+       "exercise_id": "11a2c650-f456-5e27-8576-04983d23c948",
+       "name": "Élévations latérales",
+       "muscle": "shoulders",
+       "sets": [
+        {"weight_kg": 8.0, "reps": 15, "is_record": false},
+        {"weight_kg": 8.0, "reps": 14, "is_record": false},
+        {"weight_kg": 8.0, "reps": 13, "is_record": false}
+       ],
+       "previous": {
+        "done_on": "2026-12-17",
+        "method": "bi_set",
+        "sets": [{"weight_kg": 8.0, "reps": 15}, {"weight_kg": 8.0, "reps": 14}, {"weight_kg": 8.0, "reps": 13}]
+       }
+      },
+      {
+       "exercise_id": "6ca7761e-3c95-5c53-8378-a23e3594038b",
+       "name": "Élévations frontales",
+       "muscle": "shoulders",
+       "sets": [
+        {"weight_kg": 6.0, "reps": 12, "is_record": false},
+        {"weight_kg": 6.0, "reps": 12, "is_record": false},
+        {"weight_kg": 6.0, "reps": 12, "is_record": false}
+       ],
+       "previous": {
+        "done_on": "2026-12-17",
+        "method": "bi_set",
+        "sets": [{"weight_kg": 6.0, "reps": 12}, {"weight_kg": 6.0, "reps": 12}, {"weight_kg": 6.0, "reps": 12}]
+       }
+      }
+     ]
+    },
+    {
+     "method": "drop_set",
+     "exercises": [
+      {
+       "exercise_id": "796ede7f-1070-5a20-9970-47336f9fadfa",
+       "name": "Extension triceps à la poulie",
+       "muscle": "triceps",
+       "sets": [
+        {"weight_kg": 25.0, "reps": 10, "is_record": false},
+        {"weight_kg": 20.0, "reps": 10, "is_record": false},
+        {"weight_kg": 15.0, "reps": 12, "is_record": false}
+       ],
+       "previous": {
+        "done_on": "2026-12-17",
+        "method": "drop_set",
+        "sets": [{"weight_kg": 25.0, "reps": 10}, {"weight_kg": 20.0, "reps": 10}, {"weight_kg": 15.0, "reps": 12}]
+       }
+      }
+     ]
+    },
+    {
+     "method": "circuit",
+     "exercises": [
+      {
+       "exercise_id": "b93514cd-9c9a-5e92-8b95-6aa029d6d524",
+       "name": "Pompes",
+       "muscle": "chest",
+       "sets": [
+        {"weight_kg": null, "reps": 16, "is_record": false},
+        {"weight_kg": null, "reps": 15, "is_record": false},
+        {"weight_kg": null, "reps": 14, "is_record": false}
+       ],
+       "previous": {
+        "done_on": "2026-12-17",
+        "method": "circuit",
+        "sets": [{"weight_kg": null, "reps": 16}, {"weight_kg": null, "reps": 15}, {"weight_kg": null, "reps": 14}]
+       }
+      },
+      {
+       "exercise_id": "ac656b8c-a11d-5773-992d-83d0702a638c",
+       "name": "Dips sur banc",
+       "muscle": "triceps",
+       "sets": [
+        {"weight_kg": null, "reps": 13, "is_record": false},
+        {"weight_kg": null, "reps": 12, "is_record": false},
+        {"weight_kg": null, "reps": 11, "is_record": false}
+       ],
+       "previous": {
+        "done_on": "2026-12-17",
+        "method": "circuit",
+        "sets": [{"weight_kg": null, "reps": 13}, {"weight_kg": null, "reps": 12}, {"weight_kg": null, "reps": 11}]
+       }
+      },
+      {
+       "exercise_id": "be0ac04d-26bd-5447-91de-7b35c2799b25",
+       "name": "Gainage dynamique",
+       "muscle": "abs",
+       "sets": [
+        {"weight_kg": null, "reps": 20, "is_record": false},
+        {"weight_kg": null, "reps": 20, "is_record": false},
+        {"weight_kg": null, "reps": 20, "is_record": false}
+       ],
+       "previous": {
+        "done_on": "2026-12-17",
+        "method": "circuit",
+        "sets": [{"weight_kg": null, "reps": 20}, {"weight_kg": null, "reps": 20}, {"weight_kg": null, "reps": 20}]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "lastPerformances": {
+  "push": {
+   "tasks": [
+    {
+     "method": "top_set",
+     "exercises": [
+      {
+       "exercise_id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7",
+       "name": "Développé couché",
+       "last": {
+        "done_on": "2026-12-17",
+        "method": "top_set",
+        "sets": [{"weight_kg": 62.5, "reps": 4}, {"weight_kg": 50.0, "reps": 8}, {"weight_kg": 50.0, "reps": 8}, {"weight_kg": 50.0, "reps": 7}]
+       }
+      }
+     ]
+    },
+    {
+     "method": "classic",
+     "exercises": [
+      {
+       "exercise_id": "a1e6cff1-2fcd-589b-b4b8-511f9004326c",
+       "name": "Développé militaire",
+       "last": {
+        "done_on": "2026-12-17",
+        "method": "classic",
+        "sets": [{"weight_kg": 30.0, "reps": 8}, {"weight_kg": 30.0, "reps": 8}, {"weight_kg": 30.0, "reps": 8}, {"weight_kg": 30.0, "reps": 7}]
+       }
+      }
+     ]
+    },
+    {
+     "method": "bi_set",
+     "exercises": [
+      {
+       "exercise_id": "11a2c650-f456-5e27-8576-04983d23c948",
+       "name": "Élévations latérales",
+       "last": {
+        "done_on": "2026-12-17",
+        "method": "bi_set",
+        "sets": [{"weight_kg": 8.0, "reps": 15}, {"weight_kg": 8.0, "reps": 14}, {"weight_kg": 8.0, "reps": 13}]
+       }
+      },
+      {
+       "exercise_id": "6ca7761e-3c95-5c53-8378-a23e3594038b",
+       "name": "Élévations frontales",
+       "last": {
+        "done_on": "2026-12-17",
+        "method": "bi_set",
+        "sets": [{"weight_kg": 6.0, "reps": 12}, {"weight_kg": 6.0, "reps": 12}, {"weight_kg": 6.0, "reps": 12}]
+       }
+      }
+     ]
+    },
+    {
+     "method": "drop_set",
+     "exercises": [
+      {
+       "exercise_id": "796ede7f-1070-5a20-9970-47336f9fadfa",
+       "name": "Extension triceps à la poulie",
+       "last": {
+        "done_on": "2026-12-17",
+        "method": "drop_set",
+        "sets": [{"weight_kg": 25.0, "reps": 10}, {"weight_kg": 20.0, "reps": 10}, {"weight_kg": 15.0, "reps": 12}]
+       }
+      }
+     ]
+    },
+    {
+     "method": "circuit",
+     "exercises": [
+      {
+       "exercise_id": "b93514cd-9c9a-5e92-8b95-6aa029d6d524",
+       "name": "Pompes",
+       "last": {
+        "done_on": "2026-12-17",
+        "method": "circuit",
+        "sets": [{"weight_kg": null, "reps": 16}, {"weight_kg": null, "reps": 15}, {"weight_kg": null, "reps": 14}]
+       }
+      },
+      {
+       "exercise_id": "ac656b8c-a11d-5773-992d-83d0702a638c",
+       "name": "Dips sur banc",
+       "last": {
+        "done_on": "2026-12-17",
+        "method": "circuit",
+        "sets": [{"weight_kg": null, "reps": 13}, {"weight_kg": null, "reps": 12}, {"weight_kg": null, "reps": 11}]
+       }
+      },
+      {
+       "exercise_id": "be0ac04d-26bd-5447-91de-7b35c2799b25",
+       "name": "Gainage dynamique",
+       "last": {
+        "done_on": "2026-12-17",
+        "method": "circuit",
+        "sets": [{"weight_kg": null, "reps": 20}, {"weight_kg": null, "reps": 20}, {"weight_kg": null, "reps": 20}]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "beforeLatestPush": {
+   "tasks": [
+    {
+     "method": "top_set",
+     "exercises": [
+      {
+       "exercise_id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7",
+       "name": "Développé couché",
+       "last": {
+        "done_on": "2026-12-10",
+        "method": "top_set",
+        "sets": [{"weight_kg": 60.0, "reps": 6}, {"weight_kg": 50.0, "reps": 8}, {"weight_kg": 50.0, "reps": 8}, {"weight_kg": 50.0, "reps": 8}]
+       }
+      }
+     ]
+    },
+    {
+     "method": "classic",
+     "exercises": [
+      {
+       "exercise_id": "a1e6cff1-2fcd-589b-b4b8-511f9004326c",
+       "name": "Développé militaire",
+       "last": {
+        "done_on": "2026-12-10",
+        "method": "classic",
+        "sets": [{"weight_kg": 27.5, "reps": 11}, {"weight_kg": 27.5, "reps": 11}, {"weight_kg": 27.5, "reps": 11}, {"weight_kg": 27.5, "reps": 10}]
+       }
+      }
+     ]
+    },
+    {
+     "method": "bi_set",
+     "exercises": [
+      {
+       "exercise_id": "11a2c650-f456-5e27-8576-04983d23c948",
+       "name": "Élévations latérales",
+       "last": {
+        "done_on": "2026-12-10",
+        "method": "bi_set",
+        "sets": [{"weight_kg": 8.0, "reps": 15}, {"weight_kg": 8.0, "reps": 14}, {"weight_kg": 8.0, "reps": 13}]
+       }
+      },
+      {
+       "exercise_id": "6ca7761e-3c95-5c53-8378-a23e3594038b",
+       "name": "Élévations frontales",
+       "last": {
+        "done_on": "2026-12-10",
+        "method": "bi_set",
+        "sets": [{"weight_kg": 6.0, "reps": 12}, {"weight_kg": 6.0, "reps": 12}, {"weight_kg": 6.0, "reps": 12}]
+       }
+      }
+     ]
+    },
+    {
+     "method": "drop_set",
+     "exercises": [
+      {
+       "exercise_id": "796ede7f-1070-5a20-9970-47336f9fadfa",
+       "name": "Extension triceps à la poulie",
+       "last": {
+        "done_on": "2026-12-10",
+        "method": "drop_set",
+        "sets": [{"weight_kg": 25.0, "reps": 10}, {"weight_kg": 20.0, "reps": 10}, {"weight_kg": 15.0, "reps": 12}]
+       }
+      }
+     ]
+    },
+    {
+     "method": "circuit",
+     "exercises": [
+      {
+       "exercise_id": "b93514cd-9c9a-5e92-8b95-6aa029d6d524",
+       "name": "Pompes",
+       "last": {
+        "done_on": "2026-12-10",
+        "method": "circuit",
+        "sets": [{"weight_kg": null, "reps": 15}, {"weight_kg": null, "reps": 14}, {"weight_kg": null, "reps": 13}]
+       }
+      },
+      {
+       "exercise_id": "ac656b8c-a11d-5773-992d-83d0702a638c",
+       "name": "Dips sur banc",
+       "last": {
+        "done_on": "2026-12-10",
+        "method": "circuit",
+        "sets": [{"weight_kg": null, "reps": 12}, {"weight_kg": null, "reps": 11}, {"weight_kg": null, "reps": 10}]
+       }
+      },
+      {
+       "exercise_id": "be0ac04d-26bd-5447-91de-7b35c2799b25",
+       "name": "Gainage dynamique",
+       "last": {
+        "done_on": "2026-12-10",
+        "method": "circuit",
+        "sets": [{"weight_kg": null, "reps": 19}, {"weight_kg": null, "reps": 19}, {"weight_kg": null, "reps": 19}]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "charts": {
+  "twelveWeeks": [
+   {
+    "id": "5d0f12e5-f4b6-5ddb-99d5-d583ebb4fb86",
+    "name": "Développé couché",
+    "exercises": [{"id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "muscle": "chest"}],
+    "muscles": [],
+    "methods": [],
+    "workouts": [],
+    "indicators": ["heaviest_weight"],
+    "split": null,
+    "form": null,
+    "by": null,
+    "unit": "real",
+    "period": null,
+    "goal": 65.0,
+    "points": true,
+    "trend": false,
+    "zero": false,
+    "colors": {},
+    "data": {
+     "period": "12w",
+     "starts_on": "2026-10-05",
+     "ends_on": "2026-12-24",
+     "split": "method",
+     "form": "line",
+     "by": "session",
+     "splits": ["method", "exercise", "workout"],
+     "forms": ["line", "bar"],
+     "methods": ["top_set", "back_off", "classic"],
+     "workouts": [{"name": "Haut léger", "is_deleted": true}, {"name": "Push", "is_deleted": false}],
+     "needs_choice": false,
+     "has_history": true,
+     "exercises_without_muscle": [],
+     "curves": [
+      {
+       "key": "28ae71a6-9c37-5b08-8b82-8df24f751ae7:top_set",
+       "muscle": null,
+       "exercise": {"id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "muscle": "chest"},
+       "method": "top_set",
+       "has_other_methods": false,
+       "workout": null,
+       "series": [
+        {
+         "indicator": "heaviest_weight",
+         "points": [
+          {"day": "2026-10-08", "value": 52.5, "change": 0.0, "weight_kg": 52.5, "reps": 5},
+          {"day": "2026-10-15", "value": 55.0, "change": 4.76, "weight_kg": 55.0, "reps": 6},
+          {"day": "2026-10-22", "value": 57.5, "change": 9.52, "weight_kg": 57.5, "reps": 4},
+          {"day": "2026-10-29", "value": 57.5, "change": 9.52, "weight_kg": 57.5, "reps": 5},
+          {"day": "2026-11-05", "value": 57.5, "change": 9.52, "weight_kg": 57.5, "reps": 5},
+          {"day": "2026-11-12", "value": 57.5, "change": 9.52, "weight_kg": 57.5, "reps": 6},
+          {"day": "2026-11-19", "value": 60.0, "change": 14.29, "weight_kg": 60.0, "reps": 4},
+          {"day": "2026-11-26", "value": 60.0, "change": 14.29, "weight_kg": 60.0, "reps": 5},
+          {"day": "2026-12-03", "value": 60.0, "change": 14.29, "weight_kg": 60.0, "reps": 5},
+          {"day": "2026-12-10", "value": 60.0, "change": 14.29, "weight_kg": 60.0, "reps": 6},
+          {"day": "2026-12-17", "value": 62.5, "change": 19.05, "weight_kg": 62.5, "reps": 4}
+         ]
+        }
+       ]
+      },
+      {
+       "key": "28ae71a6-9c37-5b08-8b82-8df24f751ae7:back_off",
+       "muscle": null,
+       "exercise": {"id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "muscle": "chest"},
+       "method": "back_off",
+       "has_other_methods": false,
+       "workout": null,
+       "series": [
+        {
+         "indicator": "heaviest_weight",
+         "points": [
+          {"day": "2026-10-08", "value": 45.0, "change": 0.0, "weight_kg": 45.0, "reps": 8},
+          {"day": "2026-10-15", "value": 45.0, "change": 0.0, "weight_kg": 45.0, "reps": 8},
+          {"day": "2026-10-22", "value": 45.0, "change": 0.0, "weight_kg": 45.0, "reps": 8},
+          {"day": "2026-10-29", "value": 47.5, "change": 5.56, "weight_kg": 47.5, "reps": 8},
+          {"day": "2026-11-05", "value": 47.5, "change": 5.56, "weight_kg": 47.5, "reps": 8},
+          {"day": "2026-11-12", "value": 47.5, "change": 5.56, "weight_kg": 47.5, "reps": 8},
+          {"day": "2026-11-19", "value": 47.5, "change": 5.56, "weight_kg": 47.5, "reps": 8},
+          {"day": "2026-11-26", "value": 47.5, "change": 5.56, "weight_kg": 47.5, "reps": 8},
+          {"day": "2026-12-03", "value": 50.0, "change": 11.11, "weight_kg": 50.0, "reps": 8},
+          {"day": "2026-12-10", "value": 50.0, "change": 11.11, "weight_kg": 50.0, "reps": 8},
+          {"day": "2026-12-17", "value": 50.0, "change": 11.11, "weight_kg": 50.0, "reps": 8}
+         ]
+        }
+       ]
+      },
+      {
+       "key": "28ae71a6-9c37-5b08-8b82-8df24f751ae7:classic",
+       "muscle": null,
+       "exercise": {"id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "muscle": "chest"},
+       "method": "classic",
+       "has_other_methods": false,
+       "workout": null,
+       "series": [
+        {
+         "indicator": "heaviest_weight",
+         "points": [
+          {"day": "2026-10-05", "value": 40.0, "change": 0.0, "weight_kg": 40.0, "reps": 8},
+          {"day": "2026-10-12", "value": 40.0, "change": 0.0, "weight_kg": 40.0, "reps": 8},
+          {"day": "2026-10-19", "value": 40.0, "change": 0.0, "weight_kg": 40.0, "reps": 8},
+          {"day": "2026-10-26", "value": 40.0, "change": 0.0, "weight_kg": 40.0, "reps": 8},
+          {"day": "2026-11-02", "value": 40.0, "change": 0.0, "weight_kg": 40.0, "reps": 8},
+          {"day": "2026-11-09", "value": 42.5, "change": 6.25, "weight_kg": 42.5, "reps": 8},
+          {"day": "2026-11-16", "value": 42.5, "change": 6.25, "weight_kg": 42.5, "reps": 8},
+          {"day": "2026-11-23", "value": 42.5, "change": 6.25, "weight_kg": 42.5, "reps": 8},
+          {"day": "2026-11-30", "value": 42.5, "change": 6.25, "weight_kg": 42.5, "reps": 8},
+          {"day": "2026-12-07", "value": 42.5, "change": 6.25, "weight_kg": 42.5, "reps": 8},
+          {"day": "2026-12-14", "value": 42.5, "change": 6.25, "weight_kg": 42.5, "reps": 8},
+          {"day": "2026-12-21", "value": 45.0, "change": 12.5, "weight_kg": 45.0, "reps": 8}
+         ]
+        }
+       ]
+      }
+     ],
+     "hidden_curves": 0,
+     "week": null
+    }
+   },
+   {
+    "id": "6f293778-9c06-5dfd-a010-209325507f9d",
+    "name": "Mes grands mouvements",
+    "exercises": [
+     {"id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "muscle": "chest"},
+     {"id": "ef131aa6-bf08-5faa-aeec-a58092eb18e6", "name": "Squat", "muscle": "quads"},
+     {"id": "59f766bd-722e-577d-8d26-04c78cb4b548", "name": "Soulevé de terre roumain", "muscle": "hamstrings"},
+     {"id": "fdfdc041-fc51-5f3d-9fd7-17573cfd29cb", "name": "Rowing barre", "muscle": "back"}
+    ],
+    "muscles": [],
+    "methods": [],
+    "workouts": [],
+    "indicators": ["estimated_strength"],
+    "split": "exercise",
+    "form": null,
+    "by": "week",
+    "unit": "percent",
+    "period": null,
+    "goal": null,
+    "points": true,
+    "trend": false,
+    "zero": false,
+    "colors": {},
+    "data": {
+     "period": "12w",
+     "starts_on": "2026-10-05",
+     "ends_on": "2026-12-24",
+     "split": "exercise",
+     "form": "line",
+     "by": "week",
+     "splits": ["method", "exercise"],
+     "forms": ["line", "bar"],
+     "methods": ["top_set", "back_off", "classic"],
+     "workouts": [
+      {"name": "Haut léger", "is_deleted": true},
+      {"name": "Jambes", "is_deleted": false},
+      {"name": "Pull", "is_deleted": false},
+      {"name": "Push", "is_deleted": false}
+     ],
+     "needs_choice": false,
+     "has_history": true,
+     "exercises_without_muscle": [],
+     "curves": [
+      {
+       "key": "28ae71a6-9c37-5b08-8b82-8df24f751ae7",
+       "muscle": null,
+       "exercise": {"id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "muscle": "chest"},
+       "method": "top_set",
+       "has_other_methods": true,
+       "workout": null,
+       "series": [
+        {
+         "indicator": "estimated_strength",
+         "points": [
+          {"day": "2026-10-05", "value": 61.25, "change": 0.0, "weight_kg": 52.5, "reps": 5},
+          {"day": "2026-10-12", "value": 66.0, "change": 7.76, "weight_kg": 55.0, "reps": 6},
+          {"day": "2026-10-19", "value": 65.167, "change": 6.39, "weight_kg": 57.5, "reps": 4},
+          {"day": "2026-10-26", "value": 67.083, "change": 9.52, "weight_kg": 57.5, "reps": 5},
+          {"day": "2026-11-02", "value": 67.083, "change": 9.52, "weight_kg": 57.5, "reps": 5},
+          {"day": "2026-11-09", "value": 69.0, "change": 12.65, "weight_kg": 57.5, "reps": 6},
+          {"day": "2026-11-16", "value": 68.0, "change": 11.02, "weight_kg": 60.0, "reps": 4},
+          {"day": "2026-11-23", "value": 70.0, "change": 14.29, "weight_kg": 60.0, "reps": 5},
+          {"day": "2026-11-30", "value": 70.0, "change": 14.29, "weight_kg": 60.0, "reps": 5},
+          {"day": "2026-12-07", "value": 72.0, "change": 17.55, "weight_kg": 60.0, "reps": 6},
+          {"day": "2026-12-14", "value": 70.833, "change": 15.65, "weight_kg": 62.5, "reps": 4}
+         ]
+        }
+       ]
+      },
+      {
+       "key": "ef131aa6-bf08-5faa-aeec-a58092eb18e6",
+       "muscle": null,
+       "exercise": {"id": "ef131aa6-bf08-5faa-aeec-a58092eb18e6", "name": "Squat", "muscle": "quads"},
+       "method": "top_set",
+       "has_other_methods": true,
+       "workout": null,
+       "series": [
+        {
+         "indicator": "estimated_strength",
+         "points": [
+          {"day": "2026-10-05", "value": 90.0, "change": 0.0, "weight_kg": 75.0, "reps": 6},
+          {"day": "2026-10-12", "value": 87.833, "change": -2.41, "weight_kg": 77.5, "reps": 4},
+          {"day": "2026-10-19", "value": 90.417, "change": 0.46, "weight_kg": 77.5, "reps": 5},
+          {"day": "2026-11-02", "value": 90.667, "change": 0.74, "weight_kg": 80.0, "reps": 4},
+          {"day": "2026-11-09", "value": 93.333, "change": 3.7, "weight_kg": 80.0, "reps": 5},
+          {"day": "2026-11-16", "value": 96.0, "change": 6.67, "weight_kg": 80.0, "reps": 6},
+          {"day": "2026-11-23", "value": 93.5, "change": 3.89, "weight_kg": 82.5, "reps": 4},
+          {"day": "2026-11-30", "value": 96.25, "change": 6.94, "weight_kg": 82.5, "reps": 5},
+          {"day": "2026-12-07", "value": 99.0, "change": 10.0, "weight_kg": 82.5, "reps": 6},
+          {"day": "2026-12-14", "value": 96.333, "change": 7.04, "weight_kg": 85.0, "reps": 4}
+         ]
+        }
+       ]
+      },
+      {
+       "key": "59f766bd-722e-577d-8d26-04c78cb4b548",
+       "muscle": null,
+       "exercise": {"id": "59f766bd-722e-577d-8d26-04c78cb4b548", "name": "Soulevé de terre roumain", "muscle": "hamstrings"},
+       "method": "classic",
+       "has_other_methods": false,
+       "workout": null,
+       "series": [
+        {
+         "indicator": "estimated_strength",
+         "points": [
+          {"day": "2026-10-05", "value": 63.333, "change": 0.0, "weight_kg": 47.5, "reps": 10},
+          {"day": "2026-10-12", "value": 63.333, "change": 0.0, "weight_kg": 47.5, "reps": 10},
+          {"day": "2026-10-19", "value": 66.667, "change": 5.26, "weight_kg": 50.0, "reps": 10},
+          {"day": "2026-11-02", "value": 66.667, "change": 5.26, "weight_kg": 50.0, "reps": 10},
+          {"day": "2026-11-09", "value": 66.667, "change": 5.26, "weight_kg": 50.0, "reps": 10},
+          {"day": "2026-11-16", "value": 66.667, "change": 5.26, "weight_kg": 50.0, "reps": 10},
+          {"day": "2026-11-23", "value": 70.0, "change": 10.53, "weight_kg": 52.5, "reps": 10},
+          {"day": "2026-11-30", "value": 70.0, "change": 10.53, "weight_kg": 52.5, "reps": 10},
+          {"day": "2026-12-07", "value": 70.0, "change": 10.53, "weight_kg": 52.5, "reps": 10},
+          {"day": "2026-12-14", "value": 70.0, "change": 10.53, "weight_kg": 52.5, "reps": 10}
+         ]
+        }
+       ]
+      },
+      {
+       "key": "fdfdc041-fc51-5f3d-9fd7-17573cfd29cb",
+       "muscle": null,
+       "exercise": {"id": "fdfdc041-fc51-5f3d-9fd7-17573cfd29cb", "name": "Rowing barre", "muscle": "back"},
+       "method": "classic",
+       "has_other_methods": false,
+       "workout": null,
+       "series": [
+        {
+         "indicator": "estimated_strength",
+         "points": [
+          {"day": "2026-10-05", "value": 50.0, "change": 0.0, "weight_kg": 37.5, "reps": 10},
+          {"day": "2026-10-12", "value": 50.0, "change": 0.0, "weight_kg": 37.5, "reps": 10},
+          {"day": "2026-10-19", "value": 50.0, "change": 0.0, "weight_kg": 37.5, "reps": 10},
+          {"day": "2026-10-26", "value": 50.0, "change": 0.0, "weight_kg": 37.5, "reps": 10},
+          {"day": "2026-11-09", "value": 53.333, "change": 6.67, "weight_kg": 40.0, "reps": 10},
+          {"day": "2026-11-16", "value": 53.333, "change": 6.67, "weight_kg": 40.0, "reps": 10},
+          {"day": "2026-11-23", "value": 53.333, "change": 6.67, "weight_kg": 40.0, "reps": 10},
+          {"day": "2026-11-30", "value": 53.333, "change": 6.67, "weight_kg": 40.0, "reps": 10},
+          {"day": "2026-12-07", "value": 53.333, "change": 6.67, "weight_kg": 40.0, "reps": 10},
+          {"day": "2026-12-14", "value": 56.667, "change": 13.33, "weight_kg": 42.5, "reps": 10},
+          {"day": "2026-12-21", "value": 56.667, "change": 13.33, "weight_kg": 42.5, "reps": 10}
+         ]
+        }
+       ]
+      }
+     ],
+     "hidden_curves": 0,
+     "week": null
+    }
+   },
+   {
+    "id": "0df6422b-0998-5c60-a18d-cf94b7906cc2",
+    "name": "Volume de la semaine",
+    "exercises": [],
+    "muscles": [],
+    "methods": [],
+    "workouts": [],
+    "indicators": ["volume"],
+    "split": null,
+    "form": "week",
+    "by": null,
+    "unit": "real",
+    "period": null,
+    "goal": null,
+    "points": true,
+    "trend": false,
+    "zero": false,
+    "colors": {},
+    "data": {
+     "period": "12w",
+     "starts_on": "2026-10-05",
+     "ends_on": "2026-12-24",
+     "split": "muscle",
+     "form": "week",
+     "by": "week",
+     "splits": ["method", "exercise", "muscle", "workout", "all"],
+     "forms": ["line", "bar", "week"],
+     "methods": ["top_set", "back_off", "classic", "drop_set", "bi_set", "superset", "circuit"],
+     "workouts": [
+      {"name": "Circuit express", "is_deleted": false},
+      {"name": "Haut léger", "is_deleted": true},
+      {"name": "Jambes", "is_deleted": false},
+      {"name": "Pull", "is_deleted": false},
+      {"name": "Push", "is_deleted": false}
+     ],
+     "needs_choice": false,
+     "has_history": true,
+     "exercises_without_muscle": [],
+     "curves": [],
+     "hidden_curves": 0,
+     "week": {
+      "starts_on": "2026-12-21",
+      "has_earlier": true,
+      "muscles": [
+       {"muscle": "chest", "sets": 4, "usual_sets": 12.09, "exercises": [{"name": "Développé couché", "sets": 4}]},
+       {"muscle": "back", "sets": 8, "usual_sets": 7.27, "exercises": [{"name": "Rowing barre", "sets": 4}, {"name": "Tractions", "sets": 4}]},
+       {"muscle": "shoulders", "sets": 3, "usual_sets": 13.0, "exercises": [{"name": "Élévations latérales", "sets": 3}]},
+       {"muscle": "biceps", "sets": 3, "usual_sets": 2.73, "exercises": [{"name": "Curl haltères", "sets": 3}]},
+       {"muscle": "triceps", "sets": 3, "usual_sets": 8.73, "exercises": [{"name": "Extension triceps", "sets": 3}]},
+       {"muscle": "abs", "sets": 0, "usual_sets": 4.09, "exercises": []},
+       {"muscle": "quads", "sets": 0, "usual_sets": 8.36, "exercises": []},
+       {"muscle": "hamstrings", "sets": 0, "usual_sets": 6.36, "exercises": []},
+       {"muscle": "glutes", "sets": 0, "usual_sets": 2.18, "exercises": []},
+       {"muscle": "calves", "sets": 0, "usual_sets": 3.64, "exercises": []}
+      ]
+     }
+    }
+   },
+   {
+    "id": "483be75c-ca02-5cd8-b7c5-9c2a0a8807a8",
+    "name": "Squat, poids et répétitions",
+    "exercises": [{"id": "ef131aa6-bf08-5faa-aeec-a58092eb18e6", "name": "Squat", "muscle": "quads"}],
+    "muscles": [],
+    "methods": ["top_set"],
+    "workouts": [],
+    "indicators": ["heaviest_weight", "best_set_reps"],
+    "split": null,
+    "form": null,
+    "by": null,
+    "unit": "real",
+    "period": null,
+    "goal": null,
+    "points": true,
+    "trend": false,
+    "zero": false,
+    "colors": {},
+    "data": {
+     "period": "12w",
+     "starts_on": "2026-10-05",
+     "ends_on": "2026-12-24",
+     "split": "method",
+     "form": "line",
+     "by": "session",
+     "splits": ["method", "exercise", "workout"],
+     "forms": ["line", "bar"],
+     "methods": ["top_set", "back_off"],
+     "workouts": [{"name": "Jambes", "is_deleted": false}],
+     "needs_choice": false,
+     "has_history": true,
+     "exercises_without_muscle": [],
+     "curves": [
+      {
+       "key": "ef131aa6-bf08-5faa-aeec-a58092eb18e6:top_set",
+       "muscle": null,
+       "exercise": {"id": "ef131aa6-bf08-5faa-aeec-a58092eb18e6", "name": "Squat", "muscle": "quads"},
+       "method": "top_set",
+       "has_other_methods": false,
+       "workout": null,
+       "series": [
+        {
+         "indicator": "heaviest_weight",
+         "points": [
+          {"day": "2026-10-10", "value": 75.0, "change": 0.0, "weight_kg": 75.0, "reps": 6},
+          {"day": "2026-10-17", "value": 77.5, "change": 3.33, "weight_kg": 77.5, "reps": 4},
+          {"day": "2026-10-24", "value": 77.5, "change": 3.33, "weight_kg": 77.5, "reps": 5},
+          {"day": "2026-11-07", "value": 80.0, "change": 6.67, "weight_kg": 80.0, "reps": 4},
+          {"day": "2026-11-14", "value": 80.0, "change": 6.67, "weight_kg": 80.0, "reps": 5},
+          {"day": "2026-11-21", "value": 80.0, "change": 6.67, "weight_kg": 80.0, "reps": 6},
+          {"day": "2026-11-28", "value": 82.5, "change": 10.0, "weight_kg": 82.5, "reps": 4},
+          {"day": "2026-12-05", "value": 82.5, "change": 10.0, "weight_kg": 82.5, "reps": 5},
+          {"day": "2026-12-12", "value": 82.5, "change": 10.0, "weight_kg": 82.5, "reps": 6},
+          {"day": "2026-12-19", "value": 85.0, "change": 13.33, "weight_kg": 85.0, "reps": 4}
+         ]
+        },
+        {
+         "indicator": "best_set_reps",
+         "points": [
+          {"day": "2026-10-10", "value": 6.0, "change": 0.0, "weight_kg": 75.0, "reps": 6},
+          {"day": "2026-10-17", "value": 4.0, "change": -33.33, "weight_kg": 77.5, "reps": 4},
+          {"day": "2026-10-24", "value": 5.0, "change": -16.67, "weight_kg": 77.5, "reps": 5},
+          {"day": "2026-11-07", "value": 4.0, "change": -33.33, "weight_kg": 80.0, "reps": 4},
+          {"day": "2026-11-14", "value": 5.0, "change": -16.67, "weight_kg": 80.0, "reps": 5},
+          {"day": "2026-11-21", "value": 6.0, "change": 0.0, "weight_kg": 80.0, "reps": 6},
+          {"day": "2026-11-28", "value": 4.0, "change": -33.33, "weight_kg": 82.5, "reps": 4},
+          {"day": "2026-12-05", "value": 5.0, "change": -16.67, "weight_kg": 82.5, "reps": 5},
+          {"day": "2026-12-12", "value": 6.0, "change": 0.0, "weight_kg": 82.5, "reps": 6},
+          {"day": "2026-12-19", "value": 4.0, "change": -33.33, "weight_kg": 85.0, "reps": 4}
+         ]
+        }
+       ]
+      }
+     ],
+     "hidden_curves": 0,
+     "week": null
+    }
+   },
+   {
+    "id": "97372968-51bb-56d2-88ef-481bb4aca41d",
+    "name": "Pectoraux, volume et intensité",
+    "exercises": [],
+    "muscles": ["chest"],
+    "methods": [],
+    "workouts": [],
+    "indicators": ["volume", "intensity"],
+    "split": null,
+    "form": null,
+    "by": null,
+    "unit": "real",
+    "period": null,
+    "goal": null,
+    "points": true,
+    "trend": false,
+    "zero": false,
+    "colors": {},
+    "data": {
+     "period": "12w",
+     "starts_on": "2026-10-05",
+     "ends_on": "2026-12-24",
+     "split": "muscle",
+     "form": "line",
+     "by": "week",
+     "splits": ["method", "exercise", "muscle", "workout", "all"],
+     "forms": ["line", "bar"],
+     "methods": ["top_set", "back_off", "classic", "circuit"],
+     "workouts": [{"name": "Circuit express", "is_deleted": false}, {"name": "Haut léger", "is_deleted": true}, {"name": "Push", "is_deleted": false}],
+     "needs_choice": false,
+     "has_history": true,
+     "exercises_without_muscle": [],
+     "curves": [
+      {
+       "key": "muscle:chest",
+       "muscle": "chest",
+       "exercise": null,
+       "method": null,
+       "has_other_methods": false,
+       "workout": null,
+       "series": [
+        {
+         "indicator": "volume",
+         "points": [
+          {"day": "2026-10-05", "value": 15.0, "change": 0.0, "weight_kg": null, "reps": null},
+          {"day": "2026-10-12", "value": 11.0, "change": -26.67, "weight_kg": null, "reps": null},
+          {"day": "2026-10-19", "value": 11.0, "change": -26.67, "weight_kg": null, "reps": null},
+          {"day": "2026-10-26", "value": 11.0, "change": -26.67, "weight_kg": null, "reps": null},
+          {"day": "2026-11-02", "value": 15.0, "change": 0.0, "weight_kg": null, "reps": null},
+          {"day": "2026-11-09", "value": 11.0, "change": -26.67, "weight_kg": null, "reps": null},
+          {"day": "2026-11-16", "value": 11.0, "change": -26.67, "weight_kg": null, "reps": null},
+          {"day": "2026-11-23", "value": 11.0, "change": -26.67, "weight_kg": null, "reps": null},
+          {"day": "2026-11-30", "value": 15.0, "change": 0.0, "weight_kg": null, "reps": null},
+          {"day": "2026-12-07", "value": 11.0, "change": -26.67, "weight_kg": null, "reps": null},
+          {"day": "2026-12-14", "value": 11.0, "change": -26.67, "weight_kg": null, "reps": null}
+         ]
+        },
+        {
+         "indicator": "intensity",
+         "points": [
+          {"day": "2026-10-05", "value": 67.695, "change": 0.0, "weight_kg": null, "reps": null},
+          {"day": "2026-10-12", "value": 67.154, "change": -0.8, "weight_kg": null, "reps": null},
+          {"day": "2026-10-19", "value": 66.761, "change": -1.38, "weight_kg": null, "reps": null},
+          {"day": "2026-10-26", "value": 67.57, "change": -0.18, "weight_kg": null, "reps": null},
+          {"day": "2026-11-02", "value": 67.081, "change": -0.91, "weight_kg": null, "reps": null},
+          {"day": "2026-11-09", "value": 67.909, "change": 0.32, "weight_kg": null, "reps": null},
+          {"day": "2026-11-16", "value": 67.482, "change": -0.31, "weight_kg": null, "reps": null},
+          {"day": "2026-11-23", "value": 66.958, "change": -1.09, "weight_kg": null, "reps": null},
+          {"day": "2026-11-30", "value": 67.857, "change": 0.24, "weight_kg": null, "reps": null},
+          {"day": "2026-12-07", "value": 66.815, "change": -1.3, "weight_kg": null, "reps": null},
+          {"day": "2026-12-14", "value": 66.406, "change": -1.9, "weight_kg": null, "reps": null}
+         ]
+        }
+       ]
+      }
+     ],
+     "hidden_curves": 0,
+     "week": null
+    }
+   },
+   {
+    "id": "d8832a9b-786f-533d-98d2-aeaa85b73070",
+    "name": "Régularité",
+    "exercises": [],
+    "muscles": [],
+    "methods": [],
+    "workouts": [],
+    "indicators": ["workouts"],
+    "split": null,
+    "form": "bar",
+    "by": null,
+    "unit": "real",
+    "period": null,
+    "goal": null,
+    "points": true,
+    "trend": false,
+    "zero": false,
+    "colors": {},
+    "data": {
+     "period": "12w",
+     "starts_on": "2026-10-05",
+     "ends_on": "2026-12-24",
+     "split": "all",
+     "form": "bar",
+     "by": "week",
+     "splits": ["method", "exercise", "muscle", "workout", "all"],
+     "forms": ["line", "bar"],
+     "methods": ["top_set", "back_off", "classic", "drop_set", "bi_set", "superset", "circuit"],
+     "workouts": [
+      {"name": "Circuit express", "is_deleted": false},
+      {"name": "Haut léger", "is_deleted": true},
+      {"name": "Jambes", "is_deleted": false},
+      {"name": "Pull", "is_deleted": false},
+      {"name": "Push", "is_deleted": false}
+     ],
+     "needs_choice": false,
+     "has_history": true,
+     "exercises_without_muscle": [],
+     "curves": [
+      {
+       "key": "all",
+       "muscle": null,
+       "exercise": null,
+       "method": null,
+       "has_other_methods": false,
+       "workout": null,
+       "series": [
+        {
+         "indicator": "workouts",
+         "points": [
+          {"day": "2026-10-05", "value": 5.0, "change": 0.0, "weight_kg": null, "reps": null},
+          {"day": "2026-10-12", "value": 4.0, "change": -20.0, "weight_kg": null, "reps": null},
+          {"day": "2026-10-19", "value": 4.0, "change": -20.0, "weight_kg": null, "reps": null},
+          {"day": "2026-10-26", "value": 3.0, "change": -40.0, "weight_kg": null, "reps": null},
+          {"day": "2026-11-02", "value": 4.0, "change": -20.0, "weight_kg": null, "reps": null},
+          {"day": "2026-11-09", "value": 4.0, "change": -20.0, "weight_kg": null, "reps": null},
+          {"day": "2026-11-16", "value": 4.0, "change": -20.0, "weight_kg": null, "reps": null},
+          {"day": "2026-11-23", "value": 4.0, "change": -20.0, "weight_kg": null, "reps": null},
+          {"day": "2026-11-30", "value": 5.0, "change": 0.0, "weight_kg": null, "reps": null},
+          {"day": "2026-12-07", "value": 4.0, "change": -20.0, "weight_kg": null, "reps": null},
+          {"day": "2026-12-14", "value": 4.0, "change": -20.0, "weight_kg": null, "reps": null},
+          {"day": "2026-12-21", "value": 2.0, "change": -60.0, "weight_kg": null, "reps": null}
+         ]
+        }
+       ]
+      }
+     ],
+     "hidden_curves": 0,
+     "week": null
+    }
+   }
+  ],
+  "sixMonths": [
+   {
+    "id": "5d0f12e5-f4b6-5ddb-99d5-d583ebb4fb86",
+    "name": "Développé couché",
+    "exercises": [{"id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "muscle": "chest"}],
+    "muscles": [],
+    "methods": [],
+    "workouts": [],
+    "indicators": ["heaviest_weight"],
+    "split": null,
+    "form": null,
+    "by": null,
+    "unit": "real",
+    "period": null,
+    "goal": 65.0,
+    "points": true,
+    "trend": false,
+    "zero": false,
+    "colors": {},
+    "data": {
+     "period": "6m",
+     "starts_on": "2026-06-29",
+     "ends_on": "2026-12-24",
+     "split": "method",
+     "form": "line",
+     "by": "session",
+     "splits": ["method", "exercise", "workout"],
+     "forms": ["line", "bar"],
+     "methods": ["top_set", "back_off", "classic"],
+     "workouts": [{"name": "Haut léger", "is_deleted": true}, {"name": "Push", "is_deleted": false}],
+     "needs_choice": false,
+     "has_history": true,
+     "exercises_without_muscle": [],
+     "curves": [
+      {
+       "key": "28ae71a6-9c37-5b08-8b82-8df24f751ae7:top_set",
+       "muscle": null,
+       "exercise": {"id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "muscle": "chest"},
+       "method": "top_set",
+       "has_other_methods": false,
+       "workout": null,
+       "series": [
+        {
+         "indicator": "heaviest_weight",
+         "points": [
+          {"day": "2026-07-02", "value": 47.5, "change": 0.0, "weight_kg": 47.5, "reps": 4},
+          {"day": "2026-07-09", "value": 47.5, "change": 0.0, "weight_kg": 47.5, "reps": 5},
+          {"day": "2026-07-16", "value": 47.5, "change": 0.0, "weight_kg": 47.5, "reps": 5},
+          {"day": "2026-07-23", "value": 47.5, "change": 0.0, "weight_kg": 47.5, "reps": 6},
+          {"day": "2026-07-30", "value": 50.0, "change": 5.26, "weight_kg": 50.0, "reps": 4},
+          {"day": "2026-08-06", "value": 50.0, "change": 5.26, "weight_kg": 50.0, "reps": 5},
+          {"day": "2026-08-27", "value": 50.0, "change": 5.26, "weight_kg": 50.0, "reps": 4},
+          {"day": "2026-09-03", "value": 52.5, "change": 10.53, "weight_kg": 52.5, "reps": 5},
+          {"day": "2026-09-10", "value": 52.5, "change": 10.53, "weight_kg": 52.5, "reps": 5},
+          {"day": "2026-09-24", "value": 55.0, "change": 15.79, "weight_kg": 55.0, "reps": 4},
+          {"day": "2026-10-01", "value": 55.0, "change": 15.79, "weight_kg": 55.0, "reps": 5},
+          {"day": "2026-10-08", "value": 52.5, "change": 10.53, "weight_kg": 52.5, "reps": 5},
+          {"day": "2026-10-15", "value": 55.0, "change": 15.79, "weight_kg": 55.0, "reps": 6},
+          {"day": "2026-10-22", "value": 57.5, "change": 21.05, "weight_kg": 57.5, "reps": 4},
+          {"day": "2026-10-29", "value": 57.5, "change": 21.05, "weight_kg": 57.5, "reps": 5},
+          {"day": "2026-11-05", "value": 57.5, "change": 21.05, "weight_kg": 57.5, "reps": 5},
+          {"day": "2026-11-12", "value": 57.5, "change": 21.05, "weight_kg": 57.5, "reps": 6},
+          {"day": "2026-11-19", "value": 60.0, "change": 26.32, "weight_kg": 60.0, "reps": 4},
+          {"day": "2026-11-26", "value": 60.0, "change": 26.32, "weight_kg": 60.0, "reps": 5},
+          {"day": "2026-12-03", "value": 60.0, "change": 26.32, "weight_kg": 60.0, "reps": 5},
+          {"day": "2026-12-10", "value": 60.0, "change": 26.32, "weight_kg": 60.0, "reps": 6},
+          {"day": "2026-12-17", "value": 62.5, "change": 31.58, "weight_kg": 62.5, "reps": 4}
+         ]
+        }
+       ]
+      },
+      {
+       "key": "28ae71a6-9c37-5b08-8b82-8df24f751ae7:back_off",
+       "muscle": null,
+       "exercise": {"id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "muscle": "chest"},
+       "method": "back_off",
+       "has_other_methods": false,
+       "workout": null,
+       "series": [
+        {
+         "indicator": "heaviest_weight",
+         "points": [
+          {"day": "2026-07-02", "value": 40.0, "change": 0.0, "weight_kg": 40.0, "reps": 8},
+          {"day": "2026-07-09", "value": 40.0, "change": 0.0, "weight_kg": 40.0, "reps": 8},
+          {"day": "2026-07-16", "value": 40.0, "change": 0.0, "weight_kg": 40.0, "reps": 8},
+          {"day": "2026-07-23", "value": 40.0, "change": 0.0, "weight_kg": 40.0, "reps": 8},
+          {"day": "2026-07-30", "value": 40.0, "change": 0.0, "weight_kg": 40.0, "reps": 8},
+          {"day": "2026-08-06", "value": 40.0, "change": 0.0, "weight_kg": 40.0, "reps": 8},
+          {"day": "2026-08-27", "value": 40.0, "change": 0.0, "weight_kg": 40.0, "reps": 8},
+          {"day": "2026-09-03", "value": 42.5, "change": 6.25, "weight_kg": 42.5, "reps": 8},
+          {"day": "2026-09-10", "value": 42.5, "change": 6.25, "weight_kg": 42.5, "reps": 8},
+          {"day": "2026-09-24", "value": 45.0, "change": 12.5, "weight_kg": 45.0, "reps": 8},
+          {"day": "2026-10-01", "value": 45.0, "change": 12.5, "weight_kg": 45.0, "reps": 8},
+          {"day": "2026-10-08", "value": 45.0, "change": 12.5, "weight_kg": 45.0, "reps": 8},
+          {"day": "2026-10-15", "value": 45.0, "change": 12.5, "weight_kg": 45.0, "reps": 8},
+          {"day": "2026-10-22", "value": 45.0, "change": 12.5, "weight_kg": 45.0, "reps": 8},
+          {"day": "2026-10-29", "value": 47.5, "change": 18.75, "weight_kg": 47.5, "reps": 8},
+          {"day": "2026-11-05", "value": 47.5, "change": 18.75, "weight_kg": 47.5, "reps": 8},
+          {"day": "2026-11-12", "value": 47.5, "change": 18.75, "weight_kg": 47.5, "reps": 8},
+          {"day": "2026-11-19", "value": 47.5, "change": 18.75, "weight_kg": 47.5, "reps": 8},
+          {"day": "2026-11-26", "value": 47.5, "change": 18.75, "weight_kg": 47.5, "reps": 8},
+          {"day": "2026-12-03", "value": 50.0, "change": 25.0, "weight_kg": 50.0, "reps": 8},
+          {"day": "2026-12-10", "value": 50.0, "change": 25.0, "weight_kg": 50.0, "reps": 8},
+          {"day": "2026-12-17", "value": 50.0, "change": 25.0, "weight_kg": 50.0, "reps": 8}
+         ]
+        }
+       ]
+      },
+      {
+       "key": "28ae71a6-9c37-5b08-8b82-8df24f751ae7:classic",
+       "muscle": null,
+       "exercise": {"id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "muscle": "chest"},
+       "method": "classic",
+       "has_other_methods": false,
+       "workout": null,
+       "series": [
+        {
+         "indicator": "heaviest_weight",
+         "points": [
+          {"day": "2026-06-29", "value": 35.0, "change": 0.0, "weight_kg": 35.0, "reps": 8},
+          {"day": "2026-07-06", "value": 35.0, "change": 0.0, "weight_kg": 35.0, "reps": 8},
+          {"day": "2026-07-13", "value": 35.0, "change": 0.0, "weight_kg": 35.0, "reps": 8},
+          {"day": "2026-07-27", "value": 35.0, "change": 0.0, "weight_kg": 35.0, "reps": 8},
+          {"day": "2026-08-03", "value": 35.0, "change": 0.0, "weight_kg": 35.0, "reps": 8},
+          {"day": "2026-08-24", "value": 35.0, "change": 0.0, "weight_kg": 35.0, "reps": 8},
+          {"day": "2026-08-31", "value": 37.5, "change": 7.14, "weight_kg": 37.5, "reps": 8},
+          {"day": "2026-09-07", "value": 37.5, "change": 7.14, "weight_kg": 37.5, "reps": 8},
+          {"day": "2026-09-14", "value": 37.5, "change": 7.14, "weight_kg": 37.5, "reps": 8},
+          {"day": "2026-09-21", "value": 37.5, "change": 7.14, "weight_kg": 37.5, "reps": 8},
+          {"day": "2026-10-05", "value": 40.0, "change": 14.29, "weight_kg": 40.0, "reps": 8},
+          {"day": "2026-10-12", "value": 40.0, "change": 14.29, "weight_kg": 40.0, "reps": 8},
+          {"day": "2026-10-19", "value": 40.0, "change": 14.29, "weight_kg": 40.0, "reps": 8},
+          {"day": "2026-10-26", "value": 40.0, "change": 14.29, "weight_kg": 40.0, "reps": 8},
+          {"day": "2026-11-02", "value": 40.0, "change": 14.29, "weight_kg": 40.0, "reps": 8},
+          {"day": "2026-11-09", "value": 42.5, "change": 21.43, "weight_kg": 42.5, "reps": 8},
+          {"day": "2026-11-16", "value": 42.5, "change": 21.43, "weight_kg": 42.5, "reps": 8},
+          {"day": "2026-11-23", "value": 42.5, "change": 21.43, "weight_kg": 42.5, "reps": 8},
+          {"day": "2026-11-30", "value": 42.5, "change": 21.43, "weight_kg": 42.5, "reps": 8},
+          {"day": "2026-12-07", "value": 42.5, "change": 21.43, "weight_kg": 42.5, "reps": 8},
+          {"day": "2026-12-14", "value": 42.5, "change": 21.43, "weight_kg": 42.5, "reps": 8},
+          {"day": "2026-12-21", "value": 45.0, "change": 28.57, "weight_kg": 45.0, "reps": 8}
+         ]
+        }
+       ]
+      }
+     ],
+     "hidden_curves": 0,
+     "week": null
+    }
+   },
+   {
+    "id": "6f293778-9c06-5dfd-a010-209325507f9d",
+    "name": "Mes grands mouvements",
+    "exercises": [
+     {"id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "muscle": "chest"},
+     {"id": "ef131aa6-bf08-5faa-aeec-a58092eb18e6", "name": "Squat", "muscle": "quads"},
+     {"id": "59f766bd-722e-577d-8d26-04c78cb4b548", "name": "Soulevé de terre roumain", "muscle": "hamstrings"},
+     {"id": "fdfdc041-fc51-5f3d-9fd7-17573cfd29cb", "name": "Rowing barre", "muscle": "back"}
+    ],
+    "muscles": [],
+    "methods": [],
+    "workouts": [],
+    "indicators": ["estimated_strength"],
+    "split": "exercise",
+    "form": null,
+    "by": "week",
+    "unit": "percent",
+    "period": null,
+    "goal": null,
+    "points": true,
+    "trend": false,
+    "zero": false,
+    "colors": {},
+    "data": {
+     "period": "6m",
+     "starts_on": "2026-06-29",
+     "ends_on": "2026-12-24",
+     "split": "exercise",
+     "form": "line",
+     "by": "week",
+     "splits": ["method", "exercise"],
+     "forms": ["line", "bar"],
+     "methods": ["top_set", "back_off", "classic"],
+     "workouts": [
+      {"name": "Haut léger", "is_deleted": true},
+      {"name": "Jambes", "is_deleted": false},
+      {"name": "Pull", "is_deleted": false},
+      {"name": "Push", "is_deleted": false}
+     ],
+     "needs_choice": false,
+     "has_history": true,
+     "exercises_without_muscle": [],
+     "curves": [
+      {
+       "key": "28ae71a6-9c37-5b08-8b82-8df24f751ae7",
+       "muscle": null,
+       "exercise": {"id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "muscle": "chest"},
+       "method": "top_set",
+       "has_other_methods": true,
+       "workout": null,
+       "series": [
+        {
+         "indicator": "estimated_strength",
+         "points": [
+          {"day": "2026-06-29", "value": 53.833, "change": 0.0, "weight_kg": 47.5, "reps": 4},
+          {"day": "2026-07-06", "value": 55.417, "change": 2.94, "weight_kg": 47.5, "reps": 5},
+          {"day": "2026-07-13", "value": 55.417, "change": 2.94, "weight_kg": 47.5, "reps": 5},
+          {"day": "2026-07-20", "value": 57.0, "change": 5.88, "weight_kg": 47.5, "reps": 6},
+          {"day": "2026-07-27", "value": 56.667, "change": 5.26, "weight_kg": 50.0, "reps": 4},
+          {"day": "2026-08-03", "value": 58.333, "change": 8.36, "weight_kg": 50.0, "reps": 5},
+          {"day": "2026-08-24", "value": 56.667, "change": 5.26, "weight_kg": 50.0, "reps": 4},
+          {"day": "2026-08-31", "value": 61.25, "change": 13.78, "weight_kg": 52.5, "reps": 5},
+          {"day": "2026-09-07", "value": 61.25, "change": 13.78, "weight_kg": 52.5, "reps": 5},
+          {"day": "2026-09-21", "value": 62.333, "change": 15.79, "weight_kg": 55.0, "reps": 4},
+          {"day": "2026-09-28", "value": 64.167, "change": 19.2, "weight_kg": 55.0, "reps": 5},
+          {"day": "2026-10-05", "value": 61.25, "change": 13.78, "weight_kg": 52.5, "reps": 5},
+          {"day": "2026-10-12", "value": 66.0, "change": 22.6, "weight_kg": 55.0, "reps": 6},
+          {"day": "2026-10-19", "value": 65.167, "change": 21.05, "weight_kg": 57.5, "reps": 4},
+          {"day": "2026-10-26", "value": 67.083, "change": 24.61, "weight_kg": 57.5, "reps": 5},
+          {"day": "2026-11-02", "value": 67.083, "change": 24.61, "weight_kg": 57.5, "reps": 5},
+          {"day": "2026-11-09", "value": 69.0, "change": 28.17, "weight_kg": 57.5, "reps": 6},
+          {"day": "2026-11-16", "value": 68.0, "change": 26.32, "weight_kg": 60.0, "reps": 4},
+          {"day": "2026-11-23", "value": 70.0, "change": 30.03, "weight_kg": 60.0, "reps": 5},
+          {"day": "2026-11-30", "value": 70.0, "change": 30.03, "weight_kg": 60.0, "reps": 5},
+          {"day": "2026-12-07", "value": 72.0, "change": 33.75, "weight_kg": 60.0, "reps": 6},
+          {"day": "2026-12-14", "value": 70.833, "change": 31.58, "weight_kg": 62.5, "reps": 4}
+         ]
+        }
+       ]
+      },
+      {
+       "key": "ef131aa6-bf08-5faa-aeec-a58092eb18e6",
+       "muscle": null,
+       "exercise": {"id": "ef131aa6-bf08-5faa-aeec-a58092eb18e6", "name": "Squat", "muscle": "quads"},
+       "method": "top_set",
+       "has_other_methods": true,
+       "workout": null,
+       "series": [
+        {
+         "indicator": "estimated_strength",
+         "points": [
+          {"day": "2026-06-29", "value": 73.667, "change": 0.0, "weight_kg": 65.0, "reps": 4},
+          {"day": "2026-07-06", "value": 75.833, "change": 2.94, "weight_kg": 65.0, "reps": 5},
+          {"day": "2026-07-13", "value": 78.0, "change": 5.88, "weight_kg": 65.0, "reps": 6},
+          {"day": "2026-07-20", "value": 76.5, "change": 3.85, "weight_kg": 67.5, "reps": 4},
+          {"day": "2026-08-03", "value": 81.0, "change": 9.95, "weight_kg": 67.5, "reps": 6},
+          {"day": "2026-08-24", "value": 81.0, "change": 9.95, "weight_kg": 67.5, "reps": 6},
+          {"day": "2026-08-31", "value": 82.167, "change": 11.54, "weight_kg": 72.5, "reps": 4},
+          {"day": "2026-09-07", "value": 84.583, "change": 14.82, "weight_kg": 72.5, "reps": 5},
+          {"day": "2026-09-14", "value": 87.0, "change": 18.1, "weight_kg": 72.5, "reps": 6},
+          {"day": "2026-09-21", "value": 85.0, "change": 15.38, "weight_kg": 75.0, "reps": 4},
+          {"day": "2026-09-28", "value": 87.5, "change": 18.78, "weight_kg": 75.0, "reps": 5},
+          {"day": "2026-10-05", "value": 90.0, "change": 22.17, "weight_kg": 75.0, "reps": 6},
+          {"day": "2026-10-12", "value": 87.833, "change": 19.23, "weight_kg": 77.5, "reps": 4},
+          {"day": "2026-10-19", "value": 90.417, "change": 22.74, "weight_kg": 77.5, "reps": 5},
+          {"day": "2026-11-02", "value": 90.667, "change": 23.08, "weight_kg": 80.0, "reps": 4},
+          {"day": "2026-11-09", "value": 93.333, "change": 26.7, "weight_kg": 80.0, "reps": 5},
+          {"day": "2026-11-16", "value": 96.0, "change": 30.32, "weight_kg": 80.0, "reps": 6},
+          {"day": "2026-11-23", "value": 93.5, "change": 26.92, "weight_kg": 82.5, "reps": 4},
+          {"day": "2026-11-30", "value": 96.25, "change": 30.66, "weight_kg": 82.5, "reps": 5},
+          {"day": "2026-12-07", "value": 99.0, "change": 34.39, "weight_kg": 82.5, "reps": 6},
+          {"day": "2026-12-14", "value": 96.333, "change": 30.77, "weight_kg": 85.0, "reps": 4}
+         ]
+        }
+       ]
+      },
+      {
+       "key": "59f766bd-722e-577d-8d26-04c78cb4b548",
+       "muscle": null,
+       "exercise": {"id": "59f766bd-722e-577d-8d26-04c78cb4b548", "name": "Soulevé de terre roumain", "muscle": "hamstrings"},
+       "method": "classic",
+       "has_other_methods": false,
+       "workout": null,
+       "series": [
+        {
+         "indicator": "estimated_strength",
+         "points": [
+          {"day": "2026-06-29", "value": 56.667, "change": 0.0, "weight_kg": 42.5, "reps": 10},
+          {"day": "2026-07-06", "value": 56.667, "change": 0.0, "weight_kg": 42.5, "reps": 10},
+          {"day": "2026-07-13", "value": 56.667, "change": 0.0, "weight_kg": 42.5, "reps": 10},
+          {"day": "2026-07-20", "value": 56.667, "change": 0.0, "weight_kg": 42.5, "reps": 10},
+          {"day": "2026-08-03", "value": 56.667, "change": 0.0, "weight_kg": 42.5, "reps": 10},
+          {"day": "2026-08-24", "value": 56.667, "change": 0.0, "weight_kg": 42.5, "reps": 10},
+          {"day": "2026-08-31", "value": 60.0, "change": 5.88, "weight_kg": 45.0, "reps": 10},
+          {"day": "2026-09-07", "value": 60.0, "change": 5.88, "weight_kg": 45.0, "reps": 10},
+          {"day": "2026-09-14", "value": 63.333, "change": 11.76, "weight_kg": 47.5, "reps": 10},
+          {"day": "2026-09-21", "value": 63.333, "change": 11.76, "weight_kg": 47.5, "reps": 10},
+          {"day": "2026-09-28", "value": 63.333, "change": 11.76, "weight_kg": 47.5, "reps": 10},
+          {"day": "2026-10-05", "value": 63.333, "change": 11.76, "weight_kg": 47.5, "reps": 10},
+          {"day": "2026-10-12", "value": 63.333, "change": 11.76, "weight_kg": 47.5, "reps": 10},
+          {"day": "2026-10-19", "value": 66.667, "change": 17.65, "weight_kg": 50.0, "reps": 10},
+          {"day": "2026-11-02", "value": 66.667, "change": 17.65, "weight_kg": 50.0, "reps": 10},
+          {"day": "2026-11-09", "value": 66.667, "change": 17.65, "weight_kg": 50.0, "reps": 10},
+          {"day": "2026-11-16", "value": 66.667, "change": 17.65, "weight_kg": 50.0, "reps": 10},
+          {"day": "2026-11-23", "value": 70.0, "change": 23.53, "weight_kg": 52.5, "reps": 10},
+          {"day": "2026-11-30", "value": 70.0, "change": 23.53, "weight_kg": 52.5, "reps": 10},
+          {"day": "2026-12-07", "value": 70.0, "change": 23.53, "weight_kg": 52.5, "reps": 10},
+          {"day": "2026-12-14", "value": 70.0, "change": 23.53, "weight_kg": 52.5, "reps": 10}
+         ]
+        }
+       ]
+      },
+      {
+       "key": "fdfdc041-fc51-5f3d-9fd7-17573cfd29cb",
+       "muscle": null,
+       "exercise": {"id": "fdfdc041-fc51-5f3d-9fd7-17573cfd29cb", "name": "Rowing barre", "muscle": "back"},
+       "method": "classic",
+       "has_other_methods": false,
+       "workout": null,
+       "series": [
+        {
+         "indicator": "estimated_strength",
+         "points": [
+          {"day": "2026-06-29", "value": 43.333, "change": 0.0, "weight_kg": 32.5, "reps": 10},
+          {"day": "2026-07-06", "value": 43.333, "change": 0.0, "weight_kg": 32.5, "reps": 10},
+          {"day": "2026-07-13", "value": 43.333, "change": 0.0, "weight_kg": 32.5, "reps": 10},
+          {"day": "2026-07-20", "value": 43.333, "change": 0.0, "weight_kg": 32.5, "reps": 10},
+          {"day": "2026-07-27", "value": 43.333, "change": 0.0, "weight_kg": 32.5, "reps": 10},
+          {"day": "2026-08-03", "value": 43.333, "change": 0.0, "weight_kg": 32.5, "reps": 10},
+          {"day": "2026-08-24", "value": 43.333, "change": 0.0, "weight_kg": 32.5, "reps": 10},
+          {"day": "2026-08-31", "value": 46.667, "change": 7.69, "weight_kg": 35.0, "reps": 10},
+          {"day": "2026-09-14", "value": 46.667, "change": 7.69, "weight_kg": 35.0, "reps": 10},
+          {"day": "2026-09-21", "value": 50.0, "change": 15.38, "weight_kg": 37.5, "reps": 10},
+          {"day": "2026-09-28", "value": 50.0, "change": 15.38, "weight_kg": 37.5, "reps": 10},
+          {"day": "2026-10-05", "value": 50.0, "change": 15.38, "weight_kg": 37.5, "reps": 10},
+          {"day": "2026-10-12", "value": 50.0, "change": 15.38, "weight_kg": 37.5, "reps": 10},
+          {"day": "2026-10-19", "value": 50.0, "change": 15.38, "weight_kg": 37.5, "reps": 10},
+          {"day": "2026-10-26", "value": 50.0, "change": 15.38, "weight_kg": 37.5, "reps": 10},
+          {"day": "2026-11-09", "value": 53.333, "change": 23.08, "weight_kg": 40.0, "reps": 10},
+          {"day": "2026-11-16", "value": 53.333, "change": 23.08, "weight_kg": 40.0, "reps": 10},
+          {"day": "2026-11-23", "value": 53.333, "change": 23.08, "weight_kg": 40.0, "reps": 10},
+          {"day": "2026-11-30", "value": 53.333, "change": 23.08, "weight_kg": 40.0, "reps": 10},
+          {"day": "2026-12-07", "value": 53.333, "change": 23.08, "weight_kg": 40.0, "reps": 10},
+          {"day": "2026-12-14", "value": 56.667, "change": 30.77, "weight_kg": 42.5, "reps": 10},
+          {"day": "2026-12-21", "value": 56.667, "change": 30.77, "weight_kg": 42.5, "reps": 10}
+         ]
+        }
+       ]
+      }
+     ],
+     "hidden_curves": 0,
+     "week": null
+    }
+   },
+   {
+    "id": "0df6422b-0998-5c60-a18d-cf94b7906cc2",
+    "name": "Volume de la semaine",
+    "exercises": [],
+    "muscles": [],
+    "methods": [],
+    "workouts": [],
+    "indicators": ["volume"],
+    "split": null,
+    "form": "week",
+    "by": null,
+    "unit": "real",
+    "period": null,
+    "goal": null,
+    "points": true,
+    "trend": false,
+    "zero": false,
+    "colors": {},
+    "data": {
+     "period": "6m",
+     "starts_on": "2026-06-29",
+     "ends_on": "2026-12-24",
+     "split": "muscle",
+     "form": "week",
+     "by": "week",
+     "splits": ["method", "exercise", "muscle", "workout", "all"],
+     "forms": ["line", "bar", "week"],
+     "methods": ["top_set", "back_off", "classic", "drop_set", "bi_set", "superset", "circuit"],
+     "workouts": [
+      {"name": "Circuit express", "is_deleted": false},
+      {"name": "Haut léger", "is_deleted": true},
+      {"name": "Jambes", "is_deleted": false},
+      {"name": "Pull", "is_deleted": false},
+      {"name": "Push", "is_deleted": false}
+     ],
+     "needs_choice": false,
+     "has_history": true,
+     "exercises_without_muscle": [],
+     "curves": [],
+     "hidden_curves": 0,
+     "week": {
+      "starts_on": "2026-12-21",
+      "has_earlier": true,
+      "muscles": [
+       {"muscle": "chest", "sets": 4, "usual_sets": 10.32, "exercises": [{"name": "Développé couché", "sets": 4}]},
+       {"muscle": "back", "sets": 8, "usual_sets": 6.72, "exercises": [{"name": "Rowing barre", "sets": 4}, {"name": "Tractions", "sets": 4}]},
+       {"muscle": "shoulders", "sets": 3, "usual_sets": 11.32, "exercises": [{"name": "Élévations latérales", "sets": 3}]},
+       {"muscle": "biceps", "sets": 3, "usual_sets": 2.52, "exercises": [{"name": "Curl haltères", "sets": 3}]},
+       {"muscle": "triceps", "sets": 3, "usual_sets": 7.8, "exercises": [{"name": "Extension triceps", "sets": 3}]},
+       {"muscle": "abs", "sets": 0, "usual_sets": 3.44, "exercises": []},
+       {"muscle": "quads", "sets": 0, "usual_sets": 7.52, "exercises": []},
+       {"muscle": "hamstrings", "sets": 0, "usual_sets": 5.88, "exercises": []},
+       {"muscle": "glutes", "sets": 0, "usual_sets": 1.6, "exercises": []},
+       {"muscle": "calves", "sets": 0, "usual_sets": 3.36, "exercises": []}
+      ]
+     }
+    }
+   },
+   {
+    "id": "483be75c-ca02-5cd8-b7c5-9c2a0a8807a8",
+    "name": "Squat, poids et répétitions",
+    "exercises": [{"id": "ef131aa6-bf08-5faa-aeec-a58092eb18e6", "name": "Squat", "muscle": "quads"}],
+    "muscles": [],
+    "methods": ["top_set"],
+    "workouts": [],
+    "indicators": ["heaviest_weight", "best_set_reps"],
+    "split": null,
+    "form": null,
+    "by": null,
+    "unit": "real",
+    "period": null,
+    "goal": null,
+    "points": true,
+    "trend": false,
+    "zero": false,
+    "colors": {},
+    "data": {
+     "period": "6m",
+     "starts_on": "2026-06-29",
+     "ends_on": "2026-12-24",
+     "split": "method",
+     "form": "line",
+     "by": "session",
+     "splits": ["method", "exercise", "workout"],
+     "forms": ["line", "bar"],
+     "methods": ["top_set", "back_off"],
+     "workouts": [{"name": "Jambes", "is_deleted": false}],
+     "needs_choice": false,
+     "has_history": true,
+     "exercises_without_muscle": [],
+     "curves": [
+      {
+       "key": "ef131aa6-bf08-5faa-aeec-a58092eb18e6:top_set",
+       "muscle": null,
+       "exercise": {"id": "ef131aa6-bf08-5faa-aeec-a58092eb18e6", "name": "Squat", "muscle": "quads"},
+       "method": "top_set",
+       "has_other_methods": false,
+       "workout": null,
+       "series": [
+        {
+         "indicator": "heaviest_weight",
+         "points": [
+          {"day": "2026-07-04", "value": 65.0, "change": 0.0, "weight_kg": 65.0, "reps": 4},
+          {"day": "2026-07-11", "value": 65.0, "change": 0.0, "weight_kg": 65.0, "reps": 5},
+          {"day": "2026-07-18", "value": 65.0, "change": 0.0, "weight_kg": 65.0, "reps": 6},
+          {"day": "2026-07-25", "value": 67.5, "change": 3.85, "weight_kg": 67.5, "reps": 4},
+          {"day": "2026-08-08", "value": 67.5, "change": 3.85, "weight_kg": 67.5, "reps": 6},
+          {"day": "2026-08-29", "value": 67.5, "change": 3.85, "weight_kg": 67.5, "reps": 6},
+          {"day": "2026-09-05", "value": 72.5, "change": 11.54, "weight_kg": 72.5, "reps": 4},
+          {"day": "2026-09-12", "value": 72.5, "change": 11.54, "weight_kg": 72.5, "reps": 5},
+          {"day": "2026-09-19", "value": 72.5, "change": 11.54, "weight_kg": 72.5, "reps": 6},
+          {"day": "2026-09-26", "value": 75.0, "change": 15.38, "weight_kg": 75.0, "reps": 4},
+          {"day": "2026-10-03", "value": 75.0, "change": 15.38, "weight_kg": 75.0, "reps": 5},
+          {"day": "2026-10-10", "value": 75.0, "change": 15.38, "weight_kg": 75.0, "reps": 6},
+          {"day": "2026-10-17", "value": 77.5, "change": 19.23, "weight_kg": 77.5, "reps": 4},
+          {"day": "2026-10-24", "value": 77.5, "change": 19.23, "weight_kg": 77.5, "reps": 5},
+          {"day": "2026-11-07", "value": 80.0, "change": 23.08, "weight_kg": 80.0, "reps": 4},
+          {"day": "2026-11-14", "value": 80.0, "change": 23.08, "weight_kg": 80.0, "reps": 5},
+          {"day": "2026-11-21", "value": 80.0, "change": 23.08, "weight_kg": 80.0, "reps": 6},
+          {"day": "2026-11-28", "value": 82.5, "change": 26.92, "weight_kg": 82.5, "reps": 4},
+          {"day": "2026-12-05", "value": 82.5, "change": 26.92, "weight_kg": 82.5, "reps": 5},
+          {"day": "2026-12-12", "value": 82.5, "change": 26.92, "weight_kg": 82.5, "reps": 6},
+          {"day": "2026-12-19", "value": 85.0, "change": 30.77, "weight_kg": 85.0, "reps": 4}
+         ]
+        },
+        {
+         "indicator": "best_set_reps",
+         "points": [
+          {"day": "2026-07-04", "value": 4.0, "change": 0.0, "weight_kg": 65.0, "reps": 4},
+          {"day": "2026-07-11", "value": 5.0, "change": 25.0, "weight_kg": 65.0, "reps": 5},
+          {"day": "2026-07-18", "value": 6.0, "change": 50.0, "weight_kg": 65.0, "reps": 6},
+          {"day": "2026-07-25", "value": 4.0, "change": 0.0, "weight_kg": 67.5, "reps": 4},
+          {"day": "2026-08-08", "value": 6.0, "change": 50.0, "weight_kg": 67.5, "reps": 6},
+          {"day": "2026-08-29", "value": 6.0, "change": 50.0, "weight_kg": 67.5, "reps": 6},
+          {"day": "2026-09-05", "value": 4.0, "change": 0.0, "weight_kg": 72.5, "reps": 4},
+          {"day": "2026-09-12", "value": 5.0, "change": 25.0, "weight_kg": 72.5, "reps": 5},
+          {"day": "2026-09-19", "value": 6.0, "change": 50.0, "weight_kg": 72.5, "reps": 6},
+          {"day": "2026-09-26", "value": 4.0, "change": 0.0, "weight_kg": 75.0, "reps": 4},
+          {"day": "2026-10-03", "value": 5.0, "change": 25.0, "weight_kg": 75.0, "reps": 5},
+          {"day": "2026-10-10", "value": 6.0, "change": 50.0, "weight_kg": 75.0, "reps": 6},
+          {"day": "2026-10-17", "value": 4.0, "change": 0.0, "weight_kg": 77.5, "reps": 4},
+          {"day": "2026-10-24", "value": 5.0, "change": 25.0, "weight_kg": 77.5, "reps": 5},
+          {"day": "2026-11-07", "value": 4.0, "change": 0.0, "weight_kg": 80.0, "reps": 4},
+          {"day": "2026-11-14", "value": 5.0, "change": 25.0, "weight_kg": 80.0, "reps": 5},
+          {"day": "2026-11-21", "value": 6.0, "change": 50.0, "weight_kg": 80.0, "reps": 6},
+          {"day": "2026-11-28", "value": 4.0, "change": 0.0, "weight_kg": 82.5, "reps": 4},
+          {"day": "2026-12-05", "value": 5.0, "change": 25.0, "weight_kg": 82.5, "reps": 5},
+          {"day": "2026-12-12", "value": 6.0, "change": 50.0, "weight_kg": 82.5, "reps": 6},
+          {"day": "2026-12-19", "value": 4.0, "change": 0.0, "weight_kg": 85.0, "reps": 4}
+         ]
+        }
+       ]
+      }
+     ],
+     "hidden_curves": 0,
+     "week": null
+    }
+   }
+  ],
+  "volumeWithoutMuscles": {
+   "id": "0df6422b-0998-5c60-a18d-cf94b7906cc2",
+   "name": "Volume de la semaine",
+   "exercises": [],
+   "muscles": [],
+   "methods": [],
+   "workouts": [],
+   "indicators": ["volume"],
+   "split": null,
+   "form": "week",
+   "by": null,
+   "unit": "real",
+   "period": null,
+   "goal": null,
+   "points": true,
+   "trend": false,
+   "zero": false,
+   "colors": {},
+   "data": {
+    "period": "12w",
+    "starts_on": "2026-10-05",
+    "ends_on": "2026-12-24",
+    "split": "muscle",
+    "form": "week",
+    "by": "week",
+    "splits": ["method", "exercise", "muscle", "workout", "all"],
+    "forms": ["line", "bar", "week"],
+    "methods": ["top_set", "back_off", "classic", "drop_set", "bi_set", "superset", "circuit"],
+    "workouts": [
+     {"name": "Circuit express", "is_deleted": false},
+     {"name": "Haut léger", "is_deleted": true},
+     {"name": "Jambes", "is_deleted": false},
+     {"name": "Pull", "is_deleted": false},
+     {"name": "Push", "is_deleted": false}
+    ],
+    "needs_choice": false,
+    "has_history": true,
+    "exercises_without_muscle": [
+     {"id": "1c4dd0b6-582e-5edb-bfc8-601b45298bca", "name": "Curl haltères", "muscle": null},
+     {"id": "ac656b8c-a11d-5773-992d-83d0702a638c", "name": "Dips sur banc", "muscle": null},
+     {"id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "muscle": null},
+     {"id": "a1e6cff1-2fcd-589b-b4b8-511f9004326c", "name": "Développé militaire", "muscle": null},
+     {"id": "895dae4c-9e0b-56c1-863f-c0c419785ae9", "name": "Extension triceps", "muscle": null},
+     {"id": "796ede7f-1070-5a20-9970-47336f9fadfa", "name": "Extension triceps à la poulie", "muscle": null},
+     {"id": "c312d8a8-ce77-5884-92ff-473cc2653a9a", "name": "Fentes", "muscle": null},
+     {"id": "be0ac04d-26bd-5447-91de-7b35c2799b25", "name": "Gainage dynamique", "muscle": null},
+     {"id": "81280dcc-34e5-5da6-8590-1b88cb794704", "name": "Kettlebell swing", "muscle": null},
+     {"id": "c8869220-535a-5f32-96a1-a18343e12e8d", "name": "Leg curl", "muscle": null},
+     {"id": "b280be68-c631-5561-98c4-00bf99623444", "name": "Leg extension", "muscle": null},
+     {"id": "0170bd33-f492-5a6f-9876-ffcef5813ab0", "name": "Mollets debout", "muscle": null},
+     {"id": "b93514cd-9c9a-5e92-8b95-6aa029d6d524", "name": "Pompes", "muscle": null},
+     {"id": "2dca44ed-8986-57e6-bdc3-2b1b841b8c2e", "name": "Relevés de jambes", "muscle": null},
+     {"id": "fdfdc041-fc51-5f3d-9fd7-17573cfd29cb", "name": "Rowing barre", "muscle": null},
+     {"id": "59f766bd-722e-577d-8d26-04c78cb4b548", "name": "Soulevé de terre roumain", "muscle": null},
+     {"id": "ef131aa6-bf08-5faa-aeec-a58092eb18e6", "name": "Squat", "muscle": null},
+     {"id": "20ad987c-7738-5580-a4eb-c4605d86d1a6", "name": "Squat sauté", "muscle": null},
+     {"id": "5af27ef4-f003-52e0-a601-d7189d0ca3c5", "name": "Tractions", "muscle": null},
+     {"id": "6ca7761e-3c95-5c53-8378-a23e3594038b", "name": "Élévations frontales", "muscle": null},
+     {"id": "11a2c650-f456-5e27-8576-04983d23c948", "name": "Élévations latérales", "muscle": null}
+    ],
+    "curves": [],
+    "hidden_curves": 0,
+    "week": {"starts_on": "2026-12-21", "has_earlier": true, "muscles": []}
+   }
+  }
+ },
+ "chartPreviews": {
+  "methods": {
+   "period": "12w",
+   "starts_on": "2026-10-05",
+   "ends_on": "2026-12-24",
+   "split": "method",
+   "form": "line",
+   "by": "session",
+   "splits": ["method", "exercise", "workout"],
+   "forms": ["line", "bar"],
+   "methods": ["top_set", "back_off", "classic"],
+   "workouts": [{"name": "Haut léger", "is_deleted": true}, {"name": "Push", "is_deleted": false}],
+   "needs_choice": false,
+   "has_history": true,
+   "exercises_without_muscle": [],
+   "curves": [
+    {
+     "key": "28ae71a6-9c37-5b08-8b82-8df24f751ae7:top_set",
+     "muscle": null,
+     "exercise": {"id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "muscle": "chest"},
+     "method": "top_set",
+     "has_other_methods": false,
+     "workout": null,
+     "series": [
+      {
+       "indicator": "heaviest_weight",
+       "points": [
+        {"day": "2026-10-08", "value": 52.5, "change": 0.0, "weight_kg": 52.5, "reps": 5},
+        {"day": "2026-10-15", "value": 55.0, "change": 4.76, "weight_kg": 55.0, "reps": 6},
+        {"day": "2026-10-22", "value": 57.5, "change": 9.52, "weight_kg": 57.5, "reps": 4},
+        {"day": "2026-10-29", "value": 57.5, "change": 9.52, "weight_kg": 57.5, "reps": 5},
+        {"day": "2026-11-05", "value": 57.5, "change": 9.52, "weight_kg": 57.5, "reps": 5},
+        {"day": "2026-11-12", "value": 57.5, "change": 9.52, "weight_kg": 57.5, "reps": 6},
+        {"day": "2026-11-19", "value": 60.0, "change": 14.29, "weight_kg": 60.0, "reps": 4},
+        {"day": "2026-11-26", "value": 60.0, "change": 14.29, "weight_kg": 60.0, "reps": 5},
+        {"day": "2026-12-03", "value": 60.0, "change": 14.29, "weight_kg": 60.0, "reps": 5},
+        {"day": "2026-12-10", "value": 60.0, "change": 14.29, "weight_kg": 60.0, "reps": 6},
+        {"day": "2026-12-17", "value": 62.5, "change": 19.05, "weight_kg": 62.5, "reps": 4}
+       ]
+      }
+     ]
+    },
+    {
+     "key": "28ae71a6-9c37-5b08-8b82-8df24f751ae7:back_off",
+     "muscle": null,
+     "exercise": {"id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "muscle": "chest"},
+     "method": "back_off",
+     "has_other_methods": false,
+     "workout": null,
+     "series": [
+      {
+       "indicator": "heaviest_weight",
+       "points": [
+        {"day": "2026-10-08", "value": 45.0, "change": 0.0, "weight_kg": 45.0, "reps": 8},
+        {"day": "2026-10-15", "value": 45.0, "change": 0.0, "weight_kg": 45.0, "reps": 8},
+        {"day": "2026-10-22", "value": 45.0, "change": 0.0, "weight_kg": 45.0, "reps": 8},
+        {"day": "2026-10-29", "value": 47.5, "change": 5.56, "weight_kg": 47.5, "reps": 8},
+        {"day": "2026-11-05", "value": 47.5, "change": 5.56, "weight_kg": 47.5, "reps": 8},
+        {"day": "2026-11-12", "value": 47.5, "change": 5.56, "weight_kg": 47.5, "reps": 8},
+        {"day": "2026-11-19", "value": 47.5, "change": 5.56, "weight_kg": 47.5, "reps": 8},
+        {"day": "2026-11-26", "value": 47.5, "change": 5.56, "weight_kg": 47.5, "reps": 8},
+        {"day": "2026-12-03", "value": 50.0, "change": 11.11, "weight_kg": 50.0, "reps": 8},
+        {"day": "2026-12-10", "value": 50.0, "change": 11.11, "weight_kg": 50.0, "reps": 8},
+        {"day": "2026-12-17", "value": 50.0, "change": 11.11, "weight_kg": 50.0, "reps": 8}
+       ]
+      }
+     ]
+    },
+    {
+     "key": "28ae71a6-9c37-5b08-8b82-8df24f751ae7:classic",
+     "muscle": null,
+     "exercise": {"id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "muscle": "chest"},
+     "method": "classic",
+     "has_other_methods": false,
+     "workout": null,
+     "series": [
+      {
+       "indicator": "heaviest_weight",
+       "points": [
+        {"day": "2026-10-05", "value": 40.0, "change": 0.0, "weight_kg": 40.0, "reps": 8},
+        {"day": "2026-10-12", "value": 40.0, "change": 0.0, "weight_kg": 40.0, "reps": 8},
+        {"day": "2026-10-19", "value": 40.0, "change": 0.0, "weight_kg": 40.0, "reps": 8},
+        {"day": "2026-10-26", "value": 40.0, "change": 0.0, "weight_kg": 40.0, "reps": 8},
+        {"day": "2026-11-02", "value": 40.0, "change": 0.0, "weight_kg": 40.0, "reps": 8},
+        {"day": "2026-11-09", "value": 42.5, "change": 6.25, "weight_kg": 42.5, "reps": 8},
+        {"day": "2026-11-16", "value": 42.5, "change": 6.25, "weight_kg": 42.5, "reps": 8},
+        {"day": "2026-11-23", "value": 42.5, "change": 6.25, "weight_kg": 42.5, "reps": 8},
+        {"day": "2026-11-30", "value": 42.5, "change": 6.25, "weight_kg": 42.5, "reps": 8},
+        {"day": "2026-12-07", "value": 42.5, "change": 6.25, "weight_kg": 42.5, "reps": 8},
+        {"day": "2026-12-14", "value": 42.5, "change": 6.25, "weight_kg": 42.5, "reps": 8},
+        {"day": "2026-12-21", "value": 45.0, "change": 12.5, "weight_kg": 45.0, "reps": 8}
+       ]
+      }
+     ]
+    }
+   ],
+   "hidden_curves": 0,
+   "week": null
+  },
+  "compare": {
+   "period": "12w",
+   "starts_on": "2026-10-05",
+   "ends_on": "2026-12-24",
+   "split": "exercise",
+   "form": "line",
+   "by": "week",
+   "splits": ["method", "exercise"],
+   "forms": ["line", "bar"],
+   "methods": ["top_set", "back_off", "classic"],
+   "workouts": [{"name": "Haut léger", "is_deleted": true}, {"name": "Jambes", "is_deleted": false}, {"name": "Push", "is_deleted": false}],
+   "needs_choice": false,
+   "has_history": true,
+   "exercises_without_muscle": [],
+   "curves": [
+    {
+     "key": "28ae71a6-9c37-5b08-8b82-8df24f751ae7",
+     "muscle": null,
+     "exercise": {"id": "28ae71a6-9c37-5b08-8b82-8df24f751ae7", "name": "Développé couché", "muscle": "chest"},
+     "method": "top_set",
+     "has_other_methods": true,
+     "workout": null,
+     "series": [
+      {
+       "indicator": "estimated_strength",
+       "points": [
+        {"day": "2026-10-05", "value": 61.25, "change": 0.0, "weight_kg": 52.5, "reps": 5},
+        {"day": "2026-10-12", "value": 66.0, "change": 7.76, "weight_kg": 55.0, "reps": 6},
+        {"day": "2026-10-19", "value": 65.167, "change": 6.39, "weight_kg": 57.5, "reps": 4},
+        {"day": "2026-10-26", "value": 67.083, "change": 9.52, "weight_kg": 57.5, "reps": 5},
+        {"day": "2026-11-02", "value": 67.083, "change": 9.52, "weight_kg": 57.5, "reps": 5},
+        {"day": "2026-11-09", "value": 69.0, "change": 12.65, "weight_kg": 57.5, "reps": 6},
+        {"day": "2026-11-16", "value": 68.0, "change": 11.02, "weight_kg": 60.0, "reps": 4},
+        {"day": "2026-11-23", "value": 70.0, "change": 14.29, "weight_kg": 60.0, "reps": 5},
+        {"day": "2026-11-30", "value": 70.0, "change": 14.29, "weight_kg": 60.0, "reps": 5},
+        {"day": "2026-12-07", "value": 72.0, "change": 17.55, "weight_kg": 60.0, "reps": 6},
+        {"day": "2026-12-14", "value": 70.833, "change": 15.65, "weight_kg": 62.5, "reps": 4}
+       ]
+      }
+     ]
+    },
+    {
+     "key": "ef131aa6-bf08-5faa-aeec-a58092eb18e6",
+     "muscle": null,
+     "exercise": {"id": "ef131aa6-bf08-5faa-aeec-a58092eb18e6", "name": "Squat", "muscle": "quads"},
+     "method": "top_set",
+     "has_other_methods": true,
+     "workout": null,
+     "series": [
+      {
+       "indicator": "estimated_strength",
+       "points": [
+        {"day": "2026-10-05", "value": 90.0, "change": 0.0, "weight_kg": 75.0, "reps": 6},
+        {"day": "2026-10-12", "value": 87.833, "change": -2.41, "weight_kg": 77.5, "reps": 4},
+        {"day": "2026-10-19", "value": 90.417, "change": 0.46, "weight_kg": 77.5, "reps": 5},
+        {"day": "2026-11-02", "value": 90.667, "change": 0.74, "weight_kg": 80.0, "reps": 4},
+        {"day": "2026-11-09", "value": 93.333, "change": 3.7, "weight_kg": 80.0, "reps": 5},
+        {"day": "2026-11-16", "value": 96.0, "change": 6.67, "weight_kg": 80.0, "reps": 6},
+        {"day": "2026-11-23", "value": 93.5, "change": 3.89, "weight_kg": 82.5, "reps": 4},
+        {"day": "2026-11-30", "value": 96.25, "change": 6.94, "weight_kg": 82.5, "reps": 5},
+        {"day": "2026-12-07", "value": 99.0, "change": 10.0, "weight_kg": 82.5, "reps": 6},
+        {"day": "2026-12-14", "value": 96.333, "change": 7.04, "weight_kg": 85.0, "reps": 4}
+       ]
+      }
+     ]
+    },
+    {
+     "key": "59f766bd-722e-577d-8d26-04c78cb4b548",
+     "muscle": null,
+     "exercise": {"id": "59f766bd-722e-577d-8d26-04c78cb4b548", "name": "Soulevé de terre roumain", "muscle": "hamstrings"},
+     "method": "classic",
+     "has_other_methods": false,
+     "workout": null,
+     "series": [
+      {
+       "indicator": "estimated_strength",
+       "points": [
+        {"day": "2026-10-05", "value": 63.333, "change": 0.0, "weight_kg": 47.5, "reps": 10},
+        {"day": "2026-10-12", "value": 63.333, "change": 0.0, "weight_kg": 47.5, "reps": 10},
+        {"day": "2026-10-19", "value": 66.667, "change": 5.26, "weight_kg": 50.0, "reps": 10},
+        {"day": "2026-11-02", "value": 66.667, "change": 5.26, "weight_kg": 50.0, "reps": 10},
+        {"day": "2026-11-09", "value": 66.667, "change": 5.26, "weight_kg": 50.0, "reps": 10},
+        {"day": "2026-11-16", "value": 66.667, "change": 5.26, "weight_kg": 50.0, "reps": 10},
+        {"day": "2026-11-23", "value": 70.0, "change": 10.53, "weight_kg": 52.5, "reps": 10},
+        {"day": "2026-11-30", "value": 70.0, "change": 10.53, "weight_kg": 52.5, "reps": 10},
+        {"day": "2026-12-07", "value": 70.0, "change": 10.53, "weight_kg": 52.5, "reps": 10},
+        {"day": "2026-12-14", "value": 70.0, "change": 10.53, "weight_kg": 52.5, "reps": 10}
+       ]
+      }
+     ]
+    }
+   ],
+   "hidden_curves": 0,
+   "week": null
+  },
+  "two": {
+   "period": "12w",
+   "starts_on": "2026-10-05",
+   "ends_on": "2026-12-24",
+   "split": "muscle",
+   "form": "line",
+   "by": "week",
+   "splits": ["method", "exercise", "muscle", "workout", "all"],
+   "forms": ["line", "bar"],
+   "methods": ["top_set", "back_off", "classic", "circuit"],
+   "workouts": [{"name": "Circuit express", "is_deleted": false}, {"name": "Haut léger", "is_deleted": true}, {"name": "Push", "is_deleted": false}],
+   "needs_choice": false,
+   "has_history": true,
+   "exercises_without_muscle": [],
+   "curves": [
+    {
+     "key": "muscle:chest",
+     "muscle": "chest",
+     "exercise": null,
+     "method": null,
+     "has_other_methods": false,
+     "workout": null,
+     "series": [
+      {
+       "indicator": "volume",
+       "points": [
+        {"day": "2026-10-05", "value": 15.0, "change": 0.0, "weight_kg": null, "reps": null},
+        {"day": "2026-10-12", "value": 11.0, "change": -26.67, "weight_kg": null, "reps": null},
+        {"day": "2026-10-19", "value": 11.0, "change": -26.67, "weight_kg": null, "reps": null},
+        {"day": "2026-10-26", "value": 11.0, "change": -26.67, "weight_kg": null, "reps": null},
+        {"day": "2026-11-02", "value": 15.0, "change": 0.0, "weight_kg": null, "reps": null},
+        {"day": "2026-11-09", "value": 11.0, "change": -26.67, "weight_kg": null, "reps": null},
+        {"day": "2026-11-16", "value": 11.0, "change": -26.67, "weight_kg": null, "reps": null},
+        {"day": "2026-11-23", "value": 11.0, "change": -26.67, "weight_kg": null, "reps": null},
+        {"day": "2026-11-30", "value": 15.0, "change": 0.0, "weight_kg": null, "reps": null},
+        {"day": "2026-12-07", "value": 11.0, "change": -26.67, "weight_kg": null, "reps": null},
+        {"day": "2026-12-14", "value": 11.0, "change": -26.67, "weight_kg": null, "reps": null}
+       ]
+      },
+      {
+       "indicator": "intensity",
+       "points": [
+        {"day": "2026-10-05", "value": 67.695, "change": 0.0, "weight_kg": null, "reps": null},
+        {"day": "2026-10-12", "value": 67.154, "change": -0.8, "weight_kg": null, "reps": null},
+        {"day": "2026-10-19", "value": 66.761, "change": -1.38, "weight_kg": null, "reps": null},
+        {"day": "2026-10-26", "value": 67.57, "change": -0.18, "weight_kg": null, "reps": null},
+        {"day": "2026-11-02", "value": 67.081, "change": -0.91, "weight_kg": null, "reps": null},
+        {"day": "2026-11-09", "value": 67.909, "change": 0.32, "weight_kg": null, "reps": null},
+        {"day": "2026-11-16", "value": 67.482, "change": -0.31, "weight_kg": null, "reps": null},
+        {"day": "2026-11-23", "value": 66.958, "change": -1.09, "weight_kg": null, "reps": null},
+        {"day": "2026-11-30", "value": 67.857, "change": 0.24, "weight_kg": null, "reps": null},
+        {"day": "2026-12-07", "value": 66.815, "change": -1.3, "weight_kg": null, "reps": null},
+        {"day": "2026-12-14", "value": 66.406, "change": -1.9, "weight_kg": null, "reps": null}
+       ]
+      }
+     ]
+    }
+   ],
+   "hidden_curves": 0,
+   "week": null
+  },
+  "volume": {
+   "period": "12w",
+   "starts_on": "2026-10-05",
+   "ends_on": "2026-12-24",
+   "split": "muscle",
+   "form": "week",
+   "by": "week",
+   "splits": ["method", "exercise", "muscle", "workout", "all"],
+   "forms": ["line", "bar", "week"],
+   "methods": ["top_set", "back_off", "classic", "drop_set", "bi_set", "superset", "circuit"],
+   "workouts": [
+    {"name": "Circuit express", "is_deleted": false},
+    {"name": "Haut léger", "is_deleted": true},
+    {"name": "Jambes", "is_deleted": false},
+    {"name": "Pull", "is_deleted": false},
+    {"name": "Push", "is_deleted": false}
+   ],
+   "needs_choice": false,
+   "has_history": true,
+   "exercises_without_muscle": [],
+   "curves": [],
+   "hidden_curves": 0,
+   "week": {
+    "starts_on": "2026-12-21",
+    "has_earlier": true,
+    "muscles": [
+     {"muscle": "chest", "sets": 4, "usual_sets": 12.09, "exercises": [{"name": "Développé couché", "sets": 4}]},
+     {"muscle": "back", "sets": 8, "usual_sets": 7.27, "exercises": [{"name": "Rowing barre", "sets": 4}, {"name": "Tractions", "sets": 4}]},
+     {"muscle": "shoulders", "sets": 3, "usual_sets": 13.0, "exercises": [{"name": "Élévations latérales", "sets": 3}]},
+     {"muscle": "biceps", "sets": 3, "usual_sets": 2.73, "exercises": [{"name": "Curl haltères", "sets": 3}]},
+     {"muscle": "triceps", "sets": 3, "usual_sets": 8.73, "exercises": [{"name": "Extension triceps", "sets": 3}]},
+     {"muscle": "abs", "sets": 0, "usual_sets": 4.09, "exercises": []},
+     {"muscle": "quads", "sets": 0, "usual_sets": 8.36, "exercises": []},
+     {"muscle": "hamstrings", "sets": 0, "usual_sets": 6.36, "exercises": []},
+     {"muscle": "glutes", "sets": 0, "usual_sets": 2.18, "exercises": []},
+     {"muscle": "calves", "sets": 0, "usual_sets": 3.64, "exercises": []}
+    ]
+   }
+  },
+  "often": {
+   "period": "12w",
+   "starts_on": "2026-10-05",
+   "ends_on": "2026-12-24",
+   "split": "all",
+   "form": "bar",
+   "by": "week",
+   "splits": ["method", "exercise", "muscle", "workout", "all"],
+   "forms": ["line", "bar"],
+   "methods": ["top_set", "back_off", "classic", "drop_set", "bi_set", "superset", "circuit"],
+   "workouts": [
+    {"name": "Circuit express", "is_deleted": false},
+    {"name": "Haut léger", "is_deleted": true},
+    {"name": "Jambes", "is_deleted": false},
+    {"name": "Pull", "is_deleted": false},
+    {"name": "Push", "is_deleted": false}
+   ],
+   "needs_choice": false,
+   "has_history": true,
+   "exercises_without_muscle": [],
+   "curves": [
+    {
+     "key": "all",
+     "muscle": null,
+     "exercise": null,
+     "method": null,
+     "has_other_methods": false,
+     "workout": null,
+     "series": [
+      {
+       "indicator": "workouts",
+       "points": [
+        {"day": "2026-10-05", "value": 5.0, "change": 0.0, "weight_kg": null, "reps": null},
+        {"day": "2026-10-12", "value": 4.0, "change": -20.0, "weight_kg": null, "reps": null},
+        {"day": "2026-10-19", "value": 4.0, "change": -20.0, "weight_kg": null, "reps": null},
+        {"day": "2026-10-26", "value": 3.0, "change": -40.0, "weight_kg": null, "reps": null},
+        {"day": "2026-11-02", "value": 4.0, "change": -20.0, "weight_kg": null, "reps": null},
+        {"day": "2026-11-09", "value": 4.0, "change": -20.0, "weight_kg": null, "reps": null},
+        {"day": "2026-11-16", "value": 4.0, "change": -20.0, "weight_kg": null, "reps": null},
+        {"day": "2026-11-23", "value": 4.0, "change": -20.0, "weight_kg": null, "reps": null},
+        {"day": "2026-11-30", "value": 5.0, "change": 0.0, "weight_kg": null, "reps": null},
+        {"day": "2026-12-07", "value": 4.0, "change": -20.0, "weight_kg": null, "reps": null},
+        {"day": "2026-12-14", "value": 4.0, "change": -20.0, "weight_kg": null, "reps": null},
+        {"day": "2026-12-21", "value": 2.0, "change": -60.0, "weight_kg": null, "reps": null}
+       ]
+      }
+     ]
+    }
+   ],
+   "hidden_curves": 0,
+   "week": null
+  },
+  "free": {
+   "period": "12w",
+   "starts_on": "2026-10-05",
+   "ends_on": "2026-12-24",
+   "split": "method",
+   "form": "line",
+   "by": "session",
+   "splits": ["method", "exercise"],
+   "forms": ["line", "bar"],
+   "methods": ["top_set", "back_off", "classic", "drop_set", "bi_set", "superset", "circuit"],
+   "workouts": [
+    {"name": "Circuit express", "is_deleted": false},
+    {"name": "Haut léger", "is_deleted": true},
+    {"name": "Jambes", "is_deleted": false},
+    {"name": "Pull", "is_deleted": false},
+    {"name": "Push", "is_deleted": false}
+   ],
+   "needs_choice": true,
+   "has_history": true,
+   "exercises_without_muscle": [],
+   "curves": [],
+   "hidden_curves": 0,
+   "week": null
+  },
+  "lastWeek": {
+   "period": "12w",
+   "starts_on": "2026-10-05",
+   "ends_on": "2026-12-24",
+   "split": "muscle",
+   "form": "week",
+   "by": "week",
+   "splits": ["method", "exercise", "muscle", "workout", "all"],
+   "forms": ["line", "bar", "week"],
+   "methods": ["top_set", "back_off", "classic", "drop_set", "bi_set", "superset", "circuit"],
+   "workouts": [
+    {"name": "Circuit express", "is_deleted": false},
+    {"name": "Haut léger", "is_deleted": true},
+    {"name": "Jambes", "is_deleted": false},
+    {"name": "Pull", "is_deleted": false},
+    {"name": "Push", "is_deleted": false}
+   ],
+   "needs_choice": false,
+   "has_history": true,
+   "exercises_without_muscle": [],
+   "curves": [],
+   "hidden_curves": 0,
+   "week": {
+    "starts_on": "2026-12-14",
+    "has_earlier": true,
+    "muscles": [
+     {"muscle": "chest", "sets": 11, "usual_sets": 12.09, "exercises": [{"name": "Développé couché", "sets": 8}, {"name": "Pompes", "sets": 3}]},
+     {"muscle": "back", "sets": 8, "usual_sets": 7.27, "exercises": [{"name": "Rowing barre", "sets": 4}, {"name": "Tractions", "sets": 4}]},
+     {
+      "muscle": "shoulders",
+      "sets": 13,
+      "usual_sets": 13.0,
+      "exercises": [{"name": "Élévations latérales", "sets": 6}, {"name": "Développé militaire", "sets": 4}, {"name": "Élévations frontales", "sets": 3}]
+     },
+     {"muscle": "biceps", "sets": 3, "usual_sets": 2.73, "exercises": [{"name": "Curl haltères", "sets": 3}]},
+     {
+      "muscle": "triceps",
+      "sets": 9,
+      "usual_sets": 8.73,
+      "exercises": [{"name": "Dips sur banc", "sets": 3}, {"name": "Extension triceps", "sets": 3}, {"name": "Extension triceps à la poulie", "sets": 3}]
+     },
+     {"muscle": "abs", "sets": 3, "usual_sets": 4.09, "exercises": [{"name": "Gainage dynamique", "sets": 3}]},
+     {"muscle": "quads", "sets": 8, "usual_sets": 8.36, "exercises": [{"name": "Leg extension", "sets": 4}, {"name": "Squat", "sets": 4}]},
+     {
+      "muscle": "hamstrings",
+      "sets": 7,
+      "usual_sets": 6.36,
+      "exercises": [{"name": "Leg curl", "sets": 4}, {"name": "Soulevé de terre roumain", "sets": 3}]
+     },
+     {"muscle": "glutes", "sets": 0, "usual_sets": 2.18, "exercises": []},
+     {"muscle": "calves", "sets": 4, "usual_sets": 3.64, "exercises": [{"name": "Mollets debout", "sets": 4}]}
+    ]
+   }
+  }
  }
 }

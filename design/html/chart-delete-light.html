@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Chart delete light</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<div class="app shell">
+  <div class="scroll">
+    <header class="nav">
+      <div class="nav-side">
+        <div class="nav-pop">
+          <button class="nav-user" aria-haspopup="menu" aria-label="Ouvrir le menu du profil">
+            <img class="avatar" src="../images/avatar-camille.webp" alt="">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </div>
+        <div class="nav-pop">
+          <button class="icon-btn" aria-haspopup="dialog" aria-label="Notifications, 2 non lues">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="bell"><path d="M10.27 21a2 2 0 0 0 3.46 0"></path><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"></path></svg>
+            <span class="badge-count">2</span>
+          </button>
+        </div>
+      </div>
+      <button class="wordmark" aria-label="Accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M6.6 11.3V7a5.4 5.4 0 0 1 10.8 0v4.3z" style="fill: var(--primary)"></path><path d="M6.6 12.7V17a5.4 5.4 0 0 0 10.8 0v-4.3z" style="fill: var(--pill-soft)"></path></g></svg><span class="long">What Drugs Are We Taking</span><span class="short">WDAWT</span></button>
+      <div class="nav-side end">
+        <button class="icon-btn" aria-label="Passer en mode sombre">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="moon"><path d="M20.99 12.49a9 9 0 1 1-9.48-9.48c.41-.02.62.46.4.8a6 6 0 0 0 8.27 8.27c.35-.21.83 0 .81.41"></path></svg>
+        </button>
+      </div>
+    </header>
+    <main class="wrap progress">
+      <button class="back-link" aria-label="Retour&nbsp;: Mon profil"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="arrow-left"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg><span>Mon profil</span></button>
+      <div class="page-head">
+        <div><h1>Ma progression</h1><p class="muted">Tes séances validées et tes graphiques. Personne d'autre que toi ne les voit.</p></div>
+        <button class="btn btn-primary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="plus"><path d="M5 12h14M12 5v14"></path></svg>Ajouter un graphique</button>
+      </div>
+      <div class="profile-tabs progress-tabs">
+        <div class="tabs" role="tablist" aria-label="Rubriques de la page"><button role="tab" aria-selected="" class="on">Graphiques<span class="n">&nbsp;4</span></button><button role="tab" class="">Historique<span class="n">&nbsp;92</span></button></div>
+        <div class="chart-tools">
+          <button class="link-btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="arrow-up-down"><path d="m21 16-4 4-4-4"></path><path d="M17 20V4"></path><path d="m3 8 4-4 4 4"></path><path d="M7 4v16"></path></svg>Ranger</button>
+          <span class="tab-sort"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="calendar"><path d="M8 2v4M16 2v4M3 10h18"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect></svg><select aria-label="Période de tous les graphiques" value="12w"><option value="4w">4 semaines</option><option value="12w" selected="">12 semaines</option><option value="6m">6 mois</option><option value="1y">1 an</option><option value="all">Tout</option></select><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-down"><path d="m6 9 6 6 6-6"></path></svg></span>
+          <span class="on-screen"><span>À l'écran</span><span class="segmented" role="group" aria-label="Nombre de graphiques à l'écran"><button class="">1</button><button class="">2</button><button class=" phone-only">3</button><button class="on wide-only" aria-pressed="">4</button><button class=" wide-only">6</button></span></span>
+        </div>
+      </div>
+      <section class="charts on-4">
+        <article class="chart-card size-4" aria-label="Développé couché">
+          <header class="chart-head">
+            <div><h3>Développé couché</h3><p class="muted">Charge la plus lourde, par séance</p></div>
+            <button class="icon-btn" title="Configurer" aria-label="Configurer Développé couché"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="sliders-horizontal"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg></button>
+            <div class="nav-pop">
+              <button class="icon-btn" title="Plus" aria-label="Autres actions pour Développé couché" aria-haspopup="menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="ellipsis"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+            </div>
+          </header>
+          <div class="legend"><button class="key-btn" aria-pressed="" title="Masquer cette courbe"><i class="mark m1 s1" aria-hidden="true"></i><span>Top set</span><b>62,5&nbsp;kg</b><span class="muted">+10</span></button><button class="key-btn" aria-pressed="" title="Masquer cette courbe"><i class="mark m2 s2" aria-hidden="true"></i><span>Back-off</span><b>50&nbsp;kg</b><span class="muted">+5</span></button><button class="key-btn" aria-pressed="" title="Masquer cette courbe"><i class="mark m3 s3" aria-hidden="true"></i><span>Classique</span><b>45&nbsp;kg</b><span class="muted">+5</span></button></div>
+          <div class="plot">
+            <div class="panel-plot">
+              <div class="area">
+                <span class="tick" style="top: 100%"><b>40</b></span><span class="tick" style="top: 66.667%"><b>50</b></span><span class="tick" style="top: 33.333%"><b>60</b></span><span class="tick" style="top: 0%"><b>70</b></span>
+                <span class="goal" style="top: 16.667%"><b>Objectif 65&nbsp;kg</b></span>
+                <svg class="curve s1" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M5.6 58.33L14 50L22.4 41.67L30.8 41.67L39.2 41.67L47.6 41.67L56 33.33L64.4 33.33L72.8 33.33L81.2 33.33L89.6 25"></path></svg><svg class="curve s2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M5.6 83.33L14 83.33L22.4 83.33L30.8 75L39.2 75L47.6 75L56 75L64.4 75L72.8 66.67L81.2 66.67L89.6 66.67"></path></svg><svg class="curve s3" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 100L10.4 100L18.8 100L27.2 100L35.6 100L44 91.67L52.4 91.67L60.8 91.67L69.2 91.67L77.6 91.67L86 91.67L94.4 83.33"></path></svg>
+                <i class="mark m1 s1" style="left: 5.6%; top: 58.333%"></i><i class="mark m1 s1" style="left: 14%; top: 50%"></i><i class="mark m1 s1" style="left: 22.4%; top: 41.667%"></i><i class="mark m1 s1" style="left: 30.8%; top: 41.667%"></i><i class="mark m1 s1" style="left: 39.2%; top: 41.667%"></i><i class="mark m1 s1" style="left: 47.6%; top: 41.667%"></i><i class="mark m1 s1" style="left: 56%; top: 33.333%"></i><i class="mark m1 s1" style="left: 64.4%; top: 33.333%"></i><i class="mark m1 s1" style="left: 72.8%; top: 33.333%"></i><i class="mark m1 s1" style="left: 81.2%; top: 33.333%"></i><i class="mark m1 s1" style="left: 89.6%; top: 25%"></i><i class="mark m2 s2" style="left: 5.6%; top: 83.333%"></i><i class="mark m2 s2" style="left: 14%; top: 83.333%"></i><i class="mark m2 s2" style="left: 22.4%; top: 83.333%"></i><i class="mark m2 s2" style="left: 30.8%; top: 75%"></i><i class="mark m2 s2" style="left: 39.2%; top: 75%"></i><i class="mark m2 s2" style="left: 47.6%; top: 75%"></i><i class="mark m2 s2" style="left: 56%; top: 75%"></i><i class="mark m2 s2" style="left: 64.4%; top: 75%"></i><i class="mark m2 s2" style="left: 72.8%; top: 66.667%"></i><i class="mark m2 s2" style="left: 81.2%; top: 66.667%"></i><i class="mark m2 s2" style="left: 89.6%; top: 66.667%"></i><i class="mark m3 s3" style="left: 2%; top: 100%"></i><i class="mark m3 s3" style="left: 10.4%; top: 100%"></i><i class="mark m3 s3" style="left: 18.8%; top: 100%"></i><i class="mark m3 s3" style="left: 27.2%; top: 100%"></i><i class="mark m3 s3" style="left: 35.6%; top: 100%"></i><i class="mark m3 s3" style="left: 44%; top: 91.667%"></i><i class="mark m3 s3" style="left: 52.4%; top: 91.667%"></i><i class="mark m3 s3" style="left: 60.8%; top: 91.667%"></i><i class="mark m3 s3" style="left: 69.2%; top: 91.667%"></i><i class="mark m3 s3" style="left: 77.6%; top: 91.667%"></i><i class="mark m3 s3" style="left: 86%; top: 91.667%"></i><i class="mark m3 s3" style="left: 94.4%; top: 83.333%"></i>
+                <span class="hit" style="left: 0%; width: 3.8%"></span><span class="hit" style="left: 3.8%; width: 4.2%"></span><span class="hit" style="left: 8%; width: 4.2%"></span><span class="hit" style="left: 12.2%; width: 4.2%"></span><span class="hit" style="left: 16.4%; width: 4.2%"></span><span class="hit" style="left: 20.6%; width: 4.2%"></span><span class="hit" style="left: 24.8%; width: 4.2%"></span><span class="hit" style="left: 29%; width: 4.2%"></span><span class="hit" style="left: 33.2%; width: 4.2%"></span><span class="hit" style="left: 37.4%; width: 4.2%"></span><span class="hit" style="left: 41.6%; width: 4.2%"></span><span class="hit" style="left: 45.8%; width: 4.2%"></span><span class="hit" style="left: 50%; width: 4.2%"></span><span class="hit" style="left: 54.2%; width: 4.2%"></span><span class="hit" style="left: 58.4%; width: 4.2%"></span><span class="hit" style="left: 62.6%; width: 4.2%"></span><span class="hit" style="left: 66.8%; width: 4.2%"></span><span class="hit" style="left: 71%; width: 4.2%"></span><span class="hit" style="left: 75.2%; width: 4.2%"></span><span class="hit" style="left: 79.4%; width: 4.2%"></span><span class="hit" style="left: 83.6%; width: 4.2%"></span><span class="hit" style="left: 87.8%; width: 4.2%"></span><span class="hit" style="left: 92%; width: 8%"></span>
+              </div>
+            </div>
+            <div class="days-axis" aria-hidden="true"><span style="left: 2%">5 oct.</span><span style="left: 18.8%">19 oct.</span><span style="left: 35.6%">2 nov.</span><span style="left: 52.4%">16 nov.</span><span style="left: 69.2%">30 nov.</span><span style="left: 86%">14 déc.</span></div>
+          </div>
+        </article>
+        <article class="chart-card size-4" aria-label="Mes grands mouvements">
+          <header class="chart-head">
+            <div><h3>Mes grands mouvements</h3><p class="muted">Force estimée, évolution en %, par semaine</p></div>
+            <button class="icon-btn" title="Configurer" aria-label="Configurer Mes grands mouvements"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="sliders-horizontal"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg></button>
+            <div class="nav-pop">
+              <button class="icon-btn" title="Plus" aria-label="Autres actions pour Mes grands mouvements" aria-haspopup="menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="ellipsis"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+            </div>
+          </header>
+          <div class="legend"><button class="key-btn" aria-pressed="" title="Masquer cette courbe"><i class="mark m1 s1" aria-hidden="true"></i><span>Développé couché, top set</span><b>+16&nbsp;%</b></button><button class="key-btn" aria-pressed="" title="Masquer cette courbe"><i class="mark m2 s2" aria-hidden="true"></i><span>Squat, top set</span><b>+7&nbsp;%</b></button><button class="key-btn" aria-pressed="" title="Masquer cette courbe"><i class="mark m3 s3" aria-hidden="true"></i><span>Soulevé de terre roumain</span><b>+11&nbsp;%</b></button><button class="key-btn" aria-pressed="" title="Masquer cette courbe"><i class="mark m4 s4" aria-hidden="true"></i><span>Rowing barre</span><b>+13&nbsp;%</b></button></div>
+          <div class="plot">
+            <div class="panel-plot">
+              <div class="area">
+                <span class="tick" style="top: 100%"><b>-5&nbsp;%</b></span><span class="tick base" style="top: 80%"><b>0&nbsp;%</b></span><span class="tick" style="top: 60%"><b>+5&nbsp;%</b></span><span class="tick" style="top: 40%"><b>+10&nbsp;%</b></span><span class="tick" style="top: 20%"><b>+15&nbsp;%</b></span><span class="tick" style="top: 0%"><b>+20&nbsp;%</b></span>
+                <svg class="curve s1" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 80L10.4 48.96L18.8 54.44L27.2 41.92L35.6 41.92L44 29.4L52.4 35.92L60.8 22.84L69.2 22.84L77.6 9.8L86 17.4"></path></svg><svg class="curve s2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 80L10.4 89.64L18.8 78.16L35.6 77.04L44 65.2L52.4 53.32L60.8 64.44L69.2 52.24L77.6 40L86 51.84"></path></svg><svg class="curve s3" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 80L10.4 80L18.8 58.96L35.6 58.96L44 58.96L52.4 58.96L60.8 37.88L69.2 37.88L77.6 37.88L86 37.88"></path></svg><svg class="curve s4" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 80L10.4 80L18.8 80L27.2 80L44 53.32L52.4 53.32L60.8 53.32L69.2 53.32L77.6 53.32L86 26.68L94.4 26.68"></path></svg>
+                <i class="mark m1 s1" style="left: 2%; top: 80%"></i><i class="mark m1 s1" style="left: 10.4%; top: 48.96%"></i><i class="mark m1 s1" style="left: 18.8%; top: 54.44%"></i><i class="mark m1 s1" style="left: 27.2%; top: 41.92%"></i><i class="mark m1 s1" style="left: 35.6%; top: 41.92%"></i><i class="mark m1 s1" style="left: 44%; top: 29.4%"></i><i class="mark m1 s1" style="left: 52.4%; top: 35.92%"></i><i class="mark m1 s1" style="left: 60.8%; top: 22.84%"></i><i class="mark m1 s1" style="left: 69.2%; top: 22.84%"></i><i class="mark m1 s1" style="left: 77.6%; top: 9.8%"></i><i class="mark m1 s1" style="left: 86%; top: 17.4%"></i><i class="mark m2 s2" style="left: 2%; top: 80%"></i><i class="mark m2 s2" style="left: 10.4%; top: 89.64%"></i><i class="mark m2 s2" style="left: 18.8%; top: 78.16%"></i><i class="mark m2 s2" style="left: 35.6%; top: 77.04%"></i><i class="mark m2 s2" style="left: 44%; top: 65.2%"></i><i class="mark m2 s2" style="left: 52.4%; top: 53.32%"></i><i class="mark m2 s2" style="left: 60.8%; top: 64.44%"></i><i class="mark m2 s2" style="left: 69.2%; top: 52.24%"></i><i class="mark m2 s2" style="left: 77.6%; top: 40%"></i><i class="mark m2 s2" style="left: 86%; top: 51.84%"></i><i class="mark m3 s3" style="left: 2%; top: 80%"></i><i class="mark m3 s3" style="left: 10.4%; top: 80%"></i><i class="mark m3 s3" style="left: 18.8%; top: 58.96%"></i><i class="mark m3 s3" style="left: 35.6%; top: 58.96%"></i><i class="mark m3 s3" style="left: 44%; top: 58.96%"></i><i class="mark m3 s3" style="left: 52.4%; top: 58.96%"></i><i class="mark m3 s3" style="left: 60.8%; top: 37.88%"></i><i class="mark m3 s3" style="left: 69.2%; top: 37.88%"></i><i class="mark m3 s3" style="left: 77.6%; top: 37.88%"></i><i class="mark m3 s3" style="left: 86%; top: 37.88%"></i><i class="mark m4 s4" style="left: 2%; top: 80%"></i><i class="mark m4 s4" style="left: 10.4%; top: 80%"></i><i class="mark m4 s4" style="left: 18.8%; top: 80%"></i><i class="mark m4 s4" style="left: 27.2%; top: 80%"></i><i class="mark m4 s4" style="left: 44%; top: 53.32%"></i><i class="mark m4 s4" style="left: 52.4%; top: 53.32%"></i><i class="mark m4 s4" style="left: 60.8%; top: 53.32%"></i><i class="mark m4 s4" style="left: 69.2%; top: 53.32%"></i><i class="mark m4 s4" style="left: 77.6%; top: 53.32%"></i><i class="mark m4 s4" style="left: 86%; top: 26.68%"></i><i class="mark m4 s4" style="left: 94.4%; top: 26.68%"></i>
+                <span class="hit" style="left: 0%; width: 6.2%"></span><span class="hit" style="left: 6.2%; width: 8.4%"></span><span class="hit" style="left: 14.6%; width: 8.4%"></span><span class="hit" style="left: 23%; width: 8.4%"></span><span class="hit" style="left: 31.4%; width: 8.4%"></span><span class="hit" style="left: 39.8%; width: 8.4%"></span><span class="hit" style="left: 48.2%; width: 8.4%"></span><span class="hit" style="left: 56.6%; width: 8.4%"></span><span class="hit" style="left: 65%; width: 8.4%"></span><span class="hit" style="left: 73.4%; width: 8.4%"></span><span class="hit" style="left: 81.8%; width: 8.4%"></span><span class="hit" style="left: 90.2%; width: 9.8%"></span>
+              </div>
+            </div>
+            <div class="days-axis" aria-hidden="true"><span style="left: 2%">5 oct.</span><span style="left: 18.8%">19 oct.</span><span style="left: 35.6%">2 nov.</span><span style="left: 52.4%">16 nov.</span><span style="left: 69.2%">30 nov.</span><span style="left: 86%">14 déc.</span></div>
+          </div>
+        </article>
+        <article class="chart-card size-4" aria-label="Volume de la semaine">
+          <header class="chart-head">
+            <div><h3>Volume de la semaine</h3><p class="muted">Séries par muscle</p></div>
+            <button class="icon-btn" title="Configurer" aria-label="Configurer Volume de la semaine"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="sliders-horizontal"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg></button>
+            <div class="nav-pop">
+              <button class="icon-btn" title="Plus" aria-label="Autres actions pour Volume de la semaine" aria-haspopup="menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="ellipsis"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+            </div>
+          </header>
+          <div class="week-head"><button class="icon-btn prev" aria-label="Semaine précédente"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-right"><path d="m9 18 6-6-6-6"></path></svg></button><b aria-live="polite">Cette semaine</b><button class="icon-btn" aria-label="Semaine suivante" disabled=""><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-right"><path d="m9 18 6-6-6-6"></path></svg></button><span class="week-key muted"><i aria-hidden="true"></i>Ta moyenne sur 12 semaines</span></div>
+          <div class="muscles many" style="--rows: 5"><div class="muscle-row"><span>Pectoraux</span><span class="track" aria-hidden="true"><i class="fill s1" style="width: 30.769%"></i><i class="usual" style="left: 93%"></i></span><b>4</b></div><div class="muscle-row"><span>Dos</span><span class="track" aria-hidden="true"><i class="fill s1" style="width: 61.538%"></i><i class="usual" style="left: 55.923%"></i></span><b>8</b></div><div class="muscle-row"><span>Épaules</span><span class="track" aria-hidden="true"><i class="fill s1" style="width: 23.077%"></i><i class="usual" style="left: 100%"></i></span><b>3</b></div><div class="muscle-row"><span>Biceps</span><span class="track" aria-hidden="true"><i class="fill s1" style="width: 23.077%"></i><i class="usual" style="left: 21%"></i></span><b>3</b></div><div class="muscle-row"><span>Triceps</span><span class="track" aria-hidden="true"><i class="fill s1" style="width: 23.077%"></i><i class="usual" style="left: 67.154%"></i></span><b>3</b></div><div class="muscle-row far zero"><span>Abdominaux</span><span class="track" aria-hidden="true"><i class="fill s1" style="width: 0%"></i><i class="usual" style="left: 31.462%"></i></span><b>0</b></div><div class="muscle-row far zero"><span>Quadriceps</span><span class="track" aria-hidden="true"><i class="fill s1" style="width: 0%"></i><i class="usual" style="left: 64.308%"></i></span><b>0</b></div><div class="muscle-row far zero"><span>Ischio-jambiers</span><span class="track" aria-hidden="true"><i class="fill s1" style="width: 0%"></i><i class="usual" style="left: 48.923%"></i></span><b>0</b></div><div class="muscle-row far zero"><span>Fessiers</span><span class="track" aria-hidden="true"><i class="fill s1" style="width: 0%"></i><i class="usual" style="left: 16.769%"></i></span><b>0</b></div><div class="muscle-row far zero"><span>Mollets</span><span class="track" aria-hidden="true"><i class="fill s1" style="width: 0%"></i><i class="usual" style="left: 28%"></i></span><b>0</b></div></div>
+        </article>
+        <article class="chart-card size-4 duo" aria-label="Squat, poids et répétitions">
+          <header class="chart-head">
+            <div><h3>Squat, poids et répétitions</h3><p class="muted">Par séance</p></div>
+            <button class="icon-btn" title="Configurer" aria-label="Configurer Squat, poids et répétitions"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="sliders-horizontal"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg></button>
+            <div class="nav-pop">
+              <button class="icon-btn" title="Plus" aria-label="Autres actions pour Squat, poids et répétitions" aria-haspopup="menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="ellipsis"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+            </div>
+          </header>
+          <div class="legend"><button class="key-btn" aria-pressed="" title="Masquer cette courbe"><i class="mark m1 s1" aria-hidden="true"></i><span>Top set</span><b>85&nbsp;kg, 4&nbsp;rép.</b></button></div>
+          <div class="plot">
+            <div class="panel-plot">
+              <p class="panel-name">Charge la plus lourde</p>
+              <div class="area">
+                <span class="tick" style="top: 100%"><b>75</b></span><span class="tick" style="top: 50%"><b>80</b></span><span class="tick" style="top: 0%"><b>85</b></span>
+                <svg class="curve s1" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M8 100L16.4 75L24.8 75L41.6 50L50 50L58.4 50L66.8 25L75.2 25L83.6 25L92 0"></path></svg>
+                <i class="mark m1 s1" style="left: 8%; top: 100%"></i><i class="mark m1 s1" style="left: 16.4%; top: 75%"></i><i class="mark m1 s1" style="left: 24.8%; top: 75%"></i><i class="mark m1 s1" style="left: 41.6%; top: 50%"></i><i class="mark m1 s1" style="left: 50%; top: 50%"></i><i class="mark m1 s1" style="left: 58.4%; top: 50%"></i><i class="mark m1 s1" style="left: 66.8%; top: 25%"></i><i class="mark m1 s1" style="left: 75.2%; top: 25%"></i><i class="mark m1 s1" style="left: 83.6%; top: 25%"></i><i class="mark m1 s1" style="left: 92%; top: 0%"></i>
+                <span class="hit" style="left: 0%; width: 12.2%"></span><span class="hit" style="left: 12.2%; width: 8.4%"></span><span class="hit" style="left: 20.6%; width: 12.6%"></span><span class="hit" style="left: 33.2%; width: 12.6%"></span><span class="hit" style="left: 45.8%; width: 8.4%"></span><span class="hit" style="left: 54.2%; width: 8.4%"></span><span class="hit" style="left: 62.6%; width: 8.4%"></span><span class="hit" style="left: 71%; width: 8.4%"></span><span class="hit" style="left: 79.4%; width: 8.4%"></span><span class="hit" style="left: 87.8%; width: 12.2%"></span>
+              </div>
+            </div>
+            <div class="panel-plot">
+              <p class="panel-name">Répétitions, meilleure série</p>
+              <div class="area">
+                <span class="tick" style="top: 100%"><b>4</b></span><span class="tick" style="top: 50%"><b>5</b></span><span class="tick" style="top: 0%"><b>6</b></span>
+                <svg class="curve s1" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M8 0L16.4 100L24.8 50L41.6 100L50 50L58.4 0L66.8 100L75.2 50L83.6 0L92 100"></path></svg>
+                <i class="mark m1 s1" style="left: 8%; top: 0%"></i><i class="mark m1 s1" style="left: 16.4%; top: 100%"></i><i class="mark m1 s1" style="left: 24.8%; top: 50%"></i><i class="mark m1 s1" style="left: 41.6%; top: 100%"></i><i class="mark m1 s1" style="left: 50%; top: 50%"></i><i class="mark m1 s1" style="left: 58.4%; top: 0%"></i><i class="mark m1 s1" style="left: 66.8%; top: 100%"></i><i class="mark m1 s1" style="left: 75.2%; top: 50%"></i><i class="mark m1 s1" style="left: 83.6%; top: 0%"></i><i class="mark m1 s1" style="left: 92%; top: 100%"></i>
+                <span class="hit" style="left: 0%; width: 12.2%"></span><span class="hit" style="left: 12.2%; width: 8.4%"></span><span class="hit" style="left: 20.6%; width: 12.6%"></span><span class="hit" style="left: 33.2%; width: 12.6%"></span><span class="hit" style="left: 45.8%; width: 8.4%"></span><span class="hit" style="left: 54.2%; width: 8.4%"></span><span class="hit" style="left: 62.6%; width: 8.4%"></span><span class="hit" style="left: 71%; width: 8.4%"></span><span class="hit" style="left: 79.4%; width: 8.4%"></span><span class="hit" style="left: 87.8%; width: 12.2%"></span>
+              </div>
+            </div>
+            <div class="days-axis" aria-hidden="true"><span style="left: 2%">5 oct.</span><span style="left: 18.8%">19 oct.</span><span style="left: 35.6%">2 nov.</span><span style="left: 52.4%">16 nov.</span><span style="left: 69.2%">30 nov.</span><span style="left: 86%">14 déc.</span></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <div class="overlay"><div class="dialog" role="alertdialog" style="max-width: 460px">
+      <div class="dialog-head"><h2>Supprimer «&nbsp;Développé couché&nbsp;»&nbsp;?</h2></div>
+      <div class="dialog-body"><p class="muted">Seul le graphique disparaît. Tes séances validées restent dans ton historique.</p></div>
+      <div class="dialog-foot"><button class="btn btn-outline">Annuler</button><button class="btn btn-destroy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="trash-2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"></path></svg>Supprimer</button></div>
+  </div></div>
+</div>
+</body>
+</html>

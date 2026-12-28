@@ -30,6 +30,10 @@ export function daysBetween(start: string, end: string): number {
   return (Date.parse(end) - Date.parse(start)) / DAY
 }
 
+export function addDays(day: string, count: number): string {
+  return new Date(Date.parse(day) + count * DAY).toISOString().slice(0, 10)
+}
+
 /** « 18 janv. », with the year when it is more than 11 months away, before or after. */
 export function shortDate(day: string, language: string, now: string): string {
   return write(new Date(day), language, {
@@ -37,6 +41,45 @@ export function shortDate(day: string, language: string, now: string): string {
     year: isFar(day, now) ? "numeric" : undefined,
     timeZone: "UTC",
   })
+}
+
+/** « 24 déc. », under a chart: its period already says the year. */
+export function chartDay(day: string, language: string): string {
+  return write(new Date(day), language, { month: "short", timeZone: "UTC" })
+}
+
+/** « déc. », or « déc. 26 » when there are more than twelve of them. */
+export function chartMonth(
+  day: string,
+  language: string,
+  hasYear = false
+): string {
+  return new Date(day).toLocaleDateString(localeOf(language), {
+    month: "short",
+    year: hasYear ? "2-digit" : undefined,
+    timeZone: "UTC",
+  })
+}
+
+/** « mar. 22 déc. ». With `now`, its year follows the same rule as the one of a short date. */
+export function nearDay(day: string, language: string, now?: string): string {
+  return write(new Date(day), language, {
+    weekday: "short",
+    month: "short",
+    year: now && isFar(day, now) ? "numeric" : undefined,
+    timeZone: "UTC",
+  })
+}
+
+/** « Décembre 2026 » */
+export function monthName(day: string, language: string): string {
+  return upperFirst(
+    new Date(day).toLocaleDateString(localeOf(language), {
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    })
+  )
 }
 
 /** « vendredi 25 décembre », inside a sentence. Its year follows the same rule. */
@@ -108,9 +151,7 @@ export function weekEnds(
   now: string,
   month: "long" | "short" = "long"
 ): { from: string; to: string } {
-  const sunday = new Date(Date.parse(monday) + 6 * DAY)
-    .toISOString()
-    .slice(0, 10)
+  const sunday = addDays(monday, 6)
   const isSameMonth = monday.slice(0, 7) === sunday.slice(0, 7)
   const isFrench = language === "fr"
   const year = isSameYear(monday, now) ? undefined : "numeric"

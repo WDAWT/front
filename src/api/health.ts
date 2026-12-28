@@ -114,10 +114,10 @@ export function useHealthEntry(
         })
       ),
   })
-  if (listed) return { entry: listed, error: null }
+  if (listed) return { entry: listed, error: null, isGone: false }
   return isNotFound(error)
-    ? { entry: undefined, error: null }
-    : { entry: data, error }
+    ? { entry: undefined, error: null, isGone: true }
+    : { entry: data, error, isGone: false }
 }
 
 /** What you can fill in. It changes at midnight, on a page that stays open: `today` says when. */

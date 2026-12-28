@@ -443,6 +443,26 @@ test("the nutrition of a supplement counts in the meals, which lock its unit", a
   await expect(card(page, "Shaker")).not.toContainText("kcal")
 })
 
+test("a purchase that was typed is still there when nothing is deleted", async ({
+  page,
+}) => {
+  await openMyProfile(page, { name: "Zinc" }, { name: "Fer" })
+  await card(page, "Zinc").click()
+  await page.getByRole("tab", { name: "Stock et achats" }).click()
+  await page.getByLabel("Quantité").fill("60")
+  await button(page, "Supprimer").click()
+  await question(page).getByRole("button", { name: "Annuler" }).click()
+  await expect(page.getByLabel("Quantité")).toHaveValue("60")
+
+  // It is not lost without a question, and does not go with another supplement.
+  await button(page, "Fermer").click()
+  await question(page).getByRole("button", { name: "Quitter" }).click()
+  await expect(sheet(page)).toBeHidden()
+  await card(page, "Fer").click()
+  await page.getByRole("tab", { name: "Stock et achats" }).click()
+  await expect(page.getByLabel("Quantité")).toHaveValue("")
+})
+
 test("the second tab has its address, and Back closes the sheet", async ({
   page,
 }) => {
@@ -484,12 +504,11 @@ test("a supplement is only deleted after a confirmation", async ({ page }) => {
 
   await expect(question(page)).toHaveAccessibleName(/^Supprimer Zinc\s\?$/)
   await expect(button(page, "Annuler")).toBeFocused()
-  await expect(page).toHaveURL("/me")
   await page.keyboard.press("Enter")
   await expect(question(page)).toBeHidden()
   expect(await listMine(page)).toHaveLength(2)
 
-  await card(page, "Zinc").click()
+  // The sheet comes back.
   await button(page, "Supprimer").click()
   await question(page).getByRole("button", { name: "Supprimer" }).click()
 
@@ -524,9 +543,8 @@ test("the menu opens the form from any page", async ({ page }) => {
   await page.getByRole("menuitem", { name: "Ajouter un complément" }).click()
   await expect(form(page)).toBeVisible()
 
-  // Closing it leads to the profile, and not to the page before.
   await button(page, "Annuler").click()
-  await expect(page).toHaveURL("/me")
+  await expect(page).toHaveURL("/")
   await expect(form(page)).toBeHidden()
 })
 

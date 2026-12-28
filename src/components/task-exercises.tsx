@@ -5,19 +5,19 @@ import { MoveButtons, RemoveButton } from "@/components/form-lines"
 import {
   ColumnNames,
   CountField,
+  ExerciseName,
   RepsInput,
   WeightInput,
   type TaskFieldsProps,
 } from "@/components/task-fields"
 import { Button } from "@/components/ui/button"
 import { ErrorText, Field } from "@/components/ui/field"
-import { Input, UnitInput } from "@/components/ui/input"
+import { UnitInput } from "@/components/ui/input"
 import {
   isNameMissing,
   LEAST_EXERCISES,
   MOST_EXERCISES,
   restError,
-  withExercise,
   withMoved,
   withOneMore,
   withoutExercise,
@@ -67,17 +67,12 @@ export function TaskExercises(props: TaskFieldsProps) {
                   )}
                 >
                   <div className="min-w-0 max-md:col-span-full">
-                    <Input
+                    <ExerciseName
+                      {...props}
+                      exercise={index}
                       autoFocus={index === 0 && !exercise.name}
                       aria-label={t("task.exerciseName", { rank })}
-                      aria-invalid={isTried && isNameMissing(exercise)}
-                      maxLength={100}
-                      autoComplete="off"
                       placeholder={t(EXAMPLES[index] ?? "task.exercise")}
-                      value={exercise.name}
-                      onValueChange={(name) =>
-                        onChange(withExercise(fields, index, { name }))
-                      }
                     />
                   </div>
                   <WeightInput {...line} />

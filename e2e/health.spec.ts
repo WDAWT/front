@@ -404,7 +404,7 @@ test("the form starts with the days as they are now", async ({ page }) => {
   await openMyHealth(page)
   // The home page asks for the days again: what comes next must not be in its answer.
   const answer = page.waitForResponse(/\/health-periods$/)
-  await page.getByRole("link", { name: "Accueil" }).click()
+  await page.getByRole("link", { name: "Accueil", exact: true }).click()
   await answer
   const first = page.getByRole("main").getByRole("link", { name: FIRST })
   await expect(first).toBeVisible()
@@ -554,7 +554,7 @@ test("the entries of a member are read by members only, as long as they are shar
   })
 
   await test.step("then the owner keeps them private", async () => {
-    await reader.getByRole("link", { name: "Accueil" }).click()
+    await reader.getByRole("link", { name: "Accueil", exact: true }).click()
     await expect(reader).toHaveURL("/")
     await callApi(page, "PATCH", "/users/me", { health_shared: false })
     // What was read before does not show again, even while the API answers.

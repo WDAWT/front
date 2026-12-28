@@ -3,8 +3,10 @@ import { useEffect, useRef, useState, type FormEvent } from "react"
 import { flushSync } from "react-dom"
 import { useTranslation } from "react-i18next"
 
+import { useMyExercises } from "@/api/my-exercises"
 import { LeaveQuestion } from "@/components/leave-question"
 import { MethodChoice, MethodText } from "@/components/method-choice"
+import { MuscleSelect } from "@/components/muscle-select"
 import { TaskExercises } from "@/components/task-exercises"
 import { TaskGlyph } from "@/components/task-glyph"
 import { TaskSets } from "@/components/task-sets"
@@ -25,10 +27,13 @@ import {
   heavierSet,
   isTaskValid,
   lineErrors,
+  newExercises,
   newTask,
   taskFieldsOf,
   taskOf,
+  withKnown,
   withMethod,
+  withMuscle,
 } from "@/lib/task-form"
 import { useReplaced } from "@/lib/use-replaced"
 import { useUnsaved } from "@/lib/use-unsaved"
@@ -61,6 +66,9 @@ export function TaskForm({
   const [fields, setFields] = useState(first)
   const [isChoosing, setIsChoosing] = useState(task === undefined)
   const [isTried, setIsTried] = useState(false)
+  const { data: known } = useMyExercises()
+  // A new exercise is only talked about once its name is typed.
+  const [isNaming, setIsNaming] = useState(false)
   const isDirty = JSON.stringify(fields) !== JSON.stringify(first)
   useUnsaved(isDirty, onChange)
 
@@ -95,7 +103,9 @@ export function TaskForm({
   function submit(event: FormEvent) {
     event.preventDefault()
     if (!fields) return
-    if (isTaskValid(fields)) return onDone(taskOf(fields))
+    if (isTaskValid(fields)) {
+      return onDone(taskOf(known ? withKnown(fields, known) : fields))
+    }
     flushSync(() => setIsTried(true))
     form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
   }
@@ -110,8 +120,15 @@ export function TaskForm({
     )
   }
   const preview = taskOf(fields, t("task.exercise"))
+  const added = isNaming || !known ? [] : newExercises(fields, known)
   const rank = heavierSet(fields)
-  const props = { fields, onChange: setFields, isTried }
+  const props = {
+    fields,
+    onChange: setFields,
+    isTried,
+    known,
+    onNaming: setIsNaming,
+  }
   return (
     <form
       ref={form}
@@ -144,6 +161,31 @@ export function TaskForm({
           <Warning role="status" icon={CircleAlertIcon}>
             {t("task.notLighter", { rank, previous: rank - 1 })}
           </Warning>
+        )}
+        {added.length > 0 && (
+          <ul className="grid gap-2.5">
+            {added.map(({ name, muscle }) => (
+              <li
+                key={name}
+                className="grid items-center gap-x-4 gap-y-2 rounded-dialog border px-3.5 pt-3 pb-3.5 md:grid-cols-[minmax(0,1fr)_190px] md:py-2.5 md:pr-3 md:pl-4"
+              >
+                <p>
+                  <b className="block font-semibold wrap-anywhere">{name}</b>
+                  <span className="text-sm text-muted-foreground">
+                    {t("task.newExercise")}
+                  </span>
+                </p>
+                <MuscleSelect
+                  aria-label={t("muscle.of", { name })}
+                  value={muscle}
+                  onChange={(muscle) =>
+                    setFields(withMuscle(fields, name, muscle))
+                  }
+                  none={t("muscle.pick")}
+                />
+              </li>
+            ))}
+          </ul>
         )}
         <p className="text-hint text-muted-foreground">{t("task.hint")}</p>
       </DialogBody>

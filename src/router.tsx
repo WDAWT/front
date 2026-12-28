@@ -6,17 +6,21 @@ import {
   type Location,
 } from "react-router"
 
+import { isMember, onSessionChange } from "@/api/session"
 import { AccountLayout, VISITORS_ONLY } from "@/components/account-layout"
 import { Layout, MEMBERS_ONLY } from "@/components/layout"
 import { LoadError } from "@/components/load-error"
+import { forgetVisits, rememberVisit, startVisits } from "@/lib/use-visits"
 import { CalendarPage } from "@/pages/calendar"
 import { ConfirmEmailPage } from "@/pages/confirm-email"
 import { FeedbackPage } from "@/pages/feedback"
 import { ForgottenPasswordPage } from "@/pages/forgotten-password"
 import { HomePage } from "@/pages/home"
 import { LogInPage } from "@/pages/log-in"
+import { MyChartsPage } from "@/pages/my-charts"
 import { MyDietDaysPage } from "@/pages/my-diet-days"
 import { MyHealthPage } from "@/pages/my-health"
+import { MyHistoryPage } from "@/pages/my-history"
 import { MyMealsPage } from "@/pages/my-meals"
 import { MyProfilePage } from "@/pages/my-profile"
 import { MySupplementsPage } from "@/pages/my-supplements"
@@ -80,6 +84,16 @@ export const router = createBrowserRouter([
                 ],
               },
               {
+                path: "/me/progress",
+                Component: MyChartsPage,
+                handle: MEMBERS_ONLY,
+              },
+              {
+                path: "/me/progress/history",
+                Component: MyHistoryPage,
+                handle: MEMBERS_ONLY,
+              },
+              {
                 path: "/settings",
                 Component: SettingsPage,
                 handle: MEMBERS_ONLY,
@@ -98,6 +112,18 @@ export const router = createBrowserRouter([
     ],
   },
 ])
+
+// Before the page is drawn: the way back needs them.
+startVisits(router.state.location)
+let shown = router.state.location
+router.subscribe(({ location, historyAction }) => {
+  if (location === shown) return
+  shown = location
+  rememberVisit(location, historyAction === "PUSH")
+})
+onSessionChange(() => {
+  if (!isMember()) forgetVisits()
+})
 
 function Root() {
   return (

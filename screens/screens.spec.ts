@@ -35,6 +35,10 @@ const MONITOR = 2
 const MENU = 52
 /** The house, and the icons under it: on a computer, the pencil falls between two tiles of Chromium. */
 const HOUSE = 19
+/** The top of this window falls between two pixels: one line of its shadow is 3 levels of 255 lighter. */
+const SHADOW_LINE = 485
+/** There, « Ma progression » moves the heart between two others. */
+const HEART = 11
 /** Utensils, calendar and pill. */
 const CREATE = 10
 /** The two kinds of a post: a bulb and an insect. */
@@ -46,13 +50,19 @@ const ORDER = 7
 // On a phone, the logo and the number of the bell fall on half a pixel: Chromium draws them in two ways.
 const PHONE_LOGO = 7
 const PHONE_NUMBER = 11
-/** So do the votes and the pictures of some posts. */
+/** The vote and the status of a post fall between two tiles of Chromium. */
+const PHONE_VOTE = 31
+/** On half a pixel too: the votes and the pictures of some posts. */
 const PHONE_POSTS = 58
 /** The round letters of two members, on half a pixel too, and one corner of each card. */
 const LETTERS = 54
 const CARDS = 30
 // Chromium smooths one or two pixels of a round corner in several ways.
 const CORNERS = 16
+/** At most one of them for each chart, and the logo. */
+const CHART_CORNERS = 7
+/** The icons of the menu of a chart fall on half a pixel. */
+const CHART_MENU = 13
 /** This page scrolls in a frame in its mockup: one pixel on a corner of each card and of the button. */
 const FRAME = 8
 
@@ -99,6 +109,13 @@ const lockedLetters = (top: number): Area[] => [
   [997, top, 1002, top + 11],
 ]
 
+/**
+ * The day of a workout that is validated: these mockups show the field of the browser as it is. The
+ * site draws every date like the one of a purchase, with its own calendar.
+ */
+const DONE_ON: Area = [380, 125, 570, 170]
+const PHONE_DONE_ON: Area = [9, 92, 372, 134]
+
 const stockOf = (index: number) =>
   `/me?supplement=${demo.mySupplements[index].id}&tab=stock`
 
@@ -123,6 +140,8 @@ const NO_HEALTH = {
   "/users/me/health-entries": { json: { items: [], total: 0 } },
 }
 
+const NO_LOGS = { json: { items: [], total: 0, workout_names: [] } }
+
 /** Someone who has just signed up. */
 const NEW_MEMBER = {
   "/users/me": {
@@ -140,7 +159,10 @@ const NEW_MEMBER = {
   "/users/me/meals": { json: [] },
   "/users/me/foods": { json: [] },
   "/users/me/workouts": { json: [] },
+  "/users/me/exercises": { json: [] },
   "/users/me/diet-days": { json: [] },
+  "/users/me/workout-logs": NO_LOGS,
+  "/users/me/charts": { json: [] },
   ...NO_HEALTH,
 }
 
@@ -191,6 +213,11 @@ const workoutAt = (name: string, action = "workout") =>
   `/me/workouts?${action}=${MY_WORKOUTS.find((workout) => workout.name === name)!.id}`
 const PUSH = workoutAt("Push", "edit")
 const LEG_DAY = MY_DAYS.find(({ kind }) => kind === "training")!
+const CHICKEN_ID = MY_MEALS.find(({ name }) => name === CHICKEN)!.id
+/** The one whose meal is open above it. */
+const MEAL_DAY = MY_DAYS.find(({ meals }) =>
+  meals.some(({ meal }) => meal.id === CHICKEN_ID)
+)!
 /** Camille deleted this workout: its day only keeps the time. */
 const NO_PUSH = {
   "/users/me/workouts": {
@@ -259,8 +286,61 @@ const WEEKLY = {
   "/users/me/health-periods": periodsWith(MY_ENTRIES, "week"),
 }
 
+const LOGS = demo.workoutLogs
+/** The one of December 17, with five records. */
+const LATEST_PUSH = LOGS.latest.items.find(
+  ({ workout_name }) => workout_name === "Push"
+)!
+/** In the address of the history. */
+const logAt = ({ id }: { id: string }, action = "log") =>
+  `/me/progress/history?${action}=${id}`
+/** The workout of the day on screen was validated today. */
+const DONE_TODAY = {
+  "/users/me/workout-logs": {
+    json: { ...LOGS.latest, items: [LOGS.today], total: LOGS.latest.total + 1 },
+  },
+}
+const PLANNED: Record<number, number> = { 12: 10, 15: 15 }
+/** This picture shows its program before it had ranges. */
+const PUSH_WITHOUT_RANGE = {
+  "/users/me/workouts": {
+    json: MY_WORKOUTS.map((workout) => ({
+      ...workout,
+      tasks: workout.tasks.map((task) => ({
+        ...task,
+        exercises: task.exercises.map((exercise) => ({
+          ...exercise,
+          sets: exercise.sets.map((set) => ({
+            ...set,
+            reps: set.reps_max === null ? set.reps : PLANNED[set.reps_max],
+            reps_max: null,
+          })),
+        })),
+      })),
+    })),
+  },
+}
+
 const PRIVATE = {
   "/users/me": { json: { ...demo.me, health_shared: false } },
+}
+
+const CHARTS = demo.charts.twelveWeeks
+const PROGRESS = "/me/progress"
+const setUp = (index: number) => `${PROGRESS}?chart=${CHARTS[index].id}`
+const charts = (json: unknown[]) => ({ "/users/me/charts": { json } })
+/** What the form of a chart, or another week, draws. */
+const preview = (name: keyof typeof demo.chartPreviews) => ({
+  "/users/me/charts/preview": { json: demo.chartPreviews[name] },
+})
+/** Just after the update: nobody said yet which muscle an exercise works. */
+const NO_MUSCLE = {
+  "/users/me/exercises": { json: demo.exercises.withoutMuscles },
+  ...charts(
+    CHARTS.slice(0, 4).map((chart) =>
+      chart.data.week ? demo.charts.volumeWithoutMuscles : chart
+    )
+  ),
 }
 
 const SCREENS: Screen[] = [
@@ -501,7 +581,7 @@ const SCREENS: Screen[] = [
     path: "/",
     isMember: true,
     prepare: openMenu,
-    faint: MENU + HOUSE + CORNERS,
+    faint: MENU + HOUSE + HEART + CORNERS,
   },
   {
     name: "mobile-profile-menu-light",
@@ -609,7 +689,7 @@ const SCREENS: Screen[] = [
     path: "/me",
     isMember: true,
     prepare: openEnglishMenu,
-    faint: MENU + HOUSE + CORNERS,
+    faint: MENU + HOUSE + HEART + CORNERS,
   },
   {
     name: "my-profile-empty-light",
@@ -1402,7 +1482,7 @@ const SCREENS: Screen[] = [
     name: "mobile-feedback-light",
     path: "/feedback",
     isMember: true,
-    faint: PHONE_LOGO + ORDER,
+    faint: PHONE_LOGO + PHONE_VOTE,
   },
   {
     name: "mobile-feedback-bugs-dark",
@@ -1722,7 +1802,7 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: (page) =>
       openTask(page, "Pompes, dips sur banc, gainage dynamique"),
-    faint: CORNERS,
+    faint: CORNERS + SHADOW_LINE,
   },
   {
     name: "mobile-task-circuit-light",
@@ -1745,6 +1825,451 @@ const SCREENS: Screen[] = [
     prepare: sendEmptyTask,
     faint: CORNERS,
   },
+  {
+    name: "task-range-light",
+    path: PUSH,
+    isMember: true,
+    prepare: (page) => openTask(page, "Développé militaire"),
+    faint: CORNERS,
+  },
+  {
+    name: "task-suggestions-light",
+    path: "/me/workouts?add",
+    isMember: true,
+    prepare: (page) => nameExercise(page, "Classique"),
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-task-suggestions-light",
+    path: "/me/workouts?add",
+    isMember: true,
+    prepare: (page) => nameExercise(page, "Bi-set"),
+    faint: CORNERS,
+  },
+  {
+    name: "exercises-light",
+    path: "/me/workouts?exercises",
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-exercises-light",
+    path: "/me/workouts?exercises",
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "exercise-add-light",
+    path: "/me/workouts?exercises",
+    isMember: true,
+    prepare: (page) => openExercise(page, "Créer un exercice"),
+    faint: CORNERS,
+  },
+  {
+    name: "exercise-merge-light",
+    path: "/me/workouts?exercises",
+    isMember: true,
+    prepare: mergeExercise,
+    faint: CORNERS,
+  },
+  {
+    name: "exercise-used-light",
+    path: "/me/workouts?exercises",
+    isMember: true,
+    prepare: (page) => openExercise(page, "Supprimer Squat"),
+    faint: CORNERS,
+  },
+  {
+    name: "back-meal-light",
+    path: `/me/days?day=${MEAL_DAY.id}&meal=${CHICKEN_ID}`,
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-back-meal-light",
+    path: `/me/days?day=${MEAL_DAY.id}&meal=${CHICKEN_ID}`,
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "home-workout-done-light",
+    path: "/",
+    isMember: true,
+    answers: DONE_TODAY,
+    faint: CORNERS,
+  },
+  {
+    name: "workout-validate-light",
+    path: workoutAt("Push", "validate"),
+    isMember: true,
+    prepare: waitForLast,
+    faint: CORNERS,
+    leftOut: [DONE_ON],
+  },
+  {
+    name: "workout-validate-errors-light",
+    path: workoutAt("Push", "validate"),
+    isMember: true,
+    prepare: validateRange,
+    faint: CORNERS,
+    leftOut: [DONE_ON],
+  },
+  {
+    name: "mobile-workout-validate-light",
+    path: workoutAt("Push", "validate"),
+    isMember: true,
+    prepare: waitForLast,
+    faint: CORNERS,
+    leftOut: [PHONE_DONE_ON],
+  },
+  { name: "history-light", path: "/me/progress/history", isMember: true },
+  {
+    name: "mobile-history-light",
+    path: "/me/progress/history",
+    isMember: true,
+    faint: PHONE_LOGO + PHONE_NUMBER,
+  },
+  {
+    name: "log-light",
+    path: logAt(LATEST_PUSH),
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-log-light",
+    path: logAt(LATEST_PUSH),
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "log-edit-light",
+    path: logAt(LATEST_PUSH, "edit"),
+    isMember: true,
+    prepare: waitForLast,
+    answers: PUSH_WITHOUT_RANGE,
+    faint: CORNERS,
+    leftOut: [DONE_ON],
+  },
+  {
+    name: "log-delete-light",
+    path: logAt(LATEST_PUSH),
+    isMember: true,
+    prepare: deleteLog,
+    faint: CORNERS,
+  },
+  {
+    name: "log-from-workout-light",
+    path: `${workoutAt("Push")}&log=${LOGS.october.id}`,
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "progress-light",
+    path: PROGRESS,
+    isMember: true,
+    faint: CHART_CORNERS,
+  },
+  {
+    name: "progress-two-light",
+    path: PROGRESS,
+    isMember: true,
+    prepare: (page) => showCharts(page, 2),
+    faint: CHART_CORNERS,
+  },
+  {
+    name: "progress-one-light",
+    path: PROGRESS,
+    isMember: true,
+    prepare: async (page) => {
+      await showCharts(page, 1)
+      await pointAt(page, 0, "Lundi 7 décembre")
+    },
+    faint: CHART_CORNERS,
+  },
+  {
+    name: "progress-six-light",
+    path: PROGRESS,
+    isMember: true,
+    prepare: (page) => showCharts(page, 6),
+    answers: charts(CHARTS),
+    faint: CHART_CORNERS,
+  },
+  {
+    name: "progress-dark",
+    path: PROGRESS,
+    isMember: true,
+    prepare: (page) => pointAt(page, 1, "Semaine du 30 nov."),
+    faint: CHART_CORNERS,
+  },
+  {
+    name: "progress-english-light",
+    path: PROGRESS,
+    isMember: true,
+    prepare: async (page) => {
+      await speakEnglish(page)
+      await pointAt(page, 0, "Monday, December 14")
+    },
+    faint: CHART_CORNERS,
+  },
+  {
+    name: "progress-six-months-light",
+    path: PROGRESS,
+    isMember: true,
+    prepare: async (page) => {
+      await page.getByLabel("Période de tous les graphiques").selectOption("6m")
+    },
+    answers: charts(demo.charts.sixMonths),
+    faint: CHART_CORNERS,
+  },
+  {
+    name: "progress-empty-light",
+    path: PROGRESS,
+    isMember: true,
+    answers: { "/users/me/workout-logs": NO_LOGS },
+  },
+  {
+    name: "progress-no-chart-light",
+    path: PROGRESS,
+    isMember: true,
+    answers: charts([]),
+  },
+  {
+    name: "progress-no-muscle-light",
+    path: PROGRESS,
+    isMember: true,
+    answers: NO_MUSCLE,
+    faint: CHART_CORNERS,
+  },
+  {
+    name: "chart-menu-light",
+    path: PROGRESS,
+    isMember: true,
+    prepare: openChartMenu,
+    faint: CHART_CORNERS + CHART_MENU,
+  },
+  {
+    name: "chart-table-light",
+    path: PROGRESS,
+    isMember: true,
+    prepare: (page) => pickInChartMenu(page, "Voir les chiffres"),
+    faint: CHART_CORNERS,
+  },
+  {
+    name: "chart-week-light",
+    path: PROGRESS,
+    isMember: true,
+    prepare: async (page) => {
+      await page.getByRole("listitem").filter({ hasText: "Pectoraux" }).hover()
+      await page.getByRole("status").waitFor()
+    },
+    faint: CHART_CORNERS,
+  },
+  {
+    name: "chart-last-week-light",
+    path: PROGRESS,
+    isMember: true,
+    prepare: async (page) => {
+      await page.getByRole("button", { name: "Semaine précédente" }).click()
+      await page.getByText("La semaine dernière").waitFor()
+      await hideFocus(page)
+      await page.mouse.move(0, 0)
+    },
+    answers: preview("lastWeek"),
+    faint: CHART_CORNERS,
+  },
+  {
+    name: "charts-reorder-light",
+    path: `${PROGRESS}?reorder`,
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS + ORDER,
+  },
+  {
+    name: "chart-delete-light",
+    path: PROGRESS,
+    isMember: true,
+    prepare: async (page) => {
+      await pickInChartMenu(page, "Supprimer")
+      await page.getByRole("alertdialog").waitFor()
+    },
+    faint: CORNERS,
+  },
+  {
+    name: "chart-add-light",
+    path: `${PROGRESS}?add`,
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "chart-form-methods-light",
+    path: `${PROGRESS}?add`,
+    isMember: true,
+    prepare: (page) => pickTemplate(page, "Un exercice, méthode par méthode"),
+    answers: preview("methods"),
+    faint: CORNERS,
+  },
+  {
+    name: "chart-form-compare-light",
+    path: `${PROGRESS}?add`,
+    isMember: true,
+    prepare: (page) => pickTemplate(page, "Comparer plusieurs exercices"),
+    answers: preview("compare"),
+    faint: CORNERS,
+  },
+  {
+    name: "chart-form-two-light",
+    path: `${PROGRESS}?add`,
+    isMember: true,
+    prepare: (page) => pickTemplate(page, "Deux indicateurs ensemble"),
+    answers: preview("two"),
+    faint: CORNERS,
+  },
+  {
+    name: "chart-form-week-light",
+    path: `${PROGRESS}?add`,
+    isMember: true,
+    prepare: (page) => pickTemplate(page, "Volume par muscle"),
+    answers: preview("volume"),
+    faint: CORNERS,
+  },
+  {
+    name: "chart-form-errors-light",
+    path: `${PROGRESS}?add`,
+    isMember: true,
+    prepare: async (page) => {
+      await pickTemplate(page, "Partir de zéro")
+      await page.getByRole("button", { name: "Ajouter le graphique" }).click()
+      await hideFocus(page)
+      await page.mouse.move(0, 0)
+    },
+    answers: preview("free"),
+    faint: CORNERS + ALERT,
+  },
+  {
+    name: "chart-form-options-light",
+    path: setUp(0),
+    isMember: true,
+    prepare: showMoreOptions,
+    faint: CORNERS,
+  },
+  {
+    name: "chart-form-dark",
+    path: setUp(3),
+    isMember: true,
+    prepare: waitForOpening,
+    faint: CORNERS,
+  },
+  {
+    name: "exercises-no-muscle-light",
+    path: `${PROGRESS}?exercises`,
+    isMember: true,
+    prepare: waitForOpening,
+    answers: NO_MUSCLE,
+    faint: CORNERS,
+  },
+  {
+    name: "back-progress-light",
+    path: "/",
+    isMember: true,
+    prepare: async (page) => {
+      await openMenu(page)
+      await page.getByRole("menuitem", { name: "Ma progression" }).click()
+      await page.getByRole("heading", { name: "Ma progression" }).waitFor()
+      await hideFocus(page)
+      await page.mouse.move(0, 0)
+    },
+    faint: CHART_CORNERS,
+  },
+  {
+    name: "back-login-light",
+    path: THEO,
+    prepare: async (page) => {
+      await page.getByRole("link", { name: "Se connecter" }).first().click()
+      await fillLogIn(page)
+      await page.mouse.move(0, 0)
+    },
+    faint: LANGUAGES,
+  },
+  {
+    name: "back-calendar-light",
+    path: "/settings",
+    isMember: true,
+    prepare: async (page) => {
+      await page.getByRole("link", { name: "Ajouter à mon calendrier" }).click()
+      await page.getByRole("heading", { level: 1 }).waitFor()
+      await page.mouse.move(0, 0)
+    },
+    answers: { ...restock("on"), ...calendar("notAdded") },
+    faint: LANGUAGES,
+  },
+  {
+    name: "mobile-progress-light",
+    path: PROGRESS,
+    isMember: true,
+    faint: PHONE_LOGO + PHONE_NUMBER,
+  },
+  {
+    name: "mobile-progress-one-light",
+    path: PROGRESS,
+    isMember: true,
+    prepare: (page) => showCharts(page, 1),
+    faint: PHONE_LOGO + PHONE_NUMBER,
+  },
+  {
+    name: "mobile-progress-three-light",
+    path: PROGRESS,
+    isMember: true,
+    prepare: (page) => showCharts(page, 3),
+    faint: PHONE_LOGO + PHONE_NUMBER,
+  },
+  {
+    name: "mobile-progress-dark",
+    path: PROGRESS,
+    isMember: true,
+    prepare: (page) => pointAt(page, 0, "Lundi 14 décembre"),
+    faint: PHONE_LOGO + PHONE_NUMBER,
+  },
+  {
+    name: "mobile-chart-menu-light",
+    path: PROGRESS,
+    isMember: true,
+    prepare: openChartMenu,
+    faint: PHONE_LOGO + PHONE_NUMBER,
+  },
+  {
+    name: "mobile-chart-add-light",
+    path: `${PROGRESS}?add`,
+    isMember: true,
+    prepare: waitForOpening,
+  },
+  {
+    name: "mobile-chart-form-light",
+    path: `${PROGRESS}?add`,
+    isMember: true,
+    prepare: (page) => pickTemplate(page, "Un exercice, méthode par méthode"),
+    answers: preview("methods"),
+  },
+  {
+    name: "mobile-chart-form-options-light",
+    path: setUp(0),
+    isMember: true,
+    prepare: showMoreOptions,
+  },
+  {
+    name: "mobile-progress-empty-light",
+    path: PROGRESS,
+    isMember: true,
+    answers: { "/users/me/workout-logs": NO_LOGS },
+    faint: PHONE_LOGO + PHONE_NUMBER,
+  },
 ]
 
 /** What the search of a food finds. */
@@ -1757,6 +2282,7 @@ const ANSWERS: Answers = {
   "/users/me/supplements": { json: demo.mySupplements },
   "/users/me/meals": { json: MY_MEALS },
   "/users/me/workouts": { json: MY_WORKOUTS },
+  "/users/me/exercises": { json: demo.exercises.all },
   "/users/me/diet-days": { json: MY_DAYS },
   "/users/me/foods": { json: demo.myFoods },
   "/diet-days": { json: demo.latestDietDays },
@@ -1807,6 +2333,19 @@ const ANSWERS: Answers = {
       .flatMap((entries) => (entries ?? []) as Entry[])
       .map((json) => [`/health-entries/${json.id}`, { json }])
   ),
+  ...Object.fromEntries(
+    [...LOGS.latest.items, LOGS.october, LOGS.today].map((json) => [
+      `/workout-logs/${json.id}`,
+      { json },
+    ])
+  ),
+  [`/workouts/${LATEST_PUSH.workout_id}/last-performances`]: {
+    json: demo.lastPerformances.push,
+  },
+  [`/workout-logs/${LATEST_PUSH.id}/last-performances`]: {
+    json: demo.lastPerformances.beforeLatestPush,
+  },
+  "/users/me/charts": { json: demo.charts.twelveWeeks.slice(0, 4) },
   "/meals": { status: 201, json: CHICKEN_COPY },
   "/auth/login": { status: 401, json: { code: "wrong_credentials" } },
   "/auth/register": { status: 409, json: { code: "username_taken" } },
@@ -1827,6 +2366,14 @@ function postsFor(search: URLSearchParams) {
     ideas_count: idea.length,
     bugs_count: bug.length,
   }
+}
+
+/** The last ones, or the last one of a workout. */
+function logsFor(search: URLSearchParams) {
+  const id = search.get("workout_id")
+  if (id === null) return LOGS.latest
+  const items = LOGS.latest.items.filter(({ workout_id }) => workout_id === id)
+  return { ...LOGS.latest, items: items.slice(0, 1), total: items.length }
 }
 
 /** One page of the entries of a member. */
@@ -1857,6 +2404,9 @@ for (const screen of SCREENS) {
         ...ANSWERS,
         ...(pathname.endsWith("/feedback") && {
           "/feedback": { json: postsFor(searchParams) },
+        }),
+        ...(pathname.endsWith("/workout-logs") && {
+          "/users/me/workout-logs": { json: logsFor(searchParams) },
         }),
         ...(pathname.endsWith("/health-entries") && {
           [pathname.replace("/api/v1", "")]: healthOf(pathname, searchParams),
@@ -1937,6 +2487,55 @@ async function joinStrokes(page: Page) {
       }
     }
   }, ROUNDED)
+}
+
+async function showCharts(page: Page, count: number) {
+  await page.getByRole("radio", { name: `${count}`, exact: true }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+/** From the last day, until the one of the picture. The focus is then hidden, and the day stays. */
+async function pointAt(page: Page, index: number, day: string) {
+  const plot = page.getByRole("slider").nth(index)
+  const { x, y, width } = (await plot.boundingBox())!
+  for (let from = width - 1; from > 0; from -= 4) {
+    await page.mouse.move(x + from, y + 40)
+    if (await plot.getByText(day).isVisible()) return
+  }
+  throw new Error(`${day} is not in this chart.`)
+}
+
+async function openChartMenu(page: Page) {
+  await page
+    .getByRole("button", { name: /^Autres actions/ })
+    .first()
+    .click()
+  await page.getByRole("menuitem", { name: "Dupliquer" }).waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function pickInChartMenu(page: Page, name: string) {
+  await openChartMenu(page)
+  await page.getByRole("menuitem", { name }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function pickTemplate(page: Page, name: string) {
+  await waitForOpening(page)
+  await page.getByRole("button", { name }).click()
+  await page.getByRole("radiogroup", { name: "Affichage" }).waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function showMoreOptions(page: Page) {
+  await waitForOpening(page)
+  await page.getByRole("button", { name: "Plus d'options" }).click()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
 }
 
 async function fillLogIn(page: Page) {
@@ -2251,6 +2850,35 @@ async function openOrder(page: Page) {
   await page.mouse.move(0, 0)
 }
 
+/** What was done the last time fills the fields in. */
+async function waitForLast(page: Page) {
+  await waitForOpening(page)
+  await page.getByText("Dernière fois, le").first().waitFor()
+}
+
+/** A range is only for a program. */
+async function validateRange(page: Page) {
+  await waitForLast(page)
+  await page
+    .getByLabel("Répétitions, Développé couché, Back-off 1")
+    .fill("8-10")
+  // The first one fills the others in, and the mockup only changed this one.
+  await page.getByLabel("Répétitions, Développé couché, Back-off 2").fill("8")
+  await page.getByRole("button", { name: "Valider la séance" }).click()
+  await page.getByRole("alert").waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function deleteLog(page: Page) {
+  await waitForOpening(page)
+  await page.getByRole("button", { name: "Supprimer" }).click()
+  await page.getByRole("alertdialog").waitFor()
+  await page.getByRole("dialog").waitFor({ state: "detached" })
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
 async function sendEmptyWorkout(page: Page) {
   await waitForOpening(page)
   await page.getByRole("button", { name: "Créer la séance" }).click()
@@ -2292,6 +2920,37 @@ async function sendEmptyTask(page: Page) {
   await page.getByRole("button", { name: "Ajouter à la séance" }).click()
   await hideFocus(page)
   await page.mouse.move(0, 0)
+}
+
+async function nameExercise(page: Page, method: string) {
+  await addTask(page)
+  await page.getByRole("button", { name: method }).click()
+  await page.getByRole("combobox").first().pressSequentially("dév")
+  await page.getByRole("option").first().waitFor()
+  // Without the focus, the names would close.
+  await page.addStyleTag({ content: ":focus-visible { outline: none }" })
+}
+
+async function openExercise(page: Page, button: string) {
+  await waitForOpening(page)
+  // The list does not scroll to it: in the mockup, it is still at its top.
+  await page
+    .getByRole("button", { name: button, exact: true })
+    .dispatchEvent("click")
+  await page
+    .getByRole("button", { name: /^(Annuler|Fermer)$/ })
+    .last()
+    .waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function mergeExercise(page: Page) {
+  await openExercise(page, "Renommer Extension triceps")
+  await page
+    .getByLabel("Nom", { exact: true })
+    .fill("Extension triceps à la poulie")
+  await hideFocus(page)
 }
 
 async function askToDelete(page: Page, name: string) {

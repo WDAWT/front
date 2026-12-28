@@ -75,10 +75,9 @@ test("the page says what the calendar will show", async ({ page }) => {
   await expect(event.getByRole("time")).toMatchAriaSnapshot(
     "- time: 11 janvier 2027"
   )
-  await expect(page.getByRole("link", { name: "Accueil" })).toHaveAttribute(
-    "href",
-    "/"
-  )
+  await expect(
+    page.getByRole("link", { name: "Accueil", exact: true })
+  ).toHaveAttribute("href", "/")
 
   await button(page, "Changer de langue").click()
   await expect(title(page)).toHaveText("Add to my calendar")
@@ -323,7 +322,7 @@ test("the page stays when the session ends in another tab", async ({
   await expect(page.getByRole("main")).toContainText(
     "Pas de rappel pour l'instant"
   )
-  await page.getByRole("link", { name: "Accueil" }).click()
+  await page.getByRole("link", { name: "Accueil", exact: true }).click()
   await expect(page).toHaveURL("/")
 })
 

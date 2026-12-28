@@ -6,6 +6,7 @@ import { Link, useLocation } from "react-router"
 import { ApiError, api, dataOf } from "@/api/client"
 import { openSession } from "@/api/session"
 import { AccountTitle } from "@/components/account-text"
+import { BackLink } from "@/components/back-link"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { ErrorText, Field } from "@/components/ui/field"
 import { Input, PasswordInput } from "@/components/ui/input"
@@ -43,6 +44,7 @@ export function LogInPage() {
       onSubmit={(event) => void handleSubmit(logIn)(event)}
       className="grid gap-5"
     >
+      <BackLink className="-mb-3.5" />
       <AccountTitle isNext={!!state?.hasNewPassword}>
         {t("auth.logInTitle")}
       </AccountTitle>

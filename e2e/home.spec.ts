@@ -9,6 +9,7 @@ import {
   members,
   menu,
   signUp,
+  waitForOpening,
 } from "./helpers.ts"
 import {
   addDay,
@@ -105,14 +106,14 @@ test("a new member composes a first day, starting from the home page", async ({
   await expect(card(page, "Riz au poulet")).toContainText("kcal")
 
   // One step more: a day.
-  await page.getByRole("link", { name: "Accueil" }).click()
+  await page.getByRole("link", { name: "Accueil", exact: true }).click()
   await myDay(page).getByRole("link", { name: "Créer une journée" }).click()
   await page.getByLabel("Nom").fill("Journée type")
   await button(page, "Ajouter un repas").click()
   await button(page, "Créer la journée").click()
   await expect(toast(page, "Journée créée")).toBeVisible()
 
-  await page.getByRole("link", { name: "Accueil" }).click()
+  await page.getByRole("link", { name: "Accueil", exact: true }).click()
   await expect(myDay(page)).toContainText("Riz au poulet")
   await expect(myDay(page)).toContainText("Riz blanc, poulet")
   // A single day leaves no choice.
@@ -209,7 +210,7 @@ test("the health entry of today is filled in from the home page", async ({
     await page.getByLabel("Heures").fill("7")
     await button(page, "Enregistrer").click()
     await expect(page).toHaveURL("/me/health")
-    await page.getByRole("link", { name: "Accueil" }).click()
+    await page.getByRole("link", { name: "Accueil", exact: true }).click()
     await expect(health(page)).toContainText(/7\sh de sommeil/)
     await expect(health(page)).toContainText("Pas de réponse")
   })
@@ -298,9 +299,9 @@ test("« Créer » opens each form, with the keyboard too", async ({ page }) => 
     await page.keyboard.press("Enter")
     await expect(page).toHaveURL(`${address}?add`)
     await expect(page.getByRole("dialog", { name: title })).toBeVisible()
-    // Closing it leads to what was created before, not to the page before.
+    await waitForOpening(page)
     await page.keyboard.press("Escape")
-    await expect(page).toHaveURL(address)
+    await expect(page).toHaveURL("/")
   }
 })
 
@@ -425,7 +426,7 @@ test("what is deleted on your profile has left your day", async ({ page }) => {
   await expect(toast(page, "Complément supprimé")).toBeVisible()
 
   await page.route(`${API}/users/me/diet-days`, (route) => route.abort())
-  await page.getByRole("link", { name: "Accueil" }).click()
+  await page.getByRole("link", { name: "Accueil", exact: true }).click()
   await myDay(page).getByRole("radio", { name: "Repos" }).click()
   await expect(myDay(page)).toContainText("Déjeuner")
   await expect(myDay(page)).not.toContainText("Zinc")
@@ -466,9 +467,11 @@ test.describe("on a phone", () => {
     await page.goto("/")
     await myDay(page).getByRole("link", { name: "Petit déjeuner" }).last().tap()
     await expect(sheet(page, "Petit déjeuner")).toBeVisible()
-    await page.keyboard.press("Escape")
-    await expect(page).toHaveURL("/me/meals")
+    await expect(page).toHaveURL(/\/me\/meals\?meal=/)
     expect(await page.evaluate(() => window.scrollY)).toBe(0)
+    await waitForOpening(page)
+    await page.keyboard.press("Escape")
+    await expect(page).toHaveURL("/")
   })
 
   test("nothing sticks out of the home page, in both languages", async ({

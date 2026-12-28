@@ -1,5 +1,4 @@
 import { PencilIcon } from "lucide-react"
-import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router"
 
@@ -16,6 +15,7 @@ import { EnergySplit } from "@/components/energy-split"
 import { LargeHoursRack } from "@/components/hours-rack"
 import { LoadError } from "@/components/load-error"
 import { MyHealthNow } from "@/components/my-health-now"
+import { MyWorkoutNow } from "@/components/my-workout-now"
 import { Nutrients } from "@/components/nutrients"
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardTitle } from "@/components/ui/card"
@@ -25,9 +25,10 @@ import { dayOf } from "@/lib/dates"
 import { hasEnergy } from "@/lib/nutrition"
 import { ADD_LINK, editLink, onPage } from "@/lib/opened"
 import { toBuyAgain } from "@/lib/stock"
+import { useKept } from "@/lib/use-kept"
 import { cn } from "@/lib/utils"
 
-/** What to eat and to take today, then what to buy again and how you feel. */
+/** What to eat, to take and to lift today, then what to buy again and how you feel. */
 export function MyDay({
   now,
   me,
@@ -42,7 +43,7 @@ export function MyDay({
   const missing = toBuyAgain(supplements.data ?? [], today)
 
   // The next visit starts with the first one again.
-  const [chosenId, setChosenId] = useState<string>()
+  const [chosenId, setChosenId] = useKept<string | undefined>("day", undefined)
   const day = days.data?.find(({ id }) => id === chosenId) ?? days.data?.[0]
 
   // Without a day, the first step depends on your meals, then on your workouts.
@@ -100,6 +101,13 @@ export function MyDay({
             </div>
             <Nutrients totals={day.totals} layout="rows" />
           </Card>
+        )}
+        {day?.workout?.workout && (
+          <MyWorkoutNow
+            key={day.workout.workout.id}
+            workout={day.workout.workout}
+            today={today}
+          />
         )}
         {(missing.length > 0 || supplements.isError) && (
           <Card>

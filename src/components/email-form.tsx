@@ -30,6 +30,7 @@ type EmailFormProps = {
   /** Says if something would be lost by leaving. Must stay the same function. */
   onChange: (hasChanges: boolean) => void
   onClose: () => void
+  onSaved: () => void
 }
 
 /** The inside of a dialog. */
@@ -37,6 +38,7 @@ export function EmailForm({
   email: current,
   onChange,
   onClose,
+  onSaved,
 }: EmailFormProps) {
   const { t } = useTranslation()
   // As it was when the form opened: it changes once it is saved.
@@ -50,17 +52,17 @@ export function EmailForm({
   // The browser may fill the password by itself.
   useUnsaved(dirtyFields.email === true, onChange)
 
-  function close() {
+  function leave() {
     if (!isShown.current) return
     onChange(false)
-    onClose()
+    onSaved()
   }
 
   async function save(fields: Form) {
     try {
       const { email, isLinkSent } = await correctEmail(fields)
       showToast(isLinkSent ? t("email.linkSent", { email }) : t("common.saved"))
-      close()
+      leave()
     } catch (error) {
       const message = errorKey(error)
       const code = error instanceof ApiError ? error.code : ""
@@ -70,7 +72,7 @@ export function EmailForm({
       // Confirmed on another device: there is nothing left to correct.
       if (code === "email_verified") {
         await refreshMe()
-        close()
+        leave()
       }
     }
   }
@@ -104,7 +106,7 @@ export function EmailForm({
         </Field>
       </DialogBody>
       <DialogFooter>
-        <Button variant="outline" onClick={() => onClose()}>
+        <Button variant="outline" onClick={onClose}>
           {t("common.cancel")}
         </Button>
         <Button type="submit" isPending={isSubmitting}>

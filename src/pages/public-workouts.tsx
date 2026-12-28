@@ -13,7 +13,7 @@ import { ProfileGrid } from "@/components/profile-grid"
 import { WorkoutCard } from "@/components/workout-card"
 import { WorkoutSheet } from "@/components/workout-sheet"
 import { daysWithWorkout } from "@/lib/diet-day"
-import { useOpened } from "@/lib/opened"
+import { isUpToDate, useNothingOpened, useOpened } from "@/lib/opened"
 import { usePublicTab } from "@/lib/public-tab"
 import { useDeleting } from "@/lib/use-deleting"
 import { useLatest } from "@/lib/use-latest"
@@ -25,11 +25,15 @@ export function PublicWorkoutsPage() {
   const workouts = useWorkouts(userId)
   // Each workout names those that hold it.
   const days = useDietDays(userId)
-  const { parameters, close } = useOpened()
+  const { parameters, close, closeSaved } = useOpened()
   const opened = workouts.data?.find(
     ({ id }) => id === parameters.get("workout")
   )
   const shown = useLatest(opened)
+  useNothingOpened(
+    isUpToDate(workouts) && parameters.has("workout") && !opened,
+    closeSaved
+  )
   const { deleting, ask, cancel, isWaiting } = useDeleting<Workout, DietDay>(
     days
   )
@@ -53,7 +57,8 @@ export function PublicWorkoutsPage() {
         )}
       </ProfileGrid>
       <WorkoutSheet
-        isOpen={opened !== undefined}
+        // The question takes its place, and it comes back without an answer.
+        isOpen={opened !== undefined && !deleting}
         workout={shown}
         days={daysWith(shown)}
         onClose={close}
@@ -62,10 +67,7 @@ export function PublicWorkoutsPage() {
           shown && (
             <DeleteButton
               isPending={isWaiting}
-              onClick={() => {
-                close()
-                void ask(shown)
-              }}
+              onClick={() => void ask(shown)}
             />
           )
         }
@@ -74,6 +76,7 @@ export function PublicWorkoutsPage() {
         deleting={deleting}
         isOfSomeoneElse
         refresh={refresh}
+        onDeleted={closeSaved}
         onClose={cancel}
       />
     </>
