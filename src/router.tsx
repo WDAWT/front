@@ -17,6 +17,7 @@ import { FeedbackPage } from "@/pages/feedback"
 import { ForgottenPasswordPage } from "@/pages/forgotten-password"
 import { HomePage } from "@/pages/home"
 import { LogInPage } from "@/pages/log-in"
+import { MyChartsPage } from "@/pages/my-charts"
 import { MyDietDaysPage } from "@/pages/my-diet-days"
 import { MyHealthPage } from "@/pages/my-health"
 import { MyHistoryPage } from "@/pages/my-history"
@@ -84,7 +85,7 @@ export const router = createBrowserRouter([
               },
               {
                 path: "/me/progress",
-                Component: MyHistoryPage,
+                Component: MyChartsPage,
                 handle: MEMBERS_ONLY,
               },
               {

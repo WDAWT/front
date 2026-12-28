@@ -3,12 +3,14 @@ import type { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router"
 
+import { useMyCharts } from "@/api/my-charts"
 import { useMyWorkoutLogs } from "@/api/my-workout-logs"
 import { BackLink } from "@/components/back-link"
 import { PageHead } from "@/components/page-head"
 import { PageTabs } from "@/components/page-tabs"
 import { buttonVariants } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { useChartPeriod } from "@/lib/use-chart-display"
 
 type MyProgressProps = {
   /** On the right of the title. */
@@ -18,9 +20,11 @@ type MyProgressProps = {
   children: ReactNode
 }
 
-/** Every workout that you validated: what is around them. */
+/** Your charts, or every workout that you validated: what is around both tabs. */
 export function MyProgress({ action, tools, children }: MyProgressProps) {
   const { t } = useTranslation()
+  const [period] = useChartPeriod()
+  const { data: charts } = useMyCharts(period)
   const logs = useMyWorkoutLogs()
   const isEmpty = logs.data?.total === 0
 
@@ -38,6 +42,12 @@ export function MyProgress({ action, tools, children }: MyProgressProps) {
         isWide
         label={t("progress.tabs")}
         tabs={[
+          {
+            path: "/me/progress",
+            name: t("progress.charts"),
+            // Without anything validated, they have nothing to draw.
+            count: isEmpty ? 0 : charts?.length,
+          },
           {
             path: "/me/progress/history",
             name: t("progress.history"),
