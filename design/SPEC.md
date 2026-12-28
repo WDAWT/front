@@ -697,7 +697,7 @@ It takes the place of the form of the workout, whose content waits behind. « Re
 - **Without a muscle,** its sets count for nobody. A note says how many there are, and « Les remplir d'après les noms » fills in the ones that the site can guess.
 - « Créer un exercice » asks for a name and a muscle. With the name of another one, the site says so and creates nothing.
 - **Renaming** changes the name everywhere: in the workouts, in the history and in the charts. With the name of another exercise, the two become one, after `exercise.mergeText`. One that left the list is only known by the API: then the site offers it after its answer.
-- **Deleting:** an exercise that a workout uses stays, and the window names its workouts. One that was done leaves the list, and its history stays. One that was never done is deleted.
+- **Deleting:** an exercise that a workout uses stays, and the window names its workouts. One that was done leaves the list, and its history stays. One that was never done is deleted. **Created again** with the same name and the same muscle, or without a muscle, it comes back with its history. With another muscle, it is another exercise, which starts from nothing: `exercise.hideText` says so.
 
 ### Validate a workout
 
@@ -1102,6 +1102,7 @@ What the button of the restock e-mails opens, without logging in, with a bar of 
 - **A weight is only compared with the same method:** 100 kg as a top set and 80 kg as back-off sets are two curves. A curve that covers a whole exercise follows its heaviest method, and says which one.
 - **The name of a chart** without one: « Développé couché : charge la plus lourde ». Two choices are joined, and more are counted: `chart.nameOfMore`, `chart.exerciseCount` or `chart.muscleCount`. The week by muscle is `chart.nameOfWeek`.
 - **The name of a curve** is its method when the chart has one exercise, « Développé couché, top set » when it has several, or its exercise, its muscle or its workout.
+- **Two exercises can have the same name:** one that was deleted keeps its name, its muscle and its history, and the one created again for another muscle starts from nothing. Where both can be read, among the charts of the page, or in the form of one and its search, the muscle follows the name: « Tirage (Dos) » and « Tirage (Biceps) » (`exercise.withMuscle`).
 - A value is « 62,5 kg », « 12 séries », « 66 % », and « +8 % (62,5 kg) » for a change. The heaviest weight also gives its repetitions: « 62,5 kg × 4 ».
 
 ### Health entries

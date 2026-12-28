@@ -7,6 +7,7 @@ import {
   MUSCLES,
   plainName,
   searchByName,
+  withMuscles,
   setText,
   suggestionsFor,
   withName,
@@ -89,6 +90,26 @@ describe("a name", () => {
     expect(searchByName(all, "")).toHaveLength(2)
     expect(searchByName(all, "couché leg")).toEqual([])
   })
+})
+
+test("the muscle tells two exercises of the same name apart", async () => {
+  await i18n.changeLanguage("fr")
+  const back = { id: "1", name: "Tirage", muscle: "back" } as const
+  const biceps = { id: "2", name: "tirage", muscle: "biceps" } as const
+  const none = { id: "3", name: "Tirage", muscle: null }
+  const squat = { id: "4", name: "Squat", muscle: "quads" } as const
+  const all = [back, biceps, none, squat, back]
+  const names = (exercises: typeof all, others = all) =>
+    withMuscles(exercises, others, i18n).map(({ name }) => name)
+
+  expect(names(all)).toEqual([
+    "Tirage (Dos)",
+    "tirage (Biceps)",
+    "Tirage",
+    "Squat",
+    "Tirage (Dos)",
+  ])
+  expect(names([back], [back, back, squat])).toEqual(["Tirage"])
 })
 
 describe("the suggestions", () => {

@@ -16,6 +16,7 @@ import {
   usualText,
   valueText,
   weekName,
+  withNames,
   type Chart,
   type ChartData,
   type Curve,
@@ -143,6 +144,65 @@ describe("its name", () => {
     [{ exercises: [], indicators: ["volume"] }, "week", "Volume de la semaine"],
   ])("comes from its settings: %j, %s", (changes, form, name) => {
     expect(plain(nameOfSettings(chart(changes), form, i18n))).toBe(name)
+  })
+})
+
+describe("two exercises with the same name", () => {
+  const [back, biceps] = (["back", "biceps"] as const).map((muscle) => ({
+    id: muscle,
+    name: "Tirage",
+    muscle,
+  }))
+  const curveOf = (exercise: Curve["exercise"]) =>
+    curve({ key: exercise!.id, exercise, method: null })
+  const of = (exercises: Chart["exercises"], ...curves: Curve[]) =>
+    chart({ exercises, data: data({ curves }) })
+  const namesOf = (...charts: Chart[]) =>
+    withNames(charts, i18n).map((shown) => [
+      plain(chartName(shown, "line", i18n)),
+      ...shown.data.curves.map((curve) =>
+        curveName(curve, shown, shown.data, i18n)
+      ),
+    ])
+
+  test("have their muscle, in one chart or in several", () => {
+    const both = of([back, biceps], curveOf(back), curveOf(biceps))
+    expect(namesOf(both)).toEqual([
+      [
+        "Tirage (Dos) et Tirage (Biceps) : charge la plus lourde",
+        "Tirage (Dos)",
+        "Tirage (Biceps)",
+      ],
+    ])
+    expect(
+      namesOf(of([back], curveOf(back)), of([biceps]), of([SQUAT]))
+    ).toEqual([
+      ["Tirage (Dos) : charge la plus lourde", "Tirage (Dos)"],
+      ["Tirage (Biceps) : charge la plus lourde"],
+      ["Squat : charge la plus lourde"],
+    ])
+  })
+
+  test("have it when only one of them has something to draw", () => {
+    expect(namesOf(of([back, biceps], curveOf(biceps)))[0][1]).toBe(
+      "Tirage (Biceps)"
+    )
+    // The chart of a muscle only has its curves.
+    expect(
+      namesOf(of([], curveOf(back)), of([biceps])).map(([name]) => name)
+    ).toEqual([
+      "Charge la plus lourde",
+      "Tirage (Biceps) : charge la plus lourde",
+    ])
+    expect(namesOf(of([], curveOf(back)), of([biceps]))[0][1]).toBe(
+      "Tirage (Dos)"
+    )
+  })
+
+  test("have nothing more when one of them is alone", () => {
+    expect(namesOf(of([back], curveOf(back)))).toEqual([
+      ["Tirage : charge la plus lourde", "Tirage"],
+    ])
   })
 })
 
