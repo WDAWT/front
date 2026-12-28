@@ -10,11 +10,13 @@ import { NutritionFields } from "@/components/nutrition-fields"
 import { Button } from "@/components/ui/button"
 import { DialogBody, DialogFooter, DialogHeader } from "@/components/ui/dialog"
 import { Field } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
+import { Input, UnitInput } from "@/components/ui/input"
 import { Segment, Segments } from "@/components/ui/segments"
 import { showErrorToast, showToast } from "@/components/ui/toast"
-import { errorKey, textOf } from "@/lib/errors"
+import { unitOf } from "@/lib/dose"
+import { errorKey, textOf, type ErrorKey } from "@/lib/errors"
 import { mealsWithFood } from "@/lib/meal"
+import { numberField } from "@/lib/numbers"
 import { valuesAmount } from "@/lib/nutrition"
 import {
   nutritionFieldsOf,
@@ -23,7 +25,7 @@ import {
   type NutritionFields as Values,
 } from "@/lib/nutrition-form"
 import type { SetBack } from "@/lib/opened"
-import { nameError } from "@/lib/supplement-form"
+import { nameError, parseAmount } from "@/lib/supplement-form"
 import { useIsShown } from "@/lib/use-is-shown"
 import { useUnsaved } from "@/lib/use-unsaved"
 
@@ -31,9 +33,18 @@ type FoodFields = {
   name: string
   unit: Food["unit"]
   nutrition: Values
+  /** What one piece weighs, if it can be counted. */
+  pieceWeight: string
 }
 
 const UNITS = ["gram", "milliliter"] as const satisfies Food["unit"][]
+
+/** It can stay empty. */
+function pieceWeightError(value: string): ErrorKey | undefined {
+  if (value.trim() && parseAmount(value) === undefined) {
+    return "errors.invalid_weight"
+  }
+}
 
 type FoodFormProps = {
   /** The one to edit, or nothing to create one. */
@@ -69,6 +80,10 @@ export function FoodForm({
         name: food?.name ?? name,
         unit: food?.unit ?? "gram",
         nutrition: nutritionFieldsOf(food?.nutrition, i18n.language),
+        pieceWeight:
+          food?.piece_weight == null
+            ? ""
+            : numberField(food.piece_weight, i18n.language),
       },
     })
   const { errors, isDirty, isSubmitting } = formState
@@ -96,6 +111,7 @@ export function FoodForm({
       name: fields.name.trim(),
       unit: fields.unit,
       nutrition: nutritionOf(fields.nutrition)!,
+      piece_weight: parseAmount(fields.pieceWeight) ?? null,
     }
     try {
       const saved = food ? await editFood(food.id, body) : await addFood(body)
@@ -189,6 +205,22 @@ export function FoodForm({
             )}
           />
         </div>
+        <Field
+          label={t("food.pieceWeight")}
+          isOptional
+          hint={t("food.pieceWeightHint")}
+          error={textOf(errors.pieceWeight, t)}
+        >
+          <div className="w-32">
+            <UnitInput
+              unit={unitOf(undefined, unit, i18n)}
+              inputMode="decimal"
+              autoComplete="off"
+              className="pr-8"
+              {...register("pieceWeight", { validate: pieceWeightError })}
+            />
+          </div>
+        </Field>
       </DialogBody>
       <DialogFooter>
         <Button variant="outline" onClick={() => leave()}>

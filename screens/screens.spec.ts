@@ -214,6 +214,8 @@ const workoutAt = (name: string, action = "workout") =>
 const PUSH = workoutAt("Push", "edit")
 const LEG_DAY = MY_DAYS.find(({ kind }) => kind === "training")!
 const CHICKEN_ID = MY_MEALS.find(({ name }) => name === CHICKEN)!.id
+/** Two eggs and half an avocado: this meal has foods that are counted. */
+const EGGS_ID = MY_MEALS.find(({ name }) => name.startsWith("Œufs"))!.id
 /** The one whose meal is open above it. */
 const MEAL_DAY = MY_DAYS.find(({ meals }) =>
   meals.some(({ meal }) => meal.id === CHICKEN_ID)
@@ -876,6 +878,29 @@ const SCREENS: Screen[] = [
     path: "/me/meals",
     isMember: true,
     prepare: (page) => openEdit(page, CHICKEN),
+  },
+  {
+    name: "meal-pieces-light",
+    path: `/me/meals?meal=${EGGS_ID}`,
+    isMember: true,
+    faint: FOOTER,
+  },
+  {
+    name: "mobile-meal-pieces-light",
+    path: `/me/meals?meal=${EGGS_ID}`,
+    isMember: true,
+    faint: FOOTER,
+  },
+  {
+    name: "meal-edit-pieces-light",
+    path: `/me/meals?edit=${EGGS_ID}`,
+    isMember: true,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-meal-edit-pieces-light",
+    path: `/me/meals?edit=${EGGS_ID}`,
+    isMember: true,
   },
   {
     name: "meal-delete-light",

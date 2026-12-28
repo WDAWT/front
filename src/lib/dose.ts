@@ -11,6 +11,9 @@ type Dose = Pick<
 
 type Frequency = Pick<Dose, "intakes_per_day" | "days_per_week">
 
+/** What an amount is counted in. A piece is only for a food: one egg. */
+type Unit = Dose["dose_unit"] | "piece"
+
 const EVERY_DAY = 7
 
 /** « 2 gélules » */
@@ -20,7 +23,7 @@ export function doseAmount(dose: Dose, i18n: I18n): string {
 
 export function amountOf(
   value: number,
-  unit: Dose["dose_unit"],
+  unit: Unit,
   { t, language }: I18n
 ): string {
   return t(`dose.${unit}`, {
@@ -32,7 +35,7 @@ export function amountOf(
 /** « gélules » or « g », beside a field. Several, as long as there is no number. */
 export function unitOf(
   value: number | undefined,
-  unit: Dose["dose_unit"],
+  unit: Unit,
   { t }: I18n
 ): string {
   return t(`dose.${unit}`, { count: value ?? 2, value: "" }).trim()

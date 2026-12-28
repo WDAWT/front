@@ -56,7 +56,7 @@ The API must accept the address of the site: add it to its `CORS_ORIGINS`.
 
 ## Version of the API
 
-Deploy the API first, then the site: a version of the site needs an API of the same version or later. The site 0.7.0 asks for the exercises, the validated workouts and the charts, which the API 0.6.0 does not know: « Ma progression » and « Mes exercices » would show an error, and so would the sheet of every workout of its owner. The other way round is fine, the site 0.6.0 works with the API 0.7.0. Do not keep it for long: editing a workout there loses the ranges of repetitions, such as « 8-12 ».
+Deploy the API first, then the site: a version of the site needs an API of the same version or later. The site 0.7.2 counts foods in pieces, which the API 0.7.0 knows nothing about: the sheet and the form of a meal do not work with it. To go back, take the site back first, then the API. The other way round is fine, the site 0.7.0 works with the API 0.7.2. Do not keep it for long: editing a meal there loses its pieces, and keeps its weights.
 
 ## Links of the e-mails
 

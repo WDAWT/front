@@ -99,7 +99,7 @@ test("a new member composes a first day, starting from the home page", async ({
     ["riz blanc cuit", /^Riz blanc, cuit, sans sel/],
     ["poulet filet", /^Poulet, filet/],
   ] as const) {
-    await page.getByRole("combobox").fill(search)
+    await page.getByRole("combobox", { name: "Aliments" }).fill(search)
     await page.getByRole("option", { name }).first().click()
   }
   await button(page, "Créer le repas").click()
