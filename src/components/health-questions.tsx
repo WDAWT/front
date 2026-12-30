@@ -7,6 +7,7 @@ import { UnitInput } from "@/components/ui/input"
 import { Segment, Segments } from "@/components/ui/segments"
 import { Toggle } from "@/components/ui/toggle"
 import { AREAS, hasArea, toggleArea } from "@/lib/health-form"
+import { cn } from "@/lib/utils"
 
 type Labels = { "aria-labelledby": string; "aria-describedby": string }
 
@@ -40,6 +41,43 @@ export function HealthQuestion({ name, hint, children }: HealthQuestionProps) {
         "aria-describedby": `${id}-hint`,
       })}
     </div>
+  )
+}
+
+type WeightFieldProps = Labels &
+  UseFormRegisterReturn & {
+    readOnly: boolean
+    error?: string
+  }
+
+/** In kilos, with the comma or the point. */
+export function WeightField({
+  error,
+  "aria-describedby": hintId,
+  ...field
+}: WeightFieldProps) {
+  const { t } = useTranslation()
+  const errorId = useId()
+
+  return (
+    <>
+      <div className="md:w-27.5">
+        <UnitInput
+          unit={t("task.weightUnit")}
+          className="pr-9.5 tabular-nums"
+          inputMode="decimal"
+          autoComplete="off"
+          aria-invalid={error !== undefined}
+          aria-describedby={cn(hintId, error && errorId)}
+          {...field}
+        />
+      </div>
+      {error && (
+        <ErrorText id={errorId} className="col-span-full">
+          {error}
+        </ErrorText>
+      )}
+    </>
   )
 }
 

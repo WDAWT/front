@@ -2,7 +2,7 @@
 
 Front end of WDAWT (_What Drugs Are We Taking_), a site to share and track **food supplements**, the meals that go with them, the workouts, and the days that hold them. The name is a joke: in the code, the word is always `supplement`, never `drug`.
 
-The API lives in [WDAWT/back](https://github.com/WDAWT/back). Its `CLAUDE.md` says how we work, and it applies here too: who does what, branches, pull requests, code and documentation in English, answers to the maintainer in French, no secret in the repository. This file only adds what is specific to the front end. The lots are in the issues of this repository (milestone `v0.7`).
+The API lives in [WDAWT/back](https://github.com/WDAWT/back). Its `CLAUDE.md` says how we work, and it applies here too: who does what, branches, pull requests, code and documentation in English, answers to the maintainer in French, no secret in the repository. This file only adds what is specific to the front end. The lots are in the issues of this repository (milestone `v0.8`).
 
 ## Decisions
 
@@ -16,7 +16,7 @@ The maintainer made these choices after the specification was written. They repl
 - **Leaving a form** in which something was typed asks for a confirmation, with the Back button too.
 - **Search engines** must not index the site.
 - **Order of work.** The lots of the issues replace section 9: delivery comes first, and accounts before browsing.
-- **Versions.** One version for each feature: v0.1.0 for the supplements, v0.2.0, _Full Diet_, for the meals and the diet days, v0.3.0 for the ideas and the bugs, the forgotten password and the confirmation of an address, v0.4.0 for the health entries, v0.5.0 for the workouts and the kinds of days, v0.6.0 for the restock e-mails and the calendar, v0.7.0 for the exercises, the validated workouts and the charts. v0.7.2 corrects it, and lets a meal count its foods in pieces.
+- **Versions.** One version for each feature: v0.1.0 for the supplements, v0.2.0, _Full Diet_, for the meals and the diet days, v0.3.0 for the ideas and the bugs, the forgotten password and the confirmation of an address, v0.4.0 for the health entries, v0.5.0 for the workouts and the kinds of days, v0.6.0 for the restock e-mails and the calendar, v0.7.0 for the exercises, the validated workouts and the charts. v0.7.2 corrects it, and lets a meal count its foods in pieces. v0.8.0 is for the weekdays of a supplement, the weight and the charts of the health entries.
 - **Pull requests.** Each version is delivered in a single pull request per repository, with one commit for each issue.
 
 Do not change the repository of the API from here: tell the maintainer what is missing.
@@ -33,7 +33,7 @@ Do not change the repository of the API from here: tell the maintainer what is m
 | a colour, a text size, a radius, the shadow                      | `design/theme.css`                                       |
 | a text, in French or in English                                  | `design/locales/fr.json` and `en.json`                   |
 | the data of the mockups, as the API sends it                     | `design/demo.json`, with `design/images`                 |
-| to click through every screen                                    | `design/prototype.html`, in a browser                    |
+| to click through the screens, as they were in v0.7               | `design/prototype.html`, in a browser                    |
 
 - Read `design/SPEC.md` in full before the first line of code. Before building a screen, open all its `.png` and `.html` files.
 - Never guess a size or a colour from a picture: read it in `mockup.css`.
@@ -63,10 +63,10 @@ Vite, React, TypeScript in strict mode, Tailwind CSS 4 and shadcn/ui are the mai
 - **API.** Its types are generated, never written by hand. Data from the server only lives in TanStack Query.
 - **Dialogs.** What is open is in the address, and `src/lib/opened.ts` reads and writes it. A step of a form has no address: it says with `useOpened` what the Back button does. The arrow and « Annuler » go back to the window under this one, the cross and Escape close them all.
 - **Way back.** Every page has its arrow, `src/components/back-link.tsx`, just above its title. `src/lib/visits.ts` finds the page one comes from: a new page only gives its name there.
-- **Health.** Only the owner of an entry changes it: an admin has no more rights than any member. « No answer » is never shown as 0.
+- **Health.** Only the owner of an entry changes it: an admin has no more rights than any member. « No answer » is never shown as 0. Their charts are only for their owner, even when the entries are shared.
 - **Training.** A workout is a programme. What was really done is a validated workout, and never changes it. Only its owner sees it, with their exercises and their charts: nothing of them on a public page. A task goes in words with `src/lib/task.ts`, everywhere the same. A day whose workout is deleted keeps its kind and its time.
 - **Calendar.** The site never calls Apple or Microsoft: `src/lib/calendar.ts` only builds links to them. The token of an address gives the list of a member to anyone who has it: it follows `#`, and never goes in a log or in an example.
-- **Charts.** The API computes every number. `src/lib/chart-drawing.ts` finds where it goes, `src/lib/chart.ts` says it in words, and divs and small SVGs draw it: no chart library. Kilos of several exercises are never added up, and the volume is a number of sets.
+- **Charts.** The API computes every number. `src/lib/chart-drawing.ts` finds where it goes, `src/lib/chart.ts` says it in words, and divs and small SVGs draw it: no chart library. The health entries have their own `health-chart*.ts` beside them, and share the drawing, the cards, the form and the page: change them in one place. One scale only holds one unit. Kilos of several exercises are never added up, and the volume is a number of sets.
 - **Nutrition.** Totals come from the API. The browser only computes the lines of a table and the total of a form, with `src/lib/nutrition.ts`. Round once, to show a figure.
 - **Session.** `src/api/session.ts` is the only file that knows the tokens. A page that needs an account gets the handle `MEMBERS_ONLY` in `src/router.tsx`, and nothing else.
 - **Rules.** Doses in words, stock levels, nutrition, dates and numbers are pure functions in `src/lib`, with unit tests that cover the tables of the specification.

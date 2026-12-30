@@ -5,7 +5,7 @@ import type { HealthEntry } from "@/api/health"
 import { dietCardClassName } from "@/components/diet-card"
 import { HealthScores } from "@/components/health-scores"
 import { Skeleton } from "@/components/ui/skeleton"
-import { entryCardId, entryName, sleepText, sorenessLine } from "@/lib/health"
+import { entryCardId, entryName, sorenessLine, summaryText } from "@/lib/health"
 import { entryLink } from "@/lib/opened"
 import { cn } from "@/lib/utils"
 
@@ -16,7 +16,7 @@ type HealthCardProps = {
 }
 
 export function HealthCard({ entry, today }: HealthCardProps) {
-  const { t, i18n } = useTranslation()
+  const { i18n } = useTranslation()
   const soreness = sorenessLine(entry, i18n)
 
   return (
@@ -28,7 +28,7 @@ export function HealthCard({ entry, today }: HealthCardProps) {
       <div className="grid gap-0.5">
         <p className="text-name font-strong">{entryName(entry, i18n, today)}</p>
         <p className="truncate text-sm leading-[1.45] text-muted-foreground">
-          {sleepText(entry, t)}
+          {summaryText(entry, i18n)}
         </p>
       </div>
       <HealthScores entry={entry} />

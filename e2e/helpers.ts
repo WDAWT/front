@@ -66,7 +66,15 @@ export const SUPPLEMENT = {
   dose_amount: 2,
   dose_unit: "capsule",
   intakes_per_day: 1,
-  days_per_week: 7,
+  weekdays: [
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday",
+  ],
 }
 
 /** Asks something to the API for the member who is logged in, without the pages. */

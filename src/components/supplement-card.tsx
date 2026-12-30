@@ -51,7 +51,7 @@ export function SupplementCard({
         </div>
         <div className="flex items-center gap-3.25">
           <WeekRack
-            daysPerWeek={supplement.days_per_week}
+            weekdays={supplement.weekdays}
             intakesPerDay={supplement.intakes_per_day}
           />
           <p className="text-sm leading-[1.4] text-muted-foreground">

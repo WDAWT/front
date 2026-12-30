@@ -16,8 +16,12 @@ import {
   parseAmount,
   type SupplementFields,
 } from "@/lib/supplement-form"
-
-const DAYS = ["1", "2", "3", "4", "5", "6", "7"] as const
+import {
+  inWeekOrder,
+  WEEKDAYS,
+  weekdayLabel,
+  weekdayName,
+} from "@/lib/weekdays"
 
 type DoseFieldsProps = {
   form: UseFormReturn<SupplementFields>
@@ -31,10 +35,11 @@ export function DoseFields({ form, isUnitLocked, hint }: DoseFieldsProps) {
   const { t, i18n } = useTranslation()
   const { register, control, formState } = form
   const { errors } = formState
-  const dose = useWatch({ control })
-  const amount = parseAmount(dose.dose_amount ?? "")
-  const { dose_unit: unit = "capsule" } = dose
-  const { intakes_per_day = 1, days_per_week = 7 } = dose
+  const [typed, unit, intakes_per_day, weekdays] = useWatch({
+    control,
+    name: ["dose_amount", "dose_unit", "intakes_per_day", "weekdays"],
+  })
+  const amount = parseAmount(typed)
   const daysId = useId()
   const errorId = useId()
   const error = errors.dose_amount ?? errors.dose_unit
@@ -93,17 +98,21 @@ export function DoseFields({ form, isUnitLocked, hint }: DoseFieldsProps) {
       </div>
       <div className="grid gap-1.75">
         <span id={daysId} className="text-sm font-semibold">
-          {t("form.daysAWeek")}
+          {t("form.weekdays")}
         </span>
         <Controller
           control={control}
-          name="days_per_week"
+          name="weekdays"
           render={({ field }) => (
             <ToggleGroup
               aria-labelledby={daysId}
-              options={DAYS}
-              value={`${field.value}` as (typeof DAYS)[number]}
-              onChange={(day) => field.onChange(Number(day))}
+              options={WEEKDAYS.map((value) => ({
+                value,
+                label: weekdayLabel(value, i18n.language),
+                name: weekdayName(value, i18n.language, "long"),
+              }))}
+              value={field.value}
+              onChange={(days) => field.onChange(inWeekOrder(days))}
               className="gap-1 md:gap-1.5"
             />
           )}
@@ -111,7 +120,7 @@ export function DoseFields({ form, isUnitLocked, hint }: DoseFieldsProps) {
       </div>
       <div className="flex items-center gap-3.5 md:gap-4.5">
         <WeekRack
-          daysPerWeek={days_per_week}
+          weekdays={weekdays}
           intakesPerDay={intakes_per_day}
           size="lg"
         />
@@ -119,7 +128,7 @@ export function DoseFields({ form, isUnitLocked, hint }: DoseFieldsProps) {
           <b className="block min-h-[1lh] font-strong text-foreground">
             {amount !== undefined && amountOf(amount, unit, i18n)}
           </b>
-          {doseFrequency({ intakes_per_day, days_per_week }, i18n)}
+          {doseFrequency({ intakes_per_day, weekdays }, i18n)}
         </p>
       </div>
       {hint && <p className="text-hint text-muted-foreground">{hint}</p>}

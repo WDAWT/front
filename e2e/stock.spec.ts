@@ -1,6 +1,14 @@
 import { expect, test, type Page } from "@playwright/test"
 
-import { API, buy, callApi, dayInParis, inFrench, pullDown } from "./helpers.ts"
+import {
+  API,
+  buy,
+  callApi,
+  dayInParis,
+  inFrench,
+  pullDown,
+  SUPPLEMENT,
+} from "./helpers.ts"
 import {
   button,
   card,
@@ -44,6 +52,29 @@ test("the first purchase gives a stock and a date", async ({ page }) => {
   await expect(page.getByLabel("Quantité")).toHaveValue("60")
   await button(page, "Fermer").click()
   await expect(card(page, "Zinc")).toContainText("Reste 60 gélules")
+})
+
+test("only the chosen days use the stock", async ({ page }) => {
+  const [{ id }] = await openMyProfile(page, { name: "Vitamine D3" })
+  await buy(page, id, 4)
+  await page.goto(`/me?edit=${id}`)
+  await expect(form(page)).toBeVisible()
+
+  // Only tomorrow's day: 2 capsules tomorrow, 2 in 8 days, and nothing left in 15 days.
+  const tomorrow = inFrench(dayInParis(-1), { weekday: "long" })
+  for (const day of await form(page)
+    .getByRole("group", { name: "Jours de prise" })
+    .getByRole("button")
+    .all()) {
+    if ((await day.getAttribute("aria-label")) !== tomorrow) await day.click()
+  }
+  await button(page, "Enregistrer").click()
+  await expect(toast(page, "Modifications enregistrées")).toBeVisible()
+
+  await page.goto(`/me?supplement=${id}&tab=stock`)
+  const vitamin = sheet(page, "Vitamine D3")
+  await expect(vitamin).toContainText("Il te reste4 gélules")
+  await expect(vitamin).toContainText("dans 15 jours")
 })
 
 test("purchases go from the latest to the oldest", async ({ page }) => {
@@ -303,7 +334,7 @@ test.describe("on a phone, in English", () => {
       dose_amount: 1.5,
       dose_unit: "scoop",
       intakes_per_day: 1,
-      days_per_week: 7,
+      weekdays: SUPPLEMENT.weekdays,
     })
     await page.goto("/me")
     await card(page, "Zinc").tap()

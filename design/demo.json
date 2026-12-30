@@ -243,6 +243,7 @@
     "dose_amount": 2.0,
     "dose_unit": "capsule",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Au coucher",
     "nutrition": null
@@ -259,6 +260,7 @@
     "dose_amount": 2.0,
     "dose_unit": "drop",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Au petit-déjeuner",
     "nutrition": null
@@ -275,6 +277,7 @@
     "dose_amount": 5.0,
     "dose_unit": "gram",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Après l’entraînement",
     "nutrition": null
@@ -291,6 +294,7 @@
     "dose_amount": 1.0,
     "dose_unit": "capsule",
     "intakes_per_day": 2,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Midi et soir, pendant le repas",
     "nutrition": null
@@ -307,6 +311,7 @@
     "dose_amount": 1.0,
     "dose_unit": "scoop",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "thursday", "friday"],
     "days_per_week": 4,
     "timing": "Après l’entraînement",
     "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
@@ -323,6 +328,7 @@
     "dose_amount": 1.0,
     "dose_unit": "sachet",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "wednesday", "friday"],
     "days_per_week": 3,
     "timing": "Pendant le sport",
     "nutrition": null
@@ -339,6 +345,7 @@
     "dose_amount": 1.0,
     "dose_unit": "tablet",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Le matin",
     "nutrition": null
@@ -357,6 +364,7 @@
     "dose_amount": 5.0,
     "dose_unit": "gram",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Après l’entraînement",
     "nutrition": null
@@ -373,6 +381,7 @@
     "dose_amount": 1.0,
     "dose_unit": "scoop",
     "intakes_per_day": 2,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday"],
     "days_per_week": 5,
     "timing": "Au réveil et après l’entraînement",
     "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
@@ -389,6 +398,7 @@
     "dose_amount": 6.0,
     "dose_unit": "tablet",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Au petit-déjeuner",
     "nutrition": null
@@ -405,6 +415,7 @@
     "dose_amount": 1.0,
     "dose_unit": "tablet",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Le matin",
     "nutrition": null
@@ -421,6 +432,7 @@
     "dose_amount": 1.0,
     "dose_unit": "sachet",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Dans le café",
     "nutrition": {"energy_kcal": 36.0, "carbs": 0.0, "protein": 9.0, "fiber": 0.0, "fat": 0.0}
@@ -437,6 +449,7 @@
     "dose_amount": 1.0,
     "dose_unit": "capsule",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "À jeun",
     "nutrition": null
@@ -453,6 +466,7 @@
     "dose_amount": 2.0,
     "dose_unit": "capsule",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Au coucher",
     "nutrition": null
@@ -471,6 +485,7 @@
     "dose_amount": 2.0,
     "dose_unit": "drop",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Au petit-déjeuner",
     "nutrition": null
@@ -487,6 +502,7 @@
     "dose_amount": 1.0,
     "dose_unit": "capsule",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "À jeun",
     "nutrition": null
@@ -503,6 +519,7 @@
     "dose_amount": 1.0,
     "dose_unit": "sachet",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Dans le café",
     "nutrition": {"energy_kcal": 36.0, "carbs": 0.0, "protein": 9.0, "fiber": 0.0, "fat": 0.0}
@@ -521,6 +538,7 @@
     "dose_amount": 5.0,
     "dose_unit": "gram",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Après l’entraînement",
     "nutrition": null
@@ -537,6 +555,7 @@
     "dose_amount": 1.0,
     "dose_unit": "scoop",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "thursday", "friday"],
     "days_per_week": 4,
     "timing": "Après l’entraînement",
     "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
@@ -553,6 +572,7 @@
     "dose_amount": 1.0,
     "dose_unit": "sachet",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "wednesday", "friday"],
     "days_per_week": 3,
     "timing": "Pendant le sport",
     "nutrition": null
@@ -569,6 +589,7 @@
     "dose_amount": 1.0,
     "dose_unit": "capsule",
     "intakes_per_day": 2,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Midi et soir, pendant le repas",
     "nutrition": null
@@ -587,6 +608,7 @@
     "dose_amount": 2.0,
     "dose_unit": "capsule",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Au coucher",
     "nutrition": null
@@ -603,6 +625,7 @@
     "dose_amount": 2.0,
     "dose_unit": "drop",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Au petit-déjeuner",
     "nutrition": null
@@ -619,6 +642,7 @@
     "dose_amount": 1.0,
     "dose_unit": "tablet",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Le matin",
     "nutrition": null
@@ -635,6 +659,7 @@
     "dose_amount": 6.0,
     "dose_unit": "tablet",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Au petit-déjeuner",
     "nutrition": null
@@ -653,6 +678,7 @@
     "dose_amount": 1.0,
     "dose_unit": "scoop",
     "intakes_per_day": 2,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday"],
     "days_per_week": 5,
     "timing": "Au réveil et après l’entraînement",
     "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
@@ -669,6 +695,7 @@
     "dose_amount": 5.0,
     "dose_unit": "gram",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Après l’entraînement",
     "nutrition": null
@@ -687,6 +714,7 @@
     "dose_amount": 1.0,
     "dose_unit": "tablet",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Le matin",
     "nutrition": null
@@ -703,6 +731,7 @@
     "dose_amount": 1.0,
     "dose_unit": "tablet",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Le matin",
     "nutrition": null
@@ -719,6 +748,7 @@
     "dose_amount": 1.0,
     "dose_unit": "capsule",
     "intakes_per_day": 2,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Midi et soir, pendant le repas",
     "nutrition": null
@@ -735,6 +765,7 @@
     "dose_amount": 1.0,
     "dose_unit": "sachet",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Dans le café",
     "nutrition": {"energy_kcal": 36.0, "carbs": 0.0, "protein": 9.0, "fiber": 0.0, "fat": 0.0}
@@ -751,6 +782,7 @@
     "dose_amount": 2.0,
     "dose_unit": "drop",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Au petit-déjeuner",
     "nutrition": null
@@ -769,6 +801,7 @@
     "dose_amount": 1.0,
     "dose_unit": "sachet",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "wednesday", "friday"],
     "days_per_week": 3,
     "timing": "Pendant le sport",
     "nutrition": null
@@ -785,6 +818,7 @@
     "dose_amount": 2.0,
     "dose_unit": "capsule",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Au coucher",
     "nutrition": null
@@ -801,6 +835,7 @@
     "dose_amount": 6.0,
     "dose_unit": "tablet",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Au petit-déjeuner",
     "nutrition": null
@@ -819,6 +854,7 @@
     "dose_amount": 2.0,
     "dose_unit": "drop",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Au petit-déjeuner",
     "nutrition": null
@@ -835,6 +871,7 @@
     "dose_amount": 2.0,
     "dose_unit": "capsule",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Au coucher",
     "nutrition": null
@@ -853,6 +890,7 @@
     "dose_amount": 5.0,
     "dose_unit": "gram",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Après l’entraînement",
     "nutrition": null
@@ -869,6 +907,7 @@
     "dose_amount": 1.0,
     "dose_unit": "scoop",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "thursday", "friday"],
     "days_per_week": 4,
     "timing": "Après l’entraînement",
     "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
@@ -885,6 +924,7 @@
     "dose_amount": 1.0,
     "dose_unit": "tablet",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Le matin",
     "nutrition": null
@@ -903,6 +943,7 @@
     "dose_amount": 1.0,
     "dose_unit": "tablet",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Le matin",
     "nutrition": null
@@ -921,6 +962,7 @@
     "dose_amount": 1.0,
     "dose_unit": "scoop",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "tuesday", "thursday", "friday"],
     "days_per_week": 4,
     "timing": "Après l’entraînement",
     "nutrition": {"energy_kcal": 113.0, "carbs": 1.5, "protein": 24.0, "fiber": 0.0, "fat": 1.2}
@@ -937,6 +979,7 @@
     "dose_amount": 1.0,
     "dose_unit": "capsule",
     "intakes_per_day": 2,
+    "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
     "days_per_week": 7,
     "timing": "Midi et soir, pendant le repas",
     "nutrition": null
@@ -953,6 +996,7 @@
     "dose_amount": 1.0,
     "dose_unit": "sachet",
     "intakes_per_day": 1,
+    "weekdays": ["monday", "wednesday", "friday"],
     "days_per_week": 3,
     "timing": "Pendant le sport",
     "nutrition": null
@@ -972,6 +1016,7 @@
    "dose_amount": 2.0,
    "dose_unit": "capsule",
    "intakes_per_day": 1,
+   "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
    "days_per_week": 7,
    "timing": "Au coucher",
    "estimated_stock": 50.0,
@@ -990,6 +1035,7 @@
    "dose_amount": 2.0,
    "dose_unit": "drop",
    "intakes_per_day": 1,
+   "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
    "days_per_week": 7,
    "timing": "Au petit-déjeuner",
    "estimated_stock": 10.0,
@@ -1008,6 +1054,7 @@
    "dose_amount": 5.0,
    "dose_unit": "gram",
    "intakes_per_day": 1,
+   "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
    "days_per_week": 7,
    "timing": "Après l’entraînement",
    "estimated_stock": 305.0,
@@ -1026,6 +1073,7 @@
    "dose_amount": 1.0,
    "dose_unit": "capsule",
    "intakes_per_day": 2,
+   "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
    "days_per_week": 7,
    "timing": "Midi et soir, pendant le repas",
    "estimated_stock": 0.0,
@@ -1044,6 +1092,7 @@
    "dose_amount": 1.0,
    "dose_unit": "scoop",
    "intakes_per_day": 1,
+   "weekdays": ["monday", "tuesday", "thursday", "friday"],
    "days_per_week": 4,
    "timing": "Après l’entraînement",
    "estimated_stock": 20.0,
@@ -1062,6 +1111,7 @@
    "dose_amount": 1.0,
    "dose_unit": "sachet",
    "intakes_per_day": 1,
+   "weekdays": ["monday", "wednesday", "friday"],
    "days_per_week": 3,
    "timing": "Pendant le sport",
    "estimated_stock": null,
@@ -1080,6 +1130,7 @@
    "dose_amount": 1.0,
    "dose_unit": "tablet",
    "intakes_per_day": 1,
+   "weekdays": ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
    "days_per_week": 7,
    "timing": "Le matin",
    "estimated_stock": 66.0,
@@ -6149,6 +6200,7 @@
     "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
     "period": "day",
     "starts_on": "2026-12-23",
+    "weight_kg": 64.2,
     "sleep_minutes": 440,
     "sleep_quality": 7,
     "digestion_quality": 8,
@@ -6164,6 +6216,7 @@
     "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
     "period": "day",
     "starts_on": "2026-12-22",
+    "weight_kg": 64.3,
     "sleep_minutes": 395,
     "sleep_quality": 5,
     "digestion_quality": 7,
@@ -6179,6 +6232,7 @@
     "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
     "period": "day",
     "starts_on": "2026-12-21",
+    "weight_kg": 64.6,
     "sleep_minutes": 470,
     "sleep_quality": 8,
     "digestion_quality": 8,
@@ -6194,6 +6248,7 @@
     "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
     "period": "day",
     "starts_on": "2026-12-19",
+    "weight_kg": null,
     "sleep_minutes": 510,
     "sleep_quality": 9,
     "digestion_quality": 5,
@@ -6209,6 +6264,7 @@
     "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
     "period": "day",
     "starts_on": "2026-12-18",
+    "weight_kg": 64.5,
     "sleep_minutes": 405,
     "sleep_quality": 6,
     "digestion_quality": null,
@@ -6224,6 +6280,7 @@
     "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
     "period": "day",
     "starts_on": "2026-12-17",
+    "weight_kg": 64.4,
     "sleep_minutes": 430,
     "sleep_quality": 7,
     "digestion_quality": 8,
@@ -6239,6 +6296,7 @@
     "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
     "period": "day",
     "starts_on": "2026-12-16",
+    "weight_kg": null,
     "sleep_minutes": 380,
     "sleep_quality": 4,
     "digestion_quality": 7,
@@ -6254,6 +6312,7 @@
     "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
     "period": "day",
     "starts_on": "2026-12-15",
+    "weight_kg": 64.6,
     "sleep_minutes": 450,
     "sleep_quality": 7,
     "digestion_quality": 8,
@@ -6269,6 +6328,7 @@
     "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
     "period": "day",
     "starts_on": "2026-12-14",
+    "weight_kg": 64.7,
     "sleep_minutes": null,
     "sleep_quality": 6,
     "digestion_quality": 8,
@@ -6284,6 +6344,7 @@
     "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
     "period": "week",
     "starts_on": "2026-12-07",
+    "weight_kg": 64.6,
     "sleep_minutes": 425,
     "sleep_quality": 6,
     "digestion_quality": 8,
@@ -6299,6 +6360,7 @@
     "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
     "period": "week",
     "starts_on": "2026-11-30",
+    "weight_kg": 64.9,
     "sleep_minutes": 410,
     "sleep_quality": 6,
     "digestion_quality": 7,
@@ -6314,6 +6376,7 @@
     "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
     "period": "week",
     "starts_on": "2026-11-23",
+    "weight_kg": 65,
     "sleep_minutes": 445,
     "sleep_quality": 7,
     "digestion_quality": 8,
@@ -6329,6 +6392,7 @@
     "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
     "period": "week",
     "starts_on": "2026-11-16",
+    "weight_kg": 65.2,
     "sleep_minutes": 430,
     "sleep_quality": 7,
     "digestion_quality": 6,
@@ -6344,6 +6408,7 @@
     "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
     "period": "week",
     "starts_on": "2026-11-09",
+    "weight_kg": 65.7,
     "sleep_minutes": 400,
     "sleep_quality": 5,
     "digestion_quality": 7,
@@ -6359,6 +6424,7 @@
     "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
     "period": "week",
     "starts_on": "2026-11-02",
+    "weight_kg": 65.6,
     "sleep_minutes": 455,
     "sleep_quality": 8,
     "digestion_quality": 8,
@@ -6374,6 +6440,7 @@
     "owner_id": "b77d1e92-1b9b-4ce3-bc0e-5c133f634d5d",
     "period": "week",
     "starts_on": "2026-10-26",
+    "weight_kg": 65.8,
     "sleep_minutes": 440,
     "sleep_quality": 7,
     "digestion_quality": 8,
@@ -6391,6 +6458,7 @@
     "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
     "period": "week",
     "starts_on": "2026-12-14",
+    "weight_kg": null,
     "sleep_minutes": 465,
     "sleep_quality": 8,
     "digestion_quality": 9,
@@ -6406,6 +6474,7 @@
     "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
     "period": "week",
     "starts_on": "2026-12-07",
+    "weight_kg": null,
     "sleep_minutes": 450,
     "sleep_quality": 7,
     "digestion_quality": 8,
@@ -6421,6 +6490,7 @@
     "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
     "period": "week",
     "starts_on": "2026-11-30",
+    "weight_kg": null,
     "sleep_minutes": 420,
     "sleep_quality": 6,
     "digestion_quality": 8,
@@ -6436,6 +6506,7 @@
     "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
     "period": "week",
     "starts_on": "2026-11-23",
+    "weight_kg": null,
     "sleep_minutes": 470,
     "sleep_quality": 8,
     "digestion_quality": 8,
@@ -6451,6 +6522,7 @@
     "owner_id": "7fde8b5c-5cda-4901-b643-1a251a5c20b9",
     "period": "week",
     "starts_on": "2026-11-16",
+    "weight_kg": null,
     "sleep_minutes": 455,
     "sleep_quality": 7,
     "digestion_quality": 9,
@@ -6472,6 +6544,7 @@
     "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
     "period": "day",
     "starts_on": "2026-12-24",
+    "weight_kg": null,
     "sleep_minutes": 485,
     "sleep_quality": 8,
     "digestion_quality": 7,
@@ -6487,6 +6560,7 @@
     "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
     "period": "day",
     "starts_on": "2026-12-23",
+    "weight_kg": null,
     "sleep_minutes": 460,
     "sleep_quality": 7,
     "digestion_quality": 8,
@@ -6502,6 +6576,7 @@
     "owner_id": "434538ba-b8c2-45e3-8d96-beffb775069d",
     "period": "day",
     "starts_on": "2026-12-21",
+    "weight_kg": null,
     "sleep_minutes": 430,
     "sleep_quality": 6,
     "digestion_quality": 6,
@@ -10490,6 +10565,686 @@
      {"muscle": "calves", "sets": 4, "usual_sets": 3.64, "exercises": [{"name": "Mollets debout", "sets": 4}]}
     ]
    }
+  }
+ },
+ "healthCharts": [
+  {
+   "id": "d1b30300-bebd-5479-b707-07e836aa8e53",
+   "name": null,
+   "indicators": ["weight"],
+   "form": "line",
+   "by": null,
+   "unit": "real",
+   "period": null,
+   "goal": 63.5,
+   "points": true,
+   "trend": false,
+   "zero": false,
+   "colors": {},
+   "data": {
+    "period": "12w",
+    "starts_on": "2026-10-05",
+    "ends_on": "2026-12-24",
+    "by": "entry",
+    "has_history": true,
+    "curves": [
+     {
+      "indicator": "weight",
+      "points": [
+       {"day": "2026-10-26", "value": 65.8, "change": 0.0, "entry_period": "week"},
+       {"day": "2026-11-02", "value": 65.6, "change": -0.3, "entry_period": "week"},
+       {"day": "2026-11-09", "value": 65.7, "change": -0.15, "entry_period": "week"},
+       {"day": "2026-11-16", "value": 65.2, "change": -0.91, "entry_period": "week"},
+       {"day": "2026-11-23", "value": 65.0, "change": -1.22, "entry_period": "week"},
+       {"day": "2026-11-30", "value": 64.9, "change": -1.37, "entry_period": "week"},
+       {"day": "2026-12-07", "value": 64.6, "change": -1.82, "entry_period": "week"},
+       {"day": "2026-12-14", "value": 64.7, "change": -1.67, "entry_period": "day"},
+       {"day": "2026-12-15", "value": 64.6, "change": -1.82, "entry_period": "day"},
+       {"day": "2026-12-17", "value": 64.4, "change": -2.13, "entry_period": "day"},
+       {"day": "2026-12-18", "value": 64.5, "change": -1.98, "entry_period": "day"},
+       {"day": "2026-12-21", "value": 64.6, "change": -1.82, "entry_period": "day"},
+       {"day": "2026-12-22", "value": 64.3, "change": -2.28, "entry_period": "day"},
+       {"day": "2026-12-23", "value": 64.2, "change": -2.43, "entry_period": "day"}
+      ],
+      "average": 65.159,
+      "lowest": 64.2,
+      "highest": 65.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "ea3e2d64-c78e-5d57-9334-339acbe4e848",
+   "name": null,
+   "indicators": ["weight", "sleep_duration"],
+   "form": "line",
+   "by": "week",
+   "unit": "real",
+   "period": null,
+   "goal": null,
+   "points": true,
+   "trend": false,
+   "zero": false,
+   "colors": {},
+   "data": {
+    "period": "12w",
+    "starts_on": "2026-10-05",
+    "ends_on": "2026-12-24",
+    "by": "week",
+    "has_history": true,
+    "curves": [
+     {
+      "indicator": "weight",
+      "points": [
+       {"day": "2026-10-26", "value": 65.8, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-02", "value": 65.6, "change": -0.3, "entry_period": null},
+       {"day": "2026-11-09", "value": 65.7, "change": -0.15, "entry_period": null},
+       {"day": "2026-11-16", "value": 65.2, "change": -0.91, "entry_period": null},
+       {"day": "2026-11-23", "value": 65.0, "change": -1.22, "entry_period": null},
+       {"day": "2026-11-30", "value": 64.9, "change": -1.37, "entry_period": null},
+       {"day": "2026-12-07", "value": 64.6, "change": -1.82, "entry_period": null},
+       {"day": "2026-12-14", "value": 64.55, "change": -1.9, "entry_period": null},
+       {"day": "2026-12-21", "value": 64.367, "change": -2.18, "entry_period": null}
+      ],
+      "average": 65.159,
+      "lowest": 64.2,
+      "highest": 65.8
+     },
+     {
+      "indicator": "sleep_duration",
+      "points": [
+       {"day": "2026-10-26", "value": 440.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-02", "value": 455.0, "change": 3.41, "entry_period": null},
+       {"day": "2026-11-09", "value": 400.0, "change": -9.09, "entry_period": null},
+       {"day": "2026-11-16", "value": 430.0, "change": -2.27, "entry_period": null},
+       {"day": "2026-11-23", "value": 445.0, "change": 1.14, "entry_period": null},
+       {"day": "2026-11-30", "value": 410.0, "change": -6.82, "entry_period": null},
+       {"day": "2026-12-07", "value": 425.0, "change": -3.41, "entry_period": null},
+       {"day": "2026-12-14", "value": 435.0, "change": -1.14, "entry_period": null},
+       {"day": "2026-12-21", "value": 435.0, "change": -1.14, "entry_period": null}
+      ],
+      "average": 430.088,
+      "lowest": 380.0,
+      "highest": 510.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "7387413e-1a8c-56e6-9e02-c33d2e4cd1cc",
+   "name": null,
+   "indicators": ["stress_level", "fatigue_level"],
+   "form": "line",
+   "by": null,
+   "unit": "real",
+   "period": null,
+   "goal": null,
+   "points": true,
+   "trend": false,
+   "zero": false,
+   "colors": {},
+   "data": {
+    "period": "12w",
+    "starts_on": "2026-10-05",
+    "ends_on": "2026-12-24",
+    "by": "entry",
+    "has_history": true,
+    "curves": [
+     {
+      "indicator": "stress_level",
+      "points": [
+       {"day": "2026-10-26", "value": 4.0, "change": 0.0, "entry_period": "week"},
+       {"day": "2026-11-02", "value": 3.0, "change": -25.0, "entry_period": "week"},
+       {"day": "2026-11-09", "value": 7.0, "change": 75.0, "entry_period": "week"},
+       {"day": "2026-11-16", "value": 4.0, "change": 0.0, "entry_period": "week"},
+       {"day": "2026-11-23", "value": 4.0, "change": 0.0, "entry_period": "week"},
+       {"day": "2026-11-30", "value": 6.0, "change": 50.0, "entry_period": "week"},
+       {"day": "2026-12-07", "value": 5.0, "change": 25.0, "entry_period": "week"},
+       {"day": "2026-12-14", "value": 4.0, "change": 0.0, "entry_period": "day"},
+       {"day": "2026-12-15", "value": 3.0, "change": -25.0, "entry_period": "day"},
+       {"day": "2026-12-16", "value": 7.0, "change": 75.0, "entry_period": "day"},
+       {"day": "2026-12-17", "value": 4.0, "change": 0.0, "entry_period": "day"},
+       {"day": "2026-12-18", "value": 5.0, "change": 25.0, "entry_period": "day"},
+       {"day": "2026-12-19", "value": 1.0, "change": -75.0, "entry_period": "day"},
+       {"day": "2026-12-21", "value": 4.0, "change": 0.0, "entry_period": "day"},
+       {"day": "2026-12-22", "value": 6.0, "change": 50.0, "entry_period": "day"},
+       {"day": "2026-12-23", "value": 3.0, "change": -25.0, "entry_period": "day"}
+      ],
+      "average": 4.621,
+      "lowest": 1.0,
+      "highest": 7.0
+     },
+     {
+      "indicator": "fatigue_level",
+      "points": [
+       {"day": "2026-10-26", "value": 4.0, "change": 0.0, "entry_period": "week"},
+       {"day": "2026-11-02", "value": 3.0, "change": -25.0, "entry_period": "week"},
+       {"day": "2026-11-09", "value": 7.0, "change": 75.0, "entry_period": "week"},
+       {"day": "2026-11-16", "value": 5.0, "change": 25.0, "entry_period": "week"},
+       {"day": "2026-11-23", "value": 4.0, "change": 0.0, "entry_period": "week"},
+       {"day": "2026-11-30", "value": 6.0, "change": 50.0, "entry_period": "week"},
+       {"day": "2026-12-07", "value": 5.0, "change": 25.0, "entry_period": "week"},
+       {"day": "2026-12-14", "value": 5.0, "change": 25.0, "entry_period": "day"},
+       {"day": "2026-12-15", "value": 3.0, "change": -25.0, "entry_period": "day"},
+       {"day": "2026-12-16", "value": 8.0, "change": 100.0, "entry_period": "day"},
+       {"day": "2026-12-17", "value": 4.0, "change": 0.0, "entry_period": "day"},
+       {"day": "2026-12-18", "value": 5.0, "change": 25.0, "entry_period": "day"},
+       {"day": "2026-12-19", "value": 2.0, "change": -50.0, "entry_period": "day"},
+       {"day": "2026-12-21", "value": 3.0, "change": -25.0, "entry_period": "day"},
+       {"day": "2026-12-22", "value": 6.0, "change": 50.0, "entry_period": "day"},
+       {"day": "2026-12-23", "value": 4.0, "change": 0.0, "entry_period": "day"}
+      ],
+      "average": 4.793,
+      "lowest": 2.0,
+      "highest": 8.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "655a5f26-8950-5d2c-8526-2659748c23f9",
+   "name": "Mes nuits",
+   "indicators": ["sleep_duration"],
+   "form": "bar",
+   "by": null,
+   "unit": "real",
+   "period": null,
+   "goal": 450.0,
+   "points": true,
+   "trend": false,
+   "zero": false,
+   "colors": {"sleep_duration": 3},
+   "data": {
+    "period": "12w",
+    "starts_on": "2026-10-05",
+    "ends_on": "2026-12-24",
+    "by": "week",
+    "has_history": true,
+    "curves": [
+     {
+      "indicator": "sleep_duration",
+      "points": [
+       {"day": "2026-10-26", "value": 440.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-02", "value": 455.0, "change": 3.41, "entry_period": null},
+       {"day": "2026-11-09", "value": 400.0, "change": -9.09, "entry_period": null},
+       {"day": "2026-11-16", "value": 430.0, "change": -2.27, "entry_period": null},
+       {"day": "2026-11-23", "value": 445.0, "change": 1.14, "entry_period": null},
+       {"day": "2026-11-30", "value": 410.0, "change": -6.82, "entry_period": null},
+       {"day": "2026-12-07", "value": 425.0, "change": -3.41, "entry_period": null},
+       {"day": "2026-12-14", "value": 435.0, "change": -1.14, "entry_period": null},
+       {"day": "2026-12-21", "value": 435.0, "change": -1.14, "entry_period": null}
+      ],
+      "average": 430.088,
+      "lowest": 380.0,
+      "highest": 510.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "bff9df6c-cc07-5067-a91c-88b4257dd715",
+   "name": "Vue d'ensemble",
+   "indicators": ["weight", "sleep_duration", "stress_level", "pain_level", "fatigue_level"],
+   "form": "line",
+   "by": "week",
+   "unit": "real",
+   "period": null,
+   "goal": null,
+   "points": true,
+   "trend": false,
+   "zero": false,
+   "colors": {},
+   "data": {
+    "period": "12w",
+    "starts_on": "2026-10-05",
+    "ends_on": "2026-12-24",
+    "by": "week",
+    "has_history": true,
+    "curves": [
+     {
+      "indicator": "weight",
+      "points": [
+       {"day": "2026-10-26", "value": 65.8, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-02", "value": 65.6, "change": -0.3, "entry_period": null},
+       {"day": "2026-11-09", "value": 65.7, "change": -0.15, "entry_period": null},
+       {"day": "2026-11-16", "value": 65.2, "change": -0.91, "entry_period": null},
+       {"day": "2026-11-23", "value": 65.0, "change": -1.22, "entry_period": null},
+       {"day": "2026-11-30", "value": 64.9, "change": -1.37, "entry_period": null},
+       {"day": "2026-12-07", "value": 64.6, "change": -1.82, "entry_period": null},
+       {"day": "2026-12-14", "value": 64.55, "change": -1.9, "entry_period": null},
+       {"day": "2026-12-21", "value": 64.367, "change": -2.18, "entry_period": null}
+      ],
+      "average": 65.159,
+      "lowest": 64.2,
+      "highest": 65.8
+     },
+     {
+      "indicator": "sleep_duration",
+      "points": [
+       {"day": "2026-10-26", "value": 440.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-02", "value": 455.0, "change": 3.41, "entry_period": null},
+       {"day": "2026-11-09", "value": 400.0, "change": -9.09, "entry_period": null},
+       {"day": "2026-11-16", "value": 430.0, "change": -2.27, "entry_period": null},
+       {"day": "2026-11-23", "value": 445.0, "change": 1.14, "entry_period": null},
+       {"day": "2026-11-30", "value": 410.0, "change": -6.82, "entry_period": null},
+       {"day": "2026-12-07", "value": 425.0, "change": -3.41, "entry_period": null},
+       {"day": "2026-12-14", "value": 435.0, "change": -1.14, "entry_period": null},
+       {"day": "2026-12-21", "value": 435.0, "change": -1.14, "entry_period": null}
+      ],
+      "average": 430.088,
+      "lowest": 380.0,
+      "highest": 510.0
+     },
+     {
+      "indicator": "stress_level",
+      "points": [
+       {"day": "2026-10-26", "value": 4.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-02", "value": 3.0, "change": -25.0, "entry_period": null},
+       {"day": "2026-11-09", "value": 7.0, "change": 75.0, "entry_period": null},
+       {"day": "2026-11-16", "value": 4.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-23", "value": 4.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-30", "value": 6.0, "change": 50.0, "entry_period": null},
+       {"day": "2026-12-07", "value": 5.0, "change": 25.0, "entry_period": null},
+       {"day": "2026-12-14", "value": 4.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-12-21", "value": 4.333, "change": 8.33, "entry_period": null}
+      ],
+      "average": 4.621,
+      "lowest": 1.0,
+      "highest": 7.0
+     },
+     {
+      "indicator": "pain_level",
+      "points": [
+       {"day": "2026-10-26", "value": 0.0, "change": null, "entry_period": null},
+       {"day": "2026-11-02", "value": 0.0, "change": null, "entry_period": null},
+       {"day": "2026-11-09", "value": 1.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-16", "value": 2.0, "change": 100.0, "entry_period": null},
+       {"day": "2026-11-23", "value": 0.0, "change": -100.0, "entry_period": null},
+       {"day": "2026-11-30", "value": 1.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-12-07", "value": 1.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-12-14", "value": 0.833, "change": -16.67, "entry_period": null},
+       {"day": "2026-12-21", "value": 0.333, "change": -66.67, "entry_period": null}
+      ],
+      "average": 0.707,
+      "lowest": 0.0,
+      "highest": 3.0
+     },
+     {
+      "indicator": "fatigue_level",
+      "points": [
+       {"day": "2026-10-26", "value": 4.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-02", "value": 3.0, "change": -25.0, "entry_period": null},
+       {"day": "2026-11-09", "value": 7.0, "change": 75.0, "entry_period": null},
+       {"day": "2026-11-16", "value": 5.0, "change": 25.0, "entry_period": null},
+       {"day": "2026-11-23", "value": 4.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-30", "value": 6.0, "change": 50.0, "entry_period": null},
+       {"day": "2026-12-07", "value": 5.0, "change": 25.0, "entry_period": null},
+       {"day": "2026-12-14", "value": 4.5, "change": 12.5, "entry_period": null},
+       {"day": "2026-12-21", "value": 4.333, "change": 8.33, "entry_period": null}
+      ],
+      "average": 4.793,
+      "lowest": 2.0,
+      "highest": 8.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "ee2826e5-9f05-5cfb-a8ad-50e2af021598",
+   "name": null,
+   "indicators": ["sleep_quality", "digestion_quality", "stress_level"],
+   "form": "line",
+   "by": "week",
+   "unit": "real",
+   "period": null,
+   "goal": null,
+   "points": true,
+   "trend": true,
+   "zero": false,
+   "colors": {},
+   "data": {
+    "period": "12w",
+    "starts_on": "2026-10-05",
+    "ends_on": "2026-12-24",
+    "by": "week",
+    "has_history": true,
+    "curves": [
+     {
+      "indicator": "sleep_quality",
+      "points": [
+       {"day": "2026-10-26", "value": 7.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-02", "value": 8.0, "change": 14.29, "entry_period": null},
+       {"day": "2026-11-09", "value": 5.0, "change": -28.57, "entry_period": null},
+       {"day": "2026-11-16", "value": 7.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-23", "value": 7.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-30", "value": 6.0, "change": -14.29, "entry_period": null},
+       {"day": "2026-12-07", "value": 6.0, "change": -14.29, "entry_period": null},
+       {"day": "2026-12-14", "value": 6.5, "change": -7.14, "entry_period": null},
+       {"day": "2026-12-21", "value": 6.667, "change": -4.76, "entry_period": null}
+      ],
+      "average": 6.569,
+      "lowest": 4.0,
+      "highest": 9.0
+     },
+     {
+      "indicator": "digestion_quality",
+      "points": [
+       {"day": "2026-10-26", "value": 8.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-02", "value": 8.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-09", "value": 7.0, "change": -12.5, "entry_period": null},
+       {"day": "2026-11-16", "value": 6.0, "change": -25.0, "entry_period": null},
+       {"day": "2026-11-23", "value": 8.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-30", "value": 7.0, "change": -12.5, "entry_period": null},
+       {"day": "2026-12-07", "value": 8.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-12-14", "value": 7.2, "change": -10.0, "entry_period": null},
+       {"day": "2026-12-21", "value": 7.667, "change": -4.17, "entry_period": null}
+      ],
+      "average": 7.421,
+      "lowest": 5.0,
+      "highest": 8.0
+     },
+     {
+      "indicator": "stress_level",
+      "points": [
+       {"day": "2026-10-26", "value": 4.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-02", "value": 3.0, "change": -25.0, "entry_period": null},
+       {"day": "2026-11-09", "value": 7.0, "change": 75.0, "entry_period": null},
+       {"day": "2026-11-16", "value": 4.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-23", "value": 4.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-11-30", "value": 6.0, "change": 50.0, "entry_period": null},
+       {"day": "2026-12-07", "value": 5.0, "change": 25.0, "entry_period": null},
+       {"day": "2026-12-14", "value": 4.0, "change": 0.0, "entry_period": null},
+       {"day": "2026-12-21", "value": 4.333, "change": 8.33, "entry_period": null}
+      ],
+      "average": 4.621,
+      "lowest": 1.0,
+      "highest": 7.0
+     }
+    ]
+   }
+  }
+ ],
+ "healthChartPreviews": {
+  "weight": {
+   "period": "12w",
+   "starts_on": "2026-10-05",
+   "ends_on": "2026-12-24",
+   "by": "entry",
+   "has_history": true,
+   "curves": [
+    {
+     "indicator": "weight",
+     "points": [
+      {"day": "2026-10-26", "value": 65.8, "change": 0.0, "entry_period": "week"},
+      {"day": "2026-11-02", "value": 65.6, "change": -0.3, "entry_period": "week"},
+      {"day": "2026-11-09", "value": 65.7, "change": -0.15, "entry_period": "week"},
+      {"day": "2026-11-16", "value": 65.2, "change": -0.91, "entry_period": "week"},
+      {"day": "2026-11-23", "value": 65.0, "change": -1.22, "entry_period": "week"},
+      {"day": "2026-11-30", "value": 64.9, "change": -1.37, "entry_period": "week"},
+      {"day": "2026-12-07", "value": 64.6, "change": -1.82, "entry_period": "week"},
+      {"day": "2026-12-14", "value": 64.7, "change": -1.67, "entry_period": "day"},
+      {"day": "2026-12-15", "value": 64.6, "change": -1.82, "entry_period": "day"},
+      {"day": "2026-12-17", "value": 64.4, "change": -2.13, "entry_period": "day"},
+      {"day": "2026-12-18", "value": 64.5, "change": -1.98, "entry_period": "day"},
+      {"day": "2026-12-21", "value": 64.6, "change": -1.82, "entry_period": "day"},
+      {"day": "2026-12-22", "value": 64.3, "change": -2.28, "entry_period": "day"},
+      {"day": "2026-12-23", "value": 64.2, "change": -2.43, "entry_period": "day"}
+     ],
+     "average": 65.159,
+     "lowest": 64.2,
+     "highest": 65.8
+    }
+   ]
+  },
+  "sleep": {
+   "period": "12w",
+   "starts_on": "2026-10-05",
+   "ends_on": "2026-12-24",
+   "by": "entry",
+   "has_history": true,
+   "curves": [
+    {
+     "indicator": "sleep_duration",
+     "points": [
+      {"day": "2026-10-26", "value": 440.0, "change": 0.0, "entry_period": "week"},
+      {"day": "2026-11-02", "value": 455.0, "change": 3.41, "entry_period": "week"},
+      {"day": "2026-11-09", "value": 400.0, "change": -9.09, "entry_period": "week"},
+      {"day": "2026-11-16", "value": 430.0, "change": -2.27, "entry_period": "week"},
+      {"day": "2026-11-23", "value": 445.0, "change": 1.14, "entry_period": "week"},
+      {"day": "2026-11-30", "value": 410.0, "change": -6.82, "entry_period": "week"},
+      {"day": "2026-12-07", "value": 425.0, "change": -3.41, "entry_period": "week"},
+      {"day": "2026-12-15", "value": 450.0, "change": 2.27, "entry_period": "day"},
+      {"day": "2026-12-16", "value": 380.0, "change": -13.64, "entry_period": "day"},
+      {"day": "2026-12-17", "value": 430.0, "change": -2.27, "entry_period": "day"},
+      {"day": "2026-12-18", "value": 405.0, "change": -7.95, "entry_period": "day"},
+      {"day": "2026-12-19", "value": 510.0, "change": 15.91, "entry_period": "day"},
+      {"day": "2026-12-21", "value": 470.0, "change": 6.82, "entry_period": "day"},
+      {"day": "2026-12-22", "value": 395.0, "change": -10.23, "entry_period": "day"},
+      {"day": "2026-12-23", "value": 440.0, "change": 0.0, "entry_period": "day"}
+     ],
+     "average": 430.088,
+     "lowest": 380.0,
+     "highest": 510.0
+    },
+    {
+     "indicator": "sleep_quality",
+     "points": [
+      {"day": "2026-10-26", "value": 7.0, "change": 0.0, "entry_period": "week"},
+      {"day": "2026-11-02", "value": 8.0, "change": 14.29, "entry_period": "week"},
+      {"day": "2026-11-09", "value": 5.0, "change": -28.57, "entry_period": "week"},
+      {"day": "2026-11-16", "value": 7.0, "change": 0.0, "entry_period": "week"},
+      {"day": "2026-11-23", "value": 7.0, "change": 0.0, "entry_period": "week"},
+      {"day": "2026-11-30", "value": 6.0, "change": -14.29, "entry_period": "week"},
+      {"day": "2026-12-07", "value": 6.0, "change": -14.29, "entry_period": "week"},
+      {"day": "2026-12-14", "value": 6.0, "change": -14.29, "entry_period": "day"},
+      {"day": "2026-12-15", "value": 7.0, "change": 0.0, "entry_period": "day"},
+      {"day": "2026-12-16", "value": 4.0, "change": -42.86, "entry_period": "day"},
+      {"day": "2026-12-17", "value": 7.0, "change": 0.0, "entry_period": "day"},
+      {"day": "2026-12-18", "value": 6.0, "change": -14.29, "entry_period": "day"},
+      {"day": "2026-12-19", "value": 9.0, "change": 28.57, "entry_period": "day"},
+      {"day": "2026-12-21", "value": 8.0, "change": 14.29, "entry_period": "day"},
+      {"day": "2026-12-22", "value": 5.0, "change": -28.57, "entry_period": "day"},
+      {"day": "2026-12-23", "value": 7.0, "change": 0.0, "entry_period": "day"}
+     ],
+     "average": 6.569,
+     "lowest": 4.0,
+     "highest": 9.0
+    }
+   ]
+  },
+  "both": {
+   "period": "12w",
+   "starts_on": "2026-10-05",
+   "ends_on": "2026-12-24",
+   "by": "week",
+   "has_history": true,
+   "curves": [
+    {
+     "indicator": "weight",
+     "points": [
+      {"day": "2026-10-26", "value": 65.8, "change": 0.0, "entry_period": null},
+      {"day": "2026-11-02", "value": 65.6, "change": -0.3, "entry_period": null},
+      {"day": "2026-11-09", "value": 65.7, "change": -0.15, "entry_period": null},
+      {"day": "2026-11-16", "value": 65.2, "change": -0.91, "entry_period": null},
+      {"day": "2026-11-23", "value": 65.0, "change": -1.22, "entry_period": null},
+      {"day": "2026-11-30", "value": 64.9, "change": -1.37, "entry_period": null},
+      {"day": "2026-12-07", "value": 64.6, "change": -1.82, "entry_period": null},
+      {"day": "2026-12-14", "value": 64.55, "change": -1.9, "entry_period": null},
+      {"day": "2026-12-21", "value": 64.367, "change": -2.18, "entry_period": null}
+     ],
+     "average": 65.159,
+     "lowest": 64.2,
+     "highest": 65.8
+    },
+    {
+     "indicator": "sleep_duration",
+     "points": [
+      {"day": "2026-10-26", "value": 440.0, "change": 0.0, "entry_period": null},
+      {"day": "2026-11-02", "value": 455.0, "change": 3.41, "entry_period": null},
+      {"day": "2026-11-09", "value": 400.0, "change": -9.09, "entry_period": null},
+      {"day": "2026-11-16", "value": 430.0, "change": -2.27, "entry_period": null},
+      {"day": "2026-11-23", "value": 445.0, "change": 1.14, "entry_period": null},
+      {"day": "2026-11-30", "value": 410.0, "change": -6.82, "entry_period": null},
+      {"day": "2026-12-07", "value": 425.0, "change": -3.41, "entry_period": null},
+      {"day": "2026-12-14", "value": 435.0, "change": -1.14, "entry_period": null},
+      {"day": "2026-12-21", "value": 435.0, "change": -1.14, "entry_period": null}
+     ],
+     "average": 430.088,
+     "lowest": 380.0,
+     "highest": 510.0
+    }
+   ]
+  },
+  "tension": {
+   "period": "12w",
+   "starts_on": "2026-10-05",
+   "ends_on": "2026-12-24",
+   "by": "entry",
+   "has_history": true,
+   "curves": [
+    {
+     "indicator": "stress_level",
+     "points": [
+      {"day": "2026-10-26", "value": 4.0, "change": 0.0, "entry_period": "week"},
+      {"day": "2026-11-02", "value": 3.0, "change": -25.0, "entry_period": "week"},
+      {"day": "2026-11-09", "value": 7.0, "change": 75.0, "entry_period": "week"},
+      {"day": "2026-11-16", "value": 4.0, "change": 0.0, "entry_period": "week"},
+      {"day": "2026-11-23", "value": 4.0, "change": 0.0, "entry_period": "week"},
+      {"day": "2026-11-30", "value": 6.0, "change": 50.0, "entry_period": "week"},
+      {"day": "2026-12-07", "value": 5.0, "change": 25.0, "entry_period": "week"},
+      {"day": "2026-12-14", "value": 4.0, "change": 0.0, "entry_period": "day"},
+      {"day": "2026-12-15", "value": 3.0, "change": -25.0, "entry_period": "day"},
+      {"day": "2026-12-16", "value": 7.0, "change": 75.0, "entry_period": "day"},
+      {"day": "2026-12-17", "value": 4.0, "change": 0.0, "entry_period": "day"},
+      {"day": "2026-12-18", "value": 5.0, "change": 25.0, "entry_period": "day"},
+      {"day": "2026-12-19", "value": 1.0, "change": -75.0, "entry_period": "day"},
+      {"day": "2026-12-21", "value": 4.0, "change": 0.0, "entry_period": "day"},
+      {"day": "2026-12-22", "value": 6.0, "change": 50.0, "entry_period": "day"},
+      {"day": "2026-12-23", "value": 3.0, "change": -25.0, "entry_period": "day"}
+     ],
+     "average": 4.621,
+     "lowest": 1.0,
+     "highest": 7.0
+    },
+    {
+     "indicator": "fatigue_level",
+     "points": [
+      {"day": "2026-10-26", "value": 4.0, "change": 0.0, "entry_period": "week"},
+      {"day": "2026-11-02", "value": 3.0, "change": -25.0, "entry_period": "week"},
+      {"day": "2026-11-09", "value": 7.0, "change": 75.0, "entry_period": "week"},
+      {"day": "2026-11-16", "value": 5.0, "change": 25.0, "entry_period": "week"},
+      {"day": "2026-11-23", "value": 4.0, "change": 0.0, "entry_period": "week"},
+      {"day": "2026-11-30", "value": 6.0, "change": 50.0, "entry_period": "week"},
+      {"day": "2026-12-07", "value": 5.0, "change": 25.0, "entry_period": "week"},
+      {"day": "2026-12-14", "value": 5.0, "change": 25.0, "entry_period": "day"},
+      {"day": "2026-12-15", "value": 3.0, "change": -25.0, "entry_period": "day"},
+      {"day": "2026-12-16", "value": 8.0, "change": 100.0, "entry_period": "day"},
+      {"day": "2026-12-17", "value": 4.0, "change": 0.0, "entry_period": "day"},
+      {"day": "2026-12-18", "value": 5.0, "change": 25.0, "entry_period": "day"},
+      {"day": "2026-12-19", "value": 2.0, "change": -50.0, "entry_period": "day"},
+      {"day": "2026-12-21", "value": 3.0, "change": -25.0, "entry_period": "day"},
+      {"day": "2026-12-22", "value": 6.0, "change": 50.0, "entry_period": "day"},
+      {"day": "2026-12-23", "value": 4.0, "change": 0.0, "entry_period": "day"}
+     ],
+     "average": 4.793,
+     "lowest": 2.0,
+     "highest": 8.0
+    }
+   ]
+  },
+  "scores": {
+   "period": "12w",
+   "starts_on": "2026-10-05",
+   "ends_on": "2026-12-24",
+   "by": "week",
+   "has_history": true,
+   "curves": [
+    {
+     "indicator": "sleep_quality",
+     "points": [
+      {"day": "2026-10-26", "value": 7.0, "change": 0.0, "entry_period": null},
+      {"day": "2026-11-02", "value": 8.0, "change": 14.29, "entry_period": null},
+      {"day": "2026-11-09", "value": 5.0, "change": -28.57, "entry_period": null},
+      {"day": "2026-11-16", "value": 7.0, "change": 0.0, "entry_period": null},
+      {"day": "2026-11-23", "value": 7.0, "change": 0.0, "entry_period": null},
+      {"day": "2026-11-30", "value": 6.0, "change": -14.29, "entry_period": null},
+      {"day": "2026-12-07", "value": 6.0, "change": -14.29, "entry_period": null},
+      {"day": "2026-12-14", "value": 6.5, "change": -7.14, "entry_period": null},
+      {"day": "2026-12-21", "value": 6.667, "change": -4.76, "entry_period": null}
+     ],
+     "average": 6.569,
+     "lowest": 4.0,
+     "highest": 9.0
+    },
+    {
+     "indicator": "digestion_quality",
+     "points": [
+      {"day": "2026-10-26", "value": 8.0, "change": 0.0, "entry_period": null},
+      {"day": "2026-11-02", "value": 8.0, "change": 0.0, "entry_period": null},
+      {"day": "2026-11-09", "value": 7.0, "change": -12.5, "entry_period": null},
+      {"day": "2026-11-16", "value": 6.0, "change": -25.0, "entry_period": null},
+      {"day": "2026-11-23", "value": 8.0, "change": 0.0, "entry_period": null},
+      {"day": "2026-11-30", "value": 7.0, "change": -12.5, "entry_period": null},
+      {"day": "2026-12-07", "value": 8.0, "change": 0.0, "entry_period": null},
+      {"day": "2026-12-14", "value": 7.2, "change": -10.0, "entry_period": null},
+      {"day": "2026-12-21", "value": 7.667, "change": -4.17, "entry_period": null}
+     ],
+     "average": 7.421,
+     "lowest": 5.0,
+     "highest": 8.0
+    },
+    {
+     "indicator": "stress_level",
+     "points": [
+      {"day": "2026-10-26", "value": 4.0, "change": 0.0, "entry_period": null},
+      {"day": "2026-11-02", "value": 3.0, "change": -25.0, "entry_period": null},
+      {"day": "2026-11-09", "value": 7.0, "change": 75.0, "entry_period": null},
+      {"day": "2026-11-16", "value": 4.0, "change": 0.0, "entry_period": null},
+      {"day": "2026-11-23", "value": 4.0, "change": 0.0, "entry_period": null},
+      {"day": "2026-11-30", "value": 6.0, "change": 50.0, "entry_period": null},
+      {"day": "2026-12-07", "value": 5.0, "change": 25.0, "entry_period": null},
+      {"day": "2026-12-14", "value": 4.0, "change": 0.0, "entry_period": null},
+      {"day": "2026-12-21", "value": 4.333, "change": 8.33, "entry_period": null}
+     ],
+     "average": 4.621,
+     "lowest": 1.0,
+     "highest": 7.0
+    },
+    {
+     "indicator": "pain_level",
+     "points": [
+      {"day": "2026-10-26", "value": 0.0, "change": null, "entry_period": null},
+      {"day": "2026-11-02", "value": 0.0, "change": null, "entry_period": null},
+      {"day": "2026-11-09", "value": 1.0, "change": 0.0, "entry_period": null},
+      {"day": "2026-11-16", "value": 2.0, "change": 100.0, "entry_period": null},
+      {"day": "2026-11-23", "value": 0.0, "change": -100.0, "entry_period": null},
+      {"day": "2026-11-30", "value": 1.0, "change": 0.0, "entry_period": null},
+      {"day": "2026-12-07", "value": 1.0, "change": 0.0, "entry_period": null},
+      {"day": "2026-12-14", "value": 0.833, "change": -16.67, "entry_period": null},
+      {"day": "2026-12-21", "value": 0.333, "change": -66.67, "entry_period": null}
+     ],
+     "average": 0.707,
+     "lowest": 0.0,
+     "highest": 3.0
+    },
+    {
+     "indicator": "fatigue_level",
+     "points": [
+      {"day": "2026-10-26", "value": 4.0, "change": 0.0, "entry_period": null},
+      {"day": "2026-11-02", "value": 3.0, "change": -25.0, "entry_period": null},
+      {"day": "2026-11-09", "value": 7.0, "change": 75.0, "entry_period": null},
+      {"day": "2026-11-16", "value": 5.0, "change": 25.0, "entry_period": null},
+      {"day": "2026-11-23", "value": 4.0, "change": 0.0, "entry_period": null},
+      {"day": "2026-11-30", "value": 6.0, "change": 50.0, "entry_period": null},
+      {"day": "2026-12-07", "value": 5.0, "change": 25.0, "entry_period": null},
+      {"day": "2026-12-14", "value": 4.5, "change": 12.5, "entry_period": null},
+      {"day": "2026-12-21", "value": 4.333, "change": 8.33, "entry_period": null}
+     ],
+     "average": 4.793,
+     "lowest": 2.0,
+     "highest": 8.0
+    }
+   ]
   }
  }
 }

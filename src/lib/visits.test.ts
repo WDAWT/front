@@ -20,6 +20,8 @@ describe("pageOf", () => {
     ["/?day=1", "home"],
     ["/me", "me"],
     ["/me/meals?meal=1", "me"],
+    ["/me/health", "me"],
+    ["/me/health/stats?add", "healthStats"],
     ["/me/progress/history", "progress"],
     ["/settings#health", "settings"],
     ["/feedback/bugs", "feedback"],
@@ -50,6 +52,10 @@ describe("previousPage", () => {
 
   it("does not count the tabs of the same page", () => {
     expect(backFrom("/", "/me", "/me/meals", "/me/days")).toBe("/")
+  })
+
+  it("knows that the charts of the health entries are another page", () => {
+    expect(backFrom("/me/health", "/me/health/stats")).toBe("/me/health")
   })
 
   it("goes from one profile to another", () => {

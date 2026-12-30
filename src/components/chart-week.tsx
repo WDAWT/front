@@ -3,7 +3,7 @@ import { useState, type KeyboardEvent } from "react"
 import { useTranslation } from "react-i18next"
 
 import { curveClassName } from "@/components/chart-mark"
-import { bubbleClassName } from "@/components/chart-plot"
+import { bubbleClassName } from "@/components/plot"
 import { Button } from "@/components/ui/button"
 import {
   colorsOf,

@@ -102,12 +102,6 @@ const shopLetter = (left: number, top: number): Area => [
   left + 8,
   top + 10,
 ]
-/** One of « bloquée », of « car » and of « sont ». */
-const lockedLetters = (top: number): Area[] => [
-  [768, top, 778, top + 11],
-  [827, top, 833, top + 11],
-  [997, top, 1002, top + 11],
-]
 
 /**
  * The day of a workout that is validated: these mockups show the field of the browser as it is. The
@@ -128,7 +122,7 @@ const PROBIOTICS = {
   dose_amount: 1,
   dose_unit: "capsule",
   intakes_per_day: 2,
-  days_per_week: 5,
+  weekdays: ["monday", "tuesday", "wednesday", "thursday", "friday"],
   image_url: null,
   estimated_stock: null,
   runs_out_on: null,
@@ -163,6 +157,7 @@ const NEW_MEMBER = {
   "/users/me/diet-days": { json: [] },
   "/users/me/workout-logs": NO_LOGS,
   "/users/me/charts": { json: [] },
+  "/users/me/health-charts": { json: [] },
   ...NO_HEALTH,
 }
 
@@ -334,6 +329,16 @@ const charts = (json: unknown[]) => ({ "/users/me/charts": { json } })
 /** What the form of a chart, or another week, draws. */
 const preview = (name: keyof typeof demo.chartPreviews) => ({
   "/users/me/charts/preview": { json: demo.chartPreviews[name] },
+})
+const HEALTH_CHARTS = demo.healthCharts
+const HEALTH_STATS = "/me/health/stats"
+const setUpHealth = (index: number) =>
+  `${HEALTH_STATS}?chart=${HEALTH_CHARTS[index].id}`
+const healthCharts = (json: unknown[]) => ({
+  "/users/me/health-charts": { json },
+})
+const healthPreview = (name: keyof typeof demo.healthChartPreviews) => ({
+  "/users/me/health-charts/preview": { json: demo.healthChartPreviews[name] },
 })
 /** Just after the update: nobody said yet which muscle an exercise works. */
 const NO_MUSCLE = {
@@ -747,7 +752,7 @@ const SCREENS: Screen[] = [
     path: "/me",
     isMember: true,
     prepare: (page) => openEdit(page, "Magnésium"),
-    leftOut: lockedLetters(563),
+    faint: CORNERS,
   },
   {
     name: "supplement-edit-nutrition-light",
@@ -755,7 +760,6 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: (page) => openEdit(page, "Whey native vanille"),
     faint: CORNERS,
-    leftOut: lockedLetters(546),
   },
   {
     name: "supplement-delete-light",
@@ -799,7 +803,7 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: waitForStock,
     faint: CORNERS + FOOTER,
-    leftOut: [slashOf(429)],
+    leftOut: [slashOf(408)],
   },
   {
     name: "mobile-supplement-stock-low-light",
@@ -2295,6 +2299,109 @@ const SCREENS: Screen[] = [
     answers: { "/users/me/workout-logs": NO_LOGS },
     faint: PHONE_LOGO + PHONE_NUMBER,
   },
+  {
+    name: "health-stats-light",
+    path: HEALTH_STATS,
+    isMember: true,
+    faint: CHART_CORNERS,
+  },
+  {
+    name: "health-stats-dark",
+    path: HEALTH_STATS,
+    isMember: true,
+    prepare: (page) => pointAt(page, 1, "Semaine du 7 déc."),
+    faint: CHART_CORNERS,
+  },
+  {
+    name: "health-stats-two-light",
+    path: HEALTH_STATS,
+    isMember: true,
+    prepare: async (page) => {
+      await showCharts(page, 2)
+      await pointAt(page, 0, "Semaine du 14 déc.")
+    },
+    answers: healthCharts(HEALTH_CHARTS.slice(4)),
+    faint: CHART_CORNERS,
+  },
+  {
+    name: "health-stats-english-light",
+    path: HEALTH_STATS,
+    isMember: true,
+    prepare: async (page) => {
+      await speakEnglish(page)
+      await pointAt(page, 2, "Week of Dec 7")
+    },
+    faint: CHART_CORNERS,
+  },
+  {
+    name: "health-stats-empty-light",
+    path: HEALTH_STATS,
+    isMember: true,
+    answers: NO_HEALTH,
+  },
+  {
+    name: "health-stats-no-chart-light",
+    path: HEALTH_STATS,
+    isMember: true,
+    answers: healthCharts([]),
+  },
+  {
+    name: "health-chart-table-light",
+    path: HEALTH_STATS,
+    isMember: true,
+    prepare: (page) => pickInChartMenu(page, "Voir les chiffres"),
+    answers: healthCharts([HEALTH_CHARTS[4], ...HEALTH_CHARTS.slice(1, 4)]),
+    faint: CHART_CORNERS,
+  },
+  {
+    name: "health-chart-add-light",
+    path: `${HEALTH_STATS}?add`,
+    isMember: true,
+    prepare: waitForOpening,
+  },
+  {
+    name: "health-chart-form-light",
+    path: `${HEALTH_STATS}?add`,
+    isMember: true,
+    prepare: (page) => pickTemplate(page, "Poids et sommeil"),
+    answers: healthPreview("both"),
+  },
+  {
+    name: "health-chart-form-scores-light",
+    path: `${HEALTH_STATS}?add`,
+    isMember: true,
+    prepare: (page) => pickTemplate(page, "Toutes mes notes"),
+    answers: healthPreview("scores"),
+  },
+  {
+    name: "health-chart-form-options-light",
+    path: setUpHealth(0),
+    isMember: true,
+    prepare: showMoreOptions,
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-health-stats-light",
+    path: HEALTH_STATS,
+    isMember: true,
+    answers: healthCharts(HEALTH_CHARTS.slice(0, 5)),
+    faint: PHONE_LOGO + PHONE_NUMBER,
+  },
+  {
+    name: "mobile-health-stats-dark",
+    path: HEALTH_STATS,
+    isMember: true,
+    prepare: (page) => pointAt(page, 0, "Mercredi 16 décembre"),
+    answers: healthCharts([HEALTH_CHARTS[2], HEALTH_CHARTS[1]]),
+    faint: PHONE_LOGO + PHONE_NUMBER,
+  },
+  {
+    name: "mobile-health-chart-form-light",
+    path: `${HEALTH_STATS}?add`,
+    isMember: true,
+    prepare: (page) => pickTemplate(page, "Poids et sommeil"),
+    answers: healthPreview("both"),
+  },
 ]
 
 /** What the search of a food finds. */
@@ -2371,6 +2478,7 @@ const ANSWERS: Answers = {
     json: demo.lastPerformances.beforeLatestPush,
   },
   "/users/me/charts": { json: demo.charts.twelveWeeks.slice(0, 4) },
+  "/users/me/health-charts": { json: HEALTH_CHARTS.slice(0, 4) },
   "/meals": { status: 201, json: CHICKEN_COPY },
   "/auth/login": { status: 401, json: { code: "wrong_credentials" } },
   "/auth/register": { status: 409, json: { code: "username_taken" } },
@@ -2758,7 +2866,8 @@ async function fillSupplement(page: Page) {
   await waitForOpening(page)
   await page.getByLabel("Nom").fill("Probiotiques")
   await page.getByRole("button", { name: "Une fois de plus" }).click()
-  await page.getByRole("button", { name: "5", exact: true }).click()
+  await page.getByRole("button", { name: "samedi" }).click()
+  await page.getByRole("button", { name: "dimanche" }).click()
   await hideFocus(page)
   await page.mouse.move(0, 0)
 }

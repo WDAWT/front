@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react"
 import { queryClient } from "@/lib/query-client"
 
 import { api, ApiError, dataOf, isNotFound } from "./client"
+import { MY_HEALTH_CHARTS } from "./my-health-charts"
 import type { components } from "./schema"
 
 /** How someone felt on a day, or during a week. */
@@ -157,6 +158,7 @@ export async function refreshMyHealth(): Promise<void> {
       refetchType: "all",
     }),
     queryClient.invalidateQueries({ queryKey: ENTRY_KEY }),
+    queryClient.invalidateQueries({ queryKey: MY_HEALTH_CHARTS }),
   ])
 }
 
