@@ -2,25 +2,28 @@ import { afterAll, beforeAll, describe, expect, test } from "vitest"
 
 import { doseAmount, doseFrequency, shortDoseFrequency, unitOf } from "./dose"
 import i18n, { type Language } from "./i18n"
+import { WEEKDAYS, type Weekday } from "./weekdays"
 
 function dose(amount: number, unit: "capsule" | "drop" | "gram" | "scoop") {
   return {
     dose_amount: amount,
     dose_unit: unit,
     intakes_per_day: 1,
-    days_per_week: 7,
+    weekdays: [...WEEKDAYS],
   }
 }
 
-function rhythm(intakes_per_day: number, days_per_week: number) {
-  return { ...dose(1, "capsule"), intakes_per_day, days_per_week }
+/** « 1.1.1.. » is Monday, Wednesday and Friday. */
+function rhythm(intakes_per_day: number, week: string) {
+  const weekdays = WEEKDAYS.filter((_, index) => week[index] === "1")
+  return { weekdays: weekdays as Weekday[], intakes_per_day }
 }
 
 const EXAMPLES: Record<
   Language,
   {
     amounts: [ReturnType<typeof dose>, string][]
-    frequencies: [times: number, days: number, short: string, long: string][]
+    frequencies: [times: number, week: string, short: string, long: string][]
     units: [amount: number | undefined, text: string][]
   }
 > = {
@@ -34,12 +37,42 @@ const EXAMPLES: Record<
       [dose(2.125, "scoop"), "2,125 doses"],
     ],
     frequencies: [
-      [1, 7, "1 fois par jour", "1 fois par jour, tous les jours"],
-      [2, 7, "2 fois par jour", "2 fois par jour, tous les jours"],
-      [1, 4, "4 jours par semaine", "1 fois par jour, 4 jours par semaine"],
-      [1, 1, "1 jour par semaine", "1 fois par jour, 1 jour par semaine"],
-      [2, 5, "2 fois par jour, 5 j/7", "2 fois par jour, 5 jours par semaine"],
-      [3, 1, "3 fois par jour, 1 j/7", "3 fois par jour, 1 jour par semaine"],
+      [1, "1111111", "1 fois par jour", "1 fois par jour, tous les jours"],
+      [2, "1111111", "2 fois par jour", "2 fois par jour, tous les jours"],
+      [
+        1,
+        "111111.",
+        "Sauf le dimanche",
+        "1 fois par jour, tous les jours sauf le dimanche",
+      ],
+      [
+        2,
+        "11111..",
+        "2 fois par jour, du lun. au ven.",
+        "2 fois par jour, du lundi au vendredi",
+      ],
+      [
+        1,
+        "11.11..",
+        "Lun., mar., jeu., ven.",
+        "1 fois par jour, les lundi, mardi, jeudi et vendredi",
+      ],
+      [
+        1,
+        "1.1.1..",
+        "Lun., mer., ven.",
+        "1 fois par jour, les lundi, mercredi et vendredi",
+      ],
+      [1, "1111...", "Du lun. au jeu.", "1 fois par jour, du lundi au jeudi"],
+      [1, ".....11", "Sam., dim.", "1 fois par jour, les samedi et dimanche"],
+      // The two ends of a week are not in a row.
+      [
+        1,
+        "1....11",
+        "Lun., sam., dim.",
+        "1 fois par jour, les lundi, samedi et dimanche",
+      ],
+      [3, "..1....", "3 fois par jour, mer.", "3 fois par jour, le mercredi"],
     ],
     units: [
       [undefined, "gélules"],
@@ -58,12 +91,22 @@ const EXAMPLES: Record<
       [dose(2.125, "scoop"), "2.125 scoops"],
     ],
     frequencies: [
-      [1, 7, "once a day", "once a day, every day"],
-      [2, 7, "twice a day", "twice a day, every day"],
-      [1, 4, "4 days a week", "once a day, 4 days a week"],
-      [1, 1, "1 day a week", "once a day, 1 day a week"],
-      [2, 5, "twice a day, 5 days a week", "twice a day, 5 days a week"],
-      [3, 1, "3 times a day, 1 day a week", "3 times a day, 1 day a week"],
+      [1, "1111111", "once a day", "once a day, every day"],
+      [2, "1111111", "twice a day", "twice a day, every day"],
+      [1, "111111.", "Except Sunday", "once a day, every day except Sunday"],
+      [
+        2,
+        "11111..",
+        "twice a day, from Mon to Fri",
+        "twice a day, from Monday to Friday",
+      ],
+      [
+        1,
+        "1.1.1..",
+        "Mon, Wed, Fri",
+        "once a day, on Monday, Wednesday, and Friday",
+      ],
+      [3, "..1....", "3 times a day, Wed", "3 times a day, on Wednesday"],
     ],
     units: [
       [undefined, "capsules"],
@@ -92,9 +135,9 @@ describe.each(["fr", "en"] as const)("in %s", (language) => {
   })
 
   test.each(EXAMPLES[language].frequencies)(
-    "%i a day and %i days a week is « %s » on a card, « %s » elsewhere",
-    (times, days, short, long) => {
-      const dose = rhythm(times, days)
+    "%i a day on %s is « %s » on a card, « %s » elsewhere",
+    (times, week, short, long) => {
+      const dose = rhythm(times, week)
       expect(withoutHardSpaces(shortDoseFrequency(dose, i18n))).toBe(short)
       expect(withoutHardSpaces(doseFrequency(dose, i18n))).toBe(long)
     }

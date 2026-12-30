@@ -2,19 +2,20 @@ import type { i18n as I18n } from "i18next"
 
 import type { components } from "@/api/schema"
 
+import { inOnePiece } from "./dates"
 import { formatNumber } from "./numbers"
+import { listText, upperFirst } from "./text"
+import { WEEKDAYS, weekdayName, type Weekday } from "./weekdays"
 
 type Dose = Pick<
   components["schemas"]["SupplementResponse"],
-  "dose_amount" | "dose_unit" | "intakes_per_day" | "days_per_week"
+  "dose_amount" | "dose_unit" | "intakes_per_day" | "weekdays"
 >
 
-type Frequency = Pick<Dose, "intakes_per_day" | "days_per_week">
+type Frequency = Pick<Dose, "intakes_per_day" | "weekdays">
 
 /** What an amount is counted in. A piece is only for a food: one egg. */
 type Unit = Dose["dose_unit"] | "piece"
-
-const EVERY_DAY = 7
 
 /** « 2 gélules » */
 export function doseAmount(dose: Dose, i18n: I18n): string {
@@ -41,26 +42,53 @@ export function unitOf(
   return t(`dose.${unit}`, { count: value ?? 2, value: "" }).trim()
 }
 
-/** « 2 fois par jour, 5 jours par semaine », in the sheet and in the form. */
-export function doseFrequency(dose: Frequency, { t }: I18n): string {
-  return t("dose.both", {
-    times: timesADay(dose, t),
-    days:
-      dose.days_per_week === EVERY_DAY
-        ? t("dose.everyDay")
-        : t("dose.daysAWeek", { count: dose.days_per_week }),
+/** « 2 fois par jour, du lundi au vendredi », in the sheet and in the form. */
+export function doseFrequency(dose: Frequency, i18n: I18n): string {
+  return i18n.t("dose.both", {
+    times: timesADay(dose, i18n.t),
+    days: daysInText(dose.weekdays, i18n, "long"),
   })
 }
 
-/** « 2 fois par jour, 5 j/7 », on a card. What goes without saying is left out. */
-export function shortDoseFrequency(dose: Frequency, { t }: I18n): string {
-  const count = dose.days_per_week
-  if (count === EVERY_DAY) return timesADay(dose, t)
-  if (dose.intakes_per_day === 1) return t("dose.daysAWeek", { count })
-  return t("dose.both", {
-    times: timesADay(dose, t),
-    days: t("dose.daysAWeekShort", { count }),
-  })
+/** « 2 fois par jour, du lun. au ven. », on a card. What goes without saying is left out. */
+export function shortDoseFrequency(dose: Frequency, i18n: I18n): string {
+  const times = timesADay(dose, i18n.t)
+  if (dose.weekdays.length === WEEKDAYS.length) return times
+  const days = inOnePiece(daysInText(dose.weekdays, i18n, "short"))
+  if (dose.intakes_per_day === 1) return upperFirst(days)
+  return i18n.t("dose.both", { times, days })
+}
+
+/** At least one day, in the order of the week. */
+function daysInText(
+  weekdays: readonly Weekday[],
+  { t, language }: I18n,
+  length: "long" | "short"
+): string {
+  const name = (day: Weekday) => weekdayName(day, language, length)
+  const isShort = length === "short"
+
+  const others = WEEKDAYS.filter((day) => !weekdays.includes(day))
+  if (others.length === 0) return t("dose.everyDay")
+  if (others.length === 1) {
+    return t(isShort ? "dose.everyDayButShort" : "dose.everyDayBut", {
+      day: weekdayName(others[0], language, "long"),
+    })
+  }
+
+  const count = weekdays.length
+  const [first] = weekdays
+  const last = weekdays[count - 1]
+  const areInARow =
+    WEEKDAYS.indexOf(last) - WEEKDAYS.indexOf(first) === count - 1
+  if (count > 2 && areInARow) {
+    return t("dose.fromDayToDay", { first: name(first), last: name(last) })
+  }
+
+  const names = weekdays.map(name)
+  return isShort
+    ? names.join(", ")
+    : t("dose.onDays", { count, days: listText(names, language) })
 }
 
 function timesADay(dose: Frequency, t: I18n["t"]): string {

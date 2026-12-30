@@ -202,4 +202,4 @@ const isSameYear = (day: string, now: string) =>
   day.slice(0, 4) === now.slice(0, 4)
 
 /** A line never ends between a day and its month. It can after a comma. */
-const inOnePiece = (date: string) => date.replace(/(?<!,) /g, "\u00a0")
+export const inOnePiece = (date: string) => date.replace(/(?<!,) /g, "\u00a0")

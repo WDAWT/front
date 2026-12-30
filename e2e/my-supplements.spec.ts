@@ -50,9 +50,11 @@ test("a supplement is added with everything it can hold", async ({ page }) => {
   await page.getByLabel("Quantité").fill("1,5")
   await page.getByLabel("Unité").selectOption({ label: "dose" })
   await button(page, "Une fois de plus").click()
-  await button(page, "5").click()
+  for (const day of ["mercredi", "samedi", "dimanche"]) {
+    await button(page, day).click()
+  }
   await expect(form(page)).toContainText(
-    "1,5 dose2 fois par jour, 5 jours par semaine"
+    "1,5 dose2 fois par jour, les lundi, mardi, jeudi et vendredi"
   )
   await page.getByLabel("Moment de la prise").fill("Au réveil")
   await page.getByLabel("Lien d'achat").fill("https://www.example.com/whey")
@@ -65,7 +67,7 @@ test("a supplement is added with everything it can hold", async ({ page }) => {
   await expect(page).toHaveURL("/me")
   await expect(tab(page, "Compléments")).toHaveText(/1$/)
   await expect(card(page, "Whey native")).toContainText(
-    "1,5 dose2 fois par jour, 5 j/7Aucun achat noté"
+    "1,5 dose2 fois par jour, lun., mar., jeu., ven.Aucun achat noté"
   )
   expect(await listMine(page)).toMatchObject([
     {
@@ -74,7 +76,7 @@ test("a supplement is added with everything it can hold", async ({ page }) => {
       dose_amount: 1.5,
       dose_unit: "scoop",
       intakes_per_day: 2,
-      days_per_week: 5,
+      weekdays: ["monday", "tuesday", "thursday", "friday"],
       timing: "Au réveil",
       purchase_url: "https://www.example.com/whey",
       affiliate_code: "CAMILLE10",
@@ -82,6 +84,37 @@ test("a supplement is added with everything it can hold", async ({ page }) => {
       image_url: null,
     },
   ])
+})
+
+test("the days are chosen one by one, and one always stays", async ({
+  page,
+}) => {
+  const changes = await listenToChanges(page)
+  const [{ id }] = await openMyProfile(page, { name: "Zinc" })
+  await page.goto(`/me?edit=${id}`)
+  const days = form(page).getByRole("group", { name: "Jours de prise" })
+  const chosen = days.getByRole("button", { pressed: true })
+  await expect(chosen).toHaveText(
+    ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"] // Every day, at first.
+  )
+
+  // From the keyboard too.
+  await button(page, "lundi").press("Space")
+  for (const day of ["mardi", "mercredi", "jeudi", "vendredi", "samedi"]) {
+    await button(page, day).click()
+  }
+  await expect(form(page)).toContainText("1 fois par jour, le dimanche")
+  await button(page, "dimanche").click()
+  await expect(chosen).toHaveText(["Dim"])
+
+  // Chosen in any order, they are sent in the order of the week.
+  await button(page, "mercredi").click()
+  await expect(form(page)).toContainText("les mercredi et dimanche")
+  await button(page, "Enregistrer").click()
+
+  await expect(toast(page, "Modifications enregistrées")).toBeVisible()
+  expect(changes).toEqual([{ weekdays: ["wednesday", "sunday"] }])
+  await expect(card(page, "Zinc")).toContainText("Mer., dim.")
 })
 
 test("only what changed is sent, and an empty field is cleared", async ({

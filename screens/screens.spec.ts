@@ -102,12 +102,6 @@ const shopLetter = (left: number, top: number): Area => [
   left + 8,
   top + 10,
 ]
-/** One of « bloquée », of « car » and of « sont ». */
-const lockedLetters = (top: number): Area[] => [
-  [768, top, 778, top + 11],
-  [827, top, 833, top + 11],
-  [997, top, 1002, top + 11],
-]
 
 /**
  * The day of a workout that is validated: these mockups show the field of the browser as it is. The
@@ -128,7 +122,7 @@ const PROBIOTICS = {
   dose_amount: 1,
   dose_unit: "capsule",
   intakes_per_day: 2,
-  days_per_week: 5,
+  weekdays: ["monday", "tuesday", "wednesday", "thursday", "friday"],
   image_url: null,
   estimated_stock: null,
   runs_out_on: null,
@@ -747,7 +741,7 @@ const SCREENS: Screen[] = [
     path: "/me",
     isMember: true,
     prepare: (page) => openEdit(page, "Magnésium"),
-    leftOut: lockedLetters(563),
+    faint: CORNERS,
   },
   {
     name: "supplement-edit-nutrition-light",
@@ -755,7 +749,6 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: (page) => openEdit(page, "Whey native vanille"),
     faint: CORNERS,
-    leftOut: lockedLetters(546),
   },
   {
     name: "supplement-delete-light",
@@ -799,7 +792,7 @@ const SCREENS: Screen[] = [
     isMember: true,
     prepare: waitForStock,
     faint: CORNERS + FOOTER,
-    leftOut: [slashOf(429)],
+    leftOut: [slashOf(408)],
   },
   {
     name: "mobile-supplement-stock-low-light",
@@ -2758,7 +2751,8 @@ async function fillSupplement(page: Page) {
   await waitForOpening(page)
   await page.getByLabel("Nom").fill("Probiotiques")
   await page.getByRole("button", { name: "Une fois de plus" }).click()
-  await page.getByRole("button", { name: "5", exact: true }).click()
+  await page.getByRole("button", { name: "samedi" }).click()
+  await page.getByRole("button", { name: "dimanche" }).click()
   await hideFocus(page)
   await page.mouse.move(0, 0)
 }

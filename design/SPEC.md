@@ -471,12 +471,14 @@ Only the opening and closing that shadcn/ui components already have. Nothing mov
 
 ### Week rack
 
-The signature of the site, on every supplement: seven capsules for the seven days of the week. The first `days_per_week` are full (`bg-pill`), the others empty (`bg-pill-empty`, or `bg-pill-empty-deep` on a `bg-muted` surface). A full capsule is cut into as many equal parts as `intakes_per_day`, 4 at most.
+The signature of the site, on every supplement: seven capsules for the seven days of the week, from Monday to Sunday. Those of `weekdays` are full (`bg-pill`), the others empty (`bg-pill-empty`, or `bg-pill-empty-deep` on a `bg-muted` surface). A full capsule is cut into as many equal parts as `intakes_per_day`, 4 at most.
 
 | | Capsule | Between capsules | Between parts |
 |---|---|---|---|
 | on a card | 10 × 28px | 3.5px | 2px |
 | in the sheet and the form | 17 × 44px | 6px | 3px |
+
+In the sheet and the form, the letter of each day is under its capsule: « L M M J V S D », 5px below, 12.5px in `muted-foreground`.
 
 It is hidden from screen readers: the words beside it say the same thing.
 
@@ -593,7 +595,7 @@ The stock tab holds:
 | Amount | `dose_amount` | required, more than 0, 3 decimals at most. Accept both the comma and the point |
 | Unit | `dose_unit` | `capsule`, `tablet`, `gram`, `milliliter`, `scoop`, `drop` or `sachet` |
 | Times a day | `intakes_per_day` | from 1 to 100, with minus and plus |
-| Days a week | `days_per_week` | from 1 to 7 |
+| Days you take it | `weekdays` | seven buttons, from « Lun » to « Dim ». Several can be chosen, and one at least stays: clicking the last one does nothing |
 | When you take it | `timing` | 200 characters at most |
 | Where to buy | `purchase_url` | an address in `http://` or `https://` |
 | Affiliate code | `affiliate_code` | 100 characters at most |
@@ -1130,12 +1132,15 @@ What the button of the restock e-mails opens, without logging in, with a bar of 
 
 ### Dose in words
 
-| Per day | Days a week | On a card | In the sheet and the form |
+| Per day | Days | On a card | In the sheet and the form |
 |---|---|---|---|
-| 1 | 7 | 1 fois par jour | 1 fois par jour, tous les jours |
-| 2 | 7 | 2 fois par jour | 2 fois par jour, tous les jours |
-| 1 | 4 | 4 jours par semaine | 1 fois par jour, 4 jours par semaine |
-| 2 | 5 | 2 fois par jour, 5 j/7 | 2 fois par jour, 5 jours par semaine |
+| 1 | all of them | 1 fois par jour | 1 fois par jour, tous les jours |
+| 2 | all of them | 2 fois par jour | 2 fois par jour, tous les jours |
+| 1 | all but one | Sauf le dimanche | 1 fois par jour, tous les jours sauf le dimanche |
+| 2 | three or more in a row | 2 fois par jour, du lun. au ven. | 2 fois par jour, du lundi au vendredi |
+| 1 | the others | Lun., mar., jeu., ven. | 1 fois par jour, les lundi, mardi, jeudi et vendredi |
+
+On a card, what does not fit after « 2 fois par jour, » goes to the next line in one piece.
 
 Above it, the amount and its unit: « 2 gélules », « 1 goutte », « 5 g ». In English, 1 and 2 times a day are « once a day » and « twice a day » (`dose.twiceADay`).
 

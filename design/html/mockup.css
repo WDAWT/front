@@ -260,6 +260,10 @@ select.input { appearance: none; padding-right: 38px; }
 .cap.off i { background: var(--pill-empty); }
 .rack.big { gap: 6px; }
 .rack.big .cap { width: 17px; height: 44px; gap: 3px; }
+/* On the large one, the letter of each day is under its capsule. */
+.week { flex: none; display: grid; gap: 5px; }
+.week-days { display: flex; gap: 6px; }
+.week-days span { width: 17px; font-size: 12.5px; line-height: 16px; text-align: center; color: var(--muted-foreground); }
 
 .stock { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); min-height: 41px; font-size: 14px; }
 .stock-left { font-weight: 600; }
