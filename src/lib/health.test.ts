@@ -9,6 +9,7 @@ import {
   sleepText,
   sorenessLine,
   sorenessText,
+  summaryText,
   timeSlept,
   toFillKey,
 } from "./health"
@@ -26,6 +27,7 @@ describe.each<{
   questions: string[]
   times: string[]
   sleep: string[]
+  summaries: string[]
   soreness: string[]
 }>([
   {
@@ -40,6 +42,11 @@ describe.each<{
       "7 h 20 de sommeil",
       "7 h 20 de sommeil par nuit",
       "Durée du sommeil non notée",
+    ],
+    summaries: [
+      "7 h 20 de sommeil",
+      "7 h 20 de sommeil, 64,2 kg",
+      "Durée du sommeil non notée, 65 kg",
     ],
     soreness: ["Courbatures : jambes, Dos", "Courbatures : oui"],
   },
@@ -56,9 +63,15 @@ describe.each<{
       "7 h 20 min of sleep a night",
       "Hours of sleep not noted",
     ],
+    summaries: [
+      "7 h 20 min of sleep",
+      "7 h 20 min of sleep, 64.2 kg",
+      "Hours of sleep not noted, 65 kg",
+    ],
     soreness: ["Soreness: Jambes, Dos", "Soreness: yes"],
   },
-])("in $language", ({ language, names, questions, times, sleep, soreness }) => {
+])("in $language", ({ language, sleep, summaries, ...others }) => {
+  const { names, questions, times, soreness } = others
   let before: string
   beforeAll(async () => {
     before = i18n.language
@@ -98,6 +111,16 @@ describe.each<{
         { period: "day", sleep_minutes: null } as const,
       ].map((entry) => withoutHardSpaces(sleepText(entry, i18n.t)))
     ).toEqual(sleep)
+  })
+
+  test("the weight follows it, only when there is one", () => {
+    expect(
+      [
+        { ...DAY, sleep_minutes: 440, weight_kg: null },
+        { ...DAY, sleep_minutes: 440, weight_kg: 64.2 },
+        { ...DAY, sleep_minutes: null, weight_kg: 65 },
+      ].map((entry) => withoutHardSpaces(summaryText(entry, i18n)))
+    ).toEqual(summaries)
   })
 
   test("a card says where it is sore", () => {

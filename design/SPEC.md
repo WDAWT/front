@@ -866,7 +866,7 @@ No answer is not 0: `health.noAnswer` takes the place of the capsules.
 
 Same grid, padding and hover as a supplement card. The whole card is one link.
 
-- Its day or its week, then « 7 h 20 de sommeil », or `health.sleepUnknown`.
+- Its day or its week, then « 7 h 20 de sommeil », or `health.sleepUnknown`. The weight follows when there is one: « 7 h 20 de sommeil, 64,2 kg ». Without it, nothing says that it is missing. The home page has the same line.
 - The five scores, with their short names: sleep, digestion, stress, pain, fatigue.
 - After a line at the bottom, where it is sore on one line, then its notes on two lines at most. Neither is there without an answer.
 
@@ -877,6 +877,7 @@ Same grid, padding and hover as a supplement card. The whole card is one link.
 - Its day or its week, then « Fiche quotidienne » or « Fiche hebdomadaire ».
 - A `bg-muted` band: the hours of sleep and their quality.
 - The four other scores, with their whole names.
+- The weight, only when there is one.
 - The soreness: where, « Oui » without more, « Aucune », or `health.noAnswer`. Then the notes, with their line breaks.
 - **For its owner:** delete and edit. **Nothing for the others,** admins included.
 
@@ -887,6 +888,7 @@ Same grid, padding and hover as a supplement card. The whole card is one link.
 | Field | Sent as | Rule |
 |---|---|---|
 | The day or the week | `period`, `starts_on` | one of those that `GET /users/me/health-periods` gives: today and the 6 days before, or this week and the previous one |
+| Weight | `weight_kg` | in kilograms, more than 0 and 500 at most, 3 decimals at most. Accept both the comma and the point. For a week, its average |
 | Hours of sleep | `sleep_minutes` | hours and minutes, 24 h at most, 59 minutes at most. For a week, the average of a night |
 | The five scores | `sleep_quality`, `digestion_quality`, `stress_level`, `pain_level`, `fatigue_level` | from 0 to 10 |
 | Soreness | `has_soreness` | yes or no |

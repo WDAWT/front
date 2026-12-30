@@ -921,6 +921,8 @@ select.input { appearance: none; padding-right: 38px; }
 .ask-sleep .input { padding-right: 30px; font-variant-numeric: tabular-nums; }
 .ask-sleep .input-wrap + .input-wrap { width: 100px; }
 .ask-sleep .input-wrap + .input-wrap .input { padding-right: 46px; }
+.ask-weight .input-wrap { width: 110px; }
+.ask-weight .input { padding-right: 38px; }
 .ask > .field, .ask > .error, .ask-more { grid-column: 1 / -1; }
 .ask-more { display: grid; gap: 10px; }
 .score { display: grid; grid-template-columns: repeat(11, 30px); gap: 4px; }

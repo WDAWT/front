@@ -16,6 +16,7 @@ import {
   Areas,
   HealthQuestion,
   SleepTime,
+  WeightField,
   YesOrNo,
 } from "@/components/health-questions"
 import { LeaveQuestion } from "@/components/leave-question"
@@ -40,6 +41,7 @@ import {
   MOST_NOTES,
   nightKey,
   sleepError,
+  weightError,
   type HealthFields,
 } from "@/lib/health-form"
 import { entryLink, useOpenOnPage } from "@/lib/opened"
@@ -98,7 +100,9 @@ export function HealthForm({
     setError,
     clearErrors,
     formState: { errors, isDirty, isSubmitting, isSubmitted, submitCount },
-  } = useForm<HealthFields>({ defaultValues: healthFieldsOf(chosen.entry) })
+  } = useForm<HealthFields>({
+    defaultValues: healthFieldsOf(chosen.entry, i18n.language),
+  })
   const fields = useWatch({ control }) as HealthFields
   useUnsaved(isDirty, onChange)
   const isShown = useIsShown()
@@ -135,7 +139,9 @@ export function HealthForm({
     setChosen(next)
     clearErrors("root")
     // Between two days that are not filled in, what was typed stays.
-    if (chosen.entry || next.entry) reset(healthFieldsOf(next.entry))
+    if (chosen.entry || next.entry) {
+      reset(healthFieldsOf(next.entry, i18n.language))
+    }
   }
 
   async function save(fields: HealthFields) {
@@ -209,6 +215,19 @@ export function HealthForm({
           {t("health.hint")}
         </p>
         <div>
+          <HealthQuestion
+            name={t("health.weight")}
+            hint={isWeek ? t("health.averageWeight") : undefined}
+          >
+            {(labels) => (
+              <WeightField
+                error={textOf(errors.weight, t)}
+                readOnly={isSubmitting}
+                {...register("weight", { validate: weightError })}
+                {...labels}
+              />
+            )}
+          </HealthQuestion>
           <HealthQuestion
             name={t("health.sleepTime")}
             hint={t(nightKey(chosen, periods))}

@@ -2,10 +2,13 @@ import type { HealthAnswers, HealthPeriods } from "@/api/health"
 
 import type { ErrorKey } from "./errors"
 import type { EntryTime, ScoreName } from "./health"
+import { numberField, parseNumber } from "./numbers"
 import { lowerFirst } from "./text"
 
 /** What the fields hold. An empty text, or `null`, is no answer. */
 export type HealthFields = Record<ScoreName, number | null> & {
+  /** In kilos, written as people do. */
+  weight: string
   hours: string
   minutes: string
   has_soreness: boolean | null
@@ -27,9 +30,14 @@ export const MOST_AREAS = 500
 export const MOST_NOTES = 2000
 
 /** The fields of an entry, or those of a new one. */
-export function healthFieldsOf(entry?: HealthAnswers): HealthFields {
+export function healthFieldsOf(
+  entry: HealthAnswers | undefined,
+  language: string
+): HealthFields {
   const minutes = entry?.sleep_minutes ?? null
+  const weight = entry?.weight_kg ?? null
   return {
+    weight: weight === null ? "" : numberField(weight, language),
     hours: minutes === null ? "" : `${Math.floor(minutes / 60)}`,
     minutes: minutes === null ? "" : `${minutes % 60}`.padStart(2, "0"),
     sleep_quality: entry?.sleep_quality ?? null,
@@ -48,6 +56,7 @@ export function answersOf(fields: HealthFields): HealthAnswers {
   const { hours, minutes, has_soreness, soreness_areas, notes } = fields
   const hasTime = hours !== "" || minutes !== ""
   return {
+    weight_kg: parseNumber(fields.weight) ?? null,
     sleep_minutes: hasTime ? Number(hours) * 60 + Number(minutes) : null,
     sleep_quality: fields.sleep_quality,
     digestion_quality: fields.digestion_quality,
@@ -73,6 +82,16 @@ export function changesOf(
   )
 }
 
+const MOST_WEIGHT = 500
+
+/** The rule of the API (src/domain/model/health_entry.py), to answer without waiting for it. */
+export function weightError(text: string): ErrorKey | undefined {
+  if (!text.trim()) return undefined
+  const weight = parseNumber(text) ?? 0
+  const isValid = weight > 0 && weight <= MOST_WEIGHT
+  return isValid ? undefined : "errors.invalid_body_weight"
+}
+
 const DAY = 24 * 60
 
 /** The two fields hold figures, and nothing else. */
@@ -84,8 +103,9 @@ export function sleepError(
   return isTooLong ? "errors.sleep_too_long" : undefined
 }
 
-/** No answer is required, but one is needed. */
+/** No answer is required, but one is needed. A wrong weight is one: it has its own message. */
 export function hasAnswer(fields: HealthFields): boolean {
+  if (fields.weight.trim()) return true
   return Object.values(answersOf(fields)).some((answer) => answer !== null)
 }
 
