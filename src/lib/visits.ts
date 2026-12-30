@@ -16,14 +16,23 @@ export type Visit = {
 export type Visits = readonly (Visit | undefined)[]
 
 export type Page =
-  "home" | "me" | "progress" | "settings" | "feedback" | { userId: string }
+  | "home"
+  | "me"
+  | "progress"
+  | "healthStats"
+  | "settings"
+  | "feedback"
+  | { userId: string }
 
 /** The page of an address, whatever its tab. Nothing for one that nobody comes back to. */
 export function pageOf(path: string): Page | undefined {
   const { pathname } = new URL(path, "http://localhost")
-  const [first, second] = pathname.split("/").filter(Boolean)
+  const [first, second, third] = pathname.split("/").filter(Boolean)
   if (!first) return "home"
-  if (first === "me") return second === "progress" ? "progress" : "me"
+  if (first === "me") {
+    if (second === "health" && third === "stats") return "healthStats"
+    return second === "progress" ? "progress" : "me"
+  }
   if (first === "users" && second) return { userId: second }
   if (first === "settings" || first === "feedback") return first
 }

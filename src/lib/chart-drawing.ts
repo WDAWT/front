@@ -26,10 +26,11 @@ type Settings = {
   indicators: Indicator[]
   unit: "real" | "percent"
   goal?: number | null
-  points?: boolean
-  trend?: boolean
   zero?: boolean
-}
+} & Looks
+
+/** What changes the lines, and not where they go. */
+type Looks = { points?: boolean; trend?: boolean }
 
 export type Tick = { value: number; y: number; isBase: boolean }
 type Mark = {
@@ -41,13 +42,17 @@ type Mark = {
   /** The trend goes beside it. */
   isFaint: boolean
 }
-type Bar = { top: number; height: number; isUnder: boolean; color: Color }
+type Bar = {
+  top: number
+  height: number
+  isUnder: boolean
+  color: Color
+  /** It has no height, but it is an answer: a pain of 0 is not a missing one. */
+  isZero?: true
+}
 
+/** A scale, with everything that is measured with it. */
 export type Panel = {
-  indicator: Indicator
-  unit: Unit
-  /** Changes in %, since the first point of each curve. */
-  isChange: boolean
   ticks: Tick[]
   goal?: { value: number; y: number }
   /** What an SVG of 100 by 100 draws. Nothing for a single point. */
@@ -55,6 +60,14 @@ export type Panel = {
   marks: { key: string; color: Color; mark: Color; marks: Mark[] }[]
   /** For each stop, one for each curve. */
   bars: Bar[][]
+}
+
+/** The one of an indicator of the workouts. */
+export type IndicatorPanel = Panel & {
+  indicator: Indicator
+  unit: Unit
+  /** Changes in %, since the first point of each curve. */
+  isChange: boolean
 }
 
 export type Stop = {
@@ -68,117 +81,62 @@ export type Stop = {
   isOpen: boolean
 }
 
-export type Drawing = {
-  panels: Panel[]
+export type Drawing<OnePanel = Panel> = {
+  panels: OnePanel[]
   /** Everything that the pointer can stop on, from the oldest to the newest. */
   stops: Stop[]
 }
 
 /** What a curve draws of a point: its value, or the change since the first one. */
-const heightOf = (point: Point, unit: Settings["unit"]) =>
-  unit === "percent" ? point.change : point.value
+export const heightOf = (
+  point: Pick<Point, "value" | "change">,
+  unit: Settings["unit"]
+) => (unit === "percent" ? point.change : point.value)
 
 export function draw(
   data: Pick<ChartData, "starts_on" | "ends_on" | "form" | "by">,
-  { indicators, unit, goal, points = true, trend, zero }: Settings,
+  { indicators, unit, goal, zero, ...looks }: Settings,
   curves: DrawnCurve[],
   size: ChartSize
-): Drawing {
-  const isBar = data.form === "bar"
-  const days = daysOf(curves)
-  const stops = isBar ? barStops(data, days) : lineStops(data, days)
-  const places = new Map(stops.map((stop) => [stop.day, stop.x]))
-  const isSmall = size === 6 || indicators.length > 1
-  const room = (size === 1 ? 60 : 28) / Math.max(curves.length / 3, 1)
-
-  const panels = indicators.map((indicator, index) => {
-    const series = curves.map(({ curve, ...looks }) => ({
-      ...looks,
-      key: curve.key,
-      points: curve.series[index].points.flatMap((point) => {
-        const height = heightOf(point, unit)
-        return height === null ? [] : [{ day: point.day, height }]
-      }),
-    }))
-    // It is in the unit of the first indicator: a change has none.
-    const aim = index === 0 && unit === "real" && goal ? goal : undefined
-    const isChange = unit === "percent"
-    const kind = isChange ? "percent" : unitOf(indicator)
-    const ticks = scaleOf(
-      [
-        ...series.flatMap(({ points }) => points.map(({ height }) => height)),
-        ...(aim ? [aim] : []),
-      ],
-      {
-        unit: kind,
-        hasZero: isBar || Boolean(zero) || isChange,
-        canBeUnder: isChange,
-        most: isSmall ? 2 : 4,
-      }
-    )
-    const [low, high] = [ticks[0], ticks.at(-1)!]
-    const y = (value: number) => 100 - ((value - low) / (high - low)) * 100
-    const isSparse =
-      Math.max(...series.map(({ points }) => points.length)) <= room
-
-    return {
-      indicator,
-      unit: kind,
-      isChange,
-      ticks: ticks.map((value) => ({
-        value,
-        y: y(value),
-        isBase: value === 0,
+): Drawing<IndicatorPanel> {
+  const isChange = unit === "percent"
+  const kindOf = (indicator: Indicator) =>
+    isChange ? "percent" : unitOf(indicator)
+  const { panels, stops } = drawPanels(
+    data,
+    looks,
+    daysOf(curves),
+    indicators.map((indicator, index) => ({
+      lines: curves.map(({ curve, color, mark }) => ({
+        key: curve.key,
+        color,
+        mark,
+        points: curve.series[index].points.flatMap((point) => {
+          const height = heightOf(point, unit)
+          return height === null ? [] : [{ day: point.day, height }]
+        }),
       })),
-      goal: aim ? { value: aim, y: y(aim) } : undefined,
-      lines: isBar
-        ? []
-        : series
-            .filter(({ points }) => points.length > 1)
-            .map(({ key, color, points }) => ({
-              key,
-              color,
-              path: pathOf(
-                (trend ? smooth(points) : points).map(
-                  ({ day, height }): [number, number] => [
-                    places.get(day)!,
-                    y(height),
-                  ]
-                )
-              ),
-            })),
-      marks: isBar
-        ? []
-        : series.map(({ key, color, mark, points: all }) => ({
-            key,
-            color,
-            mark,
-            marks: all.map(({ day, height }, k) => ({
-              day,
-              x: places.get(day)!,
-              y: y(height),
-              // The last one always has its mark.
-              isShown: (points && isSparse) || k === all.length - 1,
-              isFaint: Boolean(trend),
-            })),
-          })),
-      bars: isBar
-        ? stops.map(({ day }) =>
-            series.map(({ color, points }) => {
-              const value =
-                points.find((point) => point.day === day)?.height ?? 0
-              return {
-                color,
-                top: Math.min(y(value), y(0)),
-                height: Math.abs(y(value) - y(0)),
-                isUnder: value < 0,
-              }
-            })
-          )
-        : [],
-    }
-  })
-  return { panels, stops }
+      // It is in the unit of the first indicator: a change has none.
+      goal: index === 0 && !isChange && goal ? goal : undefined,
+      scale: (values, most) =>
+        scaleOf(values, {
+          unit: kindOf(indicator),
+          hasZero: data.form === "bar" || Boolean(zero) || isChange,
+          canBeUnder: isChange,
+          most,
+        }),
+    })),
+    size
+  )
+  return {
+    stops,
+    panels: panels.map((panel, index) => ({
+      ...panel,
+      indicator: indicators[index],
+      unit: kindOf(indicators[index]),
+      isChange,
+    })),
+  }
 }
 
 /** Every day where one of these curves has a point, from the oldest. */
@@ -187,6 +145,109 @@ function daysOf(curves: DrawnCurve[]): string[] {
     curve.series.flatMap(({ points }) => points.map(({ day }) => day))
   )
   return [...new Set(days)].sort()
+}
+
+/** What one scale measures. */
+export type PanelToDraw = {
+  lines: {
+    key: string
+    color: Color
+    mark: Color
+    points: { day: string; height: number }[]
+  }[]
+  goal?: number
+  /** Its figures, from the lowest to the highest, in so many steps at most, about. */
+  scale: (values: number[], most: number) => number[]
+  /** A 0 is an answer: its bar must show. */
+  hasZeroes?: boolean
+}
+
+/** One under the other, over the same days. */
+export function drawPanels(
+  time: Time & Pick<ChartData, "form">,
+  { points: hasPoints = true, trend }: Looks,
+  /** Every day that has something, from the oldest. */
+  days: string[],
+  panels: PanelToDraw[],
+  size: ChartSize
+): Drawing {
+  const isBar = time.form === "bar"
+  const stops = isBar ? barStops(time, days) : lineStops(time, days)
+  const places = new Map(stops.map((stop) => [stop.day, stop.x]))
+  const isSmall = size === 6 || panels.length > 1
+
+  return {
+    stops,
+    panels: panels.map(({ lines, goal, scale, hasZeroes }) => {
+      const room = (size === 1 ? 60 : 28) / Math.max(lines.length / 3, 1)
+      const isSparse =
+        Math.max(...lines.map(({ points }) => points.length)) <= room
+      const ticks = scale(
+        [
+          ...lines.flatMap(({ points }) => points.map(({ height }) => height)),
+          ...(goal ? [goal] : []),
+        ],
+        isSmall ? 2 : 4
+      )
+      const [low, high] = [ticks[0], ticks.at(-1)!]
+      const y = (value: number) => 100 - ((value - low) / (high - low)) * 100
+
+      return {
+        ticks: ticks.map((value) => ({
+          value,
+          y: y(value),
+          isBase: value === 0,
+        })),
+        goal: goal ? { value: goal, y: y(goal) } : undefined,
+        lines: isBar
+          ? []
+          : lines
+              .filter(({ points }) => points.length > 1)
+              .map(({ key, color, points }) => ({
+                key,
+                color,
+                path: pathOf(
+                  (trend ? smooth(points) : points).map(
+                    ({ day, height }): [number, number] => [
+                      places.get(day)!,
+                      y(height),
+                    ]
+                  )
+                ),
+              })),
+        marks: isBar
+          ? []
+          : lines.map(({ key, color, mark, points }) => ({
+              key,
+              color,
+              mark,
+              marks: points.map(({ day, height }, k) => ({
+                day,
+                x: places.get(day)!,
+                y: y(height),
+                // The last one always has its mark.
+                isShown: (hasPoints && isSparse) || k === points.length - 1,
+                isFaint: Boolean(trend),
+              })),
+            })),
+        bars: isBar
+          ? stops.map(({ day }) =>
+              lines.map(({ color, points }) => {
+                const height = points.find((point) => point.day === day)?.height
+                const value = height ?? 0
+                return {
+                  color,
+                  top: Math.min(y(value), y(0)),
+                  height: Math.abs(y(value) - y(0)),
+                  isUnder: value < 0,
+                  ...(hasZeroes && height === 0 && { isZero: true as const }),
+                }
+              })
+            )
+          : [],
+      }
+    }),
+  }
 }
 
 type Time = Pick<ChartData, "starts_on" | "ends_on" | "by">
@@ -247,7 +308,7 @@ type Scale = {
   most: number
 }
 
-/** The figures of the scale, from the lowest to the highest: 0, 20, 40 and not 0, 17, 34. */
+/** The figures of a scale, from the lowest to the highest: 0, 20, 40 and not 0, 17, 34. */
 export function scaleOf(
   values: number[],
   { unit, hasZero, canBeUnder, most }: Scale
@@ -276,7 +337,7 @@ export function scaleOf(
 }
 
 /** What computers lose when they divide. */
-const TINY = 1e-9
+export const TINY = 1e-9
 
 function stepOf(least: number, isWhole: boolean): number {
   const power = 10 ** Math.floor(Math.log10(Math.max(least, 1e-6)))

@@ -3658,6 +3658,8 @@ export interface components {
              * @description In %, since the first point that is not 0. `null` before it
              */
             change: number | null;
+            /** @description What the entry behind the point covers, when `by` is `entry`. `null` for the average of a week or of a month */
+            entry_period: components["schemas"]["HealthPeriod"] | null;
         };
         /**
          * HealthStep
@@ -4821,7 +4823,7 @@ export interface components {
         };
         /**
          * Weekday
-         * @description In the order of the week, like the numbers of `date.weekday`.
+         * @description In the order of the week.
          * @enum {string}
          */
         Weekday: "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday";

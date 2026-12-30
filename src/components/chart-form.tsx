@@ -1,56 +1,47 @@
-import { SlidersHorizontalIcon } from "lucide-react"
-import {
-  useId,
-  useRef,
-  useState,
-  type FormEvent,
-  type ReactNode,
-  type RefObject,
-} from "react"
+import { useRef, useState, type RefObject } from "react"
 import { flushSync } from "react-dom"
 import { useTranslation } from "react-i18next"
 
 import { isOutdated } from "@/api/client"
 import {
   addChart,
+  chartData,
   editChart,
-  loadChartData,
   refreshMyCharts,
-  useChartData,
 } from "@/api/my-charts"
 import { useMyExercises } from "@/api/my-exercises"
 import { ChartCard } from "@/components/chart-card"
-import { ChartMark, curveClassName } from "@/components/chart-mark"
+import {
+  ChartFormFrame,
+  Chips,
+  ColorChoice,
+  EveryChip,
+  GoalChoice,
+  Group,
+  Looks,
+  Option,
+  OptionSegments,
+  PeriodChoice,
+  PickChip,
+} from "@/components/chart-form-parts"
+import type { ChartFormProps as SharedFormProps } from "@/components/chart-page"
 import { ChartSearch } from "@/components/chart-search"
 import { ChartTemplates } from "@/components/chart-templates"
-import { LeaveQuestion } from "@/components/leave-question"
-import { LoadError } from "@/components/load-error"
-import { Button } from "@/components/ui/button"
-import { DialogFooter, DialogHeader } from "@/components/ui/dialog"
-import { ErrorText, Field } from "@/components/ui/field"
-import { Input, UnitInput } from "@/components/ui/input"
 import { Segment, Segments } from "@/components/ui/segments"
-import { Skeleton } from "@/components/ui/skeleton"
-import { Swatch, Swatches } from "@/components/ui/swatches"
-import { Switch } from "@/components/ui/switch"
 import { showErrorToast, showToast } from "@/components/ui/toast"
-import { Toggle } from "@/components/ui/toggle"
 import {
   addsUp,
-  CHART_COLORS,
   curveName,
   dataWithNames,
   exercisesOf,
   INDICATORS,
   nameOfSettings,
-  PERIODS,
   settingsOf,
   unitOf,
   WEEK_KEY,
   type Chart,
   type ChartData,
   type Color,
-  type Period,
 } from "@/lib/chart"
 import {
   BLANK,
@@ -63,6 +54,7 @@ import {
   needsChoice,
   painted,
   questionOf,
+  TEMPLATES,
   toggled,
   withColors,
   withPicked,
@@ -74,24 +66,15 @@ import {
 import { errorKey } from "@/lib/errors"
 import { withMuscles } from "@/lib/exercise"
 import { liftName } from "@/lib/log"
-import { useDebounced } from "@/lib/use-debounced"
+import { useDrawn } from "@/lib/use-drawn"
 import { useIsShown } from "@/lib/use-is-shown"
 import { useUnsaved } from "@/lib/use-unsaved"
 
-type ChartFormProps = {
-  /** The one to set up. Without it, a new one starts from a template. */
-  chart?: Chart
-  /** The one of the page. */
-  period: Period
-  /** Says if something would be lost by leaving. Must stay the same function. */
-  onChange: (hasChanges: boolean) => void
-  onClose: () => void
-  onSaved: (id: string) => void
-}
+type ChartFormProps = SharedFormProps<Chart>
 
 /** The inside of a dialog. */
 export function ChartForm({ chart, ...props }: ChartFormProps) {
-  const { i18n } = useTranslation()
+  const { t, i18n } = useTranslation()
   const exercises = useMyExercises()
   const [template, setTemplate] = useState<Template>()
   // As it was when the form opened: only what is changed counts.
@@ -102,6 +85,13 @@ export function ChartForm({ chart, ...props }: ChartFormProps) {
   if (!first) {
     return (
       <ChartTemplates
+        templates={TEMPLATES.map((name) => ({
+          name,
+          label: t(`chartForm.${name}`),
+          hint: t(`chartForm.${name}_hint`),
+          drawing: DRAWINGS[name],
+          isBold: name === "volume" || name === "often",
+        }))}
         last={template}
         isWaiting={exercises.isLoading}
         onChoose={(template) => {
@@ -121,41 +111,22 @@ export function ChartForm({ chart, ...props }: ChartFormProps) {
   )
 }
 
-/** The API draws what is chosen, a moment after the last change. */
-const PAUSE = 300
-
-/** An answer, with the choices that it answers. */
-type Drawn = { question: Question; data: ChartData }
-
-/** Until the next answer, the last drawing stays, with the choices that it answers. */
-function useDrawn(fields: ChartFields, period: Period, saved?: ChartData) {
-  const [first] = useState(() => JSON.stringify(questionOf(fields)))
-  const [drawn, setDrawn] = useState<Drawn | undefined>(
-    saved && { question: questionOf(fields), data: saved }
-  )
-  const choices = withoutGone(fields, drawn?.data)
-  const asked = useDebounced(JSON.stringify(questionOf(choices)), PAUSE)
-  const question = JSON.parse(asked) as Question
-
-  // The page already has the answer to the first one.
-  const known = asked === first ? saved : undefined
-  const answer = useChartData(
-    known ? undefined : settingsOfQuestion(question),
-    period
-  )
-
-  /** Now, without waiting for the pause. */
-  async function answerTo(fields: ChartFields): Promise<ChartData> {
-    const question = questionOf(fields)
-    const isDrawn = JSON.stringify(question) === JSON.stringify(drawn?.question)
-    return drawn && isDrawn
-      ? drawn.data
-      : await loadChartData(settingsOfQuestion(question), period)
-  }
-
-  const data = known ?? (answer.isPlaceholderData ? undefined : answer.data)
-  if (data && data !== drawn?.data) setDrawn({ question, data })
-  return { drawn, choices, answer, answerTo }
+/** What each template looks like. */
+const DRAWINGS: Record<Template, string[]> = {
+  methods: [
+    "M4 14L16 11 28 9 44 4",
+    "M4 23L16 21 28 20 44 16",
+    "M4 30L16 30 28 27 44 26",
+  ],
+  compare: [
+    "M4 30L18 24 30 20 44 8",
+    "M4 30L18 27 30 23 44 18",
+    "M4 30L18 29 30 27 44 25",
+  ],
+  two: ["M4 13L16 10 30 8 44 3", "M4 24L16 30 30 23 44 29"],
+  volume: ["M6 7H40M6 17H26M6 27H33"],
+  often: ["M7 30V22M16 30V14M25 30V22M34 30V14M43 30V6"],
+  free: ["M24 9V25M16 17H32"],
 }
 
 const settingsOfQuestion = (question: Question) =>
@@ -168,7 +139,6 @@ type SettingsFormProps = Omit<ChartFormProps, "chart"> & {
   onBack?: () => void
 }
 
-/** The choices on the left, and what they draw on the right: at the top of a phone. */
 function SettingsForm({
   chart,
   first,
@@ -187,12 +157,14 @@ function SettingsForm({
   const hasChanges = fields !== first
   useUnsaved(hasChanges, onChange)
 
-  const { drawn, choices, answer, answerTo } = useDrawn(
-    fields,
-    period,
-    chart?.data
-  )
+  const { drawn, answer, answerTo } = useDrawn<Question, ChartData>({
+    questionOf: (last) => questionOf(withoutGone(fields, last)),
+    saved: chart?.data,
+    optionsOf: (question) =>
+      chartData(question && settingsOfQuestion(question), period),
+  })
   const data = drawn?.data
+  const choices = withoutGone(fields, data)
   const curves = data?.curves ?? []
   // Those that can be read here: the search, what is chosen, and the curves of a muscle.
   const { data: mine = [] } = useMyExercises()
@@ -221,8 +193,7 @@ function SettingsForm({
     ? goalError(fields)
     : undefined
 
-  async function submit(event: FormEvent) {
-    event.preventDefault()
+  async function submit() {
     if (isPending) return
     if (isMissing || badGoal) {
       flushSync(() => {
@@ -235,7 +206,7 @@ function SettingsForm({
     setIsPending(true)
     try {
       // The last answer may be about other exercises, which had other methods.
-      const last = await answerTo(choices)
+      const last = await answerTo(questionOf(choices))
       const body = chartOf({
         ...withoutGone(fields, last),
         colors: withColors(fields.colors, last.curves),
@@ -265,120 +236,75 @@ function SettingsForm({
   }
   const named = data && dataWithNames(data, all, i18n)
   return (
-    <form
-      noValidate
-      onSubmit={(event) => void submit(event)}
-      className="flex min-h-0 grow flex-col"
-    >
-      <DialogHeader
-        back={
-          onBack && {
-            label: t("chartForm.backToTemplates"),
-            onClick: goBack,
-            hasCross: true,
-          }
-        }
-      >
-        {t(chart ? "chartForm.editTitle" : "chart.add")}
-      </DialogHeader>
-      <div className="mt-1.5 flex min-h-0 flex-1 flex-col overflow-y-auto border-t md:mt-3.5 md:grid md:grid-cols-2 md:overflow-hidden">
-        <fieldset disabled={isPending} className="contents">
-          <div className="grid min-w-0 content-start gap-5.5 px-4.5 pt-5 pb-5.5 max-md:order-2 md:gap-6 md:overflow-y-auto md:pr-6 md:pb-6.5 md:pl-7">
-            <ChartSearch
-              ref={search}
-              fields={fields}
-              onChange={({ exercises, muscles, split }) =>
-                change({ exercises, muscles, split })
-              }
-              error={isTried && isMissing ? t("chartForm.missing") : undefined}
-              hint={
-                isMissing || fields.exercises.length + fields.muscles.length > 0
-                  ? undefined
-                  : t(
-                      fields.indicators.includes("workouts")
-                        ? "chartForm.allWorkouts"
-                        : "chartForm.allMuscles"
-                    )
-              }
-            />
-            <Choices fields={choices} data={data} onChange={change} />
-            <Button
-              variant="link"
-              size="sm"
-              aria-expanded={hasMore}
-              onClick={() => setHasMore(!hasMore)}
-              className="-my-2 -ml-2.5 justify-self-start [&_svg]:size-3.75"
-            >
-              <SlidersHorizontalIcon />
-              {t(hasMore ? "chartForm.fewerOptions" : "chartForm.moreOptions")}
-            </Button>
-            {hasMore && (
-              <MoreChoices
-                fields={choices}
-                data={data}
-                onChange={change}
-                goal={goal}
-                goalError={isTried && badGoal ? t(badGoal) : undefined}
-              />
-            )}
-          </div>
-          <div className="[--card:var(--card-of-page)] max-md:contents md:grid md:min-w-0 md:content-start md:gap-5 md:overflow-y-auto md:border-l md:bg-background md:pt-5 md:pr-7 md:pb-6.5 md:pl-6">
-            <div className="max-md:order-1 max-md:px-4.5 max-md:pt-4.5 max-md:[--card:var(--popover)]">
-              <Field label={t("chartForm.name")} isOptional>
-                <Input
-                  maxLength={100}
-                  autoComplete="off"
-                  placeholder={nameOfSettings(shown, data?.form, i18n)}
-                  value={fields.name ?? ""}
-                  onValueChange={(name) => change({ name })}
-                />
-              </Field>
-            </div>
-            <div className="min-w-0 max-md:-order-1 max-md:border-b max-md:bg-background max-md:px-4.5 max-md:py-3.5">
-              {answer.error && (
-                <LoadError
-                  error={answer.error}
-                  onRetry={() => void answer.refetch()}
-                  className="mb-3"
-                />
-              )}
-              {named ? (
-                <ChartCard
-                  chart={shown}
-                  data={named}
-                  period={period}
-                  size="preview"
-                />
-              ) : (
-                !answer.error && <Skeleton className="h-85" />
-              )}
-            </div>
-            {named && (
-              <Colors
-                chart={shown}
-                data={named}
-                onChange={(colors) => setFields({ ...choices, colors })}
-              />
-            )}
-          </div>
-        </fieldset>
-      </div>
-      <DialogFooter>
-        <Button variant="outline" onClick={onClose}>
-          {t("common.cancel")}
-        </Button>
-        <Button type="submit" isPending={isPending}>
-          {t(chart ? "common.save" : "chartForm.submitAdd")}
-        </Button>
-      </DialogFooter>
-      <LeaveQuestion
-        question={
-          isAsking
-            ? { stay: () => setIsAsking(false), leave: () => onBack?.() }
-            : undefined
-        }
-      />
-    </form>
+    <ChartFormFrame
+      isNew={!chart}
+      isPending={isPending}
+      onSubmit={() => void submit()}
+      onBack={onBack && goBack}
+      onClose={onClose}
+      isAsking={isAsking}
+      onStay={() => setIsAsking(false)}
+      onLeave={onBack}
+      choices={
+        <>
+          <ChartSearch
+            ref={search}
+            fields={fields}
+            onChange={({ exercises, muscles, split }) =>
+              change({ exercises, muscles, split })
+            }
+            error={isTried && isMissing ? t("chartForm.missing") : undefined}
+            hint={
+              isMissing || fields.exercises.length + fields.muscles.length > 0
+                ? undefined
+                : t(
+                    fields.indicators.includes("workouts")
+                      ? "chartForm.allWorkouts"
+                      : "chartForm.allMuscles"
+                  )
+            }
+          />
+          <Choices fields={choices} data={data} onChange={change} />
+        </>
+      }
+      hasMore={hasMore}
+      onHasMore={setHasMore}
+      moreChoices={
+        <MoreChoices
+          fields={choices}
+          data={data}
+          onChange={change}
+          goal={goal}
+          goalError={isTried && badGoal ? t(badGoal) : undefined}
+        />
+      }
+      name={{
+        value: fields.name,
+        placeholder: nameOfSettings(shown, data?.form, i18n),
+      }}
+      onName={(name) => change({ name })}
+      error={answer.error}
+      onRetry={() => void answer.refetch()}
+      preview={
+        named && (
+          <ChartCard
+            chart={shown}
+            data={named}
+            period={period}
+            size="preview"
+          />
+        )
+      }
+      colors={
+        named && (
+          <Colors
+            chart={shown}
+            data={named}
+            onChange={(colors) => setFields({ ...choices, colors })}
+          />
+        )
+      }
+    />
   )
 }
 
@@ -451,25 +377,10 @@ function Choices({ fields, data, onChange }: ChoicesProps) {
           ))}
         </Segments>
       </Group>
-      <Group label={t("chartForm.period")}>
-        <Chips>
-          <PickChip
-            isOn={period === null}
-            onPick={() => onChange({ period: null })}
-          >
-            {t("chartForm.periodOfPage")}
-          </PickChip>
-          {PERIODS.map((name) => (
-            <PickChip
-              key={name}
-              isOn={period === name}
-              onPick={() => onChange({ period: name })}
-            >
-              {t(`chart.${name}`)}
-            </PickChip>
-          ))}
-        </Chips>
-      </Group>
+      <PeriodChoice
+        value={period}
+        onChange={(period) => onChange({ period })}
+      />
     </>
   )
 }
@@ -517,7 +428,6 @@ function MoreChoices({
   goalError,
 }: MoreChoicesProps) {
   const { t } = useTranslation()
-  const id = useId()
   const { workouts, indicators } = fields
   const names = data?.workouts ?? []
   const splits = data?.splits ?? []
@@ -526,7 +436,7 @@ function MoreChoices({
   const unit = unitOf(indicators[0])
 
   return (
-    <div className="grid gap-4 border-t pt-4.5">
+    <>
       {!isWeek && (
         <>
           <Option label={t("chartForm.values")}>
@@ -598,160 +508,31 @@ function MoreChoices({
         </Chips>
       </Group>
       {canHaveGoal(fields, data?.form) && (
-        <div className="grid gap-1.75">
-          <div className={optionClassName}>
-            <label htmlFor={`${id}-goal`} className={labelClassName}>
-              {t("chartForm.goal")}{" "}
-              <span className="font-normal text-muted-foreground">
-                {t("common.optional")}
-              </span>
-            </label>
-            <div className="w-31 shrink-0">
-              <UnitInput
-                ref={goal}
-                id={`${id}-goal`}
-                unit={
-                  unit === "percent"
-                    ? t("chart.percent", { value: "" }).trim()
-                    : t(GOAL_UNITS[unit])
-                }
-                inputMode="decimal"
-                autoComplete="off"
-                maxLength={12}
-                placeholder="–"
-                aria-invalid={goalError !== undefined}
-                aria-describedby={goalError && `${id}-error`}
-                value={fields.goal}
-                onValueChange={(goal) => onChange({ goal })}
-                className="pr-14.5 text-right tabular-nums"
-              />
-            </div>
-          </div>
-          {goalError && <ErrorText id={`${id}-error`}>{goalError}</ErrorText>}
-        </div>
+        <GoalChoice
+          ref={goal}
+          unit={
+            unit === "percent"
+              ? t("chart.percent", { value: "" }).trim()
+              : t(GOAL_UNITS[unit])
+          }
+          error={goalError}
+          value={fields.goal}
+          onChange={(goal) => onChange({ goal })}
+        />
       )}
-      {!isWeek &&
-        (["points", "trend", "zero"] as const).map((name) => (
-          <div key={name} className={optionClassName}>
-            <span>
-              <span id={`${id}-${name}`} className={labelClassName}>
-                {t(`chartForm.${name}`)}
-              </span>
-              <span
-                id={`${id}-${name}-hint`}
-                className="block text-hint text-muted-foreground"
-              >
-                {t(`chartForm.${name}_hint`)}
-              </span>
-            </span>
-            <Switch
-              aria-labelledby={`${id}-${name}`}
-              aria-describedby={`${id}-${name}-hint`}
-              checked={fields[name]}
-              onCheckedChange={(isOn) => onChange({ [name]: isOn })}
-            />
-          </div>
-        ))}
-    </div>
+      {!isWeek && (
+        <Looks
+          looks={(["points", "trend", "zero"] as const).map((name) => ({
+            name,
+            label: t(`chartForm.${name}`),
+            hint: t(`chartForm.${name}_hint`),
+            isOn: fields[name],
+          }))}
+          onChange={(name, isOn) => onChange({ [name]: isOn })}
+        />
+      )}
+    </>
   )
-}
-
-const labelClassName = "text-sm font-semibold"
-
-const optionClassName =
-  "flex min-h-11 items-center justify-between gap-x-4 gap-y-2 max-md:flex-wrap max-md:*:first:min-w-0 max-md:*:first:flex-1"
-
-/** A choice beside its name. On a phone, it is under it. */
-function Option({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className={optionClassName}>
-      <span aria-hidden="true" className={labelClassName}>
-        {label}
-      </span>
-      {children}
-    </div>
-  )
-}
-
-type OptionSegmentsProps<Value extends string> = {
-  "aria-label": string
-  value: Value | null
-  onValueChange: (value: Value) => void
-  options: { value: Value; name: string }[]
-}
-
-function OptionSegments<Value extends string>({
-  options,
-  onValueChange,
-  ...props
-}: OptionSegmentsProps<Value>) {
-  return (
-    <Segments
-      onValueChange={(value) => value !== null && onValueChange(value)}
-      className="shrink-0 max-md:flex-[1_1_100%]"
-      {...props}
-    >
-      {options.map(({ value, name }) => (
-        <Segment
-          key={value}
-          value={value}
-          className="min-w-0 max-md:flex-1 max-md:px-1.5 md:px-2.75"
-        >
-          {name}
-        </Segment>
-      ))}
-    </Segments>
-  )
-}
-
-type GroupProps = {
-  label: string
-  /** After it, in grey. */
-  more?: string
-  /** For a screen reader, when the label is a sentence. */
-  name?: string
-  hint?: string
-  children: ReactNode
-}
-
-function Group({ label, more, name = label, hint, children }: GroupProps) {
-  return (
-    <div role="group" aria-label={name} className="grid min-w-0 gap-2.5">
-      <span aria-hidden="true" className={labelClassName}>
-        {label}
-        {more && (
-          <>
-            {" "}
-            <span className="font-normal text-muted-foreground">{more}</span>
-          </>
-        )}
-      </span>
-      {children}
-      {hint && <p className="text-hint text-muted-foreground">{hint}</p>}
-    </div>
-  )
-}
-
-const Chips = ({ children }: { children: ReactNode }) => (
-  <div className="flex flex-wrap gap-2">{children}</div>
-)
-
-type PickChipProps = {
-  isOn: boolean
-  onPick: () => void
-  children: string
-}
-
-const PickChip = ({ isOn, onPick, children }: PickChipProps) => (
-  <Toggle variant="chip" pressed={isOn} onPressedChange={onPick}>
-    {children}
-  </Toggle>
-)
-
-/** Choosing none of them is the same as choosing them all. */
-function EveryChip(props: Omit<PickChipProps, "children">) {
-  const { t } = useTranslation()
-  return <PickChip {...props}>{t("chartForm.every")}</PickChip>
 }
 
 type ColorsProps = {
@@ -781,52 +562,17 @@ function Colors({ chart, data, onChange }: ColorsProps) {
           }
         })
   const colors = withColors(chart.colors, lines)
-  if (lines.length === 0) return null
 
   return (
-    <div className="grid min-w-0 gap-2.5 max-md:order-3 max-md:px-4.5 max-md:pb-5.5">
-      <span className={labelClassName}>{t("chartForm.colors")}</span>
-      <div className="rounded-card border bg-card">
-        {lines.map(({ key, name, label }, index) => {
-          const color = colors[key] as Color
-          return (
-            <div
-              key={key}
-              className="flex min-h-12 flex-wrap items-center gap-x-2.5 border-t py-0.5 pr-2 pl-3.5 leading-[1.35] first:border-t-0"
-            >
-              <span className="w-3 shrink-0">
-                <ChartMark
-                  mark={data.form === "line" ? ((index + 1) as Color) : 1}
-                  color={color}
-                />
-              </span>
-              {/* Without room for both, the colours go under it. */}
-              <span className="min-w-0 flex-[1_1_7rem] wrap-anywhere">
-                {name}
-              </span>
-              <Swatches
-                className="ml-auto"
-                aria-label={label}
-                value={`${color}`}
-                onValueChange={(value) =>
-                  onChange(
-                    painted(chart.colors, lines, key, Number(value) as Color)
-                  )
-                }
-              >
-                {CHART_COLORS.map((color) => (
-                  <Swatch
-                    key={color}
-                    value={`${color}`}
-                    aria-label={t(`chartForm.color${color}`)}
-                    className={curveClassName[color]}
-                  />
-                ))}
-              </Swatches>
-            </div>
-          )
-        })}
-      </div>
-    </div>
+    <ColorChoice
+      lines={lines.map((line, index) => ({
+        ...line,
+        color: colors[line.key] as Color,
+        mark: data.form === "line" ? ((index + 1) as Color) : 1,
+      }))}
+      onChange={(key, color) =>
+        onChange(painted(chart.colors, lines, key, color))
+      }
+    />
   )
 }

@@ -28,7 +28,7 @@ export function MyProfilePage() {
   const { data: me, error, refetch } = useMe()
   const { data: workouts } = useMyWorkouts()
   const { data: health } = useMyHealthEntries()
-  const tools = useTools()
+  const tools = useTools(health?.total)
 
   const alert = error && (
     <LoadError error={error} onRetry={() => void refetch()} className="mb-7" />
@@ -57,11 +57,12 @@ export function MyProfilePage() {
 }
 
 /** What goes with the tab that is open. */
-function useTools() {
+function useTools(entriesCount = 0) {
   const { t } = useTranslation()
   const isOnMeals = useMatch("/me/meals") !== null
   const isOnWorkouts = useMatch("/me/workouts") !== null
   const isOnDays = useMatch("/me/days") !== null
+  const isOnHealth = useMatch("/me/health") !== null
 
   const { data: meals = [] } = useMyMeals({ subscribed: isOnMeals })
   const { data: foods = [] } = useMyFoods({ subscribed: isOnMeals })
@@ -86,6 +87,16 @@ function useTools() {
         Icon: ChartLineIcon,
         name: t("progress.title"),
         phoneName: t("progress.titleShort"),
+      },
+    ]
+  }
+  if (isOnHealth && entriesCount > 0) {
+    return [
+      {
+        link: { to: "/me/health/stats" },
+        Icon: ChartLineIcon,
+        name: t("healthStats.link"),
+        phoneName: t("healthStats.titleShort"),
       },
     ]
   }
