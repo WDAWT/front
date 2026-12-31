@@ -2,7 +2,7 @@
 
 What each screen does, what it asks the API and how it behaves. The sizes that are not here are in `html/mockup.css`. The look mixes two directions of the first mockups: the compact layout of B and the emerald colours of C.
 
-It describes v0.8.0: v0.1, then v0.2.0, Full Diet, with the meals, the diet days, the tabs of a profile and the home page, then v0.3.0, with the ideas and the bugs of the members, the forgotten password and the confirmation of an e-mail address, then v0.4.0, with the health entries, then v0.5.0, with the workouts and the kinds of days, then v0.6.0, with the restock e-mails and the calendar, then v0.7.0, with the exercises, the validated workouts, the charts and the way back, whose screens the maintainer approved on December 28, 2026, then v0.7.2, with the foods that are counted in pieces, then v0.8.0, with the weekdays of a supplement, the weight and the charts of the health entries. It was written for the API at commit [`824a0c8`](https://github.com/WDAWT/back/commit/824a0c8) of `develop`. When the API has changed since, the API is right: say so to the maintainer before building the screen.
+It describes v0.9.0: v0.1, then v0.2.0, Full Diet, with the meals, the diet days, the tabs of a profile and the home page, then v0.3.0, with the ideas and the bugs of the members, the forgotten password and the confirmation of an e-mail address, then v0.4.0, with the health entries, then v0.5.0, with the workouts and the kinds of days, then v0.6.0, with the restock e-mails and the calendar, then v0.7.0, with the exercises, the validated workouts, the charts and the way back, whose screens the maintainer approved on December 28, 2026, then v0.7.2, with the foods that are counted in pieces, then v0.8.0, with the weekdays of a supplement, the weight and the charts of the health entries, then v0.9.0, with an image for each supplement. It was written for the API at commit [`439be03`](https://github.com/WDAWT/back/commit/439be03) of `develop`. When the API has changed since, the API is right: say so to the maintainer before building the screen.
 
 1. [Screens](#1-screens)
 2. [Addresses](#2-addresses)
@@ -58,6 +58,9 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `supplement-stock-low-dark` | `/me?supplement=:id&tab=stock` | A supplement that runs out within 7 days | dark | 1440 × 900 |
 | `supplement-stock-first-light` | `/me?supplement=:id&tab=stock` | No purchase yet, and a supplement without a picture | light | 1440 × 900 |
 | `supplement-add-light` | `/me?add` | The « + » card, « Créer » or the profile menu. Shown while typing | light | 1440 × 1080 |
+| `supplement-images-light` | `/me?add` | Click « Images » in the form, without any choice yet | light | 1440 × 900 |
+| `supplement-images-search-light` | `/me?add` | The same step, while looking for « prot » | light | 1440 × 900 |
+| `supplement-images-none-light` | `/me?add` | The same step, when nothing has this name | light | 1440 × 900 |
 | `supplement-edit-dark` | `/me?edit=:id` | « Modifier » in the sheet. The unit is locked: it has purchases, and a meal uses it | dark | 1440 × 1140 |
 | `supplement-edit-nutrition-light` | `/me?edit=:id` | The same form, for a supplement with a nutrition | light | 1440 × 1200 |
 | `supplement-delete-light` | `/me` | « Supprimer » in the sheet. A meal uses it | light | 1440 × 900 |
@@ -258,6 +261,7 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `mobile-my-days-dark` | `/me/days` | Whole page | dark | 390 × 2148 |
 | `mobile-supplement-stock-low-light` | `/me?supplement=:id&tab=stock` | A supplement that runs out within 7 days | light | 390 × 844 |
 | `mobile-supplement-add-dark` | `/me?add` | The form takes the whole screen | dark | 390 × 844 |
+| `mobile-supplement-images-dark` | `/me?add` | Click « Images » once « Créatine » was chosen | dark | 390 × 844 |
 | `mobile-meal-search-dark` | `/me/meals?add` | The form takes the whole screen, while looking for a food | dark | 390 × 844 |
 | `mobile-meal-edit-light` | `/me/meals?edit=:id` | The whole form | light | 390 × 1230 |
 | `mobile-meal-pieces-light` | `/me/meals?meal=:id` | The meal with foods that are counted | light | 390 × 844 |
@@ -579,7 +583,7 @@ An arrow and the name of a page, just above the title, the same on every page: �
 
 The whole card is one link, whose border becomes `pill-soft` on hover.
 
-- On the left, the photo, or a `pill-bottle` icon on `bg-muted` without `image_url`. Everything else is on its right.
+- On the left, its image. Everything else is on its right. Since v0.9.0, the API always gives one. The mockups drawn before still show a `pill-bottle` icon on `bg-muted` for « Électrolytes », which has no `image_url` in `demo.json`.
 - The name, then `strength` if there is one, on one line that ends with an ellipsis.
 - The week rack, then the dose in words (section 6).
 - On your own profile, the stock line (section 6). On the others, `timing` if there is one.
@@ -607,6 +611,7 @@ The stock tab holds:
 | Field | Sent as | Rule |
 |---|---|---|
 | Photo | its own request, see section 7 | JPEG, PNG or WebP, 5 MB at most |
+| Image | `default_image` | one of the images of the site |
 | Name | `name` | required, 100 characters at most |
 | Strength | `strength` | 100 characters at most |
 | Amount | `dose_amount` | required, more than 0, 3 decimals at most. Accept both the comma and the point |
@@ -618,6 +623,15 @@ The stock tab holds:
 | Affiliate code | `affiliate_code` | 100 characters at most |
 | Description | `description` | 2000 characters at most |
 
+- **Its image:** the form always shows the one that the supplement will have.
+  - Without any choice, it follows the name while it is typed, and the unit when no name matches. « Auto » says so. The API finds it: ask it 200 ms after the last letter, and keep the former image until it answers.
+  - « Photo » opens the files of the device. « Images » opens the images of the site.
+  - Once a photo is sent or an image is chosen, the bin gives it up: the automatic image comes back. The last choice wins.
+  - It is only saved with the rest of the form, and it counts as something typed.
+- **The images of the site** are a step of the form, like the food of a meal. The arrow, Escape and a click outside go back to the form, which keeps what was typed. Choosing one goes back too.
+  - They are in the order of the API, with their name in the language of the site. The one that the supplement has is marked.
+  - The search ignores the case and the accents, and looks in both languages and in the other words of each image. Those whose name matches come first. Escape empties it before it leaves.
+  - The window keeps its height, whatever is found.
 - An empty form starts with 1 capsule, once a day, every day.
 - The week rack and the dose in words follow what is typed.
 - **Nutrition:** after the dose, « Ajouter les valeurs nutritionnelles » opens five fields for one unit of the supplement (« Valeurs nutritionnelles pour 1 dose »), or for 100 g or 100 ml when it is counted in grams or in milliliters. Calories, carbs, protein and fat go together: all or none.
@@ -1297,6 +1311,8 @@ Send the file itself as the body of the `PUT`, with its own `Content-Type`: not 
 
 To add a supplement with a photo, create it first, then send the photo. If the photo fails, the supplement stays, with the toast `supplement.photoFailed`.
 
+`image_source` says where the image of a supplement comes from: `photo` when its owner sent it, `chosen` when they picked one of the site, and then `default_image` names it, or `automatic`. A photo and a choice never live together: each one takes the place of the other. `DELETE /supplements/:id/image` removes both.
+
 ### Errors
 
 The body is always `{"code": "…", "message": "…"}`. Show `errors.<code>`, never `message`, which is in English for developers.
@@ -1347,8 +1363,9 @@ Check the same rules in the browser first, when the form is sent, to answer with
 | Members | `GET /users?limit=48&offset=…` | |
 | Public profile | `GET /users/:id`, the list of its open tab: `GET /users/:id/supplements`, `/meals` or `/diet-days`, and `GET /users/:id/workouts` for its number | |
 | My profile | `GET /users/me`, `GET /users/me/supplements`, `/meals` or `/diet-days`, and `GET /users/me/workouts` for its number | |
-| Add a supplement | `POST /supplements`, then `PUT /supplements/:id/image` | my supplements, my profile |
-| Edit it | `PATCH /supplements/:id` with only what changed, `null` to clear a field. `PUT` or `DELETE` on its image | my supplements, my meals, my days |
+| Images of the site | `GET /default-images`, once. While a name is typed, `GET /default-images/automatic?name=…&dose_unit=…` | |
+| Add a supplement | `POST /supplements`, with `default_image` when one was chosen, then `PUT /supplements/:id/image` for a photo | my supplements, my profile |
+| Edit it | `PATCH /supplements/:id` with only what changed, `null` to clear a field. `PUT` on its image for a photo, `DELETE` to go back to the automatic one | my supplements, my meals, my days |
 | Delete it | `DELETE /supplements/:id` | the supplements shown, notifications, my meals, my days, my profile |
 | Its purchases | `GET /supplements/:id/restocks` | |
 | Add or delete one | `POST /supplements/:id/restocks`, `DELETE /restocks/:id` | its purchases, my supplements |
@@ -1415,6 +1432,8 @@ An admin is a user whose `roles` contain `admin`. The API checks it again anyway
 - **An unknown address:** `notFound…`, with a button to `/`.
 - **Long texts:** a username is cut with an ellipsis on a card and wraps on a profile. The name of a supplement always wraps.
 - **A part of the home page that fails:** its error and « Réessayer » in its place. The other parts stay. A search that fails says `errors.network` instead of its results, and still offers to create a food.
+- **The images of the site that cannot load:** their error and « Réessayer » in their place. The search stays.
+- **An automatic image that cannot load:** its place stays empty, on `bg-muted`. The form can be sent all the same.
 - **A single day:** no choice of days and no « Modifier » on the home page.
 - **Meals or workouts but no day:** the only button of `home-first-light` is « Créer une journée ».
 - **A day form without any meal or any workout:** the part that has nothing to propose says `day.noMealYet`, or only has « Créer une séance ».
@@ -1450,7 +1469,7 @@ An admin is a user whose `roles` contain `admin`. The API checks it again anyway
 
 `npm run demo` starts the site without a backend, to compare it with the pictures. MSW answers with `design/demo.json`, keeps the changes in memory until the page is reloaded, and serves `design/images` as `/demo`. Camille is logged in, and today is always December 24, 2026. None of it goes into the production build.
 
-`demo.json` holds real answers of the API: `me`, `users`, `mySupplements`, `myFoods`, `foodSearch`, `latestDietDays` and `notifications`, then `profiles`, `supplements`, `meals`, `workouts` and `dietDays` for each user, `exercises`, `workoutLogs`, `lastPerformances`, `charts`, `chartPreviews`, `healthCharts` and `healthChartPreviews` of Camille, `restocks` for each supplement, `feedback` for each category, and `healthEntries` for each user, or `null` when they are private.
+`demo.json` holds real answers of the API: `me`, `users`, `mySupplements`, `myFoods`, `foodSearch`, `latestDietDays` and `notifications`, then `profiles`, `supplements`, `meals`, `workouts` and `dietDays` for each user, `exercises`, `workoutLogs`, `lastPerformances`, `charts`, `chartPreviews`, `healthCharts` and `healthChartPreviews` of Camille, `defaultImages`, which only has 23 of them, `restocks` for each supplement, `feedback` for each category, and `healthEntries` for each user, or `null` when they are private.
 
 ## 9. Order of work
 
@@ -1535,7 +1554,13 @@ v0.8.0, whose lots all come in one pull request:
 | 2. Weight | Form, sheet and cards of a health entry | `my-health-*`, `public-health-*`, `health-*`, `home-*` |
 | 3. Health statistics | Page, cards, templates, form | `health-stats-*`, `health-chart-*`, and every picture of my own « Santé », which has a link to them |
 
-`prototype.html` still shows v0.7: these three lots are only in `screens/` and in `html/`.
+v0.9.0, in one pull request:
+
+| Lot | Content | Pictures |
+|---|---|---|
+| 1. Image of a supplement | Form, images of the site, automatic image | `supplement-add-*`, `supplement-edit-*`, `supplement-images-*` |
+
+`prototype.html` still shows v0.7: the lots of v0.8.0 and v0.9.0 are only in `screens/` and in `html/`.
 
 The names also stand for their `mobile-` versions.
 

@@ -237,6 +237,8 @@
     "name": "Magnésium bisglycinate",
     "description": "Bisglycinate, plus doux pour le ventre que l’oxyde. Je le prends depuis novembre.",
     "image_url": "/demo/produit-magnesium.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "CAMILLE10",
     "strength": "100 mg de magnésium par gélule",
@@ -254,6 +256,8 @@
     "name": "Vitamine D3",
     "description": "Flacon compte-gouttes, dans de l’huile d’olive. Une goutte dans le café, ça ne se sent pas.",
     "image_url": "/demo/produit-vitamine-d3.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "CAMILLE10",
     "strength": "500 UI par goutte",
@@ -271,6 +275,8 @@
     "name": "Créatine monohydrate",
     "description": "Se dissout bien dans un grand verre d’eau tiède. Une cuillère rase fait 5 g.",
     "image_url": "/demo/produit-creatine.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "CAMILLE10",
     "strength": "Poudre micronisée, sans arôme",
@@ -288,6 +294,8 @@
     "name": "Oméga-3",
     "description": "Gélules moyennes, sans goût de poisson. À garder au frais.",
     "image_url": "/demo/produit-omega-3.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "CAMILLE10",
     "strength": "500 mg d’EPA et DHA par gélule",
@@ -305,6 +313,8 @@
     "name": "Whey native vanille",
     "description": "Peu sucrée. Mieux au shaker qu’à la cuillère.",
     "image_url": "/demo/produit-whey.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "CAMILLE10",
     "strength": "24 g de protéines par dose",
@@ -322,6 +332,8 @@
     "name": "Électrolytes",
     "description": "Seulement les jours de course longue.",
     "image_url": null,
+    "image_source": "automatic",
+    "default_image": null,
     "purchase_url": null,
     "affiliate_code": null,
     "strength": null,
@@ -339,6 +351,8 @@
     "name": "Zinc",
     "description": "Petit comprimé, facile à avaler.",
     "image_url": "/demo/produit-zinc.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": null,
     "strength": "10 mg par comprimé",
@@ -358,6 +372,8 @@
     "name": "Créatine monohydrate",
     "description": "Se dissout bien dans un grand verre d’eau tiède. Une cuillère rase fait 5 g.",
     "image_url": "/demo/produit-creatine.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "THEO10",
     "strength": "Poudre micronisée, sans arôme",
@@ -375,6 +391,8 @@
     "name": "Whey native chocolat",
     "description": "Le meilleur chocolat que j’ai goûté. Deux doses les jours d’entraînement, rien le week-end.",
     "image_url": "/demo/produit-whey.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "THEO10",
     "strength": "24 g de protéines par dose",
@@ -392,6 +410,8 @@
     "name": "Spiruline",
     "description": "Produite en Bretagne. Le goût est fort, d’où les comprimés.",
     "image_url": "/demo/produit-spiruline.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "THEO10",
     "strength": "500 mg par comprimé",
@@ -409,6 +429,8 @@
     "name": "Vitamine C",
     "description": "Effervescente, goût orange.",
     "image_url": "/demo/produit-vitamine-c.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "THEO10",
     "strength": "500 mg par comprimé",
@@ -426,6 +448,8 @@
     "name": "Collagène marin",
     "description": "Sans goût, se mélange à tout.",
     "image_url": "/demo/produit-collagene.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "THEO10",
     "strength": "10 g par sachet",
@@ -443,6 +467,8 @@
     "name": "Probiotiques",
     "description": "Cure d’un mois, deux fois par an.",
     "image_url": "/demo/produit-probiotiques.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": null,
     "strength": "10 milliards d’UFC par gélule",
@@ -460,6 +486,8 @@
     "name": "Magnésium bisglycinate",
     "description": "Bisglycinate, plus doux pour le ventre que l’oxyde. Je le prends depuis novembre.",
     "image_url": "/demo/produit-magnesium.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "THEO10",
     "strength": "100 mg de magnésium par gélule",
@@ -479,6 +507,8 @@
     "name": "Vitamine D3",
     "description": "Flacon compte-gouttes, dans de l’huile d’olive. Une goutte dans le café, ça ne se sent pas.",
     "image_url": "/demo/produit-vitamine-d3.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "ALICE10",
     "strength": "500 UI par goutte",
@@ -496,6 +526,8 @@
     "name": "Probiotiques",
     "description": "Cure d’un mois, deux fois par an.",
     "image_url": "/demo/produit-probiotiques.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": null,
     "strength": "10 milliards d’UFC par gélule",
@@ -513,6 +545,8 @@
     "name": "Collagène marin",
     "description": "Sans goût, se mélange à tout.",
     "image_url": "/demo/produit-collagene.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "ALICE10",
     "strength": "10 g par sachet",
@@ -532,6 +566,8 @@
     "name": "Créatine monohydrate",
     "description": "Se dissout bien dans un grand verre d’eau tiède. Une cuillère rase fait 5 g.",
     "image_url": "/demo/produit-creatine.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "HUGO10",
     "strength": "Poudre micronisée, sans arôme",
@@ -549,6 +585,8 @@
     "name": "Whey native vanille",
     "description": "Peu sucrée. Mieux au shaker qu’à la cuillère.",
     "image_url": "/demo/produit-whey.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "HUGO10",
     "strength": "24 g de protéines par dose",
@@ -566,6 +604,8 @@
     "name": "Électrolytes",
     "description": "Seulement les jours de course longue.",
     "image_url": null,
+    "image_source": "automatic",
+    "default_image": null,
     "purchase_url": null,
     "affiliate_code": null,
     "strength": null,
@@ -583,6 +623,8 @@
     "name": "Oméga-3",
     "description": "Gélules moyennes, sans goût de poisson. À garder au frais.",
     "image_url": "/demo/produit-omega-3.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "HUGO10",
     "strength": "500 mg d’EPA et DHA par gélule",
@@ -602,6 +644,8 @@
     "name": "Magnésium bisglycinate",
     "description": "Bisglycinate, plus doux pour le ventre que l’oxyde. Je le prends depuis novembre.",
     "image_url": "/demo/produit-magnesium.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "INES10",
     "strength": "100 mg de magnésium par gélule",
@@ -619,6 +663,8 @@
     "name": "Vitamine D3",
     "description": "Flacon compte-gouttes, dans de l’huile d’olive. Une goutte dans le café, ça ne se sent pas.",
     "image_url": "/demo/produit-vitamine-d3.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "INES10",
     "strength": "500 UI par goutte",
@@ -636,6 +682,8 @@
     "name": "Zinc",
     "description": "Petit comprimé, facile à avaler.",
     "image_url": "/demo/produit-zinc.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": null,
     "strength": "10 mg par comprimé",
@@ -653,6 +701,8 @@
     "name": "Spiruline",
     "description": "Produite en Bretagne. Le goût est fort, d’où les comprimés.",
     "image_url": "/demo/produit-spiruline.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "INES10",
     "strength": "500 mg par comprimé",
@@ -672,6 +722,8 @@
     "name": "Whey native chocolat",
     "description": "Le meilleur chocolat que j’ai goûté. Deux doses les jours d’entraînement, rien le week-end.",
     "image_url": "/demo/produit-whey.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "MAXIME10",
     "strength": "24 g de protéines par dose",
@@ -689,6 +741,8 @@
     "name": "Créatine monohydrate",
     "description": "Se dissout bien dans un grand verre d’eau tiède. Une cuillère rase fait 5 g.",
     "image_url": "/demo/produit-creatine.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "MAXIME10",
     "strength": "Poudre micronisée, sans arôme",
@@ -708,6 +762,8 @@
     "name": "Vitamine C",
     "description": "Effervescente, goût orange.",
     "image_url": "/demo/produit-vitamine-c.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "NADIA10",
     "strength": "500 mg par comprimé",
@@ -725,6 +781,8 @@
     "name": "Zinc",
     "description": "Petit comprimé, facile à avaler.",
     "image_url": "/demo/produit-zinc.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": null,
     "strength": "10 mg par comprimé",
@@ -742,6 +800,8 @@
     "name": "Oméga-3",
     "description": "Gélules moyennes, sans goût de poisson. À garder au frais.",
     "image_url": "/demo/produit-omega-3.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "NADIA10",
     "strength": "500 mg d’EPA et DHA par gélule",
@@ -759,6 +819,8 @@
     "name": "Collagène marin",
     "description": "Sans goût, se mélange à tout.",
     "image_url": "/demo/produit-collagene.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "NADIA10",
     "strength": "10 g par sachet",
@@ -776,6 +838,8 @@
     "name": "Vitamine D3",
     "description": "Flacon compte-gouttes, dans de l’huile d’olive. Une goutte dans le café, ça ne se sent pas.",
     "image_url": "/demo/produit-vitamine-d3.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "NADIA10",
     "strength": "500 UI par goutte",
@@ -795,6 +859,8 @@
     "name": "Électrolytes",
     "description": "Seulement les jours de course longue.",
     "image_url": null,
+    "image_source": "automatic",
+    "default_image": null,
     "purchase_url": null,
     "affiliate_code": null,
     "strength": null,
@@ -812,6 +878,8 @@
     "name": "Magnésium bisglycinate",
     "description": "Bisglycinate, plus doux pour le ventre que l’oxyde. Je le prends depuis novembre.",
     "image_url": "/demo/produit-magnesium.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "SARAH10",
     "strength": "100 mg de magnésium par gélule",
@@ -829,6 +897,8 @@
     "name": "Spiruline",
     "description": "Produite en Bretagne. Le goût est fort, d’où les comprimés.",
     "image_url": "/demo/produit-spiruline.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "SARAH10",
     "strength": "500 mg par comprimé",
@@ -848,6 +918,8 @@
     "name": "Vitamine D3",
     "description": "Flacon compte-gouttes, dans de l’huile d’olive. Une goutte dans le café, ça ne se sent pas.",
     "image_url": "/demo/produit-vitamine-d3.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "EMMA10",
     "strength": "500 UI par goutte",
@@ -865,6 +937,8 @@
     "name": "Magnésium bisglycinate",
     "description": "Bisglycinate, plus doux pour le ventre que l’oxyde. Je le prends depuis novembre.",
     "image_url": "/demo/produit-magnesium.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "EMMA10",
     "strength": "100 mg de magnésium par gélule",
@@ -884,6 +958,8 @@
     "name": "Créatine monohydrate",
     "description": "Se dissout bien dans un grand verre d’eau tiède. Une cuillère rase fait 5 g.",
     "image_url": "/demo/produit-creatine.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "JULES10",
     "strength": "Poudre micronisée, sans arôme",
@@ -901,6 +977,8 @@
     "name": "Whey native vanille",
     "description": "Peu sucrée. Mieux au shaker qu’à la cuillère.",
     "image_url": "/demo/produit-whey.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "JULES10",
     "strength": "24 g de protéines par dose",
@@ -918,6 +996,8 @@
     "name": "Zinc",
     "description": "Petit comprimé, facile à avaler.",
     "image_url": "/demo/produit-zinc.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": null,
     "strength": "10 mg par comprimé",
@@ -937,6 +1017,8 @@
     "name": "Vitamine C",
     "description": "Effervescente, goût orange.",
     "image_url": "/demo/produit-vitamine-c.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "PAUL10",
     "strength": "500 mg par comprimé",
@@ -956,6 +1038,8 @@
     "name": "Whey native vanille",
     "description": "Peu sucrée. Mieux au shaker qu’à la cuillère.",
     "image_url": "/demo/produit-whey.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "YANIS10",
     "strength": "24 g de protéines par dose",
@@ -973,6 +1057,8 @@
     "name": "Oméga-3",
     "description": "Gélules moyennes, sans goût de poisson. À garder au frais.",
     "image_url": "/demo/produit-omega-3.webp",
+    "image_source": "photo",
+    "default_image": null,
     "purchase_url": "https://boutique.example/",
     "affiliate_code": "YANIS10",
     "strength": "500 mg d’EPA et DHA par gélule",
@@ -990,6 +1076,8 @@
     "name": "Électrolytes",
     "description": "Seulement les jours de course longue.",
     "image_url": null,
+    "image_source": "automatic",
+    "default_image": null,
     "purchase_url": null,
     "affiliate_code": null,
     "strength": null,
@@ -1010,6 +1098,8 @@
    "name": "Magnésium bisglycinate",
    "description": "Bisglycinate, plus doux pour le ventre que l’oxyde. Je le prends depuis novembre.",
    "image_url": "/demo/produit-magnesium.webp",
+   "image_source": "photo",
+   "default_image": null,
    "purchase_url": "https://boutique.example/",
    "affiliate_code": "CAMILLE10",
    "strength": "100 mg de magnésium par gélule",
@@ -1029,6 +1119,8 @@
    "name": "Vitamine D3",
    "description": "Flacon compte-gouttes, dans de l’huile d’olive. Une goutte dans le café, ça ne se sent pas.",
    "image_url": "/demo/produit-vitamine-d3.webp",
+   "image_source": "photo",
+   "default_image": null,
    "purchase_url": "https://boutique.example/",
    "affiliate_code": "CAMILLE10",
    "strength": "500 UI par goutte",
@@ -1048,6 +1140,8 @@
    "name": "Créatine monohydrate",
    "description": "Se dissout bien dans un grand verre d’eau tiède. Une cuillère rase fait 5 g.",
    "image_url": "/demo/produit-creatine.webp",
+   "image_source": "photo",
+   "default_image": null,
    "purchase_url": "https://boutique.example/",
    "affiliate_code": "CAMILLE10",
    "strength": "Poudre micronisée, sans arôme",
@@ -1067,6 +1161,8 @@
    "name": "Oméga-3",
    "description": "Gélules moyennes, sans goût de poisson. À garder au frais.",
    "image_url": "/demo/produit-omega-3.webp",
+   "image_source": "photo",
+   "default_image": null,
    "purchase_url": "https://boutique.example/",
    "affiliate_code": "CAMILLE10",
    "strength": "500 mg d’EPA et DHA par gélule",
@@ -1086,6 +1182,8 @@
    "name": "Whey native vanille",
    "description": "Peu sucrée. Mieux au shaker qu’à la cuillère.",
    "image_url": "/demo/produit-whey.webp",
+   "image_source": "photo",
+   "default_image": null,
    "purchase_url": "https://boutique.example/",
    "affiliate_code": "CAMILLE10",
    "strength": "24 g de protéines par dose",
@@ -1105,6 +1203,8 @@
    "name": "Électrolytes",
    "description": "Seulement les jours de course longue.",
    "image_url": null,
+   "image_source": "automatic",
+   "default_image": null,
    "purchase_url": null,
    "affiliate_code": null,
    "strength": null,
@@ -1124,6 +1224,8 @@
    "name": "Zinc",
    "description": "Petit comprimé, facile à avaler.",
    "image_url": "/demo/produit-zinc.webp",
+   "image_source": "photo",
+   "default_image": null,
    "purchase_url": "https://boutique.example/",
    "affiliate_code": null,
    "strength": "10 mg par comprimé",
@@ -11246,5 +11348,238 @@
     }
    ]
   }
- }
+ },
+ "defaultImages": [
+  {
+   "id": "whey",
+   "name": "Whey",
+   "name_en": "Whey",
+   "keywords": [
+    "protéine",
+    "protein",
+    "isolate",
+    "isolat"
+   ],
+   "url": "/demo/image-whey.webp"
+  },
+  {
+   "id": "clear-whey",
+   "name": "Clear Whey",
+   "name_en": "Clear whey",
+   "keywords": [
+    "clear protéine",
+    "clear protein",
+    "clear isolate"
+   ],
+   "url": "/demo/image-clear-whey.webp"
+  },
+  {
+   "id": "mass-gainer",
+   "name": "Mass Gainer",
+   "name_en": "Mass gainer",
+   "keywords": [
+    "gainer",
+    "whey masse",
+    "whey mass",
+    "protéine masse",
+    "prise masse"
+   ],
+   "url": "/demo/image-mass-gainer.webp"
+  },
+  {
+   "id": "casein",
+   "name": "Caséine",
+   "name_en": "Casein",
+   "keywords": [],
+   "url": "/demo/image-casein.webp"
+  },
+  {
+   "id": "plant-protein",
+   "name": "Protéine végétale",
+   "name_en": "Plant protein",
+   "keywords": [
+    "vegan protein",
+    "protéine vegan",
+    "whey vegan",
+    "protéine pois",
+    "pea protein",
+    "protéine soja",
+    "soy protein",
+    "protéine riz",
+    "rice protein",
+    "protéine chanvre"
+   ],
+   "url": "/demo/image-plant-protein.webp"
+  },
+  {
+   "id": "creatine",
+   "name": "Créatine",
+   "name_en": "Creatine",
+   "keywords": [
+    "creapure"
+   ],
+   "url": "/demo/image-creatine.webp"
+  },
+  {
+   "id": "pre-workout",
+   "name": "Pre-workout",
+   "name_en": "Pre-workout",
+   "keywords": [
+    "pré workout",
+    "pré entraînement",
+    "avant entraînement"
+   ],
+   "url": "/demo/image-pre-workout.webp"
+  },
+  {
+   "id": "bcaa",
+   "name": "BCAA",
+   "name_en": "BCAA",
+   "keywords": [
+    "acide aminé ramifié",
+    "branched amino acid"
+   ],
+   "url": "/demo/image-bcaa.webp"
+  },
+  {
+   "id": "eaa",
+   "name": "EAA",
+   "name_en": "EAA",
+   "keywords": [
+    "acide aminé essentiel",
+    "essential amino acid",
+    "acide aminé"
+   ],
+   "url": "/demo/image-eaa.webp"
+  },
+  {
+   "id": "beta-alanine",
+   "name": "Bêta-alanine",
+   "name_en": "Beta-alanine",
+   "keywords": [
+    "alanine"
+   ],
+   "url": "/demo/image-beta-alanine.webp"
+  },
+  {
+   "id": "citrulline",
+   "name": "Citrulline malate",
+   "name_en": "Citrulline malate",
+   "keywords": [
+    "citrulline"
+   ],
+   "url": "/demo/image-citrulline.webp"
+  },
+  {
+   "id": "glutamine",
+   "name": "Glutamine",
+   "name_en": "Glutamine",
+   "keywords": [],
+   "url": "/demo/image-glutamine.webp"
+  },
+  {
+   "id": "glycine",
+   "name": "Glycine",
+   "name_en": "Glycine",
+   "keywords": [],
+   "url": "/demo/image-glycine.webp"
+  },
+  {
+   "id": "taurine",
+   "name": "Taurine",
+   "name_en": "Taurine",
+   "keywords": [],
+   "url": "/demo/image-taurine.webp"
+  },
+  {
+   "id": "arginine",
+   "name": "Arginine",
+   "name_en": "Arginine",
+   "keywords": [
+    "AAKG"
+   ],
+   "url": "/demo/image-arginine.webp"
+  },
+  {
+   "id": "carnitine",
+   "name": "L-carnitine",
+   "name_en": "L-carnitine",
+   "keywords": [
+    "carnitine"
+   ],
+   "url": "/demo/image-carnitine.webp"
+  },
+  {
+   "id": "caffeine",
+   "name": "Caféine",
+   "name_en": "Caffeine",
+   "keywords": [
+    "guarana"
+   ],
+   "url": "/demo/image-caffeine.webp"
+  },
+  {
+   "id": "dextrose",
+   "name": "Dextrose",
+   "name_en": "Dextrose",
+   "keywords": [
+    "glucose"
+   ],
+   "url": "/demo/image-dextrose.webp"
+  },
+  {
+   "id": "maltodextrin",
+   "name": "Maltodextrine",
+   "name_en": "Maltodextrin",
+   "keywords": [
+    "malto"
+   ],
+   "url": "/demo/image-maltodextrin.webp"
+  },
+  {
+   "id": "cyclodextrin",
+   "name": "Cyclodextrine",
+   "name_en": "Cyclodextrin",
+   "keywords": [
+    "cluster dextrin",
+    "cyclic dextrin",
+    "dextrine cyclique"
+   ],
+   "url": "/demo/image-cyclodextrin.webp"
+  },
+  {
+   "id": "isotonic-drink",
+   "name": "Boisson isotonique",
+   "name_en": "Isotonic drink",
+   "keywords": [
+    "isotonique",
+    "isotonic",
+    "boisson effort",
+    "sports drink"
+   ],
+   "url": "/demo/image-isotonic-drink.webp"
+  },
+  {
+   "id": "collagen",
+   "name": "Collagène",
+   "name_en": "Collagen",
+   "keywords": [
+    "protéine collagène",
+    "collagen protein",
+    "peptide collagène"
+   ],
+   "url": "/demo/image-collagen.webp"
+  },
+  {
+   "id": "probiotics",
+   "name": "Probiotiques",
+   "name_en": "Probiotics",
+   "keywords": [
+    "ferment lactique",
+    "lactobacillus",
+    "bifidobacterium"
+   ],
+   "url": "/demo/image-probiotics.webp"
+  }
+ ]
 }
