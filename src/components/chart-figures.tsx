@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next"
 
-import { Table, TableBody, TableHead } from "@/components/ui/table"
+import { Figures } from "@/components/figures"
 import {
   curveName,
   pointText,
@@ -13,7 +13,6 @@ import {
 import { nearDay } from "@/lib/dates"
 import { formatNumber } from "@/lib/numbers"
 import { lowerFirst } from "@/lib/text"
-import { cn } from "@/lib/utils"
 
 type ChartFiguresProps = {
   chart: Omit<Chart, "id" | "data">
@@ -107,51 +106,3 @@ function WeekFigures({
     />
   )
 }
-
-type FiguresProps = {
-  heads: string[]
-  rows: { name: string; cells: string[] }[]
-}
-
-function Figures({ heads, rows }: FiguresProps) {
-  return (
-    <div className="mt-auto h-[calc(var(--plot)+32px)] overflow-auto">
-      <Table className="text-sm">
-        <thead>
-          <tr>
-            {heads.map((name, index) => (
-              <TableHead
-                key={index}
-                className={cn(
-                  "sticky top-0 z-1 bg-card align-bottom leading-[1.35]",
-                  index > 0 && numberClassName
-                )}
-              >
-                {name}
-              </TableHead>
-            ))}
-          </tr>
-        </thead>
-        <TableBody className="[&_td,&_th]:h-9.5">
-          {rows.map(({ name, cells }) => (
-            <tr key={name}>
-              <th
-                scope="row"
-                className="py-2 pr-2.5 leading-[1.4] whitespace-nowrap"
-              >
-                {name}
-              </th>
-              {cells.map((text, index) => (
-                <td key={index} className={numberClassName}>
-                  {text}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </TableBody>
-      </Table>
-    </div>
-  )
-}
-
-const numberClassName = "pl-3.5 text-right"

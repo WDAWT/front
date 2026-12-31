@@ -8,6 +8,7 @@ import {
   nutritionOf,
   type NutritionFields,
 } from "./nutrition-form"
+import { WEEKDAYS, type Weekday } from "./weekdays"
 
 type Supplement = components["schemas"]["SupplementResponse"]
 type NewSupplement = components["schemas"]["CreateSupplementRequest"]
@@ -20,7 +21,7 @@ export type SupplementFields = {
   dose_amount: string
   dose_unit: components["schemas"]["DoseUnit"]
   intakes_per_day: number
-  days_per_week: number
+  weekdays: Weekday[]
   nutrition: NutritionFields
   timing: string
   purchase_url: string
@@ -49,7 +50,7 @@ export function fieldsOf(
     dose_amount: numberField(supplement?.dose_amount ?? 1, language),
     dose_unit: supplement?.dose_unit ?? "capsule",
     intakes_per_day: supplement?.intakes_per_day ?? 1,
-    days_per_week: supplement?.days_per_week ?? 7,
+    weekdays: supplement?.weekdays ?? [...WEEKDAYS],
     nutrition: nutritionFieldsOf(supplement?.nutrition, language),
     timing: supplement?.timing ?? "",
     purchase_url: supplement?.purchase_url ?? "",
@@ -86,7 +87,10 @@ export function changesOf(
   const changes: Changes = Object.fromEntries(
     Object.entries(supplementOf(fields)).filter(
       ([key, value]) =>
-        key !== "nutrition" && value !== supplement[key as keyof Supplement]
+        key !== "nutrition" &&
+        // The days are a list, always in the order of the week.
+        JSON.stringify(value) !==
+          JSON.stringify(supplement[key as keyof Supplement])
     )
   )
   const nutrition = nutritionOf(fields.nutrition)

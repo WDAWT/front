@@ -18,6 +18,7 @@ import {
   type ScoreTone,
 } from "@/lib/health"
 import { editLink } from "@/lib/opened"
+import { weightText } from "@/lib/task"
 import { cn } from "@/lib/utils"
 
 type HealthSheetProps = {
@@ -64,6 +65,11 @@ export function HealthSheet({
             </div>
             <Scores entry={entry} />
             <dl className="grid grid-cols-[84px_minmax(0,1fr)] gap-x-4 gap-y-2.5 border-t pt-4.5 md:mx-5 md:grid-cols-[112px_minmax(0,1fr)] md:pt-5.5">
+              {entry.weight_kg !== null && (
+                <Fact name={t("health.weight")}>
+                  {weightText(entry.weight_kg, i18n)}
+                </Fact>
+              )}
               <Fact name={t("health.soreness")}>{sorenessText(entry, t)}</Fact>
               {entry.notes && (
                 <Fact name={t("health.notes")}>{entry.notes}</Fact>

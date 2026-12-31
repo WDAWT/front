@@ -1405,6 +1405,107 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/users/me/health-charts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read your own health charts
+         * @description In the order you chose, with everything to draw them: the page needs no other request.
+         */
+        get: operations["read_my_health_charts_api_v1_users_me_health_charts_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/me/health-charts/order": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Reorder your health charts */
+        put: operations["reorder_health_charts_api_v1_users_me_health_charts_order_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/me/health-charts/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Draw a health chart without saving it
+         * @description While its owner sets it up.
+         */
+        post: operations["preview_health_chart_api_v1_users_me_health_charts_preview_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/health-charts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create a health chart
+         * @description After your other health charts. You can have at most 50 of them.
+         */
+        post: operations["create_health_chart_api_v1_health_charts_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/health-charts/{chart_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete one of your health charts
+         * @description Your health entries do not change.
+         */
+        delete: operations["delete_health_chart_api_v1_health_charts__chart_id__delete"];
+        options?: never;
+        head?: never;
+        /**
+         * Edit one of your health charts
+         * @description Send only what changes. The indicators and the colors are sent whole.
+         */
+        patch: operations["edit_health_chart_api_v1_health_charts__chart_id__patch"];
+        trace?: never;
+    };
     "/api/v1/notifications": {
         parameters: {
             query?: never;
@@ -2097,6 +2198,75 @@ export interface components {
             piece_weight?: number | string | null;
         };
         /**
+         * CreateHealthChartRequest
+         * @example {
+         *       "by": "week",
+         *       "goal": 70,
+         *       "indicators": [
+         *         "weight",
+         *         "sleep_duration"
+         *       ],
+         *       "name": "Poids et sommeil"
+         *     }
+         */
+        CreateHealthChartRequest: {
+            /**
+             * Indicators
+             * @description Each one once. Always kept in the order of this list of values
+             * @default [
+             *       "weight"
+             *     ]
+             */
+            indicators: components["schemas"]["HealthIndicator"][];
+            /** @default line */
+            form: components["schemas"]["HealthChartForm"];
+            /** @description What each point stands for: an entry, or the average of the days of a week or of a month. `null` for the weeks with bars, and for the entries with a line */
+            by?: components["schemas"]["HealthStep"] | null;
+            /**
+             * @description The real values, or the change since the first point: the answer always has both
+             * @default real
+             */
+            unit: components["schemas"]["ChartUnit"];
+            /** @description `null` follows the page */
+            period?: components["schemas"]["Period"] | null;
+            /**
+             * Goal
+             * @description For the first indicator, in its own unit. More than 0, with at most 3 decimals
+             */
+            goal?: number | string | null;
+            /**
+             * Points
+             * @description A mark at each point
+             * @default true
+             */
+            points: boolean;
+            /**
+             * Trend
+             * @description A smoothed curve
+             * @default false
+             */
+            trend: boolean;
+            /**
+             * Zero
+             * @description A scale that starts at 0
+             * @default false
+             */
+            zero: boolean;
+            /**
+             * Colors
+             * @description For an indicator, its place in the palette, from 1 to 6
+             * @default {}
+             */
+            colors: {
+                [key: string]: number;
+            };
+            /**
+             * Name
+             * @description At most 100 characters. `null` to let the application write one from the settings
+             */
+            name?: string | null;
+        };
+        /**
          * CreateHealthEntryRequest
          * @example {
          *       "has_soreness": true,
@@ -2105,7 +2275,8 @@ export interface components {
          *       "sleep_quality": 7,
          *       "soreness_areas": "Jambes, bas du dos",
          *       "starts_on": "2026-12-24",
-         *       "stress_level": 3
+         *       "stress_level": 3,
+         *       "weight_kg": 72.4
          *     }
          */
         CreateHealthEntryRequest: {
@@ -2117,6 +2288,11 @@ export interface components {
              * @description The day, or the Monday of the week
              */
             starts_on: string;
+            /**
+             * Weight Kg
+             * @description In kilograms. More than 0 and at most 500, with at most 3 decimals. For a week, its average
+             */
+            weight_kg?: number | string | null;
             /**
              * Sleep Minutes
              * @description Time slept, from 0 to 1440. For a week, the average of a night
@@ -2228,7 +2404,12 @@ export interface components {
          *       "name": "Magnésium",
          *       "purchase_url": "https://example.com/magnesium",
          *       "strength": "400 mg par gélule",
-         *       "timing": "au réveil et au coucher"
+         *       "timing": "au réveil et au coucher",
+         *       "weekdays": [
+         *         "monday",
+         *         "wednesday",
+         *         "friday"
+         *       ]
          *     }
          */
         CreateSupplementRequest: {
@@ -2250,11 +2431,16 @@ export interface components {
              */
             intakes_per_day: number;
             /**
-             * Days Per Week
-             * @description Number of days it is taken each week, from 1 to 7
-             * @default 7
+             * Weekdays
+             * @description The days it is taken, at least one. Nothing is taken on the others. Every day by default
              */
-            days_per_week: number;
+            weekdays?: components["schemas"]["Weekday"][];
+            /**
+             * Days Per Week
+             * @deprecated
+             * @description Send `weekdays` instead: this is only read without them. The first days of the week, from 1 to 7
+             */
+            days_per_week?: number;
             /**
              * Description
              * @description At most 2000 characters
@@ -2668,6 +2854,59 @@ export interface components {
             piece_weight?: number | string | null;
         };
         /**
+         * EditHealthChartRequest
+         * @example {
+         *       "period": "6m",
+         *       "trend": true
+         *     }
+         */
+        EditHealthChartRequest: {
+            /**
+             * Name
+             * @description At most 100 characters. `null` to let the application write one from the settings
+             */
+            name?: string | null;
+            /**
+             * Indicators
+             * @description Each one once. Always kept in the order of this list of values
+             */
+            indicators?: components["schemas"]["HealthIndicator"][];
+            form?: components["schemas"]["HealthChartForm"];
+            /** @description What each point stands for: an entry, or the average of the days of a week or of a month. `null` for the weeks with bars, and for the entries with a line */
+            by?: components["schemas"]["HealthStep"] | null;
+            /** @description The real values, or the change since the first point: the answer always has both */
+            unit?: components["schemas"]["ChartUnit"];
+            /** @description `null` follows the page */
+            period?: components["schemas"]["Period"] | null;
+            /**
+             * Goal
+             * @description For the first indicator, in its own unit. More than 0, with at most 3 decimals
+             */
+            goal?: number | string | null;
+            /**
+             * Points
+             * @description A mark at each point
+             */
+            points?: boolean;
+            /**
+             * Trend
+             * @description A smoothed curve
+             */
+            trend?: boolean;
+            /**
+             * Zero
+             * @description A scale that starts at 0
+             */
+            zero?: boolean;
+            /**
+             * Colors
+             * @description Replaces them all. For an indicator, its place in the palette, from 1 to 6
+             */
+            colors?: {
+                [key: string]: number;
+            };
+        };
+        /**
          * EditHealthEntryRequest
          * @description `null` takes an answer back.
          * @example {
@@ -2675,6 +2914,11 @@ export interface components {
          *     }
          */
         EditHealthEntryRequest: {
+            /**
+             * Weight Kg
+             * @description In kilograms. More than 0 and at most 500, with at most 3 decimals. For a week, its average
+             */
+            weight_kg?: number | string | null;
             /**
              * Sleep Minutes
              * @description Time slept, from 0 to 1440. For a week, the average of a night
@@ -2814,8 +3058,14 @@ export interface components {
              */
             intakes_per_day?: number;
             /**
+             * Weekdays
+             * @description The days it is taken, at least one. Nothing is taken on the others
+             */
+            weekdays?: components["schemas"]["Weekday"][];
+            /**
              * Days Per Week
-             * @description Number of days it is taken each week, from 1 to 7
+             * @deprecated
+             * @description Send `weekdays` instead: this is only read without them. The first days of the week, from 1 to 7
              */
             days_per_week?: number;
             /**
@@ -3141,6 +3391,151 @@ export interface components {
              */
             language: components["schemas"]["Language"];
         };
+        /**
+         * HealthChartDataResponse
+         * @description The numbers to draw, with what the settings that you left open have become.
+         */
+        HealthChartDataResponse: {
+            period: components["schemas"]["Period"];
+            /**
+             * Starts On
+             * Format: date
+             */
+            starts_on: string;
+            /**
+             * Ends On
+             * Format: date
+             * @description Today
+             */
+            ends_on: string;
+            by: components["schemas"]["HealthStep"];
+            /**
+             * Has History
+             * @description Whether one of the indicators was ever answered, even before the period
+             */
+            has_history: boolean;
+            /**
+             * Curves
+             * @description One for each indicator, in the same order, even without any point
+             */
+            curves: components["schemas"]["HealthCurveResponse"][];
+        };
+        /**
+         * HealthChartForm
+         * @enum {string}
+         */
+        HealthChartForm: "line" | "bar";
+        /** HealthChartResponse */
+        HealthChartResponse: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Name
+             * @description `null` when you gave none
+             */
+            name: string | null;
+            /** Indicators */
+            indicators: components["schemas"]["HealthIndicator"][];
+            form: components["schemas"]["HealthChartForm"];
+            /** @description `null` when the form decides: see that of `data` */
+            by: components["schemas"]["HealthStep"] | null;
+            unit: components["schemas"]["ChartUnit"];
+            /** @description `null` when it follows the page */
+            period: components["schemas"]["Period"] | null;
+            /** Goal */
+            goal: number | null;
+            /** Points */
+            points: boolean;
+            /** Trend */
+            trend: boolean;
+            /** Zero */
+            zero: boolean;
+            /** Colors */
+            colors: {
+                [key: string]: number;
+            };
+            data: components["schemas"]["HealthChartDataResponse"];
+        };
+        /** HealthChartSettingsRequest */
+        HealthChartSettingsRequest: {
+            /**
+             * Indicators
+             * @description Each one once. Always kept in the order of this list of values
+             * @default [
+             *       "weight"
+             *     ]
+             */
+            indicators: components["schemas"]["HealthIndicator"][];
+            /** @default line */
+            form: components["schemas"]["HealthChartForm"];
+            /** @description What each point stands for: an entry, or the average of the days of a week or of a month. `null` for the weeks with bars, and for the entries with a line */
+            by?: components["schemas"]["HealthStep"] | null;
+            /**
+             * @description The real values, or the change since the first point: the answer always has both
+             * @default real
+             */
+            unit: components["schemas"]["ChartUnit"];
+            /** @description `null` follows the page */
+            period?: components["schemas"]["Period"] | null;
+            /**
+             * Goal
+             * @description For the first indicator, in its own unit. More than 0, with at most 3 decimals
+             */
+            goal?: number | string | null;
+            /**
+             * Points
+             * @description A mark at each point
+             * @default true
+             */
+            points: boolean;
+            /**
+             * Trend
+             * @description A smoothed curve
+             * @default false
+             */
+            trend: boolean;
+            /**
+             * Zero
+             * @description A scale that starts at 0
+             * @default false
+             */
+            zero: boolean;
+            /**
+             * Colors
+             * @description For an indicator, its place in the palette, from 1 to 6
+             * @default {}
+             */
+            colors: {
+                [key: string]: number;
+            };
+        };
+        /** HealthCurveResponse */
+        HealthCurveResponse: {
+            indicator: components["schemas"]["HealthIndicator"];
+            /**
+             * Points
+             * @description From the oldest to the newest. A day without an answer has none
+             */
+            points: components["schemas"]["HealthPointResponse"][];
+            /**
+             * Average
+             * @description Of the days of the period that have an answer, in the unit of `value`. An entry of a week answers for its seven days. `null` without any point
+             */
+            average: number | null;
+            /**
+             * Lowest
+             * @description Of the days of the period that have an answer, in the unit of `value`. An entry of a week answers for its seven days. `null` without any point
+             */
+            lowest: number | null;
+            /**
+             * Highest
+             * @description Of the days of the period that have an answer, in the unit of `value`. An entry of a week answers for its seven days. `null` without any point
+             */
+            highest: number | null;
+        };
         /** HealthEntriesPage */
         HealthEntriesPage: {
             /** Items */
@@ -3173,6 +3568,11 @@ export interface components {
              * @description The day, or the Monday of the week
              */
             starts_on: string;
+            /**
+             * Weight Kg
+             * @description In kilograms. More than 0 and at most 500, with at most 3 decimals. For a week, its average
+             */
+            weight_kg: number | null;
             /**
              * Sleep Minutes
              * @description Time slept, from 0 to 1440. For a week, the average of a night
@@ -3220,6 +3620,12 @@ export interface components {
          */
         HealthFrequency: "daily" | "weekly";
         /**
+         * HealthIndicator
+         * @description In the order of the form, which is also the one of the curves.
+         * @enum {string}
+         */
+        HealthIndicator: "weight" | "sleep_duration" | "sleep_quality" | "digestion_quality" | "stress_level" | "pain_level" | "fatigue_level";
+        /**
          * HealthPeriod
          * @enum {string}
          */
@@ -3234,6 +3640,33 @@ export interface components {
              */
             items: components["schemas"]["OpenHealthPeriod"][];
         };
+        /** HealthPointResponse */
+        HealthPointResponse: {
+            /**
+             * Day
+             * Format: date
+             * @description That of the entry, the Monday of its week, or the first one of the week or of the month
+             */
+            day: string;
+            /**
+             * Value
+             * @description In kilograms for `weight`, in minutes for `sleep_duration`, out of 10 for the others
+             */
+            value: number;
+            /**
+             * Change
+             * @description In %, since the first point that is not 0. `null` before it
+             */
+            change: number | null;
+            /** @description What the entry behind the point covers, when `by` is `entry`. `null` for the average of a week or of a month */
+            entry_period: components["schemas"]["HealthPeriod"] | null;
+        };
+        /**
+         * HealthStep
+         * @description What each point stands for.
+         * @enum {string}
+         */
+        HealthStep: "entry" | "week" | "month";
         /** ImageResponse */
         ImageResponse: {
             /**
@@ -3602,7 +4035,16 @@ export interface components {
             dose_unit: components["schemas"]["DoseUnit"];
             /** Intakes Per Day */
             intakes_per_day: number;
-            /** Days Per Week */
+            /**
+             * Weekdays
+             * @description The days it is taken, at least one. Nothing is taken on the others. In the order of the week
+             */
+            weekdays: components["schemas"]["Weekday"][];
+            /**
+             * Days Per Week
+             * @deprecated
+             * @description Number of `weekdays`
+             */
             days_per_week: number;
             /** Timing */
             timing: string | null;
@@ -4158,7 +4600,16 @@ export interface components {
             dose_unit: components["schemas"]["DoseUnit"];
             /** Intakes Per Day */
             intakes_per_day: number;
-            /** Days Per Week */
+            /**
+             * Weekdays
+             * @description The days it is taken, at least one. Nothing is taken on the others. In the order of the week
+             */
+            weekdays: components["schemas"]["Weekday"][];
+            /**
+             * Days Per Week
+             * @deprecated
+             * @description Number of `weekdays`
+             */
             days_per_week: number;
             /** Timing */
             timing: string | null;
@@ -4370,6 +4821,12 @@ export interface components {
              */
             muscles: components["schemas"]["MuscleWeekResponse"][];
         };
+        /**
+         * Weekday
+         * @description In the order of the week.
+         * @enum {string}
+         */
+        Weekday: "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday";
         /** WorkoutLogResponse */
         WorkoutLogResponse: {
             /**
@@ -8881,6 +9338,285 @@ export interface operations {
                 };
             };
             /** @description `health_period_closed`, `empty_health_entry`, `invalid_input`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_my_health_charts_api_v1_users_me_health_charts_get: {
+        parameters: {
+            query?: {
+                /** @description That of the page, for the charts that have none of their own */
+                period?: components["schemas"]["Period"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthChartResponse"][];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    reorder_health_charts_api_v1_users_me_health_charts_order_put: {
+        parameters: {
+            query?: {
+                /** @description That of the page, for the charts that have none of their own */
+                period?: components["schemas"]["Period"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReorderChartsRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthChartResponse"][];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `invalid_input`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    preview_health_chart_api_v1_users_me_health_charts_preview_post: {
+        parameters: {
+            query?: {
+                /** @description That of the page, for the charts that have none of their own */
+                period?: components["schemas"]["Period"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["HealthChartSettingsRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthChartDataResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `invalid_input`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_health_chart_api_v1_health_charts_post: {
+        parameters: {
+            query?: {
+                /** @description That of the page, for the charts that have none of their own */
+                period?: components["schemas"]["Period"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateHealthChartRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthChartResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `invalid_input`, `validation_error` */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    delete_health_chart_api_v1_health_charts__chart_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                chart_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    edit_health_chart_api_v1_health_charts__chart_id__patch: {
+        parameters: {
+            query?: {
+                /** @description That of the page, for the charts that have none of their own */
+                period?: components["schemas"]["Period"];
+            };
+            header?: never;
+            path: {
+                chart_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditHealthChartRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HealthChartResponse"];
+                };
+            };
+            /** @description `invalid_access_token` */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `not_found` */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `invalid_input`, `validation_error` */
             422: {
                 headers: {
                     [name: string]: unknown;

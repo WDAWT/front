@@ -108,7 +108,7 @@ function Details({
           )}
         >
           <WeekRack
-            daysPerWeek={supplement.days_per_week}
+            weekdays={supplement.weekdays}
             intakesPerDay={supplement.intakes_per_day}
             size="lg"
           />

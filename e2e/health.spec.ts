@@ -126,6 +126,21 @@ test("a member fills in an entry, reads it, changes it, then deletes it", async 
     await expect(form(page).getByRole("alert")).toBeVisible()
   })
 
+  await test.step("the weight makes sense", async () => {
+    const weight = page.getByLabel("Poids")
+    for (const wrong of ["0", "500,5", "soixante"]) {
+      await weight.fill(wrong)
+      await button(page, "Enregistrer").click()
+      await expect(weight).toHaveAccessibleDescription(
+        /Vérifie le poids : plus de 0 et au plus 500 kg/
+      )
+      await expect(weight).toBeFocused()
+      await expect(form(page).getByRole("alert")).toHaveCount(0)
+    }
+    await weight.fill("64,25")
+    await expect(weight).toHaveAccessibleDescription("kg")
+  })
+
   await test.step("the time slept makes sense", async () => {
     const error = page.getByText(
       "Il faut une durée de 24 h au plus, avec 59 minutes au plus."
@@ -161,12 +176,16 @@ test("a member fills in an entry, reads it, changes it, then deletes it", async 
     await expect(page).toHaveURL("/me/health")
     await expect(tab(page, "Santé")).toHaveAccessibleName(/^Santé\s1$/)
     await expect(card(page, "Rattraper un jour")).toBeVisible()
+    await expect(card(page, "de sommeil")).toContainText(
+      /7\sh\s05 de sommeil, 64,25\skg/
+    )
   })
 
   await test.step("reads it from the toast", async () => {
     await button(page, "Voir").click()
     await expect(sheet(page)).toContainText("Fiche quotidienne")
     await expect(sheet(page)).toContainText(/7\sh\s05\s*de sommeil/)
+    await expect(fact(page, "Poids")).toHaveText(/^64,25\skg$/)
     await expect(fact(page, "Qualité")).toContainText("7 sur 10")
     await expect(fact(page, "Stress, anxiété")).toContainText("0 sur 10")
     await expect(fact(page, "Douleur")).toHaveText("Pas de réponse")
@@ -180,6 +199,8 @@ test("a member fills in an entry, reads it, changes it, then deletes it", async 
     await expect(page.getByLabel("Minutes")).toHaveValue("05")
     await page.getByLabel("Heures").fill("")
     await page.getByLabel("Minutes").fill("")
+    await expect(page.getByLabel("Poids")).toHaveValue("64,25")
+    await page.getByLabel("Poids").fill("")
     // Without soreness, there is no area either.
     await page.getByRole("radio", { name: "Non" }).click()
     await expect(page.getByLabel("Où ?")).toHaveCount(0)
@@ -189,6 +210,7 @@ test("a member fills in an entry, reads it, changes it, then deletes it", async 
     await expect(page).toHaveURL("/me/health")
     await card(page, "Durée du sommeil non notée").click()
     await expect(fact(page, "Qualité")).toContainText("7 sur 10")
+    await expect(fact(page, "Poids")).toHaveCount(0)
     await expect(fact(page, "Stress, anxiété")).toHaveText("Pas de réponse")
     await expect(fact(page, "Courbatures")).toHaveText("Aucune")
     await expect(fact(page, "Remarques")).toHaveText("Ligne une.\nLigne deux.")

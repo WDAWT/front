@@ -2,7 +2,7 @@
 
 What each screen does, what it asks the API and how it behaves. The sizes that are not here are in `html/mockup.css`. The look mixes two directions of the first mockups: the compact layout of B and the emerald colours of C.
 
-It describes v0.7.2: v0.1, then v0.2.0, Full Diet, with the meals, the diet days, the tabs of a profile and the home page, then v0.3.0, with the ideas and the bugs of the members, the forgotten password and the confirmation of an e-mail address, then v0.4.0, with the health entries, then v0.5.0, with the workouts and the kinds of days, then v0.6.0, with the restock e-mails and the calendar, then v0.7.0, with the exercises, the validated workouts, the charts and the way back, whose screens the maintainer approved on December 28, 2026, then v0.7.2, with the foods that are counted in pieces. It was written for the API at commit [`824a0c8`](https://github.com/WDAWT/back/commit/824a0c8) of `develop`. When the API has changed since, the API is right: say so to the maintainer before building the screen.
+It describes v0.8.0: v0.1, then v0.2.0, Full Diet, with the meals, the diet days, the tabs of a profile and the home page, then v0.3.0, with the ideas and the bugs of the members, the forgotten password and the confirmation of an e-mail address, then v0.4.0, with the health entries, then v0.5.0, with the workouts and the kinds of days, then v0.6.0, with the restock e-mails and the calendar, then v0.7.0, with the exercises, the validated workouts, the charts and the way back, whose screens the maintainer approved on December 28, 2026, then v0.7.2, with the foods that are counted in pieces, then v0.8.0, with the weekdays of a supplement, the weight and the charts of the health entries. It was written for the API at commit [`824a0c8`](https://github.com/WDAWT/back/commit/824a0c8) of `develop`. When the API has changed since, the API is right: say so to the maintainer before building the screen.
 
 1. [Screens](#1-screens)
 2. [Addresses](#2-addresses)
@@ -137,6 +137,17 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `health-public-light` | `/users/:userId/health?entry=:id` | Click an entry of Théo | light | 1440 × 900 |
 | `settings-health-private-light` | `/settings` | An entry a week, and the sharing is off. Whole page | light | 1440 × 2350 |
 | `health-share-light` | `/settings` | The switch of the sharing, to turn it on again | light | 1440 × 900 |
+| `health-stats-light` | `/me/health/stats` | « Mes statistiques » on « Santé »: four charts on the screen | light | 1440 × 900 |
+| `health-stats-dark` | `/me/health/stats` | Two scales over the same weeks, with the pointer over a week | dark | 1440 × 900 |
+| `health-stats-two-light` | `/me/health/stats` | Two charts. The first one has three scales, with the pointer over a week, and the second one is a trend | light | 1440 × 900 |
+| `health-stats-english-light` | `/me/health/stats` | In English, with the pointer over an entry of a week | light | 1440 × 900 |
+| `health-stats-empty-light` | `/me/health/stats` | No health entry yet | light | 1440 × 900 |
+| `health-stats-no-chart-light` | `/me/health/stats` | Entries, but no chart yet | light | 1440 × 900 |
+| `health-chart-table-light` | `/me/health/stats` | « Voir les chiffres » in the menu of a chart | light | 1440 × 900 |
+| `health-chart-add-light` | `/me/health/stats?add` | « Ajouter un graphique »: the templates | light | 1440 × 900 |
+| `health-chart-form-light` | `/me/health/stats?add` | The third template: a weight and a duration | light | 1440 × 1000 |
+| `health-chart-form-scores-light` | `/me/health/stats?add` | The fifth one: all the scores | light | 1440 × 1100 |
+| `health-chart-form-options-light` | `/me/health/stats?chart=:id` | « Configurer », then « Plus d'options » | light | 1440 × 1300 |
 | `home-training-light` | `/` | The day that is chosen only holds a workout. Whole page | light | 1440 × 1739 |
 | `my-workouts-light` | `/me/workouts` | Whole page | light | 1440 × 992 |
 | `my-workouts-dark` | `/me/workouts` | Whole page | dark | 1440 × 992 |
@@ -274,6 +285,9 @@ Each name is a picture in `screens/` and a page in `html/`. They all show the si
 | `mobile-health-public-light` | `/users/:userId/health?entry=:id` | Tap an entry of Théo: the sheet comes from the bottom | light | 390 × 844 |
 | `mobile-public-health-private-light` | `/users/:userId/health` | Sarah does not share hers | light | 390 × 844 |
 | `mobile-health-share-light` | `/settings` | The switch of the sharing, to turn it on again | light | 390 × 844 |
+| `mobile-health-stats-light` | `/me/health/stats` | Two charts on the screen, among 1, 2 and 3. Whole page | light | 390 × 2327 |
+| `mobile-health-stats-dark` | `/me/health/stats` | The same, after touching a day | dark | 390 × 844 |
+| `mobile-health-chart-form-light` | `/me/health/stats?add` | The third template: the chart is at the top | light | 390 × 1400 |
 | `mobile-home-training-dark` | `/` | The day that is chosen only holds a workout | dark | 390 × 1500 |
 | `mobile-my-workouts-light` | `/me/workouts` | Whole page | light | 390 × 1680 |
 | `mobile-workout-mine-dark` | `/me/workouts?workout=:id` | Tap one of your workouts: the sheet comes from the bottom | dark | 390 × 2100 |
@@ -321,6 +335,7 @@ In the pictures of dialogs and menus, the page behind stops at the bottom of the
 | `/me` | My profile, on the supplements | logged in |
 | `/me/meals`, `/me/workouts`, `/me/days`, `/me/health` | The other tabs of my profile | logged in |
 | `/me/progress`, `/me/progress/history` | My progress: my charts, then every workout that I validated. Nobody else can see them | logged in |
+| `/me/health/stats` | The charts of my health entries. Nobody else can see them, even when the entries are shared | logged in |
 | `/settings` | Edit my profile. `?fix-email` opens the correction of an address that is not confirmed yet, `#reminders` shows the section of the stock reminders, and `#health` the one of the health entries | logged in |
 | `/feedback`, `/feedback/bugs` | The ideas and the bugs of the members | logged in |
 | anything else | Page not found | everyone |
@@ -356,6 +371,8 @@ What is open on a profile is in the address, so that a link can be shared and th
 | | `?exercises` | my exercises, to pick their muscles |
 | History | `?log=:id` | a validated workout |
 | | `?edit=:id` | its form |
+
+So do the charts of the health entries, with `?add`, `?chart=:id` and `?reorder`.
 
 An idea or a bug works the same way, on both tabs of its page: `?post=:id` opens it, `?add` the empty form and `?edit=:id` the filled one, for its author and only while it is pending. The order and the filter are not in the address.
 
@@ -471,12 +488,14 @@ Only the opening and closing that shadcn/ui components already have. Nothing mov
 
 ### Week rack
 
-The signature of the site, on every supplement: seven capsules for the seven days of the week. The first `days_per_week` are full (`bg-pill`), the others empty (`bg-pill-empty`, or `bg-pill-empty-deep` on a `bg-muted` surface). A full capsule is cut into as many equal parts as `intakes_per_day`, 4 at most.
+The signature of the site, on every supplement: seven capsules for the seven days of the week, from Monday to Sunday. Those of `weekdays` are full (`bg-pill`), the others empty (`bg-pill-empty`, or `bg-pill-empty-deep` on a `bg-muted` surface). A full capsule is cut into as many equal parts as `intakes_per_day`, 4 at most.
 
 | | Capsule | Between capsules | Between parts |
 |---|---|---|---|
 | on a card | 10 × 28px | 3.5px | 2px |
 | in the sheet and the form | 17 × 44px | 6px | 3px |
+
+In the sheet and the form, the letter of each day is under its capsule: « L M M J V S D », 5px below, 12.5px in `muted-foreground`.
 
 It is hidden from screen readers: the words beside it say the same thing.
 
@@ -593,7 +612,7 @@ The stock tab holds:
 | Amount | `dose_amount` | required, more than 0, 3 decimals at most. Accept both the comma and the point |
 | Unit | `dose_unit` | `capsule`, `tablet`, `gram`, `milliliter`, `scoop`, `drop` or `sachet` |
 | Times a day | `intakes_per_day` | from 1 to 100, with minus and plus |
-| Days a week | `days_per_week` | from 1 to 7 |
+| Days you take it | `weekdays` | seven buttons, from « Lun » to « Dim ». Several can be chosen, and one at least stays: clicking the last one does nothing |
 | When you take it | `timing` | 200 characters at most |
 | Where to buy | `purchase_url` | an address in `http://` or `https://` |
 | Affiliate code | `affiliate_code` | 100 characters at most |
@@ -745,6 +764,15 @@ A card that only draws: every number comes from the API.
 - **The week by muscle:** a capsule for the sets of each muscle, and a mark for the usual week of the period, or for the goal. Two buttons go to the other weeks. The bubble gives the exercises behind a number.
 - **Nothing to draw:** `chart.needsChoice`, `chart.sayMuscles` with a button that opens my exercises, `chart.nothingInPeriod`, `chart.noWeight` when every set was done at bodyweight, or `chart.nothingYet`. Under a chart: the exercises without a muscle, the curves that are not shown, a single point, or the week that is not over.
 
+A chart of the health entries is the same card, with these differences:
+
+- **One to six indicators:** the weight, the hours of sleep, and the five scores.
+- **One scale for each unit,** one above the other, over the same days: the kilos, the hours, and the scores together. Each one has its name above it, « Poids, en kg », as soon as there are two. With three of them, the chart is higher rather than flat. A chart in % has only one.
+- The scores always go from 0 to 10, so that two charts compare at a glance. The hours have steps that a clock has, such as 30 minutes, 1 hour or 2 hours, and are always short beside the scale, in English too: `healthChart.timeTick`.
+- **No answer is not 0:** the curve goes from one answer to the next, and the bubble and the table say nothing, or « – ». A score of 0 has a mark on the line, and a thin bar.
+- The table starts with the average, the lowest and the highest.
+- Under a chart: `healthChart.onePoint`, or `healthChart.mixedScores` when a high score is good news for one curve and bad news for another. Nothing to draw: `chart.nothingInPeriod` or `healthChart.nothingYet`.
+
 ### Form of a chart
 
 `Dialog` of 1120px at most: the choices on the left, the chart on the right, which follows them at once. On a phone, the whole screen, with the chart at the top.
@@ -756,6 +784,13 @@ A card that only draws: every number comes from the API.
 - **The name** is optional, and its placeholder is the one that the site writes.
 - **The colours:** six, one for each curve. Two curves never share one: they swap. A curve keeps its colour when the others change.
 - The API draws what is typed 300 ms after the last change. What it does not keep any more, such as a split that makes no sense, is what it answers.
+
+The form of a chart of the health entries is the same dialog, with these differences:
+
+- **The templates:** « Mon poids », « Mon sommeil », « Poids et sommeil », « Stress et fatigue », « Toutes mes notes » and « Partir de zéro ».
+- **What is compared:** seven chips, from one to six. The last one cannot be taken out, and with six of them the seventh one waits, as `healthChartForm.fullHint` says. They keep the order of the form. Alone, an indicator says what it is, or what the ends of its scale mean.
+- **Display:** curves or bars.
+- « Plus d'options »: real values or the change in %, one point per entry, week or month, a goal, the marks, the trend, and a scale that starts at 0 for a weight or a duration. The goal is for the first indicator, and goes away with it. A duration is typed in hours, « 7,5 », and kept in minutes.
 
 ### Kind of a day
 
@@ -864,7 +899,7 @@ No answer is not 0: `health.noAnswer` takes the place of the capsules.
 
 Same grid, padding and hover as a supplement card. The whole card is one link.
 
-- Its day or its week, then « 7 h 20 de sommeil », or `health.sleepUnknown`.
+- Its day or its week, then « 7 h 20 de sommeil », or `health.sleepUnknown`. The weight follows when there is one: « 7 h 20 de sommeil, 64,2 kg ». Without it, nothing says that it is missing. The home page has the same line.
 - The five scores, with their short names: sleep, digestion, stress, pain, fatigue.
 - After a line at the bottom, where it is sore on one line, then its notes on two lines at most. Neither is there without an answer.
 
@@ -875,6 +910,7 @@ Same grid, padding and hover as a supplement card. The whole card is one link.
 - Its day or its week, then « Fiche quotidienne » or « Fiche hebdomadaire ».
 - A `bg-muted` band: the hours of sleep and their quality.
 - The four other scores, with their whole names.
+- The weight, only when there is one.
 - The soreness: where, « Oui » without more, « Aucune », or `health.noAnswer`. Then the notes, with their line breaks.
 - **For its owner:** delete and edit. **Nothing for the others,** admins included.
 
@@ -885,6 +921,7 @@ Same grid, padding and hover as a supplement card. The whole card is one link.
 | Field | Sent as | Rule |
 |---|---|---|
 | The day or the week | `period`, `starts_on` | one of those that `GET /users/me/health-periods` gives: today and the 6 days before, or this week and the previous one |
+| Weight | `weight_kg` | in kilograms, more than 0 and 500 at most, 3 decimals at most. Accept both the comma and the point. For a week, its average |
 | Hours of sleep | `sleep_minutes` | hours and minutes, 24 h at most, 59 minutes at most. For a week, the average of a night |
 | The five scores | `sleep_quality`, `digestion_quality`, `stress_level`, `pain_level`, `fatigue_level` | from 0 to 10 |
 | Soreness | `has_soreness` | yes or no |
@@ -1002,7 +1039,7 @@ The link of the e-mail opens `/confirm-email#token=…`, on any device and witho
 - Five tabs, each with its number, and none at 0: « Compléments alimentaires », « Repas », « Séances », « Journées » and « Santé ». They are links to their addresses, in a `nav`. More tabs may come: nothing may assume that there are five. The number of the workouts is the length of their list: a profile does not have it.
 - The first card of your own tabs, with a « + », opens the form. The one of the workouts says `workout.addFirst` until the first one. A day needs a meal or a workout first: without any, the tab shows the empty rack, `day.needsTitle` and a button for each.
 - Meals and workouts go from the first created to the last, like supplements. Your days follow your order, on your public profile too.
-- « Mes aliments » is on the right of the tabs, on « Repas ». « Ranger » is there on « Journées », from 2 days. « Mes exercices » and « Ma progression » are there on « Séances ».
+- « Mes aliments » is on the right of the tabs, on « Repas ». « Ranger » is there on « Journées », from 2 days. « Mes exercices » and « Ma progression » are there on « Séances », and « Mes statistiques » on your own « Santé », from the first entry.
 - On your own supplements, the cards show your stock. After adding one, a toast offers to add a purchase: it opens the stock tab of the new supplement.
 - **« Santé », on yours:** a line says how often you fill in an entry and who reads them, with « Réglages » which leads to `/settings#health`. The first card opens the form. Its words say what is missing: `health.fillFirst`, `health.fillToday` or `health.fillThisWeek`, then `health.catchUpDay` or `health.catchUpWeek`. It goes away once every day that can be filled is.
 - **« Santé », on the others:** their entries, when they share them. Otherwise `health.privateTitle`, and nothing says how many there are, or if there are any. A visitor reads `health.membersTitle` on every profile, with « Se connecter » which comes back: the site does not say who shares.
@@ -1017,6 +1054,14 @@ The link of the e-mail opens `/confirm-email#token=…`, on any device and witho
 - Everyone starts with the charts of the pictures: the API creates none, and an empty page offers to add the first one with `chart.addFirstTitle`.
 - **History:** the validated workouts from the newest to the oldest, month by month: the day, the name with its records, the sets of each muscle, the strip and the number of sets. Load 14, then « Voir les séances plus anciennes » while `total` is larger. A filter keeps one workout, by its name.
 - **Nothing validated yet:** `progress.emptyTitle`, with a button to `/me/workouts`. The tabs stay, without their numbers.
+
+### My health statistics
+
+- The title, one sentence that says that nobody else sees it, and « Ajouter un graphique ».
+- « Mes graphiques » and their number, in the place of the tabs, and on their right the same tools as on « Ma progression »: « Ranger », the period and how many fit on the screen. This page remembers its own period and its own number. On a phone, only the tools are there.
+- The API creates no chart: an empty page offers to add the first one, `healthChart.addFirstText`.
+- **No entry yet:** `healthStats.emptyTitle`, with a button that opens the form of an entry on « Santé ».
+- An entry that is added, changed or deleted changes the charts at once.
 
 ### Ideas and bugs
 
@@ -1118,6 +1163,9 @@ What the button of the restock e-mails opens, without logging in, with a bar of 
 
 - **Nothing on the site shows a private entry,** not even its number, and an admin has no more rights than the others on the entries of someone else. The API checks it all: the site only shows what it answers.
 - The sharing is one setting for all the entries. No entry has its own.
+- **The charts are for their owner only,** whatever the sharing says, and an admin does not see them either. The sharing is about the entries, with their weight.
+- **A point of a chart** is the answer of an entry, or the average of the days of its week or of its month. An entry of a whole week is on its Monday, and counts for seven days.
+- **The name of a chart** without one is what it compares: « Poids », « Stress et fatigue », « Qualité du sommeil, digestion et 3 autres ».
 - A new frequency applies at once. The old entries stay as they are, and both kinds are in the same list.
 - « Aujourd'hui », and what can be filled in, come from the API and not from the clock of the browser.
 
@@ -1130,12 +1178,15 @@ What the button of the restock e-mails opens, without logging in, with a bar of 
 
 ### Dose in words
 
-| Per day | Days a week | On a card | In the sheet and the form |
+| Per day | Days | On a card | In the sheet and the form |
 |---|---|---|---|
-| 1 | 7 | 1 fois par jour | 1 fois par jour, tous les jours |
-| 2 | 7 | 2 fois par jour | 2 fois par jour, tous les jours |
-| 1 | 4 | 4 jours par semaine | 1 fois par jour, 4 jours par semaine |
-| 2 | 5 | 2 fois par jour, 5 j/7 | 2 fois par jour, 5 jours par semaine |
+| 1 | all of them | 1 fois par jour | 1 fois par jour, tous les jours |
+| 2 | all of them | 2 fois par jour | 2 fois par jour, tous les jours |
+| 1 | all but one | Sauf le dimanche | 1 fois par jour, tous les jours sauf le dimanche |
+| 2 | three or more in a row | 2 fois par jour, du lun. au ven. | 2 fois par jour, du lundi au vendredi |
+| 1 | the others | Lun., mar., jeu., ven. | 1 fois par jour, les lundi, mardi, jeudi et vendredi |
+
+On a card, what does not fit after « 2 fois par jour, » goes to the next line in one piece.
 
 Above it, the amount and its unit: « 2 gélules », « 1 goutte », « 5 g ». In English, 1 and 2 times a day are « once a day » and « twice a day » (`dose.twiceADay`).
 
@@ -1336,7 +1387,10 @@ Check the same rules in the browser first, when the form is sent, to answer with
 | Those of someone else | `GET /users/:id/health-entries?limit=12&offset=…`, logged in. A 403 with `health_private` when they are private | |
 | Open one that is not in the list | `GET /health-entries/:id`. A private one answers like an unknown one | |
 | What I can fill in | `GET /users/me/health-periods`, from the newest to the oldest, each with its entry or `null` | |
-| Fill in, edit or delete one | `POST /health-entries`, `PATCH` with only what changed or `DELETE` on `/health-entries/:id` | my health entries, what I can fill in |
+| Fill in, edit or delete one | `POST /health-entries`, `PATCH` with only what changed or `DELETE` on `/health-entries/:id` | my health entries, what I can fill in, my health charts |
+| The charts of my entries | `GET /users/me/health-charts?period=…`: one request for the whole page | |
+| Draw what is typed | `POST /users/me/health-charts/preview?period=…` with the settings | |
+| Add, edit, delete or reorder them | `POST /health-charts`, `PATCH` or `DELETE` on `/health-charts/:id`, `PUT /users/me/health-charts/order` | my health charts |
 | How often, and the sharing | `PATCH /users/me` with `health_frequency` or `health_shared` | my profile, what I can fill in |
 | Restock e-mails | `GET /users/me/restock-emails`, `PATCH` with only what changes, which answers with all of them. `language` goes with `enabled` when it becomes `true` | |
 | Change the address of my calendar | `POST /users/me/restock-emails/calendar-token`, which answers like the settings | |
@@ -1387,7 +1441,7 @@ An admin is a user whose `roles` contain `admin`. The API checks it again anyway
 - **An address to a validated workout or to a chart that does not exist,** or that belongs to someone else: the page opens alone.
 - **The workout that is validated has no tasks any more,** or was deleted in another tab: `errors.not_found`.
 - **A chart that cannot load:** the page says so, with « Réessayer ». In the form, the last drawing stays, and the error takes its place under it.
-- **50 charts:** the API refuses another one with `invalid_input`.
+- **50 charts:** the API refuses another one with `invalid_input`. The workouts and the health entries each have their own 50.
 - **No reminder:** « Ça ne marche pas ? » only shows the address. There is no event to put in a file.
 - **A calendar that cannot load:** its error and « Réessayer », under the bar of the page.
 - **A link asked too often:** `errors.too_many_links`. The band stays as it is.
@@ -1396,7 +1450,7 @@ An admin is a user whose `roles` contain `admin`. The API checks it again anyway
 
 `npm run demo` starts the site without a backend, to compare it with the pictures. MSW answers with `design/demo.json`, keeps the changes in memory until the page is reloaded, and serves `design/images` as `/demo`. Camille is logged in, and today is always December 24, 2026. None of it goes into the production build.
 
-`demo.json` holds real answers of the API: `me`, `users`, `mySupplements`, `myFoods`, `foodSearch`, `latestDietDays` and `notifications`, then `profiles`, `supplements`, `meals`, `workouts` and `dietDays` for each user, `exercises`, `workoutLogs`, `lastPerformances`, `charts` and `chartPreviews` of Camille, `restocks` for each supplement, `feedback` for each category, and `healthEntries` for each user, or `null` when they are private.
+`demo.json` holds real answers of the API: `me`, `users`, `mySupplements`, `myFoods`, `foodSearch`, `latestDietDays` and `notifications`, then `profiles`, `supplements`, `meals`, `workouts` and `dietDays` for each user, `exercises`, `workoutLogs`, `lastPerformances`, `charts`, `chartPreviews`, `healthCharts` and `healthChartPreviews` of Camille, `restocks` for each supplement, `feedback` for each category, and `healthEntries` for each user, or `null` when they are private.
 
 ## 9. Order of work
 
@@ -1472,6 +1526,16 @@ v0.7.2, whose lots all come in one pull request:
 | 1. Foods in pieces | Lines of the meal form, sheet of a meal, weight of a piece of your own foods | `meal-pieces-*`, `meal-edit-*`, `food-add-*` |
 | 2. Exercises with the same name | Muscle after the name in the charts, text of the deletion | none |
 | 3. Another name for the site | Option of one member, navigation bar | none |
+
+v0.8.0, whose lots all come in one pull request:
+
+| Lot | Content | Pictures |
+|---|---|---|
+| 1. Weekdays | Week rack, form, cards and sheet of a supplement | `supplement-*`, and every picture that shows a dose |
+| 2. Weight | Form, sheet and cards of a health entry | `my-health-*`, `public-health-*`, `health-*`, `home-*` |
+| 3. Health statistics | Page, cards, templates, form | `health-stats-*`, `health-chart-*`, and every picture of my own « Santé », which has a link to them |
+
+`prototype.html` still shows v0.7: these three lots are only in `screens/` and in `html/`.
 
 The names also stand for their `mobile-` versions.
 

@@ -3,6 +3,7 @@ import type { i18n, TFunction } from "i18next"
 import type { HealthEntry, HealthPeriods } from "@/api/health"
 
 import { dayName, weekEnds } from "./dates"
+import { weightText } from "./task"
 import { lowerFirst } from "./text"
 
 /** Out of ten. High is good for the first two, and hard for the others. */
@@ -72,6 +73,17 @@ export function sleepText(
   return t(period === "week" ? "health.sleptANight" : "health.slept", {
     time: timeSlept(sleep_minutes, t),
   })
+}
+
+/** « 7 h 20 de sommeil, 64,2 kg ». Without a weight, nothing says that it is missing. */
+export function summaryText(
+  entry: Pick<HealthEntry, "period" | "sleep_minutes" | "weight_kg">,
+  i18n: i18n
+): string {
+  const sleep = sleepText(entry, i18n.t)
+  if (entry.weight_kg === null) return sleep
+  const weight = weightText(entry.weight_kg, i18n)
+  return i18n.t("health.withWeight", { sleep, weight })
 }
 
 type Soreness = Pick<HealthEntry, "has_soreness" | "soreness_areas">

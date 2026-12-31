@@ -9,6 +9,7 @@ import {
   purchaseUrlError,
   supplementOf,
 } from "./supplement-form"
+import { WEEKDAYS } from "./weekdays"
 
 const magnesium: Parameters<typeof changesOf>[0] = {
   id: "eb2b7666-3618-4ef7-93d8-a442d47e1eb9",
@@ -18,6 +19,7 @@ const magnesium: Parameters<typeof changesOf>[0] = {
   dose_amount: 2,
   dose_unit: "capsule",
   intakes_per_day: 1,
+  weekdays: [...WEEKDAYS],
   days_per_week: 7,
   timing: "Au coucher",
   description: "Plus doux pour le ventre que l'oxyde.",
@@ -35,7 +37,7 @@ test("an empty form starts with 1 capsule, once a day, every day", () => {
     dose_amount: 1,
     dose_unit: "capsule",
     intakes_per_day: 1,
-    days_per_week: 7,
+    weekdays: [...WEEKDAYS],
     nutrition: null,
     strength: null,
     timing: null,
@@ -69,6 +71,15 @@ describe("what changed", () => {
         timing: "  ",
       })
     ).toEqual({ name: "Magnésium", dose_amount: 2.5, timing: null })
+  })
+
+  test("can be the days, not their number only", () => {
+    const some = { ...magnesium, weekdays: ["monday" as const] }
+
+    expect(changesOf(some, fieldsOf(some, "fr"))).toEqual({})
+    expect(
+      changesOf(some, { ...fieldsOf(some, "fr"), weekdays: ["sunday"] })
+    ).toEqual({ weekdays: ["sunday"] })
   })
 
   const whey = {

@@ -1,4 +1,4 @@
-import { keepPreviousData, queryOptions, useQuery } from "@tanstack/react-query"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 
 import { queryClient } from "@/lib/query-client"
 
@@ -49,27 +49,22 @@ export function useChartData(
   })
 }
 
-/** The same, once. */
-export function loadChartData(settings: Settings, period: Period) {
-  return queryClient.fetchQuery(chartData(settings, period))
-}
-
-const chartData = (
+/** The same, for a form that asks when it wants. */
+export const chartData = (
   settings: Settings | undefined,
   period: Period,
   week?: string
-) =>
-  queryOptions({
-    queryKey: [...MY_TRAINING, "chart-data", settings, period, week],
-    queryFn: ({ signal }) =>
-      dataOf(
-        api.POST("/api/v1/users/me/charts/preview", {
-          params: { query: { period, week } },
-          body: settings!,
-          signal,
-        })
-      ),
-  })
+) => ({
+  queryKey: [...MY_TRAINING, "chart-data", settings, period, week],
+  queryFn: ({ signal }: { signal: AbortSignal }) =>
+    dataOf(
+      api.POST("/api/v1/users/me/charts/preview", {
+        params: { query: { period, week } },
+        body: settings!,
+        signal,
+      })
+    ),
+})
 
 /** To call when one of them changes. Never fails. */
 export function refreshMyCharts(): Promise<void> {

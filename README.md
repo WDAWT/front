@@ -1,6 +1,6 @@
 # WDAWT – front end
 
-_What Drugs Are We Taking_. The name is a joke: the site is about **food supplements**. Users list the supplements they take, compose their meals, write their workouts and put them in days, with their calories, carbs, protein, fibre and fat. They note what they really lifted, and follow each exercise with charts of their own, which nobody else sees. Anyone can browse their programs, and the site warns them one week before a supplement runs out. It can also send them an e-mail earlier, and put the day in Apple Calendar or in Outlook. Members also note how they feel, every day or every week, and choose whether the other members can read it. They suggest ideas and report bugs, and vote for those of the others.
+_What Drugs Are We Taking_. The name is a joke: the site is about **food supplements**. Users list the supplements they take, compose their meals, write their workouts and put them in days, with their calories, carbs, protein, fibre and fat. They note what they really lifted, and follow each exercise with charts of their own, which nobody else sees. Anyone can browse their programs, and the site warns them one week before a supplement runs out. It can also send them an e-mail earlier, and put the day in Apple Calendar or in Outlook. Members also note how they feel, every day or every week, with their weight if they want, and choose whether the other members can read it. They follow it all with charts of their own, which nobody else sees either. They suggest ideas and report bugs, and vote for those of the others.
 
 This repository contains the site. The API lives in [WDAWT/back](https://github.com/WDAWT/back).
 
@@ -70,7 +70,7 @@ Every pull request goes through the same checks, then builds, starts and scans t
 
 - [Deployment](docs/deployment.md): everything needed to write the manifests
 - [GitHub settings](docs/github-settings.md) the delivery relies on
-- [Specification of the screens](design/SPEC.md), with their pictures in `design/screens`. `design/prototype.html` shows them all in a browser, without a server
+- [Specification of the screens](design/SPEC.md), with their pictures in `design/screens`. `design/prototype.html` shows those of v0.7 in a browser, without a server
 - [Working rules](CLAUDE.md), for contributors and coding agents
 
 ## License

@@ -47,15 +47,15 @@ test("a sheet says everything, in the language of the page", async ({
     dose_amount: 1.5,
     dose_unit: "scoop",
     intakes_per_day: 2,
-    days_per_week: 5,
+    weekdays: ["monday", "tuesday", "wednesday", "thursday", "friday"],
   })
   const card = page.getByRole("link", { name: "Whey native" })
-  await expect(card).toContainText("1,5 dose2 fois par jour, 5 j/7")
+  await expect(card).toContainText("1,5 dose2 fois par jour, du lun. au ven.")
   await card.click()
   await expect(sheet(page)).toMatchAriaSnapshot(`
     - dialog "Whey native":
       - button "Fermer"
-      - paragraph: 1,5 dose 2 fois par jour, 5 jours par semaine
+      - paragraph: 1,5 dose 2 fois par jour, du lundi au vendredi
       - heading "Whey native" [level=2]
       - paragraph: 24 g de protéines par dose
       - term: Moment
@@ -68,12 +68,12 @@ test("a sheet says everything, in the language of the page", async ({
 
   await page.keyboard.press("Escape")
   await page.getByRole("button", { name: "Changer de langue" }).click()
-  await expect(card).toContainText("1.5 scoopstwice a day, 5 days a week")
+  await expect(card).toContainText("1.5 scoopstwice a day, from Mon to Fri")
   await card.click()
   await expect(sheet(page)).toMatchAriaSnapshot(`
     - dialog "Whey native":
       - button "Close"
-      - paragraph: 1.5 scoops twice a day, 5 days a week
+      - paragraph: 1.5 scoops twice a day, from Monday to Friday
       - term: When
       - link "Buy at example.com"
       - button "Copy the code THEO10"

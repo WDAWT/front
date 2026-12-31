@@ -89,6 +89,7 @@ export type OpeningPage =
   | "/me/workouts"
   | "/me/days"
   | "/me/health"
+  | "/me/health/stats"
   | "/me/progress"
   | "/me/progress/history"
   | "/settings"

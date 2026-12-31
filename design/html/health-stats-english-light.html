@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Health stats english light</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<div class="app shell">
+  <div class="scroll">
+    <header class="nav">
+      <div class="nav-side">
+        <div class="nav-pop">
+          <button class="nav-user" aria-haspopup="menu" aria-label="Open the profile menu">
+            <img class="avatar" src="../images/avatar-camille.webp" alt="">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-down"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </div>
+        <div class="nav-pop">
+          <button class="icon-btn" aria-haspopup="dialog" aria-label="Notifications, 2 unread">
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="bell"><path d="M10.27 21a2 2 0 0 0 3.46 0"></path><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"></path></svg>
+            <span class="badge-count">2</span>
+          </button>
+        </div>
+      </div>
+      <button class="wordmark" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M6.6 11.3V7a5.4 5.4 0 0 1 10.8 0v4.3z" style="fill: var(--primary)"></path><path d="M6.6 12.7V17a5.4 5.4 0 0 0 10.8 0v-4.3z" style="fill: var(--pill-soft)"></path></g></svg><span class="long">What Drugs Are We Taking</span><span class="short">WDAWT</span></button>
+      <div class="nav-side end">
+        <button class="icon-btn" aria-label="Switch to dark mode">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="moon"><path d="M20.99 12.49a9 9 0 1 1-9.48-9.48c.41-.02.62.46.4.8a6 6 0 0 0 8.27 8.27c.35-.21.83 0 .81.41"></path></svg>
+        </button>
+      </div>
+    </header>
+    <main class="wrap progress">
+      <button class="back-link" aria-label="Back: My profile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="arrow-left"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg><span>My profile</span></button>
+      <div class="page-head">
+        <div><h1>My health statistics</h1><p class="muted">Your health entries as charts. Nobody but you can see them.</p></div>
+        <button class="btn btn-primary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="plus"><path d="M5 12h14M12 5v14"></path></svg>Add a chart</button>
+      </div>
+      <div class="profile-tabs progress-tabs">
+        <h2 class="charts-name">My charts<span class="n">&nbsp;4</span></h2>
+        <div class="chart-tools">
+          <button class="link-btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="arrow-up-down"><path d="m21 16-4 4-4-4"></path><path d="M17 20V4"></path><path d="m3 8 4-4 4 4"></path><path d="M7 4v16"></path></svg>Reorder</button>
+          <span class="tab-sort"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="calendar"><path d="M8 2v4M16 2v4M3 10h18"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect></svg><select aria-label="Period of all the charts" value="12w"><option value="4w">4 weeks</option><option value="12w" selected="">12 weeks</option><option value="6m">6 months</option><option value="1y">1 year</option><option value="all">All time</option></select><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="chevron-down"><path d="m6 9 6 6 6-6"></path></svg></span>
+          <span class="on-screen"><span>On screen</span><span class="segmented" role="group" aria-label="How many charts on screen"><button class="">1</button><button class="">2</button><button class=" phone-only">3</button><button class="on wide-only" aria-pressed="">4</button><button class=" wide-only">6</button></span></span>
+        </div>
+      </div>
+      <section class="charts on-4">
+        <article class="chart-card size-4" aria-label="Weight">
+          <header class="chart-head">
+            <div><h3>Weight</h3><p class="muted">In kg, at each entry</p></div>
+            <button class="icon-btn" title="Set up" aria-label="Set up Weight"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="sliders-horizontal"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg></button>
+            <div class="nav-pop">
+              <button class="icon-btn" title="More" aria-label="More actions for Weight" aria-haspopup="menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="ellipsis"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+            </div>
+          </header>
+          <div class="legend"><button class="key-btn" aria-pressed="" title="Hide this curve"><i class="mark m1 s1" aria-hidden="true"></i><span>Weight</span><b>64.2&nbsp;kg</b><span class="muted">−1.6</span></button></div>
+          <div class="plot">
+            <div class="panel-plot">
+              <div class="area">
+                <span class="tick" style="top: 100%"><b>60</b></span><span class="tick" style="top: 80%"><b>62</b></span><span class="tick" style="top: 60%"><b>64</b></span><span class="tick" style="top: 40%"><b>66</b></span><span class="tick" style="top: 20%"><b>68</b></span><span class="tick" style="top: 0%"><b>70</b></span>
+                <span class="goal" style="top: 65%"><b>Goal 63.5&nbsp;kg</b></span>
+                <svg class="curve s1" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M27.2 42L35.6 44L44 43L52.4 48L60.8 50L69.2 51L77.6 54L86 53L87.2 54L89.6 56L90.8 55L94.4 54L95.6 57L96.8 58"></path></svg>
+                <i class="mark m1 s1" style="left: 27.2%; top: 42%"></i><i class="mark m1 s1" style="left: 35.6%; top: 44%"></i><i class="mark m1 s1" style="left: 44%; top: 43%"></i><i class="mark m1 s1" style="left: 52.4%; top: 48%"></i><i class="mark m1 s1" style="left: 60.8%; top: 50%"></i><i class="mark m1 s1" style="left: 69.2%; top: 51%"></i><i class="mark m1 s1" style="left: 77.6%; top: 54%"></i><i class="mark m1 s1" style="left: 86%; top: 53%"></i><i class="mark m1 s1" style="left: 87.2%; top: 54%"></i><i class="mark m1 s1" style="left: 89.6%; top: 56%"></i><i class="mark m1 s1" style="left: 90.8%; top: 55%"></i><i class="mark m1 s1" style="left: 94.4%; top: 54%"></i><i class="mark m1 s1" style="left: 95.6%; top: 57%"></i><i class="mark m1 s1" style="left: 96.8%; top: 58%"></i>
+                
+              </div>
+            </div>
+            <div class="days-axis" aria-hidden="true"><span style="left: 2%">Oct 5</span><span style="left: 18.8%">Oct 19</span><span style="left: 35.6%">Nov 2</span><span style="left: 52.4%">Nov 16</span><span style="left: 69.2%">Nov 30</span><span style="left: 86%">Dec 14</span></div>
+          </div>
+        </article>
+        <article class="chart-card size-4 duo" aria-label="Weight and hours of sleep">
+          <header class="chart-head">
+            <div><h3>Weight and hours of sleep</h3><p class="muted">Average per week</p></div>
+            <button class="icon-btn" title="Set up" aria-label="Set up Weight and hours of sleep"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="sliders-horizontal"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg></button>
+            <div class="nav-pop">
+              <button class="icon-btn" title="More" aria-label="More actions for Weight and hours of sleep" aria-haspopup="menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="ellipsis"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+            </div>
+          </header>
+          <div class="legend"><button class="key-btn" aria-pressed="" title="Hide this curve"><i class="mark m1 s1" aria-hidden="true"></i><span>Weight</span><b>64.4&nbsp;kg</b><span class="muted">−1.4</span></button><button class="key-btn" aria-pressed="" title="Hide this curve"><i class="mark m2 s2" aria-hidden="true"></i><span>Hours of sleep</span><b>7&nbsp;h&nbsp;15&nbsp;min</b><span class="muted">−5&nbsp;min</span></button></div>
+          <div class="plot">
+            <div class="panel-plot">
+              <p class="panel-name">Weight, in kg</p>
+              <div class="area">
+                <span class="tick" style="top: 100%"><b>60</b></span><span class="tick" style="top: 50%"><b>65</b></span><span class="tick" style="top: 0%"><b>70</b></span>
+                <svg class="curve s1" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M27.2 42L35.6 44L44 43L52.4 48L60.8 50L69.2 51L77.6 54L86 54.5L94.4 56.33"></path></svg>
+                <i class="mark m1 s1" style="left: 27.2%; top: 42%"></i><i class="mark m1 s1" style="left: 35.6%; top: 44%"></i><i class="mark m1 s1" style="left: 44%; top: 43%"></i><i class="mark m1 s1" style="left: 52.4%; top: 48%"></i><i class="mark m1 s1" style="left: 60.8%; top: 50%"></i><i class="mark m1 s1" style="left: 69.2%; top: 51%"></i><i class="mark m1 s1" style="left: 77.6%; top: 54%"></i><i class="mark m1 s1" style="left: 86%; top: 54.5%"></i><i class="mark m1 s1" style="left: 94.4%; top: 56.33%"></i>
+                
+              </div>
+            </div>
+            <div class="panel-plot">
+              <p class="panel-name">Hours of sleep</p>
+              <div class="area">
+                <span class="tick" style="top: 100%"><b>6&nbsp;h&nbsp;30</b></span><span class="tick" style="top: 66.667%"><b>7&nbsp;h</b></span><span class="tick" style="top: 33.333%"><b>7&nbsp;h&nbsp;30</b></span><span class="tick" style="top: 0%"><b>8&nbsp;h</b></span>
+                <svg class="curve s2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M27.2 44.44L35.6 27.78L44 88.89L52.4 55.56L60.8 38.89L69.2 77.78L77.6 61.11L86 50L94.4 50"></path></svg>
+                <i class="mark m2 s2" style="left: 27.2%; top: 44.444%"></i><i class="mark m2 s2" style="left: 35.6%; top: 27.778%"></i><i class="mark m2 s2" style="left: 44%; top: 88.889%"></i><i class="mark m2 s2" style="left: 52.4%; top: 55.556%"></i><i class="mark m2 s2" style="left: 60.8%; top: 38.889%"></i><i class="mark m2 s2" style="left: 69.2%; top: 77.778%"></i><i class="mark m2 s2" style="left: 77.6%; top: 61.111%"></i><i class="mark m2 s2" style="left: 86%; top: 50%"></i><i class="mark m2 s2" style="left: 94.4%; top: 50%"></i>
+                
+              </div>
+            </div>
+            <div class="days-axis" aria-hidden="true"><span style="left: 2%">Oct 5</span><span style="left: 18.8%">Oct 19</span><span style="left: 35.6%">Nov 2</span><span style="left: 52.4%">Nov 16</span><span style="left: 69.2%">Nov 30</span><span style="left: 86%">Dec 14</span></div>
+          </div>
+        </article>
+        <article class="chart-card size-4" aria-label="Stress and fatigue">
+          <header class="chart-head">
+            <div><h3>Stress and fatigue</h3><p class="muted">Scores out of 10, at each entry</p></div>
+            <button class="icon-btn" title="Set up" aria-label="Set up Stress and fatigue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="sliders-horizontal"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg></button>
+            <div class="nav-pop">
+              <button class="icon-btn" title="More" aria-label="More actions for Stress and fatigue" aria-haspopup="menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="ellipsis"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+            </div>
+          </header>
+          <div class="legend"><button class="key-btn" aria-pressed="" title="Hide this curve"><i class="mark m1 s1" aria-hidden="true"></i><span>Stress</span><b>3</b><span class="muted">−1</span></button><button class="key-btn" aria-pressed="" title="Hide this curve"><i class="mark m2 s2" aria-hidden="true"></i><span>Fatigue</span><b>4</b></button></div>
+          <div class="plot">
+            <div class="panel-plot">
+              <div class="area">
+                <span class="tick base" style="top: 100%"><b>0</b></span><span class="tick" style="top: 80%"><b>2</b></span><span class="tick" style="top: 60%"><b>4</b></span><span class="tick" style="top: 40%"><b>6</b></span><span class="tick" style="top: 20%"><b>8</b></span><span class="tick" style="top: 0%"><b>10</b></span>
+                <i class="cross" style="left: 77.6%"></i>
+                <svg class="curve s1" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M27.2 60L35.6 70L44 30L52.4 60L60.8 60L69.2 40L77.6 50L86 60L87.2 70L88.4 30L89.6 60L90.8 50L92 90L94.4 60L95.6 40L96.8 70"></path></svg><svg class="curve s2" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M27.2 60L35.6 70L44 30L52.4 50L60.8 60L69.2 40L77.6 50L86 50L87.2 70L88.4 20L89.6 60L90.8 50L92 80L94.4 70L95.6 40L96.8 60"></path></svg>
+                <i class="mark m1 s1" style="left: 27.2%; top: 60%"></i><i class="mark m1 s1" style="left: 35.6%; top: 70%"></i><i class="mark m1 s1" style="left: 44%; top: 30%"></i><i class="mark m1 s1" style="left: 52.4%; top: 60%"></i><i class="mark m1 s1" style="left: 60.8%; top: 60%"></i><i class="mark m1 s1" style="left: 69.2%; top: 40%"></i><i class="mark m1 s1 on" style="left: 77.6%; top: 50%"></i><i class="mark m1 s1" style="left: 86%; top: 60%"></i><i class="mark m1 s1" style="left: 87.2%; top: 70%"></i><i class="mark m1 s1" style="left: 88.4%; top: 30%"></i><i class="mark m1 s1" style="left: 89.6%; top: 60%"></i><i class="mark m1 s1" style="left: 90.8%; top: 50%"></i><i class="mark m1 s1" style="left: 92%; top: 90%"></i><i class="mark m1 s1" style="left: 94.4%; top: 60%"></i><i class="mark m1 s1" style="left: 95.6%; top: 40%"></i><i class="mark m1 s1" style="left: 96.8%; top: 70%"></i><i class="mark m2 s2" style="left: 27.2%; top: 60%"></i><i class="mark m2 s2" style="left: 35.6%; top: 70%"></i><i class="mark m2 s2" style="left: 44%; top: 30%"></i><i class="mark m2 s2" style="left: 52.4%; top: 50%"></i><i class="mark m2 s2" style="left: 60.8%; top: 60%"></i><i class="mark m2 s2" style="left: 69.2%; top: 40%"></i><i class="mark m2 s2 on" style="left: 77.6%; top: 50%"></i><i class="mark m2 s2" style="left: 86%; top: 50%"></i><i class="mark m2 s2" style="left: 87.2%; top: 70%"></i><i class="mark m2 s2" style="left: 88.4%; top: 20%"></i><i class="mark m2 s2" style="left: 89.6%; top: 60%"></i><i class="mark m2 s2" style="left: 90.8%; top: 50%"></i><i class="mark m2 s2" style="left: 92%; top: 80%"></i><i class="mark m2 s2" style="left: 94.4%; top: 70%"></i><i class="mark m2 s2" style="left: 95.6%; top: 40%"></i><i class="mark m2 s2" style="left: 96.8%; top: 60%"></i>
+                
+              </div>
+            </div>
+            <div class="days-axis" aria-hidden="true"><span style="left: 2%">Oct 5</span><span style="left: 18.8%">Oct 19</span><span style="left: 35.6%">Nov 2</span><span style="left: 52.4%">Nov 16</span><span style="left: 69.2%">Nov 30</span><span style="left: 86%">Dec 14</span></div>
+            <div class="tip right" style="left: calc(var(--gutter) + (100% - var(--gutter)) * 0.776)" role="status"><p>Week of Dec 7</p><div><i class="mark m1 s1" aria-hidden="true"></i><b>5 out of 10</b><span>Stress</span></div><div><i class="mark m2 s2" aria-hidden="true"></i><b>5 out of 10</b><span>Fatigue</span></div></div>
+          </div>
+        </article>
+        <article class="chart-card size-4" aria-label="Mes nuits">
+          <header class="chart-head">
+            <div><h3>Mes nuits</h3><p class="muted">Hours of sleep, average per week</p></div>
+            <button class="icon-btn" title="Set up" aria-label="Set up Mes nuits"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="sliders-horizontal"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg></button>
+            <div class="nav-pop">
+              <button class="icon-btn" title="More" aria-label="More actions for Mes nuits" aria-haspopup="menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" data-lucide="ellipsis"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+            </div>
+          </header>
+          <div class="plot">
+            <div class="panel-plot">
+              <div class="area">
+                <span class="tick base" style="top: 100%"><b>0&nbsp;min</b></span><span class="tick" style="top: 75%"><b>2&nbsp;h</b></span><span class="tick" style="top: 50%"><b>4&nbsp;h</b></span><span class="tick" style="top: 25%"><b>6&nbsp;h</b></span><span class="tick" style="top: 0%"><b>8&nbsp;h</b></span>
+                <span class="goal" style="top: 6.25%"><b>Goal 7&nbsp;h&nbsp;30&nbsp;min</b></span>
+                
+                
+                <span class="bar-slot" style="left: 1.167%; width: 6%"><i class="bar s3" style="top: 100%; height: 0%"></i></span><span class="bar-slot" style="left: 9.5%; width: 6%"><i class="bar s3" style="top: 100%; height: 0%"></i></span><span class="bar-slot" style="left: 17.833%; width: 6%"><i class="bar s3" style="top: 100%; height: 0%"></i></span><span class="bar-slot" style="left: 26.167%; width: 6%"><i class="bar s3" style="top: 8.333%; height: 91.667%"></i></span><span class="bar-slot" style="left: 34.5%; width: 6%"><i class="bar s3" style="top: 5.208%; height: 94.792%"></i></span><span class="bar-slot" style="left: 42.833%; width: 6%"><i class="bar s3" style="top: 16.667%; height: 83.333%"></i></span><span class="bar-slot" style="left: 51.167%; width: 6%"><i class="bar s3" style="top: 10.417%; height: 89.583%"></i></span><span class="bar-slot" style="left: 59.5%; width: 6%"><i class="bar s3" style="top: 7.292%; height: 92.708%"></i></span><span class="bar-slot" style="left: 67.833%; width: 6%"><i class="bar s3" style="top: 14.583%; height: 85.417%"></i></span><span class="bar-slot" style="left: 76.167%; width: 6%"><i class="bar s3" style="top: 11.458%; height: 88.542%"></i></span><span class="bar-slot" style="left: 84.5%; width: 6%"><i class="bar s3" style="top: 9.375%; height: 90.625%"></i></span><span class="bar-slot" style="left: 92.833%; width: 6%"><i class="bar s3 open" style="top: 9.375%; height: 90.625%"></i></span>
+              </div>
+            </div>
+            <div class="days-axis" aria-hidden="true"><span style="left: 12.5%">Oct 12</span><span style="left: 29.167%">Oct 26</span><span style="left: 45.833%">Nov 9</span><span style="left: 62.5%">Nov 23</span><span style="left: 79.167%">Dec 7</span><span style="left: 95.833%">Dec 21</span></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

@@ -13,7 +13,7 @@ import { LoadError } from "@/components/load-error"
 import { buttonVariants } from "@/components/ui/button"
 import { Card, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
-import { entryName, sleepText } from "@/lib/health"
+import { entryName, summaryText } from "@/lib/health"
 import { ADD_LINK, entryLink, onPage } from "@/lib/opened"
 import { cn } from "@/lib/utils"
 
@@ -77,7 +77,7 @@ export function MyHealthNow({ today }: MyHealthNowProps) {
 }
 
 function Filled({ entry, today }: { entry: HealthEntry; today: string }) {
-  const { t, i18n } = useTranslation()
+  const { i18n } = useTranslation()
 
   return (
     <Link
@@ -87,7 +87,7 @@ function Filled({ entry, today }: { entry: HealthEntry; today: string }) {
       <div>
         <b>{entryName(entry, i18n, today)}</b>
         <span className="block text-sm text-muted-foreground">
-          {sleepText(entry, t)}
+          {summaryText(entry, i18n)}
         </span>
       </div>
       <HealthScores entry={entry} />

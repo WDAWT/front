@@ -260,6 +260,10 @@ select.input { appearance: none; padding-right: 38px; }
 .cap.off i { background: var(--pill-empty); }
 .rack.big { gap: 6px; }
 .rack.big .cap { width: 17px; height: 44px; gap: 3px; }
+/* On the large one, the letter of each day is under its capsule. */
+.week { flex: none; display: grid; gap: 5px; }
+.week-days { display: flex; gap: 6px; }
+.week-days span { width: 17px; font-size: 12.5px; line-height: 16px; text-align: center; color: var(--muted-foreground); }
 
 .stock { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); min-height: 41px; font-size: 14px; }
 .stock-left { font-weight: 600; }
@@ -917,6 +921,8 @@ select.input { appearance: none; padding-right: 38px; }
 .ask-sleep .input { padding-right: 30px; font-variant-numeric: tabular-nums; }
 .ask-sleep .input-wrap + .input-wrap { width: 100px; }
 .ask-sleep .input-wrap + .input-wrap .input { padding-right: 46px; }
+.ask-weight .input-wrap { width: 110px; }
+.ask-weight .input { padding-right: 38px; }
 .ask > .field, .ask > .error, .ask-more { grid-column: 1 / -1; }
 .ask-more { display: grid; gap: 10px; }
 .score { display: grid; grid-template-columns: repeat(11, 30px); gap: 4px; }
@@ -1239,6 +1245,8 @@ select.input { appearance: none; padding-right: 38px; }
 .panel-plot + .panel-plot { margin-top: 14px; }
 .area { position: relative; height: var(--plot); margin: 6px 0 0 var(--gutter); }
 .duo .area { height: calc((var(--plot) - 56px) / 2); }
+/* Three scales in the place of one could not be read: the chart is higher. */
+.trio .area { height: max(56px, calc((var(--plot) - 84px) / 3)); }
 .tick { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--border); }
 .tick.base { border-top-color: var(--pill-empty-deep); }
 .tick b { position: absolute; right: calc(100% + 8px); top: -9px; font-size: 12.5px; line-height: 18px; font-weight: 500; white-space: nowrap; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
@@ -1255,6 +1263,8 @@ select.input { appearance: none; padding-right: 38px; }
 .bar { position: relative; flex: 1 1 0; max-width: 24px; border-radius: 4px 4px 0 0; background: var(--c); }
 .bar.under { border-radius: 0 0 4px 4px; }
 .bar.open { opacity: 0.5; }
+/* An answer of 0 is not the same as no answer. */
+.bar.none { min-height: 2px; margin-top: -2px; }
 .hit { position: absolute; top: 0; bottom: 0; }
 .days-axis { position: relative; height: 20px; margin: 6px 0 0 var(--gutter); }
 .days-axis span { position: absolute; translate: -50% 0; font-size: 12.5px; line-height: 18px; white-space: nowrap; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
@@ -1306,9 +1316,10 @@ select.input { appearance: none; padding-right: 38px; }
 .chart-note { margin-top: 6px; }
 .chart-table { height: calc(var(--plot) + 32px); margin-top: auto; overflow: auto; }
 .chart-table .table { font-size: 14px; }
-.chart-table .table thead th { position: sticky; top: 0; z-index: 1; background: var(--card); vertical-align: bottom; line-height: 1.35; }
+.chart-table .table thead th { position: sticky; top: 0; z-index: 1; background: var(--card); vertical-align: bottom; line-height: 1.35; white-space: normal; }
 .chart-table .table td, .chart-table .table tbody th { height: 38px; font-size: 14px; }
 .chart-table .table .num { padding-left: 14px; }
+.chart-table .sums > * { font-weight: 600; }
 .chart-table .table tbody th { white-space: nowrap; }
 
 /* ---- Set up a chart: the choices on the left, the result on the right ---- */
@@ -1428,6 +1439,9 @@ select.input { appearance: none; padding-right: 38px; }
 
 /* ---- The page, continued ---- */
 .progress-tabs { align-items: flex-end; }
+/* The charts of the health entries have no other tab. */
+.charts-name { display: flex; align-items: center; min-height: 44px; font-size: inherit; line-height: inherit; font-weight: 600; letter-spacing: 0; }
+.charts-name .n { margin-left: 3px; font-weight: 500; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
 .progress-tabs > .tab-sort { padding-bottom: 6px; }
 .ghost { width: 100%; height: 120px; padding: 10px 0; border-bottom: 1px solid var(--border); }
 .ghost svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -1443,6 +1457,7 @@ select.input { appearance: none; padding-right: 38px; }
   .wide-only { display: none !important; }
   .charts, .charts.on-6 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .charts > *, .charts.on-1 > *, .charts.on-6 > * { grid-column: auto; }
+  .charts-name { display: none; }
   .progress-tabs { flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 14px; border-bottom: 0; }
   .progress-tabs .tabs { border-bottom: 1px solid var(--border); margin: 0 -16px; padding: 0 16px; }
   .progress-tabs > .tab-sort { align-self: flex-start; margin-left: -9px; padding: 0; }
