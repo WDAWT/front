@@ -6,7 +6,10 @@ import { callApi, dayInParis, signUp, SUPPLEMENT } from "./helpers.ts"
 
 // What the tests of `/me` look for.
 
-export type Supplement = { id: string; image_url: string | null }
+export type Supplement = Pick<
+  Schemas["MySupplement"],
+  "id" | "image_url" | "image_source" | "default_image"
+>
 
 export const sheet = (page: Page, name = "Zinc") =>
   page.getByRole("dialog", { name })

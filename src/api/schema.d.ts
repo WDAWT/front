@@ -428,7 +428,10 @@ export interface paths {
         put?: never;
         /**
          * Add a supplement to your program
-         * @description Only the name and the dose are required. Add the image afterwards, with its own route.
+         * @description Only the name and the dose are required.
+         *
+         *     Add a photo afterwards, with its own route. Without one, `default_image` or the name gives an
+         *     image.
          */
         post: operations["create_supplement_api_v1_supplements_post"];
         delete?: never;
@@ -447,12 +450,75 @@ export interface paths {
         get?: never;
         /**
          * Add or replace the image of one of your supplements
-         * @description A JPEG, PNG or WebP file of 5 MB at most.
+         * @description A JPEG, PNG or WebP file of 5 MB at most. It takes the place of the default image.
          */
         put: operations["replace_image_api_v1_supplements__supplement_id__image_put"];
         post?: never;
-        /** Remove the image of one of your supplements */
+        /**
+         * Remove the image of one of your supplements
+         * @description The photo or the default image that was chosen. The name then finds one again.
+         */
         delete: operations["delete_image_api_v1_supplements__supplement_id__image_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/default-images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read the default images
+         * @description To choose one for a supplement.
+         */
+        get: operations["read_default_images_api_v1_default_images_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/default-images/automatic": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Find the image that a supplement gets without any choice
+         * @description To show it while the name is typed. Always answers one.
+         */
+        get: operations["find_automatic_image_api_v1_default_images_automatic_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/default-images/{file_name}.webp": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Load a default image
+         * @description At the `url` of the image, which changes with its content.
+         */
+        get: operations["load_default_image_api_v1_default_images__file_name__webp_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -2468,6 +2534,11 @@ export interface components {
             timing?: string | null;
             /** @description What it brings to a meal: for one `dose_unit`, or for 100 g or 100 ml when it is counted in grams or in milliliters. `null` when it does not matter. */
             nutrition?: components["schemas"]["NutritionRequest"] | null;
+            /**
+             * Default Image
+             * @description The `id` of one of the default images, from `GET /default-images`. Without it, the name finds one
+             */
+            default_image?: string | null;
         };
         /**
          * CreateWorkoutRequest
@@ -2598,6 +2669,28 @@ export interface components {
             time: string;
             /** @description `null` once it is deleted: its owner has to choose another one */
             workout: components["schemas"]["WorkoutResponse"] | null;
+        };
+        /** DefaultImageResponse */
+        DefaultImageResponse: {
+            /**
+             * Id
+             * @description To send as the `default_image` of a supplement
+             */
+            id: string;
+            /**
+             * Name
+             * @description In French
+             */
+            name: string;
+            /** Name En */
+            name_en: string;
+            /**
+             * Keywords
+             * @description What else finds it, in both languages
+             */
+            keywords: string[];
+            /** Url */
+            url: string;
         };
         /**
          * DietDayOwner
@@ -3095,6 +3188,11 @@ export interface components {
             timing?: string | null;
             /** @description What it brings to a meal: for one `dose_unit`, or for 100 g or 100 ml when it is counted in grams or in milliliters. `null` when it does not matter. */
             nutrition?: components["schemas"]["NutritionRequest"] | null;
+            /**
+             * Default Image
+             * @description The `id` of one of the default images, from `GET /default-images`. It replaces the photo, which is deleted. `null` forgets the choice: the name finds an image again, unless there is a photo
+             */
+            default_image?: string | null;
         };
         /**
          * EditWorkoutLogRequest
@@ -3676,6 +3774,12 @@ export interface components {
             url: string;
         };
         /**
+         * ImageSource
+         * @description Where the image of a supplement comes from.
+         * @enum {string}
+         */
+        ImageSource: "photo" | "chosen" | "automatic";
+        /**
          * Indicator
          * @enum {string}
          */
@@ -4019,8 +4123,18 @@ export interface components {
             name: string;
             /** Description */
             description: string | null;
-            /** Image Url */
-            image_url: string | null;
+            /**
+             * Image Url
+             * @description The photo of its owner, or the default image they chose, or the automatic one
+             */
+            image_url: string;
+            /** @description `photo` and `chosen` are up to the owner, `automatic` comes from the name */
+            image_source: components["schemas"]["ImageSource"];
+            /**
+             * Default Image
+             * @description The `id` of the one its owner chose
+             */
+            default_image: string | null;
             /** Purchase Url */
             purchase_url: string | null;
             /** Affiliate Code */
@@ -4560,7 +4674,7 @@ export interface components {
             /** Name */
             name: string;
             /** Image Url */
-            image_url: string | null;
+            image_url: string;
             dose_unit: components["schemas"]["DoseUnit"];
             /** @description For one `dose_unit`, or for 100 g or 100 ml */
             nutrition: components["schemas"]["NutritionResponse"] | null;
@@ -4584,8 +4698,18 @@ export interface components {
             name: string;
             /** Description */
             description: string | null;
-            /** Image Url */
-            image_url: string | null;
+            /**
+             * Image Url
+             * @description The photo of its owner, or the default image they chose, or the automatic one
+             */
+            image_url: string;
+            /** @description `photo` and `chosen` are up to the owner, `automatic` comes from the name */
+            image_source: components["schemas"]["ImageSource"];
+            /**
+             * Default Image
+             * @description The `id` of the one its owner chose
+             */
+            default_image: string | null;
             /** Purchase Url */
             purchase_url: string | null;
             /** Affiliate Code */
@@ -6200,6 +6324,109 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_default_images_api_v1_default_images_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DefaultImageResponse"][];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    find_automatic_image_api_v1_default_images_automatic_get: {
+        parameters: {
+            query: {
+                /** @description The one of the supplement */
+                name: string;
+                /** @description For a plain image when no name matches */
+                dose_unit: components["schemas"]["DoseUnit"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DefaultImageResponse"];
+                };
+            };
+            /** @description Unprocessable Content */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    load_default_image_api_v1_default_images__file_name__webp_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                file_name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/webp": unknown;
                 };
             };
             /** @description Not Found */

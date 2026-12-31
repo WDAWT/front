@@ -748,6 +748,37 @@ const SCREENS: Screen[] = [
     faint: ADD_PHOTO,
   },
   {
+    name: "supplement-images-light",
+    path: "/me",
+    isMember: true,
+    prepare: openImages,
+    faint: CORNERS,
+  },
+  {
+    name: "supplement-images-search-light",
+    path: "/me",
+    isMember: true,
+    prepare: (page) => searchImage(page, "prot"),
+    faint: CORNERS,
+  },
+  {
+    name: "supplement-images-none-light",
+    path: "/me",
+    isMember: true,
+    prepare: (page) => searchImage(page, "xylo"),
+    faint: CORNERS,
+  },
+  {
+    name: "mobile-supplement-images-dark",
+    path: "/me",
+    isMember: true,
+    prepare: async (page) => {
+      await openImages(page)
+      await page.getByRole("button", { name: "Créatine" }).click()
+      await seeImages(page)
+    },
+  },
+  {
     name: "supplement-edit-dark",
     path: "/me",
     isMember: true,
@@ -2412,6 +2443,8 @@ const ANSWERS: Answers = {
   "/users": { json: demo.users },
   "/users/me": { json: demo.me },
   "/users/me/supplements": { json: demo.mySupplements },
+  "/default-images": { json: demo.defaultImages },
+  "/default-images/automatic": { json: demo.defaultImages.at(-1) },
   "/users/me/meals": { json: MY_MEALS },
   "/users/me/workouts": { json: MY_WORKOUTS },
   "/users/me/exercises": { json: demo.exercises.all },
@@ -2870,6 +2903,24 @@ async function fillSupplement(page: Page) {
   await page.getByRole("button", { name: "dimanche" }).click()
   await hideFocus(page)
   await page.mouse.move(0, 0)
+}
+
+async function openImages(page: Page) {
+  await fillSupplement(page)
+  await seeImages(page)
+}
+
+async function seeImages(page: Page) {
+  await page.getByRole("button", { name: "Choisir parmi les images" }).click()
+  await page.getByRole("button", { name: "Créatine" }).waitFor()
+  await hideFocus(page)
+  await page.mouse.move(0, 0)
+}
+
+async function searchImage(page: Page, query: string) {
+  await openImages(page)
+  await page.getByLabel("Rechercher une image").fill(query)
+  await hideFocus(page)
 }
 
 async function addSupplement(page: Page) {

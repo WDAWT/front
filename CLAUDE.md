@@ -2,7 +2,7 @@
 
 Front end of WDAWT (_What Drugs Are We Taking_), a site to share and track **food supplements**, the meals that go with them, the workouts, and the days that hold them. The name is a joke: in the code, the word is always `supplement`, never `drug`.
 
-The API lives in [WDAWT/back](https://github.com/WDAWT/back). Its `CLAUDE.md` says how we work, and it applies here too: who does what, branches, pull requests, code and documentation in English, answers to the maintainer in French, no secret in the repository. This file only adds what is specific to the front end. The lots are in the issues of this repository (milestone `v0.8`).
+The API lives in [WDAWT/back](https://github.com/WDAWT/back). Its `CLAUDE.md` says how we work, and it applies here too: who does what, branches, pull requests, code and documentation in English, answers to the maintainer in French, no secret in the repository. This file only adds what is specific to the front end. The lots are in the issues of this repository (milestone `v0.9`).
 
 ## Decisions
 
@@ -12,11 +12,12 @@ The maintainer made these choices after the specification was written. They repl
 - **Address of the API.** Browsers call it directly, at its own address. The container receives it in `API_URL` and gives it to the site in `/config.js`: the same image serves `dev` and `prod`.
 - **No demo mode.** `design/demo.json` only answers in the tests that compare the screens with their pictures.
 - **Photos** are shrunk in the browser before they are sent.
+- **Images of the site.** The repository of the API holds them, and the API serves them and finds the one of a name. Nothing here has a copy, except those that the mockups show, in `design/images`.
 - **Fields** have a text of 16px on touch screens, not 15px: Safari on iPhone zooms into smaller ones.
 - **Leaving a form** in which something was typed asks for a confirmation, with the Back button too.
 - **Search engines** must not index the site.
 - **Order of work.** The lots of the issues replace section 9: delivery comes first, and accounts before browsing.
-- **Versions.** One version for each feature: v0.1.0 for the supplements, v0.2.0, _Full Diet_, for the meals and the diet days, v0.3.0 for the ideas and the bugs, the forgotten password and the confirmation of an address, v0.4.0 for the health entries, v0.5.0 for the workouts and the kinds of days, v0.6.0 for the restock e-mails and the calendar, v0.7.0 for the exercises, the validated workouts and the charts. v0.7.2 corrects it, and lets a meal count its foods in pieces. v0.8.0 is for the weekdays of a supplement, the weight and the charts of the health entries.
+- **Versions.** One version for each feature: v0.1.0 for the supplements, v0.2.0, _Full Diet_, for the meals and the diet days, v0.3.0 for the ideas and the bugs, the forgotten password and the confirmation of an address, v0.4.0 for the health entries, v0.5.0 for the workouts and the kinds of days, v0.6.0 for the restock e-mails and the calendar, v0.7.0 for the exercises, the validated workouts and the charts. v0.7.2 corrects it, and lets a meal count its foods in pieces. v0.8.0 is for the weekdays of a supplement, the weight and the charts of the health entries. v0.9.0 gives an image to every supplement.
 - **Pull requests.** Each version is delivered in a single pull request per repository, with one commit for each issue.
 
 Do not change the repository of the API from here: tell the maintainer what is missing.
