@@ -8,6 +8,7 @@ import {
   menu,
   pullDown,
   signUp,
+  SUPPLEMENT,
   visitProfile,
 } from "./helpers.ts"
 import { tab } from "./my-page.ts"
@@ -248,10 +249,15 @@ test("your own public address leads to your profile, with what is open", async (
   await page.goto("/register")
   await signUp(page)
   const { id } = await callApi<{ id: string }>(page, "GET", "/users/me")
+  const zinc = await callApi<{ id: string }>(page, "POST", "/supplements", {
+    ...SUPPLEMENT,
+    name: "Zinc",
+  })
 
-  await page.goto(`/users/${id}?supplement=1`)
+  await page.goto(`/users/${id}?supplement=${zinc.id}`)
 
-  await expect(page).toHaveURL("/me?supplement=1")
+  await expect(sheet(page)).toContainText("Zinc")
+  await expect(page).toHaveURL(`/me?supplement=${zinc.id}`)
 })
 
 test("the members come 48 at a time", async ({ page }) => {

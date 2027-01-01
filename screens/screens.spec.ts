@@ -3122,10 +3122,12 @@ async function openExercise(page: Page, button: string) {
   await page
     .getByRole("button", { name: button, exact: true })
     .dispatchEvent("click")
-  await page
-    .getByRole("button", { name: /^(Annuler|Fermer)$/ })
-    .last()
-    .waitFor()
+  // The window under it has a « Fermer » too: only the focus says that the new one is there.
+  await page.waitForFunction(() =>
+    document
+      .querySelectorAll("[role=dialog], [role=alertdialog]")[1]
+      ?.contains(document.activeElement)
+  )
   await hideFocus(page)
   await page.mouse.move(0, 0)
 }
