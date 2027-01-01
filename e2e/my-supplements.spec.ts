@@ -20,6 +20,16 @@ test.use({ locale: "fr-FR" })
 const listMine = (page: Page) =>
   callApi<Supplement[]>(page, "GET", "/users/me/supplements")
 
+/** The address of an image of the site, which also holds a part of its content. */
+const imageOf = (id: string) =>
+  expect.stringMatching(new RegExp(`/default-images/${id}-[0-9a-f]+\\.webp$`))
+
+/** What the form shows. */
+const image = (page: Page) => form(page).locator("img")
+
+const images = (page: Page) =>
+  page.getByRole("dialog", { name: "Choisir une image" })
+
 /** The changes that the page sends from now on. Playwright cannot read them by itself. */
 async function listenToChanges(page: Page): Promise<unknown[]> {
   const changes: unknown[] = []
@@ -81,7 +91,9 @@ test("a supplement is added with everything it can hold", async ({ page }) => {
       purchase_url: "https://www.example.com/whey",
       affiliate_code: "CAMILLE10",
       description: "Première ligne\nDeuxième ligne",
-      image_url: null,
+      image_url: imageOf("whey"),
+      image_source: "automatic",
+      default_image: null,
     },
   ])
 })
@@ -167,7 +179,10 @@ test("the wrong fields say why, and nothing is sent", async ({ page }) => {
   await openMyProfile(page)
   await card(page, "Ajouter un complément").click()
   let isSent = false
-  page.on("request", () => (isSent = true))
+  // The form still asks for its image.
+  page.on("request", (request) => {
+    if (request.method() !== "GET") isSent = true
+  })
   const submit = button(page, "Ajouter le complément")
 
   await page.getByLabel("Quantité").fill("0")
@@ -329,10 +344,150 @@ test("a photo can be replaced and removed", async ({ page }) => {
   await expect(
     form(page).getByRole("button", { name: "Ajouter une photo" })
   ).toBeVisible()
+  await expect(image(page)).toHaveAttribute("src", imageOf("zinc"))
   await button(page, "Enregistrer").click()
   await expect(form(page)).toBeHidden()
-  await expect(card(page, "Zinc").locator("img")).toHaveCount(0)
-  expect((await listMine(page))[0].image_url).toBeNull()
+  await expect(card(page, "Zinc").locator("img")).toHaveAttribute(
+    "src",
+    imageOf("zinc")
+  )
+  expect(await listMine(page)).toMatchObject([{ image_source: "automatic" }])
+})
+
+test("without any choice, the image follows the name", async ({ page }) => {
+  await openMyProfile(page)
+  await card(page, "Ajouter un complément").click()
+  // Nothing to go by yet: a plain one, for the unit.
+  await expect(image(page)).toHaveAttribute("src", imageOf("capsules"))
+  await page.getByLabel("Unité").selectOption("sachet")
+  await expect(image(page)).toHaveAttribute("src", imageOf("sachets"))
+
+  await page.getByLabel("Nom").fill("super whey")
+  await expect(image(page)).toHaveAttribute("src", imageOf("whey"))
+  await page.getByLabel("Nom").fill("Super Whey Masse")
+  await expect(image(page)).toHaveAttribute("src", imageOf("mass-gainer"))
+  await expect(form(page).getByText("Auto", { exact: true })).toBeVisible()
+  await expect(button(page, "Retirer l'image")).toHaveCount(0)
+  await button(page, "Ajouter le complément").click()
+
+  const photo = card(page, "Super Whey Masse").locator("img")
+  await expect(photo).toHaveAttribute("src", imageOf("mass-gainer"))
+  await expect(photo).toHaveJSProperty("naturalWidth", 800)
+
+  // Nothing was stored: another name gives another image.
+  const [{ id }] = await listMine(page)
+  await page.goto(`/me?edit=${id}`)
+  await page.getByLabel("Nom").fill("Magnesium bisglicinate")
+  await expect(image(page)).toHaveAttribute("src", imageOf("magnesium"))
+  await button(page, "Enregistrer").click()
+  await expect(
+    card(page, "Magnesium bisglicinate").locator("img")
+  ).toHaveAttribute("src", imageOf("magnesium"))
+})
+
+test("an image of the site is chosen, then given up", async ({ page }) => {
+  await openMyProfile(page)
+  await card(page, "Ajouter un complément").click()
+  await page.getByLabel("Nom").fill("Ma boîte bleue")
+  await page.getByLabel("Description").fill("Le soir")
+  await button(page, "Choisir parmi les images").click()
+  const all = images(page).getByRole("group").getByRole("button")
+  await expect(all.first()).toHaveText("Whey")
+  expect(await all.count()).toBeGreaterThan(40)
+  await expect(all.and(page.locator("[aria-pressed=true]"))).toHaveCount(0)
+
+  const search = page.getByLabel("Rechercher une image")
+  await search.fill("rien de tel")
+  await expect(images(page)).toContainText("Aucune image pour « rien de tel ».")
+  // Escape empties the search first, then goes back to the form.
+  await search.press("Escape")
+  await expect(search).toHaveValue("")
+  await page.keyboard.press("Escape")
+  await expect(page.getByLabel("Nom")).toHaveValue("Ma boîte bleue")
+  await expect(button(page, "Choisir parmi les images")).toBeFocused()
+
+  await page.keyboard.press("Enter")
+  await search.fill("MAGNE")
+  await expect(all).toHaveText(["Magnésium"])
+  await all.press("Enter")
+  await expect(image(page)).toHaveAttribute("src", imageOf("magnesium"))
+  await expect(button(page, "Choisir parmi les images")).toBeFocused()
+  await expect(page.getByLabel("Description")).toHaveValue("Le soir")
+  await button(page, "Ajouter le complément").click()
+  await expect(card(page, "Ma boîte bleue").locator("img")).toHaveAttribute(
+    "src",
+    imageOf("magnesium")
+  )
+  const [{ id, ...saved }] = await listMine(page)
+  expect(saved).toMatchObject({
+    image_source: "chosen",
+    default_image: "magnesium",
+  })
+
+  await page.goto(`/me?edit=${id}`)
+  await button(page, "Choisir parmi les images").click()
+  await expect(images(page).getByRole("button", { pressed: true })).toHaveText(
+    "Magnésium"
+  )
+  await button(page, "Retour au complément").click()
+  await button(page, "Retirer l'image").click()
+  await expect(image(page)).toHaveAttribute("src", imageOf("capsules"))
+  await button(page, "Enregistrer").click()
+  await expect(form(page)).toBeHidden()
+  expect(await listMine(page)).toMatchObject([
+    { image_source: "automatic", default_image: null },
+  ])
+})
+
+test("a choice takes the place of a photo, and a photo of a choice", async ({
+  page,
+}) => {
+  const changes = await listenToChanges(page)
+  const [{ id }] = await openMyProfile(page, { name: "Zinc" })
+  await page.goto(`/me?edit=${id}`)
+  const choose = page.locator("input[type=file]")
+  await choose.setInputFiles("design/images/produit-zinc.webp")
+  await expect(button(page, "Retirer la photo")).toBeVisible()
+  // The last one wins, before saving too.
+  await button(page, "Choisir parmi les images").click()
+  await images(page).getByRole("button", { name: "Fer" }).click()
+  await expect(button(page, "Retirer la photo")).toHaveCount(0)
+  await choose.setInputFiles("design/images/produit-zinc.webp")
+  await button(page, "Enregistrer").click()
+  await expect(form(page)).toBeHidden()
+  expect(changes).toEqual([])
+  const [{ image_url: photo, ...sent }] = await listMine(page)
+  expect(sent).toMatchObject({ image_source: "photo", default_image: null })
+
+  await page.goto(`/me?edit=${id}`)
+  await expect(image(page)).toHaveAttribute("src", photo)
+  await button(page, "Choisir parmi les images").click()
+  await images(page).getByRole("button", { name: "Fer" }).click()
+  // It would be lost.
+  await page.keyboard.press("Escape")
+  await expect(question(page)).toContainText("Quitter sans enregistrer ?")
+  await button(page, "Rester").click()
+  await button(page, "Enregistrer").click()
+  await expect(form(page)).toBeHidden()
+  expect(changes).toEqual([{ default_image: "iron" }])
+  expect(await listMine(page)).toMatchObject([{ image_url: imageOf("iron") }])
+  // Its file is not kept.
+  expect((await page.request.get(photo)).ok()).toBe(false)
+})
+
+test("images that cannot load can be asked again", async ({ page }) => {
+  await openMyProfile(page)
+  await page.route(`${API}/default-images`, (route) => route.abort())
+  await card(page, "Ajouter un complément").click()
+  await button(page, "Choisir parmi les images").click()
+  await expect(images(page).getByRole("alert")).toContainText(
+    "Impossible de joindre le serveur."
+  )
+  await page.unroute(`${API}/default-images`)
+  await button(page, "Réessayer").click()
+  await expect(
+    images(page).getByRole("button", { name: "Créatine" })
+  ).toBeVisible()
 })
 
 test("without its photo, the supplement is still added", async ({ page }) => {
@@ -602,6 +757,12 @@ test.describe("on a phone, in English", () => {
 
     await card(page, "Add a supplement").tap()
     await page.getByLabel("Name").fill("Zinc")
+    await page.getByRole("button", { name: "Choose from the images" }).tap()
+    // Both languages find it, and its name is in the one of the site.
+    await page.getByLabel("Search for an image").fill("fer")
+    await page.getByRole("button", { name: "Iron" }).tap()
+    await expect(page.getByLabel("Name")).toHaveValue("Zinc")
+    await page.getByRole("button", { name: "Remove the image" }).tap()
     await page.getByLabel("Amount").fill("1.5")
     await page.getByRole("button", { name: "Add the supplement" }).tap()
     await expect(toast(page, "Supplement added")).toBeVisible()

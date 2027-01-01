@@ -25,7 +25,10 @@ const magnesium: Parameters<typeof changesOf>[0] = {
   description: "Plus doux pour le ventre que l'oxyde.",
   purchase_url: "https://boutique.example/",
   affiliate_code: "CAMILLE10",
-  image_url: null,
+  image_url:
+    "http://localhost:8100/api/v1/default-images/magnesium-0a1b2c3d4e.webp",
+  image_source: "automatic",
+  default_image: null,
   nutrition: null,
 }
 

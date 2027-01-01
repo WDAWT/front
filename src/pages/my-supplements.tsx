@@ -81,6 +81,7 @@ function Opened({
     close,
     goBack,
     closeSaved,
+    setBack,
     setHasChanges,
     question,
   } = useOpened()
@@ -169,6 +170,7 @@ function Opened({
           <SupplementForm
             key={shownFormKey}
             supplement={find(shownFormKey)}
+            setBack={setBack}
             onChange={setHasChanges}
             onClose={goBack}
             onSaved={closeSaved}

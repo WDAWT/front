@@ -57,7 +57,8 @@ export async function sendPhoto(id: string, file: File) {
   )
 }
 
-export function removePhoto(id: string) {
+/** The photo, or the image that was chosen: the automatic one takes its place. */
+export function removeImage(id: string) {
   return dataOf(
     api.DELETE("/api/v1/supplements/{supplement_id}/image", { params: of(id) })
   )

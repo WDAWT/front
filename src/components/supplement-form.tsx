@@ -1,9 +1,11 @@
 import { PlusIcon } from "lucide-react"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
+import { flushSync } from "react-dom"
 import { Controller, useForm, useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
 import { ApiError, isOutdated } from "@/api/client"
+import { useAutomaticImage, type DefaultImage } from "@/api/default-images"
 import { refreshMyCard } from "@/api/me"
 import type { Meal } from "@/api/members"
 import { refreshMyMeals, useMyMeals } from "@/api/my-meals"
@@ -11,13 +13,14 @@ import {
   addSupplement,
   editSupplement,
   refreshMySupplements,
-  removePhoto,
+  removeImage,
   sendPhoto,
   type MySupplement,
 } from "@/api/my-supplements"
 import { DoseFields } from "@/components/dose-fields"
+import { ImageField } from "@/components/image-field"
+import { ImageGallery } from "@/components/image-gallery"
 import { NutritionFields } from "@/components/nutrition-fields"
-import { PhotoField } from "@/components/photo-field"
 import { Button } from "@/components/ui/button"
 import { DialogBody, DialogFooter, DialogHeader } from "@/components/ui/dialog"
 import { Field } from "@/components/ui/field"
@@ -28,7 +31,7 @@ import { errorKey, textOf, type ErrorKey } from "@/lib/errors"
 import { mealsWithSupplement } from "@/lib/meal"
 import { isWeighed, valuesAmount } from "@/lib/nutrition"
 import { nutritionProblem } from "@/lib/nutrition-form"
-import { sheetLink, useOpenOnPage } from "@/lib/opened"
+import { sheetLink, useOpenOnPage, type SetBack } from "@/lib/opened"
 import {
   changesOf,
   fieldsOf,
@@ -37,6 +40,7 @@ import {
   supplementOf,
   type SupplementFields,
 } from "@/lib/supplement-form"
+import { useDebounced } from "@/lib/use-debounced"
 import { useIsShown } from "@/lib/use-is-shown"
 import { useUnsaved } from "@/lib/use-unsaved"
 
@@ -58,9 +62,20 @@ function unitLockOf(supplement: MySupplement, meals: Meal[]) {
   return hasMeals ? "form.unitLockedByMeals" : undefined
 }
 
+/** What takes the place of the image. */
+type NewImage =
+  | { source: "photo"; file: File; url: string; id?: undefined }
+  | { source: "chosen"; id: string; url: string }
+  | { source: "automatic"; id?: undefined; url?: undefined }
+
+/** While a name is typed, before asking for its image. */
+const PAUSE = 200
+
 type SupplementFormProps = {
   /** The one to edit, or nothing to add one. */
   supplement?: MySupplement
+  /** The images of the site are a step above this one. */
+  setBack: SetBack
   /** Says if something would be lost by leaving. Must stay the same function. */
   onChange: (hasChanges: boolean) => void
   onClose: () => void
@@ -70,6 +85,7 @@ type SupplementFormProps = {
 /** The inside of a dialog. */
 export function SupplementForm({
   supplement: current,
+  setBack,
   onChange,
   onClose,
   onSaved,
@@ -84,31 +100,62 @@ export function SupplementForm({
   const { register, control, handleSubmit, setError, formState } = form
   const { errors, isDirty, isSubmitting } = formState
 
-  /** A new one, `null` to remove the one there was, or nothing when it stays as it is. */
-  const [photo, setPhoto] = useState<{ file: File; url: string } | null>()
+  /** Nothing when it stays as it is. */
+  const [image, setImage] = useState<NewImage>()
   const [photoError, setPhotoError] = useState<ErrorKey>()
-  const photoUrl = photo?.url
+  const photoUrl = image?.source === "photo" ? image.url : undefined
   useEffect(() => {
     if (photoUrl) return () => URL.revokeObjectURL(photoUrl)
   }, [photoUrl])
 
-  useUnsaved(isDirty || photo !== undefined, onChange)
+  useUnsaved(isDirty || image !== undefined, onChange)
+
+  const [name, unit] = useWatch({ control, name: ["name", "dose_unit"] })
+  const source = image?.source ?? supplement?.image_source ?? "automatic"
+  const automatic = useAutomaticImage(useDebounced(name.trim(), PAUSE), unit, {
+    enabled: source === "automatic",
+  })
+  const ownUrl = image ? image.url : supplement?.image_url
+  const imageUrl =
+    source === "automatic" ? (automatic.data?.url ?? ownUrl) : ownUrl
+
+  const [isChoosing, setIsChoosing] = useState(false)
+  const imagesButton = useRef<HTMLButtonElement>(null)
+
+  function changeImage(image: NewImage | undefined) {
+    setImage(image)
+    setPhotoError(undefined)
+  }
+
+  function backToForm(chosen?: DefaultImage) {
+    flushSync(() => {
+      setIsChoosing(false)
+      if (!chosen) return
+      const { id, url } = chosen
+      const isSame = id === supplement?.default_image
+      changeImage(isSame ? undefined : { source: "chosen", id, url })
+    })
+    imagesButton.current?.focus()
+  }
 
   const isShown = useIsShown()
 
   async function save(fields: SupplementFields) {
     try {
+      const choice =
+        image?.source === "chosen" ? { default_image: image.id } : {}
       const id =
-        supplement?.id ?? (await addSupplement(supplementOf(fields))).id
+        supplement?.id ??
+        (await addSupplement({ ...supplementOf(fields), ...choice })).id
       if (supplement) {
-        const changes = changesOf(supplement, fields)
+        const changes = { ...changesOf(supplement, fields), ...choice }
         if (Object.keys(changes).length > 0) await editSupplement(id, changes)
-        if (photo === null) await removePhoto(id)
+        if (image?.source === "automatic") await removeImage(id)
       }
       // Without its photo, the rest is saved all the same.
       const isPhotoLost =
-        !!photo &&
-        (await sendPhoto(id, photo.file).then(
+        image?.source === "photo" &&
+        (await sendPhoto(id, image.file).then(
           () => false,
           () => true
         ))
@@ -142,12 +189,22 @@ export function SupplementForm({
     }
   }
 
-  const unit = useWatch({ control, name: "dose_unit" })
   // Most supplements bring nothing: the five fields wait behind a button.
   const [hasNutrition, setHasNutrition] = useState(!!supplement?.nutrition)
 
   const meals = useMyMeals({ subscribed: supplement !== undefined })
   const unitLock = supplement && unitLockOf(supplement, meals.data ?? [])
+
+  if (isChoosing) {
+    return (
+      <ImageGallery
+        chosenId={image ? image.id : supplement?.default_image}
+        setBack={setBack}
+        onBack={() => backToForm()}
+        onChoose={backToForm}
+      />
+    )
+  }
 
   return (
     <form
@@ -160,19 +217,32 @@ export function SupplementForm({
       </DialogHeader>
       <DialogBody>
         <div className="grid gap-4 md:grid-cols-[164px_minmax(0,1fr)] md:gap-5">
-          <PhotoField
-            url={photo === undefined ? supplement?.image_url : photo?.url}
+          <ImageField
+            url={imageUrl}
+            source={source}
             error={photoError && t(photoError)}
-            onChoose={(file) => {
-              setPhoto({ file, url: URL.createObjectURL(file) })
-              setPhotoError(undefined)
+            onChoosePhoto={(file) =>
+              changeImage({
+                source: "photo",
+                file,
+                url: URL.createObjectURL(file),
+              })
+            }
+            onOpenImages={() => {
+              // They would stay in the place of this form, which is about to close.
+              if (!isSubmitting) setIsChoosing(true)
             }}
-            onRemove={() => setPhoto(supplement?.image_url ? null : undefined)}
+            onRemove={() => {
+              const isNew =
+                !supplement || supplement.image_source === "automatic"
+              changeImage(isNew ? undefined : { source: "automatic" })
+            }}
             onUnreadable={() => {
-              if (!photo) return
-              setPhoto(undefined)
+              if (!photoUrl) return
+              setImage(undefined)
               setPhotoError("errors.invalid_image")
             }}
+            imagesRef={imagesButton}
           />
           <div className="grid min-w-0 content-start gap-4">
             <Field label={t("form.name")} error={textOf(errors.name, t)}>

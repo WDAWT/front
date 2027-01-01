@@ -337,11 +337,14 @@ select.input { appearance: none; padding-right: 38px; }
 
 /* ---- Add and edit form ---- */
 .form-top { display: grid; grid-template-columns: 164px minmax(0, 1fr); gap: 20px; }
-.drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 160px; padding: 14px; border: 1.5px dashed var(--input); border-radius: 16px; font-size: 14px; font-weight: 600; text-align: center; color: var(--accent-foreground); }
-.drop .hint { font-weight: 400; }
-.drop .i { width: 24px; height: 24px; }
-.drop.with-photo { position: relative; flex-direction: row; align-items: flex-end; gap: 6px; padding: 8px; border-style: solid; border-color: var(--border); overflow: hidden; }
-.drop.with-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pic { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.pic-view { position: relative; flex: 1; min-height: 116px; border: 1px solid var(--border); border-radius: 16px; background: var(--muted); overflow: hidden; }
+.pic-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pic-view .photo-chip { position: absolute; top: 6px; right: 6px; }
+.pic-auto { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: 7px; background: var(--popover); color: var(--muted-foreground); font-size: 12.5px; line-height: 1.5; font-weight: 600; }
+.pic-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pic-buttons .btn { gap: 5px; min-height: 36px; padding: 0 4px; border-radius: 9px; font-size: 13.5px; }
+.pic-buttons .i { width: 15px; height: 15px; }
 .photo-chip { position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border-radius: 9px; background: var(--popover); color: var(--foreground); font-size: 13.5px; font-weight: 600; }
 .photo-chip .i { width: 16px; height: 16px; }
 .stack { display: grid; gap: 16px; align-content: start; min-width: 0; }
@@ -466,8 +469,10 @@ select.input { appearance: none; padding-right: 38px; }
   .tile strong { font-size: 19px; }
 
   .form-top { grid-template-columns: 1fr; gap: 16px; }
-  .drop { flex-direction: row; justify-content: flex-start; gap: 14px; min-height: 76px; text-align: left; }
-  .drop.with-photo { gap: 6px; min-height: 150px; }
+  .pic { flex-direction: row; gap: 14px; }
+  .pic-view { flex: none; width: 128px; min-height: 96px; }
+  .pic-buttons { flex: 1; grid-template-columns: 1fr; gap: 8px; }
+  .pic-buttons .btn { min-height: 44px; gap: 8px; font-size: 14px; }
   .photo-chip { min-height: 40px; padding: 0 12px; }
   .intake { padding: 16px; }
   .intake-grid { grid-template-columns: 1fr 1fr; }
@@ -1544,4 +1549,21 @@ select.input { appearance: none; padding-right: 38px; }
   .line.food-line .line-kcal { grid-column: 3 / 5; }
   .line .piece .input-wrap { grid-column: auto; }
   .piece { margin-top: 0; }
+}
+
+/* ---- Images of the supplements ---- */
+.pics-search { display: grid; gap: 8px; padding: 16px 28px 12px; }
+.pics-body { height: 560px; padding-top: 4px; align-content: start; }
+.pics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 14px; }
+.pic-choice { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 14px; line-height: 1.35; font-weight: 600; text-align: left; overflow-wrap: anywhere; }
+.pic-frame { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--border); border-radius: 12px; background: var(--muted); overflow: hidden; }
+.pic-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pic-choice.on .pic-frame { border: 2px solid var(--primary); }
+.pic-check { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); }
+.pic-check .i { width: 15px; height: 15px; }
+@container app (max-width: 720px) {
+  .pics-search { padding: 12px 18px 10px; }
+  .pics-body { flex: 1; height: auto; padding-top: 4px; }
+  .pics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
+  .pic-choice { font-size: 13.5px; }
 }
