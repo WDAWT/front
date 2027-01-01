@@ -1,6 +1,12 @@
 import { expect, test, type Page } from "@playwright/test"
 
-import { callApi, dayInParis, inFrench, waitForOpening } from "./helpers.ts"
+import {
+  callApi,
+  dayInParis,
+  inFrench,
+  otherYear,
+  waitForOpening,
+} from "./helpers.ts"
 import {
   addDay,
   addLog,
@@ -67,8 +73,12 @@ const line = (page: Page, day: string) =>
     .getByRole("listitem")
     .filter({ hasText: near(day) })
 
-/** « 24 décembre », « 24 déc. » in a form, and « jeu. 24 déc. » in the history. */
-const close = (day: string) => inFrench(day, { day: "numeric", month: "long" })
+/**
+ * « 24 décembre », with its year when it is another one, « 24 déc. » in a form, and « jeu. 24 déc. »
+ * in the history.
+ */
+const close = (day: string) =>
+  inFrench(day, { day: "numeric", month: "long", year: otherYear(day) })
 const short = (day: string) => inFrench(day, { day: "numeric", month: "short" })
 const near = (day: string) =>
   inFrench(day, { weekday: "short", day: "numeric", month: "short" })

@@ -142,6 +142,10 @@ export function dayInParis(daysAgo = 0): string {
   return day.toISOString().slice(0, 10)
 }
 
+/** The year of a day, which the site only writes when it is not the one of today. */
+export const otherYear = (day: string, today = dayInParis()) =>
+  day.slice(0, 4) === today.slice(0, 4) ? undefined : "numeric"
+
 /** « 1er janvier 2027 »: French does not say « 1 ». */
 export function inFrench(
   day: string,

@@ -10,6 +10,7 @@ import {
   inFrench,
   logIn,
   logOut,
+  otherYear,
   PASSWORD,
   signUp,
   visitAsAdmin,
@@ -34,13 +35,13 @@ const FIRST = "Remplir ma première fiche"
 const TODAY = "Remplir la fiche d'aujourd'hui"
 
 /** « mercredi 23 décembre », as the site writes it. */
-const dayName = (daysAgo = 0) => {
+const dayName = (daysAgo = 0, today = dayInParis()) => {
   const day = dayInParis(daysAgo)
   return inFrench(day, {
     weekday: "long",
     day: "numeric",
     month: "long",
-    year: day.slice(0, 4) === dayInParis().slice(0, 4) ? undefined : "numeric",
+    year: otherYear(day, today),
   })
 }
 /** Midnight in Paris, in winter or in summer. */
@@ -63,10 +64,12 @@ const score = (page: Page, name: string, value: number) =>
   page
     .getByRole("radiogroup", { name })
     .getByRole("radio", { name: `${value}`, exact: true })
-const day = (page: Page, daysAgo: number, state: string) =>
+const day = (page: Page, daysAgo: number, state: string, today?: string) =>
   page
     .getByRole("group", { name: "Quel jour ?" })
-    .getByRole("button", { name: named(`${dayName(daysAgo)}, ${state}`) })
+    .getByRole("button", {
+      name: named(`${dayName(daysAgo, today)}, ${state}`),
+    })
 /** What the sheet says about something. */
 const fact = (page: Page, name: string) =>
   sheet(page)
@@ -467,11 +470,12 @@ test("a page that stays open after midnight offers the new day", async ({
   const PERIODS = `${API}/users/me/health-periods`
   await page.route(PERIODS, (route) => route.fulfill({ json: yesterday }))
   await page.goto("/me/health?add")
-  await expect(day(page, 1, "pas remplie")).toHaveAttribute(
+  const before = dayInParis(1)
+  await expect(day(page, 1, "pas remplie", before)).toHaveAttribute(
     "aria-pressed",
     "true"
   )
-  await expect(day(page, 0, "pas remplie")).toHaveCount(0)
+  await expect(day(page, 0, "pas remplie", before)).toHaveCount(0)
 
   await page.unroute(PERIODS)
   await page.clock.runFor("01:00")
