@@ -65,11 +65,9 @@ const score = (page: Page, name: string, value: number) =>
     .getByRole("radiogroup", { name })
     .getByRole("radio", { name: `${value}`, exact: true })
 const day = (page: Page, daysAgo: number, state: string, today?: string) =>
-  page
-    .getByRole("group", { name: "Quel jour ?" })
-    .getByRole("button", {
-      name: named(`${dayName(daysAgo, today)}, ${state}`),
-    })
+  page.getByRole("group", { name: "Quel jour ?" }).getByRole("button", {
+    name: named(`${dayName(daysAgo, today)}, ${state}`),
+  })
 /** What the sheet says about something. */
 const fact = (page: Page, name: string) =>
   sheet(page)
